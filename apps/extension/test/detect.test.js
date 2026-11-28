@@ -155,7 +155,7 @@ test("Base UI shows from a trigger at rest or from any chunk", () => {
 	const chunk = page({
 		script: scripts(
 			"var app=1;",
-			'var ke=Oe("https://base-ui.com/production-error");',
+			'var ke=Oe("https://base-ui.com/production-error","Base UI");',
 		),
 	});
 	assert.deepEqual(names(detect(chunk, technologies)), ["Base UI"]);
@@ -712,6 +712,48 @@ test("Elm, from the key its virtual DOM sets", () => {
 		detect(page({ domKey: ["elm_event_node_ref"] }), technologies),
 	);
 	assert.ok(found.includes("Elm"));
+});
+
+test("Elm, from the hint link its optimized code builds errors from", () => {
+	const found = names(
+		detect(
+			page({
+				script: scripts(
+					'function D(n){throw Error("https://github.com/elm/core/blob/1.0.0/hints/"+n+".md")}',
+				),
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found, ["Elm"]);
+});
+
+// prisharp.com ships every technology's evidence in its scripts, for the
+// docs and the popup drawn on its home page. Quoting a fingerprint is not
+// using it: none of that text, in a script or in the page, should show a
+// technology.
+test("a page that quotes the whole catalog shows none of it", () => {
+	const plain = (source) => source.replace(/\\(.)/g, "$1");
+	const words = [];
+	const add = (value) => {
+		if (value instanceof RegExp) words.push(plain(value.source), value.source);
+		else if (typeof value === "string") words.push(value);
+		else if (Array.isArray(value)) value.forEach(add);
+		else if (value && typeof value === "object")
+			Object.values(value).forEach(add);
+	};
+	for (const tech of technologies) {
+		words.push(tech.id, tech.name, tech.website, tech.category);
+		add(tech.signals);
+		add(tech.unless ?? []);
+	}
+	const text = JSON.stringify(words);
+	const found = detect(
+		page({ url: "https://prisharp.com/", html: text, script: scripts(text) }),
+		technologies,
+		categories,
+	);
+	assert.deepEqual(names(found), []);
 });
 
 test("a global named Elm alone is not Elm", () => {
