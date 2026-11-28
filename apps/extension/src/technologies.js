@@ -241,9 +241,17 @@ export const technologies = [
 			// the key its virtual DOM sets on elements with events, which stays
 			// after an Elm app replaces the page it was inlined in
 			{ domKey: "elm_event_node_ref" },
-			// the hint links its compiled code keeps, even optimized
-			{ script: /github\.com\/elm\/core\/blob\/1\.0\.0\/hints/ },
-			{ html: /github\.com\/elm\/core\/blob\/1\.0\.0\/hints/ },
+			// the hint link its compiled code builds errors from, even
+			// optimized: "…/hints/" + n + ".md". The link alone is only a
+			// mention, as on a page that lists Elm's evidence.
+			{
+				script: /github\.com\/elm\/core\/blob\/1\.0\.0\/hints\/["'`]\s*\+/,
+				label: "github.com/elm/core/blob/1.0.0/hints",
+			},
+			{
+				html: /github\.com\/elm\/core\/blob\/1\.0\.0\/hints\/["'`]\s*\+/,
+				label: "github.com/elm/core/blob/1.0.0/hints",
+			},
 			{ js: "Elm", weight: 50 },
 		],
 	},
@@ -469,8 +477,10 @@ export const technologies = [
 		category: "Website builder",
 		signals: [
 			{ js: "Static.SQUARESPACE_CONTEXT" },
+			// followed by the site's own name, so a page quoting the line
+			// isn't taken for one
 			{
-				html: /<!-- This is Squarespace\. -->/,
+				html: /<!-- This is Squarespace\. -->\s*<!-- [\w.-]+ -->/,
 				label: "<!-- This is Squarespace. -->",
 			},
 			// its image host, which any site can link to
@@ -1185,9 +1195,11 @@ export const technologies = [
 		signals: [
 			// Triggers carry one at rest; open parts add more.
 			{ attrPrefix: "data-base-ui-" },
-			// What survives minifying: its error URL and its event helper.
+			// What survives minifying: its error URL, passed to the function
+			// that builds its errors, and its event helper.
 			{
-				script: /base-ui\.com\/production-error|preventBaseUIHandler\s*[:=(]/,
+				script:
+					/\(\s*["'`]https:\/\/base-ui\.com\/production-error["'`]|preventBaseUIHandler\s*[:=(]/,
 				label: "Base UI's error URL or event helper",
 			},
 		],
