@@ -88,14 +88,91 @@ test("each finding carries the evidence that matched", () => {
 	);
 	const evidence = (id) => found.find((tech) => tech.id === id).evidence;
 	assert.deepEqual(evidence("nextjs"), [
-		{ kind: "Global", text: "window.next.version", value: "16.4.2" },
+		{
+			kind: "Global",
+			text: "window.next.version",
+			value: "16.4.2",
+			where: {
+				from: "window",
+				before: "window.",
+				match: "next.version",
+				after: ' = "16.4.2"',
+			},
+		},
 	]);
 	assert.deepEqual(evidence("react"), [
 		{ kind: "Comes with", text: "Next.js" },
 	]);
 	assert.deepEqual(evidence("vercel"), [
-		{ kind: "Header", text: "x-vercel-id", value: "gru1::x" },
+		{
+			kind: "Header",
+			text: "x-vercel-id",
+			value: "gru1::x",
+			where: {
+				from: "https://example.com/",
+				before: "x-vercel-id: ",
+				match: "gru1::x",
+				after: "",
+			},
+		},
 	]);
+});
+
+test("evidence says where it came from, with the text around it", () => {
+	const css = `.a{color:red}\n/*! tailwindcss v4.1.0 | MIT License */`;
+	const found = detect(
+		page({
+			css,
+			cssFiles: [
+				{ from: "https://example.com/", start: 0, length: 13 },
+				{ from: "https://example.com/app.css", start: 14, length: 40 },
+			],
+			resources: [
+				"https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js",
+			],
+		}),
+		technologies,
+	);
+	const where = (id) =>
+		found.find((tech) => tech.id === id)?.evidence.map((item) => item.where);
+	const tailwind = where("tailwindcss")[0];
+	assert.equal(tailwind.from, "https://example.com/app.css");
+	assert.match(tailwind.match, /tailwindcss/);
+	assert.ok(
+		`${tailwind.before}${tailwind.match}${tailwind.after}`.includes("/*!"),
+	);
+	const jsdelivr = where("jsdelivr")[0];
+	assert.equal(
+		jsdelivr.from,
+		"https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js",
+	);
+	assert.match(jsdelivr.match, /jsdelivr/);
+});
+
+test("evidence on elements carries their count and a way to find them", () => {
+	const spot = {
+		count: 2,
+		elements: ["html > :nth-child(2) > :nth-child(1)"],
+		before: "<div ",
+		match: 'id="___gatsby"',
+		after: ">",
+	};
+	const found = detect(
+		page({
+			dom: { "#___gatsby|": true },
+			where: { dom: { "#___gatsby|": spot } },
+		}),
+		technologies,
+	);
+	const gatsby = found.find((tech) => tech.id === "gatsby");
+	const element = gatsby.evidence.find((item) => item.text === "#___gatsby");
+	assert.deepEqual(element?.where, spot);
+	// a snapshot without places still gives its evidence, without them
+	const bare = detect(page({ dom: { "#___gatsby|": true } }), technologies);
+	const plain = bare
+		.find((tech) => tech.id === "gatsby")
+		.evidence.find((item) => item.text === "#___gatsby");
+	assert.equal(plain.where, undefined);
 });
 
 test("a weak signal alone is not enough", () => {
