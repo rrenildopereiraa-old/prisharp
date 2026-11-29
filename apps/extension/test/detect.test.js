@@ -3210,3 +3210,227 @@ test("CDNs and firewalls, from the headers they send", () => {
 		assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
 	}
 });
+
+test("sign-in services, from the APIs their SDKs call", () => {
+	finds([
+		{
+			name: "Stytch",
+			page: {
+				resources: [
+					"https://api.stytchb2b.example.com/sdk/v1/projects/bootstrap/public-token-live-58df57a9-a1f5-4066-bc0c-2ff942db684f",
+				],
+			},
+		},
+		{
+			name: "Stytch",
+			page: { resources: ["https://web.stytch.com/sdk/v1/events"] },
+		},
+		{
+			name: "Privy",
+			page: {
+				resources: [
+					"https://auth.privy.io/api/v1/apps/clmv1d6am07asib0fs4ss7w2x",
+				],
+			},
+		},
+		{
+			name: "SuperTokens",
+			page: {
+				js: {
+					"__supertokensSessionRecipe.getAccessTokenPayloadSecurely": true,
+				},
+			},
+		},
+	]);
+});
+
+test("payments and subscriptions, from the scripts shops load", () => {
+	finds([
+		{
+			name: "Afterpay",
+			page: { resources: ["https://js.afterpay.com/afterpay-1.x.js"] },
+		},
+		{
+			name: "Afterpay",
+			version: "1.32.19",
+			page: { js: { "Afterpay.version": "1.32.19" } },
+		},
+		{
+			name: "Sezzle",
+			page: {
+				resources: [
+					"https://widget.sezzle.com/v1/javascript/price-widget?uuid=4d8f7ce4",
+				],
+			},
+		},
+		{
+			name: "Recharge",
+			page: {
+				resources: [
+					"https://static.rechargecdn.com/static/js/recharge.js?shop=example.myshopify.com",
+				],
+			},
+		},
+		{
+			name: "Chargebee",
+			page: { resources: ["https://js.chargebee.com/v2/chargebee.js"] },
+		},
+	]);
+});
+
+test("Marketo's tracker and its forms, each from its own script", () => {
+	finds([
+		{
+			name: "Marketo",
+			page: { resources: ["https://munchkin.marketo.net/munchkin.js"] },
+		},
+		{ name: "Marketo", page: { js: { "Munchkin.init": true } } },
+		{
+			name: "Marketo Forms",
+			page: {
+				resources: ["https://pages.example.com/js/forms2/js/forms2.min.js"],
+			},
+		},
+		{ name: "Marketo Forms", page: { js: { "MktoForms2.loadForm": true } } },
+	]);
+	const tracker = names(
+		detect(
+			page({ resources: ["https://munchkin.marketo.net/munchkin.js"] }),
+			technologies,
+		),
+	);
+	assert.ok(!tracker.includes("Marketo Forms"), tracker.join(", "));
+});
+
+test("shop add-ons, from the scripts their apps load", () => {
+	finds([
+		{
+			name: "Northbeam",
+			page: { resources: ["https://j.northbeam.io/ota-sp/39e8261d.js"] },
+		},
+		{
+			name: "Intelligems",
+			page: {
+				resources: ["https://cdn.intelligems.io/esm/78fa3740a8dc/bundle.js"],
+			},
+		},
+		{
+			name: "Visually",
+			page: {
+				resources: ["https://assets.visually.io/v/visually-a.js?cb=0.15.32"],
+			},
+		},
+		{
+			name: "Elevar",
+			version: "3.40.0",
+			page: {
+				resources: [
+					"https://shopify-gtm-suite.getelevar.com/getelevar/3.40.0/dl-web-pixel.js",
+				],
+			},
+		},
+		{ name: "Elevar", page: { js: { ElevarDataLayer: true } } },
+		{
+			name: "ShopMy",
+			page: {
+				resources: [
+					"https://static.shopmy.us/Affiliates/sms_aff_clicktrack.js?domain=example.com",
+				],
+			},
+		},
+		{
+			name: "Tolstoy",
+			page: { resources: ["https://widget.gotolstoy.com/we/widget.js"] },
+		},
+		{
+			name: "Rebuy",
+			page: {
+				resources: [
+					"https://cdn.rebuyengine.com/onsite/js/rebuy.js?shop=example.myshopify.com",
+				],
+			},
+		},
+		{
+			name: "Nosto",
+			page: {
+				resources: [
+					"https://connect.nosto.com/script/shopify/market/nosto.js?merchant=shopify-1",
+				],
+			},
+		},
+		{
+			name: "Wisepops",
+			page: { resources: ["https://wisepops.net/h/TuASF3A4xC/loader.js?v=3"] },
+		},
+		{ name: "Wisepops", page: { js: { WisePopsObject: true } } },
+		{
+			name: "OptiMonk",
+			page: {
+				resources: ["https://onsite.optimonk.com/script.js?account=216523"],
+			},
+		},
+		{ name: "OptiMonk", page: { js: { OptiMonkRegistry: true } } },
+		{
+			name: "Postscript",
+			page: { resources: ["https://sdk.postscript.io/sdk.bundle.js?shopId=1"] },
+		},
+	]);
+});
+
+test("review widgets, from their scripts and the globals they set", () => {
+	finds([
+		{
+			name: "Loox",
+			page: {
+				resources: [
+					"https://loox.io/widget/CYUE8vPx6p/loox.1680126205927.js?shop=example.myshopify.com",
+				],
+			},
+		},
+		{ name: "Loox", page: { js: { __looxLoaded: true } } },
+		{
+			name: "Okendo",
+			page: {
+				resources: [
+					"https://cdn-static.okendo.io/reviews-widget-plus/js/okendo-reviews.js",
+				],
+			},
+		},
+		{ name: "Okendo", page: { js: { okeWidgetApi: true } } },
+		{
+			name: "Stamped",
+			page: { resources: ["https://cdn1.stamped.io/files/widget.min.js"] },
+		},
+		{
+			name: "Junip",
+			page: { resources: ["https://scripts.juniphq.com/v1/junip_shopify.js"] },
+		},
+		{
+			name: "Judge.me",
+			page: {
+				resources: [
+					"https://cdn.shopify.com/extensions/01a21bc6-a839-72ff-b3cd-38fc3404ef42/judgeme-882/assets/loader.js",
+				],
+			},
+		},
+		{ name: "Judge.me", page: { js: { jdgmSettings: true } } },
+	]);
+});
+
+test("the review counts a Shopify theme keeps are not the review apps", () => {
+	const found = names(
+		detect(
+			page({
+				js: {
+					MetafieldLooxRating: true,
+					okendoProductReviewCount: true,
+					MetafieldYotpoRating: true,
+				},
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Loox", "Okendo", "Yotpo"]) {
+		assert.ok(!found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});
