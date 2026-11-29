@@ -42,6 +42,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Solid 2 shows as Solid 2, including apps that render only in the browser, which Solid's new event handling had hidden.
 - shadcn/ui shows on more sites, including ones built with Solid, whose theme sits past the part of a large stylesheet Prisharp reads.
 
+### Fixed
+
+- The popup no longer comes up empty on sites such as GoodRx, where the page's own code changes how some of its elements work. Prisharp now reads each element the browser's way, and skips one it can't read instead of stopping.
+
 ## [1.3.0] - 2026-11-29
 
 ### Added
