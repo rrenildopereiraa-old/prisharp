@@ -2370,3 +2370,363 @@ test("shops, help centers, forms, reviews and newsletters", () => {
 		!names(detect(page({ resources }), technologies)).includes("WooCommerce"),
 	);
 });
+
+test("headless CMSs, from the hosts they serve a site's files from", () => {
+	finds([
+		{
+			name: "Contentful",
+			page: {
+				resources: [
+					"https://images.ctfassets.net/spoqsaf9291f/4KBpzIRuWO9Bkoho07RwHW/7e608b80b697431b92ffb144e545cf3c/Ramp.svg",
+				],
+			},
+		},
+		{
+			name: "Contentful",
+			page: {
+				resources: [
+					"https://videos.ctfassets.net/vh7r69kgcki3/5EsdYH9l0ooKN200kbmqXM/e52a71759ae170e513ac7ebb9509c4c0/BF26_Web_Desktop-Mobile_656x306.mp4",
+				],
+			},
+		},
+		{
+			name: "Prismic",
+			page: {
+				resources: [
+					"https://images.prismic.io/tedconf/gBRUrERWYSmL4N1f_CopyofTEDMembership_EOY_Banners-Spotlight_01.png?auto=format&fit=max&w=640&q=80",
+				],
+			},
+		},
+		{
+			name: "Prismic",
+			page: {
+				resources: [
+					"https://static.cdn.prismic.io/prismic.js?repo=tedconf&v=5",
+				],
+			},
+		},
+		{
+			name: "Storyblok",
+			page: {
+				resources: [
+					"https://a.storyblok.com/f/88751/879x1000/d164affb06/image-1.png/m/330x375/",
+				],
+			},
+		},
+		{
+			name: "Builder.io",
+			page: {
+				resources: [
+					"https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F3213fa1d40e442f2a5664ea8cf32b1ac?format=webp&width=720",
+				],
+			},
+		},
+		{
+			name: "Strapi",
+			page: {
+				resources: [
+					"https://automatic-life-0194aa0342.media.strapiapp.com/contentmanager_b606ef1912.mp4",
+				],
+			},
+		},
+		{
+			name: "Directus",
+			page: {
+				resources: [
+					"https://marketing.directus.app/assets/84732eaa-2917-4aea-a105-73c5b11939dc",
+				],
+			},
+		},
+		{
+			name: "DatoCMS",
+			page: {
+				resources: [
+					"https://www.datocms-assets.com/205/1755592435-overnice.png?fit=clamp&h=150&w=350",
+				],
+			},
+		},
+		{
+			name: "Contentstack",
+			page: {
+				resources: [
+					"https://eu-images.contentstack.com/v3/assets/bltbf870239bc7d9f91/blta69df07df1dbe0af/6b095ade96c6ca751a4f5e99/20261113_Black-Weekend-Sale_onsite_buehne-desktop.png",
+				],
+			},
+		},
+		{
+			name: "Hygraph",
+			page: {
+				resources: [
+					"https://eu-central-1-shared-euc1-02.graphassets.com/AvHQ3RDvFSousA8iwElOKz/9LbOVOtYTyeeLELmLCc9",
+				],
+			},
+		},
+	]);
+});
+
+test("a CMS's image behind Next.js's image proxy is still that CMS", () => {
+	finds([
+		{
+			name: "Contentstack",
+			page: {
+				resources: [
+					"https://www.weinfreunde.de/_next/image/?url=https%3A%2F%2Feu-images.contentstack.com%2Fv3%2Fassets%2Fbltbf870239bc7d9f91%2Fblt89e5b3cfb1147105%2F6a61dd0f6948c72b907b16b6%2Fweinfreunde.png&w=1920&q=75",
+				],
+			},
+		},
+		{
+			name: "Contentful",
+			page: {
+				resources: [
+					"https://example.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2F6gu2Rybt4VdhS2GEEA99PO%2Fda29ed051a3b0821f5dac4868dcb4403%2Flogo.svg&w=256&q=75",
+				],
+			},
+		},
+	]);
+});
+
+test("a CMS's name in a link or a file name is not that CMS", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://www.contentful.com/developers/docs/",
+					"https://prismic.io/docs",
+					"https://www.storyblok.com/docs",
+					"https://example.com/images/strapiapp.com-logo.png",
+					"https://directus.io/docs/assets",
+				],
+			}),
+			technologies,
+		),
+	);
+	for (const name of [
+		"Contentful",
+		"Prismic",
+		"Storyblok",
+		"Strapi",
+		"Directus",
+	]) {
+		assert.ok(!found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});
+
+test("shops, from their files and the globals their storefronts set", () => {
+	finds([
+		{
+			name: "BigCommerce",
+			page: {
+				resources: [
+					"https://cdn11.bigcommerce.com/s-n0i50vy/stencil/75ebf0c0-9a35-013f-bc60-7e607fb77676/e/369fc3d0-61ff-0137-5424-0242ac110007/dist/theme-bundle.head_async.js",
+				],
+			},
+		},
+		{ name: "BigCommerce", page: { js: { BCData: true } } },
+		{
+			name: "Magento",
+			page: {
+				resources: [
+					"https://www.liqui-moly.com/static/version1795705500/frontend/limo/base/default/css/dist/styles.min.css",
+				],
+			},
+		},
+		{
+			name: "Magento",
+			page: {
+				resources: [
+					"https://shop.example/static/frontend/Magento/luma/en_US/Magento_Theme/favicon.ico",
+				],
+			},
+		},
+		{ name: "PrestaShop", page: { js: { "prestashop.urls": true } } },
+		{
+			name: "PrestaShop",
+			page: {
+				resources: [
+					"https://www.lesraffineurs.com/themes/lesraffineurs/assets/cache/theme-d002e6d-97O3SP7QM11649.css",
+				],
+			},
+		},
+		{
+			name: "Shopware",
+			page: {
+				resources: [
+					"https://www.fleurop.de/bundles/storefront/storefront/shopware/shopware.js?1795706806",
+				],
+			},
+		},
+		{
+			name: "Shopware",
+			page: { js: { salesChannelId: "0189", PluginManager: true } },
+		},
+		{ name: "Ecwid", page: { js: { "Ecwid.getOwnerId": true } } },
+		{
+			name: "Ecwid",
+			page: {
+				resources: [
+					"https://app.ecwid.com/script.js?1003&data_platform=startersite_v2",
+				],
+			},
+		},
+		{
+			name: "Salesforce Commerce Cloud",
+			page: {
+				resources: [
+					"https://www.sharkninja.com/on/demandware.static/Sites-US-SharkNinja-Site/-/en_US/v1795961332842/js/abTastyConsent.js",
+				],
+			},
+		},
+	]);
+});
+
+test("one of Shopware's globals alone is not Shopware", () => {
+	const found = names(
+		detect(page({ js: { PluginManager: true } }), technologies),
+	);
+	assert.ok(!found.includes("Shopware"));
+});
+
+test("WordPress plugins, from their folders and what they write", () => {
+	finds([
+		{
+			name: "Elementor",
+			version: "4.4.1",
+			page: {
+				resources: [
+					"https://elementor.com/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.4.1",
+				],
+			},
+		},
+		{ name: "Elementor", page: { dom: { "[data-elementor-type]|": true } } },
+		{ name: "Elementor", page: { js: { elementorFrontend: true } } },
+		{
+			name: "Yoast SEO",
+			version: "28.8",
+			page: {
+				html: "<head><!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ --></head>",
+			},
+		},
+		{
+			name: "Yoast SEO",
+			page: { dom: { "script.yoast-schema-graph|": true } },
+		},
+		{
+			name: "Rank Math",
+			page: {
+				html: "<head><!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ --></head>",
+			},
+		},
+		{
+			name: "Rank Math",
+			page: {
+				dom: { "script.rank-math-schema, script.rank-math-schema-pro|": true },
+			},
+		},
+		{
+			name: "All in One SEO",
+			version: "5.0.5",
+			page: {
+				meta: { generator: "All in One SEO Pro (AIOSEO) 5.0.5" },
+			},
+		},
+		{
+			name: "All in One SEO",
+			version: "5.0.5",
+			page: {
+				html: "<head><!-- All in One SEO Pro 5.0.5 - aioseo.com --></head>",
+			},
+		},
+		{
+			name: "Contact Form 7",
+			version: "6.2.6",
+			page: {
+				resources: [
+					"https://contactform7.com/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.2.6",
+				],
+			},
+		},
+		{
+			name: "WP Rocket",
+			page: {
+				resources: [
+					"https://rankmath.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js",
+				],
+			},
+		},
+		{
+			name: "WP Rocket",
+			page: {
+				dom: {
+					"script[type='rocketlazyloadscript'], [data-rocket-src], [data-rocket-defer]|": true,
+				},
+			},
+		},
+		{
+			name: "WP Rocket",
+			version: "3.24.2",
+			page: { meta: { generator: "WP Rocket 3.24.2" } },
+		},
+		{
+			name: "Jetpack",
+			page: {
+				resources: [
+					"https://contactform7.com/wp-content/plugins/jetpack/_inc/genericons/genericons/genericons.css?ver=3.1",
+				],
+			},
+		},
+		{
+			name: "WPML",
+			version: "5.2.0",
+			page: { meta: { generator: "WPML ver:5.2.0 stt:1,4,3,27,28,2;" } },
+		},
+		{
+			name: "Divi",
+			version: "4.27.9",
+			page: { meta: { generator: "Divi v.4.27.9" } },
+		},
+		{
+			name: "Divi",
+			page: {
+				resources: [
+					"https://www.elegantthemes.com/layouts/wp-content/themes/Divi/includes/builder/frontend-builder/build/bundle.modals.bff6e3e4.css?ver=4.20.2",
+				],
+			},
+		},
+		{
+			name: "Slider Revolution",
+			page: {
+				resources: [
+					"https://www.sliderrevolution.com/wp-content/cache/min/1/wp-content/plugins/revslider/core/public/js/sr7.js?ver=1795869628",
+				],
+			},
+		},
+	]);
+});
+
+test("a WordPress plugin implies WordPress", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://example.com/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.2.6",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("WordPress"), found.join(", "));
+});
+
+test("Jetpack Boost's folder is not Jetpack", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://example.com/wp-content/plugins/jetpack-boost/app/assets/dist/inline-critical-css.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Jetpack"));
+});
