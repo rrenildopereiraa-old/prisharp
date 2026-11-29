@@ -7,12 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-29
+
 ### Added
 
 - **[extension]** Each piece of evidence says where it came from: the script or stylesheet it was found in, `window` for a global, the page's address for a header, or how many elements carry it. Under it is the matched text with a little of what surrounds it, the match picked out in blue. Evidence found on elements has a **Show on page** button that scrolls to them and outlines them on the page, like a browser's inspector, with the technology's name. The outline goes away by itself after a few seconds, on Escape, or on a click. **Show the inspect button**, in a new **Evidence** section of Settings, hides the button; it's on by default. Prisharp asks for no new permission for this, and nothing leaves the browser.
 - **[extension]** An opt-in count on the toolbar icon. Turn on **Count on the toolbar icon** in the popup and the icon shows how many technologies each site uses as soon as the page loads, before you click. It is off by default. Turning it on asks your browser to let Prisharp read every site you open, which it can't do otherwise; the count is worked out in your browser and sent nowhere. Turning it off gives that access back.
 - **[extension]** A Firefox build. `pnpm zip` writes `prisharp-firefox-<version>.zip` beside the Chrome one: the same extension, with a manifest of its own. Firefox matches the toolbar icon to its theme by itself, so this build needs no `offscreen` permission. It needs Firefox 140 or later, and carries the ID and the "collects no data" statement Firefox Add-ons asks for.
-
 - **[extension]** Detection of the ten most-used analytics and tracking tools Prisharp missed, by how many sites HTTP Archive finds them on: Facebook Pixel, Microsoft Clarity, Yandex Metrica, Snowplow, Matomo, TikTok Pixel, Hotjar, LinkedIn Insight Tag, New Relic and HubSpot Analytics, some with their versions.
 - **[extension]** Detection of the ten most-used hosts, servers and CDNs Prisharp missed, by how many sites HTTP Archive finds them on: Amazon Web Services, cdnjs, jsDelivr, Google Hosted Libraries, GoDaddy, LiteSpeed, unpkg, Hostinger, IIS and Varnish, from the headers a site sends and the addresses it loads its files from. LiteSpeed, IIS and Varnish show their versions when the server gives them. Amazon CloudFront and Amazon S3 now come with Amazon Web Services.
 - **[extension]** Detection of the next ten most-used libraries, by how many sites HTTP Archive finds them on: FancyBox, Lightbox, Owl Carousel, Isotope, Select2, Animate.css, PhotoSwipe, AOS, Flickity and Hammer.js, most with their versions. SelectWoo, WooCommerce's copy of Select2, is not mistaken for it.
@@ -96,7 +97,8 @@ The first stable release, on the [Chrome Web Store](https://chromewebstore.googl
 - **[web]** prisharp.com, where the heading types well-known technologies and shows the popup's evidence for each, above a marquee of every logo.
 - **[web]** A privacy policy at [prisharp.com/privacy](https://prisharp.com/privacy/).
 
-[Unreleased]: https://github.com/rrenildopereiraa/prisharp/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/rrenildopereiraa/prisharp/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rrenildopereiraa/prisharp/releases/tag/v1.0.0
