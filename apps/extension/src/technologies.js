@@ -887,6 +887,21 @@ export const technologies = [
 		// the paths it serves a store from, kept from its days as Demandware
 		signals: [{ resource: /\/on\/demandware\.(?:static|store)\// }],
 	},
+	{
+		id: "rebuy",
+		name: "Rebuy",
+		website: "https://www.rebuyengine.com",
+		category: "E-commerce",
+		// the upsell and recommendation widgets a shop loads
+		signals: [{ resource: /\/\/cdn\.rebuyengine\.com\/onsite\// }],
+	},
+	{
+		id: "nosto",
+		name: "Nosto",
+		website: "https://www.nosto.com",
+		category: "E-commerce",
+		signals: [{ resource: /\/\/connect\.nosto\.com\/script\// }],
+	},
 	// WordPress plugin
 	{
 		id: "elementor",
@@ -2875,6 +2890,38 @@ export const technologies = [
 		icon: "apple",
 		signals: [{ resource: /appleid\.cdn-apple\.com\/appleauth\// }],
 	},
+	{
+		id: "stytch",
+		name: "Stytch",
+		website: "https://stytch.com",
+		category: "Authentication",
+		signals: [
+			// its SDK's API, at Stytch's own address or a site's own domain,
+			// fetched with the project's public token
+			{
+				resource:
+					/\/\/(?:api|web|elements)\.stytch\.com\/|\/sdk\/v1\/projects\/bootstrap\/public-token-(?:live|test)-/,
+			},
+		],
+	},
+	{
+		id: "privy",
+		name: "Privy",
+		website: "https://www.privy.io",
+		category: "Authentication",
+		// the app's own sign-in service, which its SDK calls and frames
+		signals: [{ resource: /\/\/auth\.privy\.io\// }],
+	},
+	{
+		id: "supertokens",
+		name: "SuperTokens",
+		website: "https://supertokens.com",
+		category: "Authentication",
+		// the session its frontend SDK keeps on the page
+		signals: [
+			{ js: "__supertokensSessionRecipe.getAccessTokenPayloadSecurely" },
+		],
+	},
 	// Payments
 	{
 		id: "stripe",
@@ -2978,6 +3025,39 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/cdn1(?:-sandbox)?\.affirm\.com\/js\/v2\/affirm\.js/ },
 		],
+	},
+	{
+		id: "afterpay",
+		name: "Afterpay",
+		website: "https://www.afterpay.com",
+		category: "Payments",
+		signals: [
+			// the script a shop loads to show its pay-in-four offers
+			{ resource: /\/\/js\.afterpay\.com\/afterpay-[\d.x]+\.js/ },
+			{ js: "Afterpay.version", version: true },
+		],
+	},
+	{
+		id: "sezzle",
+		name: "Sezzle",
+		website: "https://sezzle.com",
+		category: "Payments",
+		signals: [{ resource: /\/\/widget\.sezzle\.com\// }],
+	},
+	{
+		id: "recharge",
+		name: "Recharge",
+		website: "https://getrecharge.com",
+		category: "Payments",
+		// the subscription widget a shop loads on its product pages
+		signals: [{ resource: /\/\/static\.rechargecdn\.com\// }],
+	},
+	{
+		id: "chargebee",
+		name: "Chargebee",
+		website: "https://www.chargebee.com",
+		category: "Payments",
+		signals: [{ resource: /\/\/js\.chargebee\.com\/v2\/chargebee\.js/ }],
 	},
 	// Analytics
 	{
@@ -3340,6 +3420,25 @@ export const technologies = [
 			{ resource: /\/\/sb\.scorecardresearch\.com\/b2?\?c1=\d+&c2=\d+/ },
 		],
 	},
+	{
+		id: "marketo",
+		name: "Marketo",
+		website: "https://business.adobe.com/products/marketo.html",
+		icon: "adobe",
+		category: "Analytics",
+		signals: [
+			// Munchkin, its visit tracker, and the visits it reports
+			{ resource: /\/\/munchkin\.marketo\.net\/|\.mktoresp\.com\/webevents\// },
+			{ js: "Munchkin.init" },
+		],
+	},
+	{
+		id: "northbeam",
+		name: "Northbeam",
+		website: "https://www.northbeam.io",
+		category: "Analytics",
+		signals: [{ resource: /\/\/j\.northbeam\.io\// }],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -3372,6 +3471,22 @@ export const technologies = [
 			// the client its script-tag bundle makes, with the SDK's version
 			{ js: "_growthbook.version", version: true },
 			{ resource: /@growthbook\/growthbook\/dist\/bundles\/auto/ },
+		],
+	},
+	{
+		id: "intelligems",
+		name: "Intelligems",
+		website: "https://www.intelligems.io",
+		category: "A/B testing",
+		signals: [{ resource: /\/\/(?:cdn|api)\.intelligems\.io\// }],
+	},
+	{
+		id: "visually",
+		name: "Visually",
+		website: "https://visually.io",
+		category: "A/B testing",
+		signals: [
+			{ resource: /\/\/assets\.visually\.io\/|\/\/live\.visually-io\.com\// },
 		],
 	},
 	// Monitoring
@@ -3718,6 +3833,28 @@ export const technologies = [
 		// its affiliate tag, named after the account
 		signals: [{ resource: /\/\/d\.impactradius-event\.com\/A[\w-]+\.js/ }],
 	},
+	{
+		id: "elevar",
+		name: "Elevar",
+		website: "https://docs.getelevar.com",
+		category: "Ads & tags",
+		signals: [
+			// its tag suite for Shopify, with the version in the path
+			{
+				resource:
+					/\/\/shopify-gtm-suite\.getelevar\.com\/(?:getelevar\/(\d+(?:\.\d+)+)\/|configs\/)/,
+			},
+			{ js: "ElevarDataLayer" },
+		],
+	},
+	{
+		id: "shopmy",
+		name: "ShopMy",
+		website: "https://shopmy.us",
+		category: "Ads & tags",
+		// the click tracker a shop loads for creators' affiliate links
+		signals: [{ resource: /\/\/static\.shopmy\.us\/Affiliates\// }],
+	},
 	// Search engine
 	{
 		id: "algolia",
@@ -3903,6 +4040,13 @@ export const technologies = [
 			{ resource: /\/\/(?:stream|image)\.mux\.com\// },
 			{ dom: "mux-player, mux-video" },
 		],
+	},
+	{
+		id: "tolstoy",
+		name: "Tolstoy",
+		website: "https://www.gotolstoy.com",
+		category: "Video player",
+		signals: [{ resource: /\/\/(?:widget|play)\.gotolstoy\.com\// }],
 	},
 	// Maps
 	{
@@ -4333,6 +4477,38 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "marketo-forms",
+		name: "Marketo Forms",
+		website: "https://business.adobe.com/products/marketo.html",
+		icon: "adobe",
+		category: "Forms & scheduling",
+		signals: [
+			// Forms 2.0, served from the site's Marketo landing page domain
+			{ js: "MktoForms2.loadForm" },
+			{ resource: /\/js\/forms2\/js\/forms2(?:\.min)?\.js/ },
+		],
+	},
+	{
+		id: "wisepops",
+		name: "Wisepops",
+		website: "https://wisepops.com",
+		category: "Forms & scheduling",
+		signals: [
+			{ resource: /\/\/wisepops\.net\/h\/[\w-]+\/loader\.js/ },
+			{ js: "WisePopsObject" },
+		],
+	},
+	{
+		id: "optimonk",
+		name: "OptiMonk",
+		website: "https://www.optimonk.com",
+		category: "Forms & scheduling",
+		signals: [
+			{ resource: /\/\/onsite\.optimonk\.com\/script\.js/ },
+			{ js: "OptiMonkRegistry" },
+		],
+	},
 	// Reviews
 	{
 		id: "trustpilot",
@@ -4354,6 +4530,48 @@ export const technologies = [
 			{
 				resource: /cdn-widgetsrepository\.yotpo\.com\/|staticw2\.yotpo\.com\//,
 			},
+		],
+	},
+	{
+		id: "loox",
+		name: "Loox",
+		website: "https://loox.app",
+		category: "Reviews",
+		signals: [{ resource: /\/\/loox\.io\/widget\// }, { js: "__looxLoaded" }],
+	},
+	{
+		id: "okendo",
+		name: "Okendo",
+		website: "https://www.okendo.io",
+		category: "Reviews",
+		signals: [
+			{ resource: /\/\/cdn-static\.okendo\.io\/reviews-widget/ },
+			{ js: "okeWidgetApi" },
+		],
+	},
+	{
+		id: "stamped",
+		name: "Stamped",
+		website: "https://stamped.io",
+		category: "Reviews",
+		signals: [{ resource: /\/\/cdn1\.stamped\.io\/files\/widget/ }],
+	},
+	{
+		id: "junip",
+		name: "Junip",
+		website: "https://junip.co",
+		category: "Reviews",
+		signals: [{ resource: /\/\/(?:widgets|scripts)\.juniphq\.com\// }],
+	},
+	{
+		id: "judgeme",
+		name: "Judge.me",
+		website: "https://judge.me",
+		category: "Reviews",
+		signals: [
+			// its widgets, from its own CDN or its Shopify app's folder
+			{ resource: /\/\/cdn(?:widget)?\.judge\.me\/|\/judgeme-\d+\/assets\// },
+			{ js: "jdgmSettings" },
 		],
 	},
 	// Email & push
@@ -4405,5 +4623,13 @@ export const technologies = [
 		category: "Email & push",
 		// its tag, in a folder named after the shop
 		signals: [{ resource: /\/\/cdn\.attn\.tv\/[\w-]+\/dtag\.js/ }],
+	},
+	{
+		id: "postscript",
+		name: "Postscript",
+		website: "https://postscript.io",
+		category: "Email & push",
+		// the SDK a shop loads to sign visitors up for its texts
+		signals: [{ resource: /\/\/sdk\.postscript\.io\// }],
 	},
 ];

@@ -36,6 +36,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - CSS: UIkit, Foundation, Pico CSS, UnoCSS and Panda CSS.
   - Apps and docs: Flutter, Fresh, MkDocs, Material for MkDocs, Sphinx, Docsify, GitBook, Mintlify and Read the Docs.
   - CDNs and firewalls, from their headers: Akamai, KeyCDN, Bunny CDN, Azure Front Door, Sucuri and Imperva.
+- 25 more: sign-in services, payments, and the apps online shops add.
+  - Sign-in: Stytch, including on a site's own domain, Privy and SuperTokens.
+  - Payments: Afterpay, with its version, Sezzle, Recharge and Chargebee.
+  - Reviews: Loox, Okendo, Stamped, Junip and Judge.me.
+  - Shop tools: Rebuy and Nosto for recommendations, Intelligems and Visually for tests, Northbeam for analytics, Elevar and ShopMy for tags, Tolstoy for video, Postscript for texts.
+  - Forms and popups: Marketo Forms, Wisepops and OptiMonk. Marketo's visit tracker shows too.
 
 ### Changed
 
