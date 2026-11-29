@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - A/B testing: Optimizely, VWO and GrowthBook.
   - Monitoring: TrackJS, Raygun, Honeybadger, Dynatrace, SpeedCurve, Grafana Faro, OpenReplay and Elastic APM.
   - Support chat: Tawk.to, LiveChat, Tidio, Olark, Gorgias, Zoho SalesIQ, Chatwoot, Smartsupp, JivoChat, Featurebase and HubSpot Chat.
+- 19 more, with new categories for code editors, forms and scheduling, reviews, and email and push:
+  - Code editors: Monaco Editor, CodeMirror, Ace and Sandpack.
+  - Forms and scheduling: Tally, Jotform, HubSpot Forms and Chili Piper.
+  - Reviews: Trustpilot and Yotpo.
+  - Email and push: Klaviyo, Kit, beehiiv and OneSignal.
+  - Video: Wistia, Vidyard and Mux.
+  - Also WooCommerce and Zendesk.
 
 ## [1.3.0] - 2026-11-29
 
