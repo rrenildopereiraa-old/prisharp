@@ -44,6 +44,7 @@ export const categories = [
 	"UI framework",
 	"JS library",
 	"UI widget",
+	"Code editor",
 	"Component library",
 	"CSS framework",
 	"CSS-in-JS",
@@ -66,6 +67,9 @@ export const categories = [
 	"Bot protection",
 	"Cookie consent",
 	"Customer support",
+	"Forms & scheduling",
+	"Reviews",
+	"Email & push",
 ];
 
 export const technologies = [
@@ -470,6 +474,15 @@ export const technologies = [
 		website: "https://www.shopify.com",
 		category: "Website builder",
 		signals: [{ js: "Shopify.shop" }, { resource: /cdn\.shopify\.com/ }],
+	},
+	{
+		id: "woocommerce",
+		name: "WooCommerce",
+		website: "https://woocommerce.com",
+		category: "Website builder",
+		implies: ["wordpress"],
+		// the plugin's own folder, which only it loads its files from
+		signals: [{ resource: /\/wp-content\/plugins\/woocommerce\// }],
 	},
 	{
 		id: "wix",
@@ -1185,6 +1198,56 @@ export const technologies = [
 			{ js: "Flickity.Cell" },
 			// the class it adds to each carousel it starts
 			{ dom: ".flickity-enabled" },
+		],
+	},
+	// Code editor
+	{
+		id: "monaco",
+		name: "Monaco Editor",
+		website: "https://microsoft.github.io/monaco-editor/",
+		category: "Code editor",
+		icon: "microsoft",
+		signals: [
+			{ js: "monaco.editor" },
+			// the element it draws each editor in
+			{ dom: ".monaco-editor" },
+			{ resource: /monaco-editor@(\d+\.\d+\.\d+)/ },
+		],
+	},
+	{
+		id: "codemirror",
+		name: "CodeMirror",
+		website: "https://codemirror.net",
+		category: "Code editor",
+		signals: [
+			// version 5 keeps its API, and its version, on a global
+			{ js: "CodeMirror.version", version: true },
+			// the editor and its content, as versions 6 and 5 draw them
+			{ dom: ".cm-editor .cm-content" },
+			{ dom: ".CodeMirror .CodeMirror-code" },
+		],
+	},
+	{
+		id: "ace",
+		name: "Ace",
+		website: "https://ace.c9.io",
+		category: "Code editor",
+		signals: [{ js: "ace.version", version: true }, { dom: ".ace_editor" }],
+	},
+	{
+		id: "sandpack",
+		name: "Sandpack",
+		website: "https://sandpack.codesandbox.io",
+		category: "Code editor",
+		icon: "codesandbox",
+		signals: [
+			// the bundler it runs the code in, on CodeSandbox's servers or a
+			// copy of its own
+			{
+				resource:
+					/\/\/\d+-\d+-\d+-sandpack\.codesandbox\.io\/|\/\/[\w-]+\.sandpack-bundler[\w-]*\.pages\.dev\//,
+			},
+			{ dom: ".sp-wrapper .sp-layout" },
 		],
 	},
 	// Component library
@@ -2948,6 +3011,37 @@ export const technologies = [
 			{ classes: ["video-js", "vjs-tech", "vjs-control-bar"], min: 2 },
 		],
 	},
+	{
+		id: "wistia",
+		name: "Wistia",
+		website: "https://wistia.com",
+		category: "Video player",
+		signals: [
+			{ js: "Wistia.api" },
+			{ resource: /fast\.wistia\.(?:com|net)\/(?:assets\/external|embed)\// },
+		],
+	},
+	{
+		id: "vidyard",
+		name: "Vidyard",
+		website: "https://www.vidyard.com",
+		category: "Video player",
+		signals: [
+			{ js: "VidyardV4.api" },
+			{ resource: /play\.vidyard\.com\/embed\// },
+		],
+	},
+	{
+		id: "mux",
+		name: "Mux",
+		website: "https://www.mux.com",
+		category: "Video player",
+		signals: [
+			// the streams and thumbnails it serves
+			{ resource: /\/\/(?:stream|image)\.mux\.com\// },
+			{ dom: "mux-player, mux-video" },
+		],
+	},
 	// Maps
 	{
 		id: "google-maps",
@@ -3236,6 +3330,126 @@ export const technologies = [
 		signals: [
 			{ js: "HubSpotConversations" },
 			{ resource: /js\.usemessages\.com\/conversations-embed\.js/ },
+		],
+	},
+	{
+		id: "zendesk",
+		name: "Zendesk",
+		website: "https://www.zendesk.com",
+		category: "Customer support",
+		signals: [
+			// what a help center hosted on Zendesk sends
+			{ header: ["x-zendesk-origin-server", /./] },
+			// the API its chat and help widget gives the page
+			{ js: "zE" },
+			{ resource: /static\.zdassets\.com\/ekr\/snippet\.js/ },
+		],
+	},
+	// Forms & scheduling
+	{
+		id: "tally",
+		name: "Tally",
+		website: "https://tally.so",
+		category: "Forms & scheduling",
+		signals: [
+			{ js: "Tally.openPopup" },
+			{ resource: /tally\.so\/widgets\/embed\.js|\/\/tally\.so\/embed\// },
+		],
+	},
+	{
+		id: "jotform",
+		name: "Jotform",
+		website: "https://www.jotform.com",
+		category: "Forms & scheduling",
+		signals: [{ resource: /cdn\.jotfor\.ms\/|form\.jotform\.com\/jsform\// }],
+	},
+	{
+		id: "hubspot-forms",
+		name: "HubSpot Forms",
+		website: "https://www.hubspot.com/products/marketing/forms",
+		category: "Forms & scheduling",
+		icon: "hubspot",
+		signals: [
+			{ js: "hbspt.forms" },
+			{ resource: /js\.hsforms\.net\/forms\/|\.hsforms\.com\/embed\// },
+		],
+	},
+	{
+		id: "chili-piper",
+		name: "Chili Piper",
+		website: "https://www.chilipiper.com",
+		category: "Forms & scheduling",
+		icon: "chilipiper",
+		signals: [
+			{
+				resource:
+					/js\.chilipiper\.com\/marketing\.js|[\w-]+\.chilipiper\.com\/(?:concierge-js|chat\/(?:embed|loader))\//,
+			},
+		],
+	},
+	// Reviews
+	{
+		id: "trustpilot",
+		name: "Trustpilot",
+		website: "https://www.trustpilot.com",
+		category: "Reviews",
+		signals: [
+			{ js: "Trustpilot.loadFromElement" },
+			{ resource: /widget\.trustpilot\.com\/bootstrap\// },
+		],
+	},
+	{
+		id: "yotpo",
+		name: "Yotpo",
+		website: "https://www.yotpo.com",
+		category: "Reviews",
+		signals: [
+			{ js: "yotpoWidgetsContainer" },
+			{
+				resource: /cdn-widgetsrepository\.yotpo\.com\/|staticw2\.yotpo\.com\//,
+			},
+		],
+	},
+	// Email & push
+	{
+		id: "klaviyo",
+		name: "Klaviyo",
+		website: "https://www.klaviyo.com",
+		category: "Email & push",
+		signals: [
+			{ js: "klaviyoModulesObject" },
+			{ resource: /static\.klaviyo\.com\/onsite\/js\// },
+		],
+	},
+	{
+		id: "kit",
+		name: "Kit",
+		website: "https://kit.com",
+		category: "Email & push",
+		signals: [
+			// the script of a sign-up form, on the creator's own page
+			{
+				resource:
+					/[\w-]+\.(?:ck\.page|kit\.com)\/[\da-f]{10}\/index\.js|f\.convertkit\.com\//,
+			},
+		],
+	},
+	{
+		id: "beehiiv",
+		name: "beehiiv",
+		website: "https://www.beehiiv.com",
+		category: "Email & push",
+		signals: [{ resource: /embeds\.beehiiv\.com\// }],
+	},
+	{
+		id: "onesignal",
+		name: "OneSignal",
+		website: "https://onesignal.com",
+		category: "Email & push",
+		signals: [
+			// the count its SDK keeps of how often it has loaded
+			{ js: "__oneSignalSdkLoadCount" },
+			{ resource: /cdn\.onesignal\.com\/sdks\// },
 		],
 	},
 ];

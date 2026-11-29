@@ -2208,3 +2208,165 @@ test("support chats, from their widgets", () => {
 		},
 	]);
 });
+
+test("code editors, from the editor they draw and their globals", () => {
+	finds([
+		{ name: "Monaco Editor", page: { js: { "monaco.editor": true } } },
+		{ name: "Monaco Editor", page: { dom: { ".monaco-editor|": true } } },
+		{
+			name: "CodeMirror",
+			version: "5.65.21",
+			page: { js: { "CodeMirror.version": "5.65.21" } },
+		},
+		{ name: "CodeMirror", page: { dom: { ".cm-editor .cm-content|": true } } },
+		{
+			name: "CodeMirror",
+			page: { dom: { ".CodeMirror .CodeMirror-code|": true } },
+		},
+		{
+			name: "Ace",
+			version: "1.45.2",
+			page: { js: { "ace.version": "1.45.2" } },
+		},
+		{ name: "Ace", page: { dom: { ".ace_editor|": true } } },
+		{
+			name: "Sandpack",
+			page: {
+				resources: [
+					"https://2-19-8-sandpack.codesandbox.io/static/js/sandbox.js",
+				],
+			},
+		},
+		{
+			name: "Sandpack",
+			page: {
+				resources: ["https://786946de.sandpack-bundler-4bw.pages.dev/index.js"],
+			},
+		},
+		{ name: "Sandpack", page: { dom: { ".sp-wrapper .sp-layout|": true } } },
+	]);
+});
+
+test("video hosts, from their players and streams", () => {
+	finds([
+		{ name: "Wistia", page: { js: { "Wistia.api": true } } },
+		{
+			name: "Wistia",
+			page: {
+				resources: ["https://fast.wistia.com/embed/medias/i5voqxuarc/swatch"],
+			},
+		},
+		{ name: "Vidyard", page: { js: { "VidyardV4.api": true } } },
+		{
+			name: "Vidyard",
+			page: { resources: ["https://play.vidyard.com/embed/v4.js"] },
+		},
+		{
+			name: "Mux",
+			page: {
+				resources: [
+					"https://stream.mux.com/61zK4LlhV9P00tpGpsH7Fc00T58eR7m63b.m3u8",
+				],
+			},
+		},
+		{ name: "Mux", page: { dom: { "mux-player, mux-video|": true } } },
+	]);
+});
+
+test("shops, help centers, forms, reviews and newsletters", () => {
+	finds([
+		{
+			name: "WooCommerce",
+			page: {
+				resources: [
+					"https://woocommerce.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css",
+				],
+			},
+		},
+		{
+			name: "Zendesk",
+			page: { headers: { "x-zendesk-origin-server": "app-server-8dc6bdcbf" } },
+		},
+		{ name: "Zendesk", page: { js: { zE: true } } },
+		{
+			name: "Zendesk",
+			page: { resources: ["https://static.zdassets.com/ekr/snippet.js?key=x"] },
+		},
+		{ name: "Tally", page: { js: { "Tally.openPopup": true } } },
+		{
+			name: "Tally",
+			page: { resources: ["https://tally.so/widgets/embed.js"] },
+		},
+		{
+			name: "Jotform",
+			page: { resources: ["https://form.jotform.com/jsform/231234567890"] },
+		},
+		{ name: "HubSpot Forms", page: { js: { "hbspt.forms": true } } },
+		{
+			name: "HubSpot Forms",
+			page: { resources: ["https://js.hsforms.net/forms/embed/v2.js"] },
+		},
+		{
+			name: "Chili Piper",
+			page: {
+				resources: [
+					"https://yotpo.chilipiper.com/concierge-js/cjs/concierge.js",
+				],
+			},
+		},
+		{
+			name: "Trustpilot",
+			page: { js: { "Trustpilot.loadFromElement": true } },
+		},
+		{
+			name: "Trustpilot",
+			page: {
+				resources: [
+					"https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+				],
+			},
+		},
+		{ name: "Yotpo", page: { js: { yotpoWidgetsContainer: true } } },
+		{
+			name: "Yotpo",
+			page: {
+				resources: [
+					"https://cdn-widgetsrepository.yotpo.com/v1/loader/MdtpPOdz",
+				],
+			},
+		},
+		{ name: "Klaviyo", page: { js: { klaviyoModulesObject: true } } },
+		{
+			name: "Klaviyo",
+			page: {
+				resources: ["https://static.klaviyo.com/onsite/js/x7dPEm/klaviyo.js"],
+			},
+		},
+		{
+			name: "Kit",
+			page: { resources: ["https://jamesclear.ck.page/b856e89372/index.js"] },
+		},
+		{
+			name: "Kit",
+			page: { resources: ["https://jane.kit.com/3556f19e7f/index.js"] },
+		},
+		{
+			name: "beehiiv",
+			page: {
+				resources: [
+					"https://embeds.beehiiv.com/2437321d-52a5-4086-bceb-1550db1eed6d",
+				],
+			},
+		},
+		{ name: "OneSignal", page: { js: { __oneSignalSdkLoadCount: 1 } } },
+		{
+			name: "OneSignal",
+			page: { resources: ["https://cdn.onesignal.com/sdks/OneSignalSDK.js"] },
+		},
+	]);
+	// a WordPress site without the plugin is not a shop
+	const resources = ["https://example.com/wp-content/plugins/akismet/a.js"];
+	assert.ok(
+		!names(detect(page({ resources }), technologies)).includes("WooCommerce"),
+	);
+});
