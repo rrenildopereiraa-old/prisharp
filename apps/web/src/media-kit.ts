@@ -13,6 +13,24 @@ export interface Media {
 
 export const MEDIA: Media[] = [
 	{
+		file: "teardown-tldraw-dev.jpg",
+		kind: "image",
+		title: "Teardown: tldraw.dev",
+		added: "2026-11-29",
+	},
+	{
+		file: "teardown-dragdropmath-com.jpg",
+		kind: "image",
+		title: "Teardown: dragdropmath.com",
+		added: "2026-11-29",
+	},
+	{
+		file: "teardown-3d-editor-com.jpg",
+		kind: "image",
+		title: "Teardown: 3d-editor.com",
+		added: "2026-11-29",
+	},
+	{
 		file: "fumadocs.png",
 		kind: "image",
 		title: "Fumadocs",
