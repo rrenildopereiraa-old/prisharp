@@ -26,7 +26,8 @@
 // A pattern too dense to read as evidence can carry a `label`, which the
 // popup shows in its place.
 //
-// A regex with a capture group reads the version from it. Each signal weighs
+// A regex with a capture group reads the version from it, and a `version`
+// string is the version any match of that signal means. Each signal weighs
 // 100 unless it says otherwise: a technology shows at 100, so a weak signal
 // (50) needs a second one. `implies` adds what a technology is built on;
 // `requires` drops it unless those were found too; `unless` lists signals
@@ -262,6 +263,31 @@ export const technologies = [
 			{ js: "Elm", weight: 50 },
 		],
 	},
+	{
+		id: "flutter",
+		name: "Flutter",
+		website: "https://flutter.dev",
+		category: "App framework",
+		signals: [
+			// the loader its bootstrap script sets up, and the element it draws
+			// the app in
+			{ js: "_flutter.buildConfig" },
+			{ dom: "flutter-view, flt-glass-pane" },
+		],
+	},
+	{
+		id: "fresh",
+		name: "Fresh",
+		website: "https://fresh.deno.dev",
+		category: "App framework",
+		implies: ["preact"],
+		signals: [
+			// the cache key Fresh adds to the address of each static file
+			{ resource: /[?&]__frsh_c=/ },
+			// the keys of its islands, and the state Fresh 1 sends with them
+			{ dom: "[data-frsh-key], script#__FRSH_STATE" },
+		],
+	},
 	// Site generator
 	{
 		id: "starlight",
@@ -367,6 +393,43 @@ export const technologies = [
 		website: "https://hexo.io",
 		category: "Site generator",
 		signals: [{ meta: ["generator", /^Hexo ([\d.]+)/i] }],
+	},
+	{
+		id: "mkdocs",
+		name: "MkDocs",
+		website: "https://www.mkdocs.org",
+		category: "Site generator",
+		signals: [{ meta: ["generator", /^mkdocs-([\d.]+)/] }],
+	},
+	{
+		id: "mkdocs-material",
+		name: "Material for MkDocs",
+		website: "https://squidfunk.github.io/mkdocs-material/",
+		category: "Site generator",
+		icon: "materialformkdocs",
+		implies: ["mkdocs"],
+		signals: [{ meta: ["generator", /mkdocs-material-([\d.]+)/] }],
+	},
+	{
+		id: "sphinx",
+		name: "Sphinx",
+		website: "https://www.sphinx-doc.org",
+		category: "Site generator",
+		// the scripts every page it builds loads from its _static folder
+		signals: [
+			{ resource: /\/_static\/(?:documentation_options|sphinx_highlight)\.js/ },
+		],
+	},
+	{
+		id: "docsify",
+		name: "Docsify",
+		website: "https://docsify.js.org",
+		category: "Site generator",
+		signals: [
+			{ js: "Docsify.version", version: true },
+			// the settings a page gives it before it loads
+			{ js: "$docsify" },
+		],
 	},
 	// Server framework
 	{
@@ -513,6 +576,26 @@ export const technologies = [
 					/\/scripts\/OutSystems(?:ReactView|ReactWidgets|UI|ManifestLoader)?\.js/,
 			},
 			{ js: "OutSystemsDebugger", weight: 50 },
+		],
+	},
+	{
+		id: "gitbook",
+		name: "GitBook",
+		website: "https://www.gitbook.com",
+		category: "Website builder",
+		signals: [
+			{ meta: ["generator", /^GitBook\b/] },
+			{ header: ["x-gitbook-route-site", /./] },
+		],
+	},
+	{
+		id: "mintlify",
+		name: "Mintlify",
+		website: "https://www.mintlify.com",
+		category: "Website builder",
+		signals: [
+			{ meta: ["generator", /^Mintlify$/] },
+			{ header: ["x-mintlify-client-version", /./] },
 		],
 	},
 	// CMS
@@ -1065,6 +1148,14 @@ export const technologies = [
 			{
 				script: /["'`]_\$DX_DELEGATE["'`]/,
 				label: "solid-js/web's event delegation key",
+			},
+			// Solid 2 renamed both: handlers sit under _$$ on each element, and
+			// it marks the element an event was handled for
+			{ domKey: "_$$click", version: "2" },
+			{
+				script: /["'`]_\$SOLID_EVENT_OWNER["'`]/,
+				label: "@solidjs/web's event owner key",
+				version: "2",
 			},
 		],
 	},
@@ -1641,7 +1732,8 @@ export const technologies = [
 			},
 			// HeroUI writes button and card slots too, so these need its theme
 			{ dom: "[data-slot='button'], [data-slot='card']", weight: 50 },
-			{ css: /--popover-foreground:/, weight: 50 },
+			// its theme, set or read: a large stylesheet can end past what is read
+			{ css: /--popover-foreground[:)]/, weight: 50 },
 		],
 	},
 	{
@@ -1842,6 +1934,146 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "primevue",
+		name: "PrimeVue",
+		website: "https://primevue.org",
+		category: "Component library",
+		// PrimeVue, PrimeReact and PrimeNG share their class and attribute
+		// names, so each is the one for the framework the page runs
+		requires: ["vue"],
+		signals: [{ dom: ".p-component, [data-pc-name]" }],
+	},
+	{
+		id: "primereact",
+		name: "PrimeReact",
+		website: "https://primereact.org",
+		category: "Component library",
+		requires: ["react"],
+		signals: [{ dom: ".p-component, [data-pc-name]" }],
+	},
+	{
+		id: "primeng",
+		name: "PrimeNG",
+		website: "https://primeng.org",
+		category: "Component library",
+		requires: ["angular"],
+		signals: [{ dom: ".p-component, [data-pc-name]" }],
+	},
+	{
+		id: "vuetify",
+		name: "Vuetify",
+		website: "https://vuetifyjs.com",
+		category: "Component library",
+		implies: ["vue"],
+		// the root every Vuetify app renders into
+		signals: [{ dom: ".v-application" }],
+	},
+	{
+		id: "quasar",
+		name: "Quasar",
+		website: "https://quasar.dev",
+		category: "Component library",
+		implies: ["vue"],
+		signals: [
+			{
+				classes: [
+					"q-layout",
+					"q-page-container",
+					"q-focus-helper",
+					"q-btn__content",
+					"q-toolbar",
+				],
+				min: 2,
+			},
+		],
+	},
+	{
+		id: "naive-ui",
+		name: "Naive UI",
+		website: "https://www.naiveui.com",
+		category: "Component library",
+		implies: ["vue"],
+		signals: [
+			// the styles it writes at runtime, each tagged with its component
+			{ dom: "style[cssr-id^='n-']" },
+			// the tag it puts its styles after, when a site places it
+			{ dom: "meta[name='naive-ui-style']" },
+		],
+	},
+	{
+		id: "arco-design",
+		name: "Arco Design",
+		website: "https://arco.design",
+		category: "Component library",
+		signals: [
+			{
+				classes: [
+					"arco-btn",
+					"arco-select",
+					"arco-input",
+					"arco-icon",
+					"arco-space",
+					"arco-menu",
+					"arco-trigger",
+					"arco-layout",
+				],
+				min: 2,
+			},
+		],
+	},
+	{
+		id: "zag",
+		name: "Zag.js",
+		website: "https://zagjs.com",
+		category: "Component library",
+		// the scope and part it names each element of a widget by, which Ark
+		// UI and Chakra UI 3 write through it, with an id built from them and
+		// the text direction. PrimeReact names its parts the same way, but
+		// without either.
+		signals: [{ dom: "[data-scope][data-part][dir][id*=':']" }],
+	},
+	{
+		id: "reka-ui",
+		name: "Reka UI",
+		website: "https://reka-ui.com",
+		category: "Component library",
+		icon: "rekaui",
+		implies: ["vue"],
+		signals: [{ attrPrefix: "data-reka-" }],
+	},
+	{
+		id: "melt-ui",
+		name: "Melt UI",
+		website: "https://www.melt-ui.com",
+		category: "Component library",
+		implies: ["svelte"],
+		signals: [{ attrPrefix: "data-melt-" }],
+	},
+	{
+		id: "ui-sdk",
+		name: "UI SDK",
+		website: "https://ui-sdk.dev",
+		category: "Component library",
+		signals: [
+			// the key it keeps its stylesheets under, in its code for every
+			// framework
+			{
+				script: /Symbol\.for\(["'`]ui-sdk\.styles@1["'`]\)/,
+				label: "@ui-sdk/core's stylesheet key",
+			},
+			// the live regions it announces changes in
+			{ dom: "[data-ui-sdk-announcer]" },
+		],
+	},
+	{
+		id: "vaadin",
+		name: "Vaadin",
+		website: "https://vaadin.com",
+		category: "Component library",
+		// each of its web components registers here, with its version
+		signals: [{ js: "Vaadin.registrations.0.version", version: true }],
+	},
 	// CSS framework
 	{
 		id: "yummacss",
@@ -1924,6 +2156,43 @@ export const technologies = [
 			{ classes: ["animate__animated"] },
 		],
 	},
+	{
+		id: "uikit",
+		name: "UIkit",
+		website: "https://getuikit.com",
+		category: "CSS framework",
+		signals: [{ js: "UIkit.version", version: true }],
+	},
+	{
+		id: "foundation",
+		name: "Foundation",
+		website: "https://get.foundation",
+		category: "CSS framework",
+		signals: [{ js: "Foundation.version", version: true }],
+	},
+	{
+		id: "pico-css",
+		name: "Pico CSS",
+		website: "https://picocss.com",
+		category: "CSS framework",
+		signals: [
+			{ css: /Pico CSS ✨ v([\d.]+)/ },
+			// its variables, which every rule reads
+			{ css: /--pico-(?:font-family|line-height|spacing|border-radius):/ },
+		],
+	},
+	{
+		id: "unocss",
+		name: "UnoCSS",
+		website: "https://unocss.dev",
+		category: "CSS framework",
+		// the variables its preflight resets and its utilities read
+		signals: [
+			{
+				css: /--un-(?:content|rotate|ring-width|shadow|bg-opacity|border-opacity|text-opacity):/,
+			},
+		],
+	},
 	// CSS-in-JS
 	{
 		id: "stylex",
@@ -1956,6 +2225,15 @@ export const technologies = [
 		website: "https://emotion.sh",
 		category: "CSS-in-JS",
 		signals: [{ dom: "style[data-emotion]" }],
+	},
+	{
+		id: "panda-css",
+		name: "Panda CSS",
+		website: "https://panda-css.com",
+		category: "CSS-in-JS",
+		icon: "pandacss",
+		// the variable Panda writes into every stylesheet it generates
+		signals: [{ css: /--made-with-panda:/ }],
 	},
 	// Icon set
 	{
@@ -2281,6 +2559,16 @@ export const technologies = [
 			{ resource: /^https:\/\/(?:img\d*|isteam)\.wsimg\.com\// },
 		],
 	},
+	{
+		id: "readthedocs",
+		name: "Read the Docs",
+		website: "https://about.readthedocs.com",
+		category: "Hosting platform",
+		signals: [
+			{ header: ["x-rtd-domain", /./] },
+			{ meta: ["readthedocs-project-slug", /./] },
+		],
+	},
 	// CDN
 	{
 		id: "cloudfront",
@@ -2360,6 +2648,67 @@ export const technologies = [
 			{
 				resource: /\/\/[\w-]+-res\.cloudinary\.com\/(?:image|video)\/upload\//,
 			},
+		],
+	},
+	{
+		id: "akamai",
+		name: "Akamai",
+		website: "https://www.akamai.com",
+		category: "CDN",
+		signals: [
+			{ header: ["server", /^Akamai(?:GHost|NetStorage)/] },
+			{ header: ["x-akamai-transformed", /./] },
+			{ header: ["x-akamai-request-id", /./] },
+			{ header: ["akamai-grn", /./] },
+			// the edge that answered, named in its cache status
+			{ header: ["x-cache", /\bAkamaiGHost\//] },
+		],
+	},
+	{
+		id: "keycdn",
+		name: "KeyCDN",
+		website: "https://www.keycdn.com",
+		category: "CDN",
+		signals: [{ header: ["server", /^keycdn/] }],
+	},
+	{
+		id: "bunny-cdn",
+		name: "Bunny CDN",
+		website: "https://bunny.net/cdn/",
+		category: "CDN",
+		icon: "bunny-fonts",
+		signals: [
+			{ header: ["server", /^BunnyCDN/] },
+			{ header: ["cdn-pullzone", /^\d+$/] },
+		],
+	},
+	{
+		id: "azure-front-door",
+		name: "Azure Front Door",
+		website: "https://azure.microsoft.com/products/frontdoor",
+		category: "CDN",
+		icon: "azure",
+		signals: [{ header: ["x-azure-ref", /./] }],
+	},
+	{
+		id: "sucuri",
+		name: "Sucuri",
+		website: "https://sucuri.net",
+		category: "CDN",
+		// its firewall, which sites put in front of themselves
+		signals: [
+			{ header: ["server", /^Sucuri\/Cloudproxy/] },
+			{ header: ["x-sucuri-id", /./] },
+		],
+	},
+	{
+		id: "imperva",
+		name: "Imperva",
+		website: "https://www.imperva.com",
+		category: "CDN",
+		signals: [
+			{ header: ["x-cdn", /^(?:Imperva|Incapsula)/] },
+			{ header: ["x-iinfo", /./] },
 		],
 	},
 	// Web server

@@ -2981,3 +2981,232 @@ test("Axeptio's own pictures on imgix are not the site using imgix", () => {
 	);
 	assert.ok(!found.includes("imgix"));
 });
+
+test("component libraries, from the names and attributes they write", () => {
+	const prime = { dom: { ".p-component, [data-pc-name]|": true } };
+	finds([
+		{ name: "PrimeVue", page: { ...prime, js: { __VUE__: true } } },
+		{ name: "PrimeReact", page: { ...prime, domKey: ["__reactFiber$"] } },
+		{
+			name: "PrimeNG",
+			page: {
+				...prime,
+				dom: { ...prime.dom, "[ng-version]|ng-version": "22.3.0" },
+			},
+		},
+		{ name: "Vuetify", page: { dom: { ".v-application|": true } } },
+		{
+			name: "Quasar",
+			page: { classes: ["q-layout", "q-page-container", "q-btn"] },
+		},
+		{ name: "Naive UI", page: { dom: { "style[cssr-id^='n-']|": true } } },
+		{
+			name: "Arco Design",
+			page: { classes: ["arco-btn", "arco-select", "arco-icon"] },
+		},
+		{
+			name: "Zag.js",
+			page: { dom: { "[data-scope][data-part][dir][id*=':']|": true } },
+		},
+		{ name: "Reka UI", page: { attrPrefix: ["data-reka-"] } },
+		{ name: "Melt UI", page: { attrPrefix: ["data-melt-"] } },
+		{
+			name: "UI SDK",
+			page: {
+				script: scripts(
+					'var adopted=()=>globalThis[Symbol.for("ui-sdk.styles@1")]??=new WeakMap',
+				),
+			},
+		},
+		{ name: "UI SDK", page: { dom: { "[data-ui-sdk-announcer]|": true } } },
+		{
+			name: "Vaadin",
+			version: "25.0.3",
+			page: { js: { "Vaadin.registrations.0.version": "25.0.3" } },
+		},
+	]);
+});
+
+test("a Prime library shows only for the framework the page runs", () => {
+	const found = names(
+		detect(
+			page({ dom: { ".p-component, [data-pc-name]|": true } }),
+			technologies,
+		),
+	);
+	for (const name of ["PrimeVue", "PrimeReact", "PrimeNG"]) {
+		assert.ok(!found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});
+
+test("PrimeReact's parts, named like Zag's, are not Zag.js", () => {
+	const found = names(
+		detect(
+			page({
+				dom: { ".p-component, [data-pc-name]|": true },
+				domKey: ["__reactFiber$"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("PrimeReact"), found.join(", "));
+	assert.ok(!found.includes("Zag.js"), found.join(", "));
+});
+
+test("one q- or arco- class is not Quasar or Arco Design", () => {
+	const found = names(
+		detect(page({ classes: ["q-btn", "arco-btn"] }), technologies),
+	);
+	assert.ok(!found.includes("Quasar"));
+	assert.ok(!found.includes("Arco Design"));
+});
+
+test("CSS frameworks, from their globals and the variables they write", () => {
+	finds([
+		{
+			name: "UIkit",
+			version: "3.25.31",
+			page: { js: { "UIkit.version": "3.25.31" } },
+		},
+		{
+			name: "Foundation",
+			version: "6.3.1",
+			page: { js: { "Foundation.version": "6.3.1" } },
+		},
+		{
+			name: "Pico CSS",
+			version: "2.1.1",
+			page: {
+				css: "/*! Pico CSS ✨ v2.1.1 | MIT License | https://picocss.com */",
+			},
+		},
+		{
+			name: "Pico CSS",
+			page: { css: ":root{--pico-font-family-emoji:x;--pico-line-height:1.5}" },
+		},
+		{
+			name: "UnoCSS",
+			page: { css: '*,:before,:after{--un-rotate:0;--un-content:""}' },
+		},
+		{ name: "Panda CSS", page: { css: ":root{--made-with-panda:'🐼'}" } },
+	]);
+});
+
+test("app frameworks and site generators, from what they leave", () => {
+	finds([
+		{ name: "Flutter", page: { js: { "_flutter.buildConfig": true } } },
+		{
+			name: "Flutter",
+			page: { dom: { "flutter-view, flt-glass-pane|": true } },
+		},
+		{
+			name: "Fresh",
+			page: {
+				resources: ["https://usefresh.dev/prism.css?__frsh_c=xgy2x0824p5j"],
+			},
+		},
+		{
+			name: "Preact",
+			page: { dom: { "[data-frsh-key], script#__FRSH_STATE|": true } },
+		},
+		{
+			name: "MkDocs",
+			version: "1.6.1",
+			page: { meta: { generator: "mkdocs-1.6.1, mkdocs-material-9.8.1" } },
+		},
+		{
+			name: "Material for MkDocs",
+			version: "9.8.1",
+			page: { meta: { generator: "mkdocs-1.6.1, mkdocs-material-9.8.1" } },
+		},
+		{
+			name: "Sphinx",
+			page: {
+				resources: [
+					"https://docs.python.org/3/_static/documentation_options.js?v=c6788839",
+				],
+			},
+		},
+		{
+			name: "Docsify",
+			version: "5.1.0",
+			page: { js: { "Docsify.version": "5.1.0", $docsify: true } },
+		},
+		{ name: "GitBook", page: { meta: { generator: "GitBook (d51605f)" } } },
+		{ name: "Mintlify", page: { meta: { generator: "Mintlify" } } },
+		{
+			name: "Mintlify",
+			page: { headers: { "x-mintlify-client-version": "0.0.4347" } },
+		},
+		{
+			name: "Read the Docs",
+			page: { headers: { "x-rtd-domain": "docs.readthedocs.com" } },
+		},
+	]);
+});
+
+test("Solid 2, from the keys it renamed", () => {
+	finds([
+		{ name: "Solid", version: "2", page: { domKey: ["_$$click"] } },
+		{
+			name: "Solid",
+			version: "2",
+			page: {
+				js: { _$HY: true },
+				script: scripts('const $$EVENT_OWNER = "_$SOLID_EVENT_OWNER";'),
+			},
+		},
+	]);
+	// Solid 1 still shows, with no version it doesn't leave
+	const one = detect(
+		page({ js: { _$HY: true }, domKey: ["$$click"] }),
+		technologies,
+	).find((tech) => tech.name === "Solid");
+	assert.ok(one);
+	assert.equal(one.version, undefined);
+});
+
+test("shadcn/ui on Solid, from its slots and a theme read past what is set", () => {
+	const found = names(
+		detect(
+			page({
+				js: { _$HY: true },
+				domKey: ["_$$click"],
+				dom: { "[data-slot='button'], [data-slot='card']|": true },
+				css: "--tw-shadow:0 0 #0000 .x{color:var(--popover-foreground)}",
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("shadcn/ui"), found.join(", "));
+	assert.ok(!found.includes("React"), found.join(", "));
+});
+
+test("CDNs and firewalls, from the headers they send", () => {
+	for (const { headers, name } of [
+		{ headers: { server: "AkamaiGHost" }, name: "Akamai" },
+		{ headers: { "x-akamai-transformed": "9 - 0 pmb=mRUM,2" }, name: "Akamai" },
+		{ headers: { "x-akamai-request-id": "6b851fc" }, name: "Akamai" },
+		{
+			headers: {
+				"x-cache":
+					"TCP_MEM_HIT from a23-52-107-122.deploy.akamaitechnologies.com (AkamaiGHost/22.7.1-d04eda59fc1d0839) (-)",
+			},
+			name: "Akamai",
+		},
+		{ headers: { server: "keycdn-engine" }, name: "KeyCDN" },
+		{ headers: { server: "BunnyCDN-IL1-941" }, name: "Bunny CDN" },
+		{ headers: { "cdn-pullzone": "876725" }, name: "Bunny CDN" },
+		{
+			headers: { "x-azure-ref": "20261129T200246Z-r1f6b7d6499jwkx5hC1CHIxpsg" },
+			name: "Azure Front Door",
+		},
+		{ headers: { server: "Sucuri/Cloudproxy" }, name: "Sucuri" },
+		{ headers: { "x-sucuri-id": "20017" }, name: "Sucuri" },
+		{ headers: { "x-cdn": "Imperva" }, name: "Imperva" },
+		{ headers: { "x-iinfo": "54-73997743-73997751 2NNN" }, name: "Imperva" },
+	]) {
+		const found = names(detect(page({ headers }), technologies));
+		assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});

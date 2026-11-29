@@ -302,7 +302,9 @@ export function detect(page, technologies, categories = []) {
 				: match(signal, page);
 			if (!hit) continue;
 			total += signal.weight ?? 100;
-			firstVersion ??= hit.version;
+			firstVersion ??=
+				hit.version ??
+				(typeof signal.version === "string" ? signal.version : undefined);
 			evidence.push(describe(signal, hit, page, byId));
 		}
 		if (total >= threshold) {

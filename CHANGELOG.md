@@ -31,6 +31,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Search and maps: Doofinder, Coveo, Mapbox and OpenLayers.
   - Image hosts and fonts: imgix, Cloudinary and Bunny Fonts.
   - Also Affirm, Comscore and Attentive.
+- 32 more: frameworks, component libraries, docs tools and CDNs.
+  - Component libraries: PrimeVue, PrimeReact, PrimeNG, Vuetify, Quasar, Naive UI, Arco Design, Zag.js, Reka UI, Melt UI, UI SDK and Vaadin, Vaadin with its version.
+  - CSS: UIkit, Foundation, Pico CSS, UnoCSS and Panda CSS.
+  - Apps and docs: Flutter, Fresh, MkDocs, Material for MkDocs, Sphinx, Docsify, GitBook, Mintlify and Read the Docs.
+  - CDNs and firewalls, from their headers: Akamai, KeyCDN, Bunny CDN, Azure Front Door, Sucuri and Imperva.
+
+### Changed
+
+- Solid 2 shows as Solid 2, including apps that render only in the browser, which Solid's new event handling had hidden.
+- shadcn/ui shows on more sites, including ones built with Solid, whose theme sits past the part of a large stylesheet Prisharp reads.
 
 ## [1.3.0] - 2026-11-29
 
