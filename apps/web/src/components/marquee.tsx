@@ -135,7 +135,7 @@ export function Marquee() {
 		>
 			<h2
 				id="detects"
-				className="m:0 fs:0 px:4 fs:xs fw:400 c:hint lh:5 @md:pl:8 @md:pr:0 @md:ws:nw"
+				className="m:0 fs:0 px:4 fs:sm fw:400 c:hint lh:5 @md:pl:8 @md:pr:0 @md:ws:nw"
 			>
 				Prisharp can detect <br className="d:none @md:d:b" />
 				<span className="c:label">{count} technologies</span>, like

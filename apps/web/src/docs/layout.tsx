@@ -22,18 +22,18 @@ export const LINK =
 /** A word as code: a global, a header, a permission. */
 export function Code({ children }: { children: ReactNode }) {
 	return (
-		<code className="px:1 bg:well c:label ff:mono fs:xs ow:bw">{children}</code>
+		<code className="px:1 bg:well c:label ff:mono fs:sm ow:bw">{children}</code>
 	);
 }
 
 /** A short paragraph in the docs' quiet color. */
 export function Text({ children }: { children: ReactNode }) {
-	return <p className="m:0 fs:xs c:hint lh:5">{children}</p>;
+	return <p className="m:0 fs:sm c:hint lh:5">{children}</p>;
 }
 
 /** A small heading over a part of a page. */
 export function Heading({ children }: { children: ReactNode }) {
-	return <h2 className="m:0 ff:mono fs:sm fw:500">{children}</h2>;
+	return <h2 className="m:0 ff:mono fs:md fw:500">{children}</h2>;
 }
 
 /** A framed box, as the home page's steps and the site's cards are drawn. */

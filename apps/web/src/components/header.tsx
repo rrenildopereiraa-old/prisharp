@@ -13,12 +13,6 @@ export function Header() {
 				<span className="ff:sans fw:400 ls:2 fs:xl @md:fs:xxl">Prisharp</span>
 			</a>
 			<nav className="d:f ai:c g:5">
-				<a
-					href="/docs/"
-					className="fs:xs c:hint td:none h:c:label fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
-				>
-					Docs
-				</a>
 				{!UNSUPPORTED && (
 					// the hero's button, which opens where to get it from; on a page
 					// without one, the browsers page says the same

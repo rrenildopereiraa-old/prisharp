@@ -9,7 +9,7 @@ import { USES } from "./uses";
 
 function Tag({ children }: { children: ReactNode }) {
 	return (
-		<span className="px:2 py:1 bw:1 bc:line c:hint fs:xs ws:nw">
+		<span className="px:2 py:1 bw:1 bc:line c:hint fs:sm ws:nw">
 			{children}
 		</span>
 	);
@@ -27,7 +27,7 @@ function Row({
 	return (
 		<li className="d:f fd:c g:2 py:4 btw:1 btc:line @sm:fd:r @sm:ai:c @sm:g:4">
 			<span className="w:40 fs:0">{name}</span>
-			<span className="fg:1 fs:xs c:hint lh:5">{use}</span>
+			<span className="fg:1 fs:sm c:hint lh:5">{use}</span>
 			{tag && <Tag>{tag}</Tag>}
 		</li>
 	);

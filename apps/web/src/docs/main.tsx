@@ -76,7 +76,7 @@ function Menu({ current }: { current: Page }) {
 								onClick={follow(go, page.href)}
 								onPointerEnter={page.href === TECHNOLOGIES ? load : undefined}
 								aria-current={here ? "page" : undefined}
-								className={`d:b py:3 px:2 fs:xs td:none ws:nw fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus @sm:px:3 @md:py:2 @md:px:8 ${
+								className={`d:b py:3 px:2 fs:sm td:none ws:nw fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus @sm:px:3 @md:py:2 @md:px:8 ${
 									here ? "c:accent fw:500" : "c:hint h:c:label"
 								}`}
 							>
@@ -139,7 +139,7 @@ function Docs() {
 			<DarkContext.Provider value={dark}>
 				<div
 					data-docs
-					className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:sm s::bg:accent/25 s::c:label"
+					className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label"
 				>
 					<Band>
 						<Header />
@@ -152,17 +152,17 @@ function Docs() {
 									<h1 className="m:0 ff:sans fw:400 fs:4xl @md:fs:5xl lh:1">
 										{heading}
 									</h1>
-									<p className="m:0 fs:sm c:hint lh:5">{VIEWS[current].lead}</p>
+									<p className="m:0 fs:md c:hint lh:5">{VIEWS[current].lead}</p>
 								</header>
 								<Suspense
-									fallback={<p className="m:0 fs:xs c:hint">Loading…</p>}
+									fallback={<p className="m:0 fs:sm c:hint">Loading…</p>}
 								>
 									{VIEWS[current].view()}
 								</Suspense>
 								{next && (
 									<DocLink
 										page={next.href}
-										className="as:fs fs:xs c:hint td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+										className="as:fs fs:sm c:hint td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
 									>
 										Next: <span className="c:label">{next.title}</span> →
 									</DocLink>

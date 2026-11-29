@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **[web]** The hero's second button is **Docs**, with the D key, in place of **View source**. The code is still a click away through GitHub in the footer. The top bar keeps only the logo and **Add to Chrome**.
+- **[web]** Text across prisharp.com, its docs and its privacy page is a size bigger, so the links, menus, footer, search hints and technology list are easier to read. On a phone the footer puts its links under the copyright line instead of squeezing them beside it.
 - **[web]** prisharp.com offers the build for the browser it's opened in. "Add to Chrome", or "Add to Firefox" in Firefox, opens a short dialog with two versions to pick from: the release from the browser's store, and the dev build, a zip made from `main` that may be broken. It also lists the permissions that build asks for. Firefox isn't on Firefox Add-ons yet, so there the dev build is the only choice. On phones, tablets and Safari, which can't run Prisharp, the button is greyed out and says "Not available".
 - **[extension]** The Chrome zip is named `prisharp-chrome-<version>.zip`, like `prisharp-chrome-1.2.0.zip`, to match the Firefox one. Links to `/prisharp-<version>.zip` and `/prisharp.zip` still work.
 
