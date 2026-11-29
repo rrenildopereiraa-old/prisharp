@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **[extension]** **Show the inspect button** in Settings works again after the copy switch has been turned on or off. Each turn of the copy switch gave the inspect switch one more way to answer a click, so it could flip twice and seem to do nothing.
 - **[extension]** jQuery's version no longer carries a list of modules on sites that use a custom jQuery build: jsDelivr showed "jQuery 3.6.3 -ajax,-ajax/jsonp,…" and now shows "jQuery 3.6.3".
 - **[extension]** A custom Lodash build, like the one in GoDaddy's site builder, no longer shows as "Underscore.js 4.17.5". It now shows as Lodash, and Lodash shows its version too.
 
