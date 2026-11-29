@@ -100,7 +100,7 @@ export function Predict<T extends { name: string; category: string }>({
 
 	return (
 		<div className="d:f fd:c g:2">
-			<label htmlFor={id} className="c:label fs:sm fw:500 us:none">
+			<label htmlFor={id} className="c:label fs:md fw:500 us:none">
 				{label}
 			</label>
 			<div className="p:r d:f ai:c">
@@ -138,7 +138,7 @@ export function Predict<T extends { name: string; category: string }>({
 			<p
 				id={`${id}-hint`}
 				aria-live="polite"
-				className="m:0 min-h:4 fs:xs c:hint"
+				className="m:0 min-h:4 fs:sm c:hint"
 			>
 				{hint}
 			</p>

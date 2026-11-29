@@ -41,7 +41,7 @@ function Logo({ tech, ready }: { tech: Tech; ready: boolean }) {
 		return (
 			<span
 				aria-hidden="true"
-				className={`${box} d:f ai:c jc:c bg:well c:hint fs:xs fw:500`}
+				className={`${box} d:f ai:c jc:c bg:well c:hint fs:sm fw:500`}
 			>
 				{tech.name[0]}
 			</span>
@@ -166,7 +166,7 @@ export function Technologies() {
 
 					<div className="d:f ai:c jc:sb g:3">
 						{/* the page's heading names the category */}
-						<p className="m:0 fs:sm c:hint">
+						<p className="m:0 fs:md c:hint">
 							{COUNTS.get(category) === 1
 								? "1 technology"
 								: `${COUNTS.get(category)} technologies`}

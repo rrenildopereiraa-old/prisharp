@@ -10,7 +10,7 @@ import Button from "@/components/ui/button";
 import Dialog from "@/components/ui/dialog";
 import { BrowserMarks } from "@/components/browsers";
 import { FIREFOX, UNSUPPORTED } from "@/browser";
-import { REPO, STORE } from "@/links";
+import { STORE } from "@/links";
 
 // best known first, as in the marquee, picked at build time
 const TYPED = typed.map((tech) => tech.name);
@@ -158,7 +158,7 @@ const OPTIONS: Option[] = [
 const PERMISSIONS = (FIREFOX ? firefoxPermissions : permissions).join(", ");
 
 // a row of the sheet: a radio or a gap, the key, then the value
-const ROW = "d:f ai:c g:3 px:5 py:3 btw:1 bc:line fs:xs";
+const ROW = "d:f ai:c g:3 px:5 py:3 btw:1 bc:line fs:sm";
 // the key's column, wide enough for "Permissions"
 const KEY = "w:20 fs:0 c:hint";
 
@@ -244,7 +244,7 @@ export function Hero({ onName }: { onName?: (name: string) => void }) {
 			data-hero
 			className="p:r d:f fd:c g:5 py:6 px:4 @md:py:12 @md:px:8 @lg:fg:1 @lg:min-w:0 @lg:py:12"
 		>
-			<p className="m:0 d:f ai:c fw:w g:2 ff:sans fw:400 fs:sm @md:fs:md c:hint">
+			<p className="m:0 d:f ai:c fw:w g:2 ff:sans fw:400 fs:md @md:fs:lg c:hint">
 				<span>A browser extension for</span>
 				<BrowserMarks />
 			</p>
@@ -260,7 +260,7 @@ export function Hero({ onName }: { onName?: (name: string) => void }) {
 				/>
 				?
 			</h1>
-			<p className="m:0 max-w:120 fs:sm c:hint lh:5 tw:p">
+			<p className="m:0 max-w:120 fs:md c:hint lh:5 tw:p">
 				Prisharp will show you all the frameworks, libraries and hosts used on
 				the page, with evidence for each.
 			</p>
@@ -281,14 +281,14 @@ export function Hero({ onName }: { onName?: (name: string) => void }) {
 					</Button>
 				)}
 				<Button
-					id="source"
+					id="docs"
 					variant="secondary"
-					render={<a href={REPO} />}
+					render={<a href="/docs/" />}
 					nativeButton={false}
 					shape="none"
 					className={ACTION}
 				>
-					View source <Key>S</Key>
+					Docs <Key>D</Key>
 				</Button>
 			</div>
 			<GetDialog open={getting} onOpenChange={setGetting} />

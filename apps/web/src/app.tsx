@@ -37,7 +37,7 @@ const STEPS = [
 	},
 ];
 
-// A and S press the hero's buttons. Typing in a field never triggers them, and
+// A and D press the hero's buttons. Typing in a field never triggers them, and
 // neither does an open dialog, which covers the buttons.
 const press = (id: string) => () => {
 	if (document.querySelector('[role="dialog"][data-open]')) return;
@@ -57,13 +57,13 @@ export function App() {
 	const proof = found(named);
 
 	useHotkey("A", press("install"));
-	useHotkey("S", press("source"));
+	useHotkey("D", press("docs"));
 
 	return (
 		<DarkContext.Provider value={dark}>
 			<div
 				data-page
-				className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:sm s::bg:accent/25 s::c:label"
+				className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label"
 			>
 				<Band>
 					<Header />
@@ -102,11 +102,11 @@ export function App() {
 									key={step.title}
 									className={`d:f fd:c g:2 py:4 px:3 @md:py:5 @md:px:8 ${index > 0 ? "blw:1 blc:line" : ""}`}
 								>
-									<h2 className="m:0 ff:mono fs:xs fw:500 @md:fs:sm">
+									<h2 className="m:0 ff:mono fs:sm fw:500 @md:fs:md">
 										<span aria-hidden="true">{index + 1}.</span> {step.title}
 									</h2>
 									{/* On a phone the three sit side by side, titles only */}
-									<p className="d:none m:0 fs:xs c:hint lh:5 @md:d:b">
+									<p className="d:none m:0 fs:sm c:hint lh:5 @md:d:b">
 										{step.text}
 									</p>
 								</li>

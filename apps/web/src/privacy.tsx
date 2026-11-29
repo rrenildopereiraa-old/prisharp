@@ -12,19 +12,19 @@ const UPDATED = "November 28, 2026";
 function Section({ title, children }: { title: string; children: ReactNode }) {
 	return (
 		<section className="d:f fd:c g:3">
-			<h2 className="m:0 ff:mono fs:sm fw:500">{title}</h2>
+			<h2 className="m:0 ff:mono fs:md fw:500">{title}</h2>
 			{children}
 		</section>
 	);
 }
 
 function Text({ children }: { children: ReactNode }) {
-	return <p className="m:0 fs:xs c:hint lh:5">{children}</p>;
+	return <p className="m:0 fs:sm c:hint lh:5">{children}</p>;
 }
 
 function Privacy() {
 	return (
-		<div className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:sm s::bg:accent/25 s::c:label">
+		<div className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label">
 			<Band>
 				<Header />
 			</Band>

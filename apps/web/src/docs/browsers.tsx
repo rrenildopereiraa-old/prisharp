@@ -43,7 +43,7 @@ export function Browsers() {
 			<li className={CARD}>
 				<Mark path={siFirefoxbrowser.path} />
 				<Heading>Firefox 140 and later</Heading>
-				<ol className="m:0 pl:4 d:f fd:c g:1 fs:xs c:hint lh:5">
+				<ol className="m:0 pl:4 d:f fd:c g:1 fs:sm c:hint lh:5">
 					<li>Download the .zip</li>
 					<li>
 						Open <Code>about:debugging</Code>
