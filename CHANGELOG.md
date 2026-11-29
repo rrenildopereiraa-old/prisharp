@@ -11,58 +11,76 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Each piece of evidence says where it was found, and **Show on page** outlines it on the site.
-- An optional count of technologies on the toolbar icon.
-- A Firefox build.
-- 54 more technologies, including YouTube, Google Maps, Wix, Drupal, Ruby on Rails, Facebook Pixel, Hotjar, Matomo, Fumadocs and Meilisearch.
+- Each piece of evidence says where it was found: the script, stylesheet, header or elements, with the matched text in blue. **Show on page** scrolls to those elements and outlines them on the site.
+- An optional count on the toolbar icon, showing how many technologies a site uses as soon as it loads. It's off until you turn it on, and the count never leaves your browser.
+- A Firefox build, for Firefox 140 or later.
+- 54 more technologies:
+  - Analytics and ads: Facebook Pixel, Microsoft Clarity, Yandex Metrica, Snowplow, Matomo, TikTok Pixel, Hotjar, LinkedIn Insight Tag, New Relic and HubSpot Analytics.
+  - Hosts, servers and CDNs: Amazon Web Services, cdnjs, jsDelivr, Google Hosted Libraries, GoDaddy, LiteSpeed, unpkg, Hostinger, IIS and Varnish.
+  - Libraries: FancyBox, Lightbox, Owl Carousel, Isotope, Select2, Animate.css, PhotoSwipe, AOS, Flickity and Hammer.js.
+  - Platforms and frameworks: Wix, Stimulus, Ruby on Rails, Drupal, Squarespace, AMP, AngularJS, Express, Joomla and Next.js App Router.
+  - Video, maps and cookie banners: YouTube, Google Maps, Funding Choices, CookieYes, Vimeo, Leaflet, Video.js, Cookiebot, iubenda and Didomi.
+  - Docs and search: Fumadocs, Orama, Meilisearch and Typesense.
 
 ### Fixed
 
-- The inspect switch in Settings answers every click again.
-- jQuery's version no longer shows a list of modules after it.
-- Lodash no longer shows as Underscore.js.
+- **Show the inspect button** in Settings works again after the copy switch has been used.
+- jQuery's version no longer carries a list of modules on custom builds, as in "jQuery 3.6.3 -ajax,…".
+- A custom Lodash build, like GoDaddy's, no longer shows as Underscore.js.
+- A Typesense search box no longer shows as Algolia DocSearch.
 
 ### Changed
 
-- prisharp.com has bigger text, and its download button offers the store release or the latest build.
+- prisharp.com's text is a size bigger, and the hero's second button now opens the docs.
+- The download button offers the build for your browser: the store release, or the latest build from `main`. On phones and Safari it says "Not available".
+- The Chrome zip is named `prisharp-chrome-<version>.zip`, to match the Firefox one.
 
 ## [1.2.0] - 2026-11-23
 
 ### Added
 
-- **Copy as Markdown** copies the list, ready to paste into a README or a post.
-- A new AI Builder category: v0, Lovable, Bolt, Replit and Base44.
-- 41 more technologies, including Ant Design, daisyUI, Eleventy, Jekyll, Swiper, Preact, Heroku and Okta.
-- Short links: prisharp.com/chrome and prisharp.com/get.
+- **Copy as Markdown** copies the list as Markdown, each technology linked to its site with its version, ready for a README, an issue or a post.
+- An AI Builder category: v0, Lovable, Bolt, Replit and Base44.
+- 41 more technologies:
+  - UI kits: Ant Design, Element Plus, Angular Material, Carbon, HeroUI, Kobalte, daisyUI, Flowbite and Bulma.
+  - Site generators: Eleventy, Jekyll, Hexo, VuePress, Rspress and Nextra.
+  - Frameworks and libraries: Inertia.js, Meteor, Hydrogen, Elm, Datastar, Backbone.js, Knockout.js, Swiper, jQuery UI, jQuery Migrate, Slick, Modernizr, LazySizes, Popper, Underscore.js, Moment.js and Preact.
+  - Hosts: Heroku, Deno Deploy, Platform.sh, Kinsta and Railway.
+  - Sign-in: Auth.js, Okta, Amazon Cognito and Microsoft Entra ID.
+- Short links for posts: prisharp.com/chrome and prisharp.com/get.
+- Shift turns "Add to Chrome" into "Download .zip", and Shift+A downloads it.
 
 ### Fixed
 
-- shadcn/ui no longer shows on sites that only use HeroUI.
+- shadcn/ui no longer shows from slots that HeroUI writes too.
 
 ## [1.1.0] - 2026-11-20
 
 ### Added
 
 - Detection of Ghost, Umami, Auth0, Sanity, Crisp, Intercom, Cloudflare Turnstile, reCAPTCHA and hCaptcha.
-- Every technology has its logo now.
+- Every technology now has its logo, in a light and a dark version where needed.
 
 ### Changed
 
-- The list shows each technology's category, and a link to its site on hover.
+- The list shows each technology's category, and its version on its own page.
+- A link to each technology's site appears on its row on hover.
+- A technology's page names it beside its logo, with its category, version and what it brings in.
 
 ### Fixed
 
-- A placeholder `0.0.0` version no longer shows.
+- A `0.0.0` version, which builds from source write, no longer shows.
 
 ## [1.0.0] - 2026-11-13
 
-The first release, on the [Chrome Web Store](https://chromewebstore.google.com/detail/prisharp-see-what-any-sit/ahjcmijihodolfhcdeapnbmpihkoolhn).
+The first stable release, on the [Chrome Web Store](https://chromewebstore.google.com/detail/prisharp-see-what-any-sit/ahjcmijihodolfhcdeapnbmpihkoolhn). Works in Chrome, Edge, Brave, Opera, Vivaldi and Arc.
 
 ### Added
 
-- Detects 124 technologies, with the evidence for each and its version when the page shows it.
-- A popup drawn like Chrome's own site information panel, in light and dark.
-- Runs only when clicked, on that tab only.
+- Detection of 124 technologies across 19 categories, listed in the [README](https://github.com/rrenildopereiraa/prisharp#technologies).
+- Evidence for every result: the global, header, script, stylesheet or element that gave it away, and its version when the page shows it.
+- A popup drawn like Chrome's own site information panel, in light and dark, with a toolbar icon that follows the browser's theme.
+- Runs only when clicked, on that tab only, with no host permissions.
 - prisharp.com, and a [privacy policy](https://prisharp.com/privacy/).
 
 [Unreleased]: https://github.com/rrenildopereiraa/prisharp/compare/v1.3.0...HEAD
