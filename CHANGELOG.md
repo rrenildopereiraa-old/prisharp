@@ -73,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - 2026-11-13
 
-The first stable release, on the [Chrome Web Store](https://chromewebstore.google.com/detail/prisharp-see-what-any-sit/ahjcmijihodolfhcdeapnbmpihkoolhn). Works in Chrome, Edge, Brave, Opera, Vivaldi and Arc.
+The first stable release, on the [Chrome Web Store](https://prisharp.com/chrome). Works in Chrome, Edge, Brave, Opera, Vivaldi and Arc.
 
 ### Added
 
