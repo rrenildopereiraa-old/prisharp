@@ -1,4 +1,4 @@
-// Runs inside the page, in its own JavaScript world, when the popup opens,
+// Runs inside the page, in the page's own JavaScript world, when the popup opens,
 // and on each page load once the count on the toolbar icon is turned on.
 // `chrome.scripting` serializes this function, so it cannot use anything
 // from outside its body. It reads what the probes ask for and returns plain
@@ -11,6 +11,34 @@
 export async function collect(probes) {
 	const timeout = 2500;
 	const textLimit = 400_000;
+
+	// The page's scripts share this world, and some put a property of their
+	// own on an element under a DOM name, as GoodRx does with
+	// `getAttributeNames` and `tagName`. Elements are read through the
+	// prototypes instead, and a read that still fails counts as nothing, so
+	// one odd element cannot stop the rest.
+	const methods = {};
+	for (const name of ["getAttributeNames", "getAttribute", "getClientRects"]) {
+		methods[name] = Object.getOwnPropertyDescriptor(
+			Element.prototype,
+			name,
+		).value;
+	}
+	const call = (element, name, ...args) => {
+		try {
+			return methods[name].call(element, ...args);
+		} catch {
+			return undefined;
+		}
+	};
+	// a property, through the getter on the prototype that defines it
+	const field = (element, name, proto = Element.prototype) => {
+		try {
+			return Reflect.get(proto, name, element);
+		} catch {
+			return undefined;
+		}
+	};
 
 	const read = (from, path) => {
 		let value = from;
@@ -65,7 +93,7 @@ export async function collect(probes) {
 	};
 	// An element's opening tag, which is what a browser's inspector shows.
 	const tag = (element) =>
-		`<${element.localName}${[...element.attributes]
+		`<${field(element, "localName")}${[...(field(element, "attributes") ?? [])]
 			.map(({ name, value }) => ` ${name}="${value.slice(0, 80)}"`)
 			.join("")}>`;
 	// The tag, with `needle` picked out of it; the tag alone without one.
@@ -84,9 +112,10 @@ export async function collect(probes) {
 	const path = (element) => {
 		const parts = [];
 		for (let node = element; node && node !== document.documentElement;) {
-			const parent = node.parentElement;
+			const parent = field(node, "parentElement", Node.prototype);
 			if (!parent) return null;
-			parts.unshift(`:nth-child(${[...parent.children].indexOf(node) + 1})`);
+			const siblings = [...(field(parent, "children") ?? [])];
+			parts.unshift(`:nth-child(${siblings.indexOf(node) + 1})`);
 			node = parent;
 		}
 		return ["html", ...parts].join(" > ");
@@ -96,7 +125,7 @@ export async function collect(probes) {
 		const paths = [];
 		for (const element of elements) {
 			if (paths.length === 20) break;
-			if (element.getClientRects().length === 0) continue;
+			if (!call(element, "getClientRects")?.length) continue;
 			const found = path(element);
 			if (found) paths.push(found);
 		}
@@ -151,7 +180,7 @@ export async function collect(probes) {
 		const element = matches[0];
 		if (!element) continue;
 		const value = attr
-			? element.getAttribute(attr)
+			? call(element, "getAttribute", attr)
 			: prop
 				? read(element, prop)
 				: true;
@@ -199,7 +228,7 @@ export async function collect(probes) {
 	// Attribute names a library writes, some of them built at runtime.
 	const attrPrefix = new Map();
 	for (const element of elements) {
-		for (const name of element.getAttributeNames()) {
+		for (const name of call(element, "getAttributeNames") ?? []) {
 			for (const prefix of probes.attrPrefix) {
 				if (!name.startsWith(prefix)) continue;
 				if (!attrPrefix.has(prefix))
@@ -216,7 +245,7 @@ export async function collect(probes) {
 	const wantedClasses = new Set(probes.classes);
 	const classes = new Map();
 	for (const element of elements) {
-		for (const name of element.classList ?? []) {
+		for (const name of field(element, "classList") ?? []) {
 			if (!wantedClasses.has(name)) continue;
 			if (!classes.has(name)) classes.set(name, []);
 			classes.get(name).push(element);
@@ -241,9 +270,11 @@ export async function collect(probes) {
 		"meta[name], meta[property]",
 	)) {
 		const name = (
-			element.getAttribute("name") ?? element.getAttribute("property")
+			call(element, "getAttribute", "name") ??
+			call(element, "getAttribute", "property") ??
+			""
 		).toLowerCase();
-		meta[name] ??= element.getAttribute("content") ?? "";
+		meta[name] ??= call(element, "getAttribute", "content") ?? "";
 	}
 
 	const headers = {};
