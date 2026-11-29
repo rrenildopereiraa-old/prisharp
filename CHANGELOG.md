@@ -42,6 +42,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Reviews: Loox, Okendo, Stamped, Junip and Judge.me.
   - Shop tools: Rebuy and Nosto for recommendations, Intelligems and Visually for tests, Northbeam for analytics, Elevar and ShopMy for tags, Tolstoy for video, Postscript for texts.
   - Forms and popups: Marketo Forms, Wisepops and OptiMonk. Marketo's visit tracker shows too.
+- 25 more: the tags business sites run, and their video, chat, booking and surveys.
+  - Analytics: Segment, Quantcast and Pardot, and the tags that name the company behind a visit: 6sense, Demandbase, ZoomInfo, Clearbit, Leadfeeder, RB2B and Warmly.
+  - Tags and ads: Tealium, the X Pixel, Outbrain, G2 and Capterra. Calls an ad auction makes to Outbrain or Quantcast are not taken for either.
+  - Testing and speed: Adobe Target, with its version, and Akamai mPulse.
+  - Video: Brightcove, and JW Player with its version.
+  - Chat, booking and surveys: Qualified, Gladly, Calendly, Formspree and Qualtrics.
+  - Messaging: Braze, with its version.
 
 ### Changed
 

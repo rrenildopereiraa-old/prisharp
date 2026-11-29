@@ -3439,6 +3439,101 @@ export const technologies = [
 		category: "Analytics",
 		signals: [{ resource: /\/\/j\.northbeam\.io\// }],
 	},
+	{
+		id: "segment",
+		name: "Segment",
+		website: "https://segment.com",
+		category: "Analytics",
+		// analytics.js, and the settings it fetches for its source
+		signals: [
+			{
+				resource: /\/\/cdn\.segment\.com\/(?:analytics\.js\/v1|v1\/projects)\//,
+			},
+		],
+	},
+	{
+		id: "quantcast",
+		name: "Quantcast",
+		website: "https://www.quantcast.com",
+		category: "Analytics",
+		// its own measurement tag; the pixels ad auctions call are not evidence
+		signals: [{ resource: /\/\/(?:secure|edge)\.quantserve\.com\/quant\.js/ }],
+	},
+	{
+		id: "pardot",
+		name: "Pardot",
+		website: "https://www.salesforce.com/marketing/b2b-automation/",
+		category: "Analytics",
+		icon: "salesforce",
+		// Account Engagement's visit tracker, and the account it reports to
+		signals: [
+			{ resource: /\/\/pi\.pardot\.com\/pd\.js/ },
+			{ js: "piAId", value: /^\d+$/ },
+		],
+	},
+	{
+		id: "6sense",
+		name: "6sense",
+		website: "https://6sense.com",
+		category: "Analytics",
+		// the tag that names the company behind a visit
+		signals: [{ resource: /\/\/j\.6sc\.co\/j\/[\w-]+\.js/ }],
+	},
+	{
+		id: "demandbase",
+		name: "Demandbase",
+		website: "https://www.demandbase.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/(?:tag|scripts)\.demandbase\.com\/[\w/]+\.min\.js/ },
+		],
+	},
+	{
+		id: "zoominfo",
+		name: "ZoomInfo",
+		website: "https://www.zoominfo.com",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/\/\/js\.zi-scripts\.com\/zi-tag\.js|\/\/ws\.zoominfo\.com\/pixel\//,
+			},
+		],
+	},
+	{
+		id: "clearbit",
+		name: "Clearbit",
+		website: "https://clearbit.com",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/\/\/tag\.clearbitscripts\.com\/v1\/|\/\/reveal\.clearbit\.com\/v1\/companies\/reveal/,
+			},
+		],
+	},
+	{
+		id: "leadfeeder",
+		name: "Leadfeeder",
+		website: "https://www.leadfeeder.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/sc\.lfeeder\.com\/lftracker_v1_/ }],
+	},
+	{
+		id: "rb2b",
+		name: "RB2B",
+		website: "https://www.rb2b.com",
+		category: "Analytics",
+		// served from its own bucket, under the site's account
+		signals: [{ resource: /\/b2bjsstore\/b\/\w+\/reb2b\.js/ }],
+	},
+	{
+		id: "warmly",
+		name: "Warmly",
+		website: "https://www.warmly.ai",
+		category: "Analytics",
+		signals: [{ resource: /\/\/opps-widget\.getwarmly\.com\/warmly\.js/ }],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -3487,6 +3582,18 @@ export const technologies = [
 		category: "A/B testing",
 		signals: [
 			{ resource: /\/\/assets\.visually\.io\/|\/\/live\.visually-io\.com\// },
+		],
+	},
+	{
+		id: "adobe-target",
+		name: "Adobe Target",
+		website: "https://business.adobe.com/products/target/adobe-target.html",
+		category: "A/B testing",
+		icon: "adobe",
+		signals: [
+			// at.js, and the offers it asks the site's Target account for
+			{ js: "adobe.target.VERSION", version: true },
+			{ resource: /\/\/[\w-]+\.tt\.omtrdc\.net\/rest\/v1\/delivery/ },
 		],
 	},
 	// Monitoring
@@ -3630,6 +3737,15 @@ export const technologies = [
 			{ js: "elasticApm.serviceFactory" },
 			{ resource: /elastic-apm-rum(?:\.umd)?(?:\.min)?\.js/ },
 		],
+	},
+	{
+		id: "akamai-mpulse",
+		name: "Akamai mPulse",
+		website: "https://www.akamai.com/products/mpulse-real-user-monitoring",
+		category: "Monitoring",
+		icon: "akamai",
+		// Boomerang, the timing script it loads with the site's key
+		signals: [{ resource: /\/\/s\.go-mpulse\.net\/boomerang\// }],
 	},
 	// Ads & tags
 	{
@@ -3855,6 +3971,57 @@ export const technologies = [
 		// the click tracker a shop loads for creators' affiliate links
 		signals: [{ resource: /\/\/static\.shopmy\.us\/Affiliates\// }],
 	},
+	{
+		id: "tealium",
+		name: "Tealium",
+		website: "https://tealium.com",
+		category: "Ads & tags",
+		signals: [
+			// utag.js, from the site's account on Tealium's CDN
+			{ resource: /\/\/tags\.tiqcdn\.com\/utag\// },
+			{ js: "utag.cfg.v" },
+		],
+	},
+	{
+		id: "x-pixel",
+		name: "X Pixel",
+		website:
+			"https://business.x.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites",
+		category: "Ads & tags",
+		icon: "x",
+		signals: [{ resource: /\/\/static\.ads-twitter\.com\/uwt\.js/ }],
+	},
+	{
+		id: "outbrain",
+		name: "Outbrain",
+		website: "https://www.outbrain.com",
+		category: "Ads & tags",
+		// its own widget loader; the syncs ad auctions call are not evidence
+		signals: [
+			{ resource: /\/\/widgets\.outbrain\.com\/outbrain\.js/ },
+			{ js: "OBR.extern" },
+		],
+	},
+	{
+		id: "g2",
+		name: "G2",
+		website: "https://www.g2.com",
+		category: "Ads & tags",
+		// the tag that credits a visit to a G2 listing
+		signals: [
+			{
+				resource:
+					/\/\/tracking(?:-api)?\.g2(?:crowd)?\.com\/attribution_tracking\/conversions\//,
+			},
+		],
+	},
+	{
+		id: "capterra",
+		name: "Capterra",
+		website: "https://www.capterra.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/tr\.capterra\.com\/static\/wp\.js/ }],
+	},
 	// Search engine
 	{
 		id: "algolia",
@@ -4047,6 +4214,31 @@ export const technologies = [
 		website: "https://www.gotolstoy.com",
 		category: "Video player",
 		signals: [{ resource: /\/\/(?:widget|play)\.gotolstoy\.com\// }],
+	},
+	{
+		id: "brightcove",
+		name: "Brightcove",
+		website: "https://www.brightcove.com",
+		category: "Video player",
+		// the player a site's account publishes
+		signals: [
+			{
+				resource: /\/\/players\.brightcove\.net\/\d+\/\w+_\w+\/index\.min\.js/,
+			},
+		],
+	},
+	{
+		id: "jw-player",
+		name: "JW Player",
+		website: "https://jwx.com",
+		category: "Video player",
+		signals: [
+			{ js: "jwplayer.version", value: /^\d+\.\d+\.\d+/, version: true },
+			{
+				resource:
+					/\/\/(?:cdn|ssl)\.jwplayer\.com\/|\/\/content\.jwplatform\.com\/libraries\//,
+			},
+		],
 	},
 	// Maps
 	{
@@ -4435,6 +4627,23 @@ export const technologies = [
 			{ resource: /static\.zdassets\.com\/ekr\/snippet\.js/ },
 		],
 	},
+	{
+		id: "qualified",
+		name: "Qualified",
+		website: "https://www.qualified.com",
+		category: "Customer support",
+		signals: [{ resource: /\/\/js\.qualified\.com\/qualified\.js/ }],
+	},
+	{
+		id: "gladly",
+		name: "Gladly",
+		website: "https://www.gladly.ai",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/cdn\.gladly\.com\/chat-sdk\// },
+			{ js: "Gladly.init" },
+		],
+	},
 	// Forms & scheduling
 	{
 		id: "tally",
@@ -4507,6 +4716,42 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/onsite\.optimonk\.com\/script\.js/ },
 			{ js: "OptiMonkRegistry" },
+		],
+	},
+	{
+		id: "calendly",
+		name: "Calendly",
+		website: "https://calendly.com",
+		category: "Forms & scheduling",
+		signals: [
+			// the embed script, and the booking page it frames
+			{
+				resource:
+					/\/\/assets\.calendly\.com\/assets\/external\/widget\.js|\/\/calendly\.com\/[\w/-]+\?[^#]*embed_domain=/,
+			},
+			{ js: "Calendly.initInlineWidget" },
+		],
+	},
+	{
+		id: "formspree",
+		name: "Formspree",
+		website: "https://formspree.io",
+		category: "Forms & scheduling",
+		// a form that posts to its endpoint
+		signals: [{ dom: 'form[action^="https://formspree.io/f/"]' }],
+	},
+	{
+		id: "qualtrics",
+		name: "Qualtrics",
+		website: "https://www.qualtrics.com",
+		category: "Forms & scheduling",
+		// the survey popups a site runs, and the surveys it frames
+		signals: [
+			{
+				resource:
+					/\/\/(?:[\w-]+\.)?siteintercept\.qualtrics\.com\/|\/\/[\w-]+\.qualtrics\.com\/jfe\/form\//,
+			},
+			{ js: "QSI.API" },
 		],
 	},
 	// Reviews
@@ -4631,5 +4876,17 @@ export const technologies = [
 		category: "Email & push",
 		// the SDK a shop loads to sign visitors up for its texts
 		signals: [{ resource: /\/\/sdk\.postscript\.io\// }],
+	},
+	{
+		id: "braze",
+		name: "Braze",
+		website: "https://www.braze.com",
+		category: "Email & push",
+		signals: [
+			// its web SDK, from Braze's CDN or the site's own copy, and its API
+			{ resource: /\/\/js\.appboycdn\.com\/web-sdk\/(\d+\.\d+)\// },
+			{ resource: /\/\/sdk\.[\w-]+\.braze\.(?:com|eu)\/api\/v3\// },
+			{ js: "braze.BrazeSdkMetadata" },
+		],
 	},
 ];

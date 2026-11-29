@@ -3434,3 +3434,220 @@ test("the review counts a Shopify theme keeps are not the review apps", () => {
 		assert.ok(!found.includes(name), `${name} in ${found.join(", ")}`);
 	}
 });
+
+test("visitor analytics and B2B tags, from the scripts they load", () => {
+	finds([
+		{
+			name: "Segment",
+			page: {
+				resources: [
+					"https://cdn.segment.com/analytics.js/v1/NBBzVMlQO9GFFqU6upGyk4gqf6zV28TH/analytics.min.js",
+				],
+			},
+		},
+		{
+			name: "Segment",
+			page: {
+				resources: [
+					"https://cdn.segment.com/v1/projects/qbUubtShzPR7jpBCsJDHFRx2LsvwOtx1/settings",
+				],
+			},
+		},
+		{
+			name: "Quantcast",
+			page: { resources: ["https://secure.quantserve.com/quant.js"] },
+		},
+		{
+			name: "Pardot",
+			page: { resources: ["https://pi.pardot.com/pd.js"] },
+		},
+		{ name: "Pardot", page: { js: { piAId: "421422" } } },
+		{
+			name: "6sense",
+			page: {
+				resources: [
+					"https://j.6sc.co/j/e1a76594-779b-4529-b852-0284e5fe92ab.js",
+				],
+			},
+		},
+		{
+			name: "Demandbase",
+			page: { resources: ["https://tag.demandbase.com/yctzT6hf.min.js"] },
+		},
+		{
+			name: "ZoomInfo",
+			page: { resources: ["https://js.zi-scripts.com/zi-tag.js"] },
+		},
+		{
+			name: "Clearbit",
+			page: {
+				resources: [
+					"https://tag.clearbitscripts.com/v1/pk_44f2f0feca41d0f210ba762b7ed91ae7/tags.js",
+				],
+			},
+		},
+		{
+			name: "Leadfeeder",
+			page: {
+				resources: ["https://sc.lfeeder.com/lftracker_v1_Xbp1oaEoY9g7EdVj.js"],
+			},
+		},
+		{
+			name: "RB2B",
+			page: {
+				resources: [
+					"https://s3-us-west-2.amazonaws.com/b2bjsstore/b/5Z6PVLHY0D6R/reb2b.js.gz",
+				],
+			},
+		},
+		{
+			name: "Warmly",
+			page: {
+				resources: [
+					"https://opps-widget.getwarmly.com/warmly.js?clientId=15c361f2326fab22f882ca9be9bd9e32",
+				],
+			},
+		},
+		{
+			name: "Adobe Target",
+			version: "2.11.7",
+			page: { js: { "adobe.target.VERSION": "2.11.7" } },
+		},
+		{
+			name: "Adobe Target",
+			page: {
+				resources: [
+					"https://twilio.tt.omtrdc.net/rest/v1/delivery?client=twilio&version=2.11.7",
+				],
+			},
+		},
+		{
+			name: "Akamai mPulse",
+			page: {
+				resources: [
+					"https://s.go-mpulse.net/boomerang/QZZX4-MBWDA-VA3FP-ZCW7N-BZ29K",
+				],
+			},
+		},
+		{
+			name: "Tealium",
+			page: {
+				resources: ["https://tags.tiqcdn.com/utag/gusto/main/prod/utag.js"],
+			},
+		},
+		{ name: "Tealium", page: { js: { "utag.cfg.v": "ut4.51.202611231609" } } },
+		{
+			name: "X Pixel",
+			page: { resources: ["https://static.ads-twitter.com/uwt.js"] },
+		},
+		{
+			name: "Outbrain",
+			page: { resources: ["https://widgets.outbrain.com/outbrain.js"] },
+		},
+		{
+			name: "G2",
+			page: {
+				resources: [
+					"https://tracking-api.g2.com/attribution_tracking/conversions/1283.js?p=https://www.airtable.com/&e=",
+				],
+			},
+		},
+		{
+			name: "Capterra",
+			page: { resources: ["https://tr.capterra.com/static/wp.js"] },
+		},
+	]);
+});
+
+test("the syncs an ad auction calls are not Outbrain or Quantcast", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://sync.outbrain.com/cookie-sync?p=criteo&uid=k-z5H3ydv2NE2LwlXDNVFPEpEnEdrzimf7CF0M5g",
+					"https://b1sync.outbrain.com/usersync/triplelift/?gdpr=0",
+					"https://cms.quantserve.com/pixel/p-FyWrHAMskJyru.gif?idmatch=0",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Outbrain"), found.join(", "));
+	assert.ok(!found.includes("Quantcast"), found.join(", "));
+});
+
+test("video players, chat, scheduling, surveys and messaging", () => {
+	finds([
+		{
+			name: "Brightcove",
+			page: {
+				resources: [
+					"https://players.brightcove.net/6232633676001/bVxoAYQdS_default/index.min.js",
+				],
+			},
+		},
+		{
+			name: "JW Player",
+			version: "8.30.1",
+			page: {
+				js: {
+					"jwplayer.version":
+						"8.30.1+commercial_master.549.hls.js@1.4.10.jwplayer@mono",
+				},
+			},
+		},
+		{
+			name: "Qualified",
+			page: {
+				resources: [
+					"https://js.qualified.com/qualified.js?token=zCnvhQFqeieM7u15",
+				],
+			},
+		},
+		{
+			name: "Gladly",
+			page: {
+				resources: [
+					"https://cdn.gladly.com/chat-sdk/widget.js?q=1795993004394",
+				],
+			},
+		},
+		{
+			name: "Calendly",
+			page: {
+				resources: ["https://assets.calendly.com/assets/external/widget.js"],
+			},
+		},
+		{
+			name: "Calendly",
+			page: {
+				resources: [
+					"https://calendly.com/d/cxdh-4sc-qb6/call-with-aspen-admissions?embed_domain=aspenacademy.finalsite.com&embed_type=Inline",
+				],
+			},
+		},
+		{
+			name: "Formspree",
+			page: { dom: { 'form[action^="https://formspree.io/f/"]|': true } },
+		},
+		{
+			name: "Qualtrics",
+			page: {
+				resources: [
+					"https://znbcr1fe9iqohckzz-aetnadigital.siteintercept.qualtrics.com/WRSiteInterceptEngine/?Q_ZID=ZN_bCr1Fe9iQOHCKzz",
+				],
+			},
+		},
+		{
+			name: "Braze",
+			version: "6.2",
+			page: {
+				resources: ["https://js.appboycdn.com/web-sdk/6.2/braze.min.js"],
+			},
+		},
+		{
+			name: "Braze",
+			page: { resources: ["https://sdk.iad-05.braze.com/api/v3/data/"] },
+		},
+	]);
+});
