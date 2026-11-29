@@ -17,8 +17,8 @@ const DATE = new Intl.DateTimeFormat("en", {
 	timeZone: "UTC",
 });
 
-/** A button that copies, and says so for a moment. */
-function Copy({ text, label }: { text: string; label: string }) {
+/** Copies a file's link, and says so for a moment. */
+function CopyLink({ file }: { file: string }) {
 	const [done, setDone] = useState(false);
 	return (
 		<Button
@@ -26,13 +26,13 @@ function Copy({ text, label }: { text: string; label: string }) {
 			size="sm"
 			shape="none"
 			onClick={() => {
-				void navigator.clipboard.writeText(text).then(() => {
+				void navigator.clipboard.writeText(address(file)).then(() => {
 					setDone(true);
 					setTimeout(() => setDone(false), 1500);
 				});
 			}}
 		>
-			{done ? "Copied" : label}
+			{done ? "Copied" : "Copy link"}
 		</Button>
 	);
 }
@@ -53,54 +53,43 @@ function Download({ file }: { file: string }) {
 }
 
 const NAME =
-	"ff:sans fw:400 fs:xl lh:1 c:label td:none h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+	"ff:sans fw:400 fs:xxl lh:1 c:label td:none h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
-/**
- * One file on a row of its own: its name, which opens it, what it is, its
- * post, and the buttons. Nothing is previewed, so the page stays light however
- * many files it lists.
- */
-function Row({
-	file,
+const ROW =
+	"d:f fd:c g:3 py:5 bbw:1 bbc:line @md:fd:r @md:ai:c @md:jc:sb @md:g:8";
+
+const LIST = "m:0 p:0 lst:none btw:1 btc:line";
+
+/** A file's name, which opens it, and what it is under it. */
+function Name({
+	href,
 	title,
 	meta,
-	text,
-	post,
 }: {
-	file: string;
+	href: string;
 	title: string;
 	meta: string;
-	text?: string;
-	post?: string;
 }) {
 	return (
-		<li className="d:f fd:c g:3 py:5 bbw:1 bbc:line @md:fd:r @md:ai:c @md:g:8">
-			<div className="d:f fd:c g:1 fs:0 @md:w:64">
-				<a
-					href={`/media/${file}`}
-					target="_blank"
-					rel="noreferrer"
-					className={NAME}
-				>
-					{title}
-				</a>
-				<span className="fs:xs c:hint">{meta}</span>
-			</div>
-			<p
-				className={`m:0 fg:1 min-w:0 fs:xs lh:5 ${post ? "c:label" : "c:hint"}`}
-			>
-				{post ?? text}
-			</p>
-			<div className="d:f fw:w g:2 fs:0">
-				{post && <Copy text={post} label="Copy post" />}
-				<Copy text={address(file)} label="Copy link" />
-				<Download file={file} />
-			</div>
-		</li>
+		<div className="d:f fd:c g:1 min-w:0">
+			<a href={href} target="_blank" rel="noreferrer" className={NAME}>
+				{title}
+			</a>
+			<span className="fs:sm c:hint">{meta}</span>
+		</div>
 	);
 }
 
-const LIST = "m:0 p:0 lst:none btw:1 btc:line";
+/** The two buttons for one file, with what it's for in front when it has a twin. */
+function Actions({ file, label }: { file: string; label?: string }) {
+	return (
+		<div className="d:f ai:c g:2">
+			{label && <span className="w:12 fs:sm c:hint">{label}</span>}
+			<CopyLink file={file} />
+			<Download file={file} />
+		</div>
+	);
+}
 
 function Section({
 	title,
@@ -114,8 +103,8 @@ function Section({
 	return (
 		<section className="d:f fd:c g:6">
 			<header className="d:f fd:c g:2">
-				<h2 className="m:0 ff:mono fs:sm fw:500">{title}</h2>
-				<p className="m:0 fs:xs c:hint lh:5 max-w:160">{text}</p>
+				<h2 className="m:0 ff:mono fs:md fw:500">{title}</h2>
+				<p className="m:0 fs:sm c:hint lh:5 max-w:160">{text}</p>
 			</header>
 			{children}
 		</section>
@@ -124,7 +113,7 @@ function Section({
 
 function MediaPage() {
 	return (
-		<div className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:sm s::bg:accent/25 s::c:label">
+		<div className="d:f fd:c min-h:dvh bg:paper c:label ff:mono fs:md s::bg:accent/25 s::c:label">
 			<Band>
 				<Header />
 			</Band>
@@ -135,10 +124,10 @@ function MediaPage() {
 							<h1 className="m:0 ff:sans fw:400 fs:4xl @md:fs:5xl lh:1">
 								Media
 							</h1>
-							<p className="m:0 fs:xs c:hint lh:5">
+							<p className="m:0 fs:sm c:hint lh:5">
 								Images, videos and logos for sharing Prisharp, free to use in a
-								post, an article or a talk. Each one comes with a short post you
-								can copy, and every screenshot is the real extension.
+								post, an article or a talk. Every screenshot is the real
+								extension.
 							</p>
 						</header>
 
@@ -148,30 +137,35 @@ function MediaPage() {
 						>
 							<ul className={LIST}>
 								{MEDIA.map((item) => (
-									<Row
-										key={item.file}
-										file={item.file}
-										title={item.title}
-										meta={`${item.kind === "video" ? "Video" : "Image"} · ${DATE.format(new Date(item.added))}`}
-										text={item.description}
-										post={item.post}
-									/>
+									<li key={item.file} className={ROW}>
+										<Name
+											href={`/media/${item.file}`}
+											title={item.title}
+											meta={`${item.kind === "video" ? "Video" : "Image"} · ${DATE.format(new Date(item.added))}`}
+										/>
+										<Actions file={item.file} />
+									</li>
 								))}
 							</ul>
 						</Section>
 
 						<Section
 							title="Logos"
-							text="The mark and the full logo, each for light and for dark backgrounds. Please keep their colors and proportions."
+							text="The full logo and the mark, each for light and for dark backgrounds. Please keep their colors and proportions."
 						>
 							<ul className={LIST}>
 								{LOGOS.map((logo) => (
-									<Row
-										key={logo.file}
-										file={logo.file}
-										title={logo.title}
-										meta={`${logo.file.endsWith(".svg") ? "SVG" : "PNG"} · for ${logo.on} backgrounds`}
-									/>
+									<li key={logo.title} className={ROW}>
+										<Name
+											href={`/media/${logo.light}`}
+											title={logo.title}
+											meta={logo.format}
+										/>
+										<div className="d:f fd:c g:2 @lg:fd:r @lg:g:6">
+											<Actions file={logo.light} label="Light" />
+											<Actions file={logo.dark} label="Dark" />
+										</div>
+									</li>
 								))}
 							</ul>
 						</Section>
