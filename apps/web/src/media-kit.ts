@@ -64,22 +64,22 @@ export interface Logo {
 export const LOGOS: Logo[] = [
 	{
 		file: "brand/prisharp-logo-on-light.png",
-		title: "Logo, for light backgrounds",
+		title: "Logo",
 		on: "light",
 	},
 	{
 		file: "brand/prisharp-logo-on-dark.png",
-		title: "Logo, for dark backgrounds",
+		title: "Logo",
 		on: "dark",
 	},
 	{
 		file: "brand/prisharp-mark-on-light.svg",
-		title: "Mark, for light backgrounds",
+		title: "Mark",
 		on: "light",
 	},
 	{
 		file: "brand/prisharp-mark-on-dark.svg",
-		title: "Mark, for dark backgrounds",
+		title: "Mark",
 		on: "dark",
 	},
 ];

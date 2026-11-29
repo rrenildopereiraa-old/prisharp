@@ -5,7 +5,7 @@ import { Band } from "@/components/band";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { TooltipProvider } from "@/components/tooltip";
-import { LOGOS, MEDIA, type Logo, type Media } from "@/media-kit";
+import { LOGOS, MEDIA } from "@/media-kit";
 import "./styles.css";
 
 const address = (file: string) => `${location.origin}/media/${file}`;
@@ -52,76 +52,55 @@ function Download({ file }: { file: string }) {
 	);
 }
 
-function Preview({ item }: { item: Media }) {
-	const src = `/media/${item.file}`;
-	return item.kind === "video" ? (
-		<video
-			src={src}
-			controls
-			muted
-			playsInline
-			preload="metadata"
-			aria-label={item.description}
-			className="d:b w:100% h:auto bg:well"
-		/>
-	) : (
-		<img
-			src={src}
-			alt={item.description}
-			loading="lazy"
-			className="d:b w:100% h:auto bg:well"
-		/>
-	);
-}
+const NAME =
+	"ff:sans fw:400 fs:xl lh:1 c:label td:none h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
-function Item({ item }: { item: Media }) {
+/**
+ * One file on a row of its own: its name, which opens it, what it is, its
+ * post, and the buttons. Nothing is previewed, so the page stays light however
+ * many files it lists.
+ */
+function Row({
+	file,
+	title,
+	meta,
+	text,
+	post,
+}: {
+	file: string;
+	title: string;
+	meta: string;
+	text?: string;
+	post?: string;
+}) {
 	return (
-		<li className="d:f fd:c g:4 min-w:0">
-			<div className="bw:1 bc:line o:h">
-				<Preview item={item} />
+		<li className="d:f fd:c g:3 py:5 bbw:1 bbc:line @md:fd:r @md:ai:c @md:g:8">
+			<div className="d:f fd:c g:1 fs:0 @md:w:64">
+				<a
+					href={`/media/${file}`}
+					target="_blank"
+					rel="noreferrer"
+					className={NAME}
+				>
+					{title}
+				</a>
+				<span className="fs:xs c:hint">{meta}</span>
 			</div>
-			<div className="d:f fd:c g:1">
-				<h2 className="m:0 ff:sans fw:400 fs:xxl lh:1">{item.title}</h2>
-				<p className="m:0 fs:xs c:hint">
-					{item.kind === "video" ? "Video" : "Image"} ·{" "}
-					{DATE.format(new Date(item.added))}
-				</p>
-			</div>
-			<p className="m:0 fs:xs c:hint lh:5">{item.description}</p>
-			<figure className="d:f fd:c g:2 m:0 p:4 bg:well">
-				<figcaption className="fs:xs c:hint">Post</figcaption>
-				<blockquote className="m:0 fs:sm lh:5">{item.post}</blockquote>
-			</figure>
-			<div className="d:f fw:w g:2">
-				<Copy text={item.post} label="Copy post" />
-				<Copy text={address(item.file)} label="Copy link" />
-				<Download file={item.file} />
-			</div>
-		</li>
-	);
-}
-
-function LogoTile({ logo }: { logo: Logo }) {
-	const dark = logo.on === "dark";
-	return (
-		<li className="d:f fd:c g:3 min-w:0">
-			<div
-				className={`d:f ai:c jc:c h:40 p:6 bw:1 ${dark ? "bg:black bc:black" : "bg:white bc:line"}`}
+			<p
+				className={`m:0 fg:1 min-w:0 fs:xs lh:5 ${post ? "c:label" : "c:hint"}`}
 			>
-				<img
-					src={`/media/${logo.file}`}
-					alt={logo.title}
-					className="d:b max-w:100% max-h:16"
-				/>
-			</div>
-			<p className="m:0 fs:xs c:hint">{logo.title}</p>
-			<div className="d:f fw:w g:2">
-				<Copy text={address(logo.file)} label="Copy link" />
-				<Download file={logo.file} />
+				{post ?? text}
+			</p>
+			<div className="d:f fw:w g:2 fs:0">
+				{post && <Copy text={post} label="Copy post" />}
+				<Copy text={address(file)} label="Copy link" />
+				<Download file={file} />
 			</div>
 		</li>
 	);
 }
+
+const LIST = "m:0 p:0 lst:none btw:1 btc:line";
 
 function Section({
 	title,
@@ -165,11 +144,18 @@ function MediaPage() {
 
 						<Section
 							title="Images and videos"
-							text="Newest first. The link to each file stays the same, so it can be attached from a scheduler."
+							text="Newest first. Click a name to open the file. Its link stays the same, so it can be attached from a scheduler."
 						>
-							<ul className="d:g g:10 m:0 p:0 lst:none @md:gtc:2">
+							<ul className={LIST}>
 								{MEDIA.map((item) => (
-									<Item key={item.file} item={item} />
+									<Row
+										key={item.file}
+										file={item.file}
+										title={item.title}
+										meta={`${item.kind === "video" ? "Video" : "Image"} · ${DATE.format(new Date(item.added))}`}
+										text={item.description}
+										post={item.post}
+									/>
 								))}
 							</ul>
 						</Section>
@@ -178,9 +164,14 @@ function MediaPage() {
 							title="Logos"
 							text="The mark and the full logo, each for light and for dark backgrounds. Please keep their colors and proportions."
 						>
-							<ul className="d:g g:6 m:0 p:0 lst:none @sm:gtc:2 @lg:gtc:4">
+							<ul className={LIST}>
 								{LOGOS.map((logo) => (
-									<LogoTile key={logo.file} logo={logo} />
+									<Row
+										key={logo.file}
+										file={logo.file}
+										title={logo.title}
+										meta={`${logo.file.endsWith(".svg") ? "SVG" : "PNG"} · for ${logo.on} backgrounds`}
+									/>
 								))}
 							</ul>
 						</Section>
