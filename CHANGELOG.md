@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- 39 more technologies, each checked on a real site that uses it, and an A/B testing category:
+  - Analytics: Mixpanel, Amplitude, Heap, FullStory, Pendo, Mouseflow, Crazy Egg, Lucky Orange, LogRocket, Simple Analytics, GoatCounter, Chartbeat, Statcounter, Clicky, Contentsquare, RudderStack and Parse.ly.
+  - A/B testing: Optimizely, VWO and GrowthBook.
+  - Monitoring: TrackJS, Raygun, Honeybadger, Dynatrace, SpeedCurve, Grafana Faro, OpenReplay and Elastic APM.
+  - Support chat: Tawk.to, LiveChat, Tidio, Olark, Gorgias, Zoho SalesIQ, Chatwoot, Smartsupp, JivoChat, Featurebase and HubSpot Chat.
+
 ## [1.3.0] - 2026-11-29
 
 ### Added
