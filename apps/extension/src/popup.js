@@ -455,12 +455,6 @@ showInspect.addEventListener("click", () => {
 paintSwitch(showCopy, setting("showCopy"));
 showCopy.addEventListener("click", () => {
 	set("showCopy", !setting("showCopy"));
-	paintSwitch(showInspect, setting("showInspect"));
-	showInspect.addEventListener("click", () => {
-		set("showInspect", !setting("showInspect"));
-		paintSwitch(showInspect, setting("showInspect"));
-	});
-
 	paintSwitch(showCopy, setting("showCopy"));
 	paintCopies();
 });
