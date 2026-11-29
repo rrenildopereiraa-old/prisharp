@@ -13,6 +13,12 @@ export interface Media {
 
 export const MEDIA: Media[] = [
 	{
+		file: "fumadocs.png",
+		kind: "image",
+		title: "Fumadocs",
+		added: "2026-11-29",
+	},
+	{
 		file: "copy-as-markdown.mp4",
 		kind: "video",
 		title: "Copy as Markdown",
