@@ -303,6 +303,20 @@ export const technologies = [
 		signals: [{ css: /--nextra-(?:navbar-height|primary-hue|bg)/ }],
 	},
 	{
+		id: "fumadocs",
+		name: "Fumadocs",
+		website: "https://www.fumadocs.dev",
+		category: "Site generator",
+		implies: ["react"],
+		// the theme variables its UI writes: its colors since version 15,
+		// and the layout sizes every version sets
+		signals: [
+			{
+				css: /--color-fd-(?:background|primary|muted-foreground)|--fd-(?:nav-height|layout-width|sidebar-width)/,
+			},
+		],
+	},
+	{
 		id: "docusaurus",
 		name: "Docusaurus",
 		website: "https://docusaurus.io",
@@ -2498,9 +2512,65 @@ export const technologies = [
 		category: "Search engine",
 		icon: "algolia",
 		implies: ["algolia"],
+		// Typesense's copy of DocSearch keeps its class names and variables
+		unless: [
+			{ script: /["'`]X-TYPESENSE-API-KEY["'`]/ },
+			{ resource: /\.typesense\.net\// },
+		],
 		signals: [
 			{ dom: ".DocSearch-Button, .DocSearch" },
 			{ css: /--docsearch-/ },
+		],
+	},
+	{
+		id: "orama",
+		name: "Orama",
+		website: "https://orama.com",
+		category: "Search engine",
+		signals: [
+			// Orama Cloud, which its search box asks as you type
+			{ resource: /\/\/(?:collections\.orama\.com|cloud\.orama\.run)\// },
+			{ dom: "orama-search-box, orama-chat-box" },
+			// the address its cloud client is built with, and an error only
+			// the open-source engine carries, for search run in the browser
+			{ script: /["'`]https:\/\/collections\.orama\.com["'`]/ },
+			{
+				script: /As of version 1\.0\.0 @orama\/orama does\s+not\s+ship/,
+				label: "Orama's stemmer error",
+			},
+		],
+	},
+	{
+		id: "meilisearch",
+		name: "Meilisearch",
+		website: "https://www.meilisearch.com",
+		category: "Search engine",
+		signals: [
+			// Meilisearch Cloud, and its clients from a CDN
+			{ resource: /\.meilisearch\.io\// },
+			{
+				resource:
+					/\/npm\/(?:meilisearch|@meilisearch\/[\w-]+|docs-searchbar\.js)(?:@[^/]+)?\//,
+			},
+			// the header its JavaScript client names itself in
+			{ script: /["'`]X-Meilisearch-Client["'`]/ },
+		],
+	},
+	{
+		id: "typesense",
+		name: "Typesense",
+		website: "https://typesense.org",
+		category: "Search engine",
+		signals: [
+			// Typesense Cloud, and the key a search sends in its address
+			{ resource: /\.typesense\.net\// },
+			{ resource: /[?&]x-typesense-api-key=/i },
+			{
+				resource:
+					/\/npm\/(?:typesense|typesense-instantsearch-adapter|typesense-docsearch[\w.-]*)(?:@[^/]+)?\//,
+			},
+			// the header its JavaScript client sends the key in
+			{ script: /["'`]X-TYPESENSE-API-KEY["'`]/ },
 		],
 	},
 	// Video player

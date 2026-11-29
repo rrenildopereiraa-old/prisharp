@@ -20,6 +20,7 @@ export const icons = {
 	"emotion": false,
 	"fancybox": false,
 	"flickity": false,
+	"fumadocs": true,
 	"hammerjs": false,
 	"hugeicons": true,
 	"hydrogen": true,
@@ -37,6 +38,7 @@ export const icons = {
 	"modernizr": false,
 	"moment": false,
 	"onetrust": true,
+	"orama": false,
 	"outsystems": false,
 	"owl-carousel": false,
 	"photoswipe": false,
@@ -131,6 +133,7 @@ export const icons = {
 	"mantine": false,
 	"matomo": false,
 	"meta": false,
+	"meilisearch": false,
 	"meteor": false,
 	"mobx": false,
 	"mui": false,
@@ -205,5 +208,6 @@ export const icons = {
 	"hcaptcha": false,
 	"parcel": false,
 	"polar": true,
-	"turbopack": true
+	"turbopack": true,
+	"typesense": false
 };
