@@ -17,6 +17,7 @@ const BUILT = new Set([
 	"Server framework",
 	"Website builder",
 	"CMS",
+	"E-commerce",
 	"UI framework",
 	"JS library",
 	"UI widget",

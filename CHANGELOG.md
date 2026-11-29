@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Email and push: Klaviyo, Kit, beehiiv and OneSignal.
   - Video: Wistia, Vidyard and Mux.
   - Also WooCommerce and Zendesk.
+- 25 more, the platforms sites are built on, with new categories for shops and WordPress plugins. Shopify and WooCommerce move to the shops category.
+  - Headless CMSs, from the addresses they serve a site's images and files from: Contentful, Prismic, Storyblok, Builder.io, Strapi, Directus, DatoCMS, Contentstack and Hygraph.
+  - E-commerce: BigCommerce, Magento, PrestaShop, Shopware, Ecwid and Salesforce Commerce Cloud.
+  - WordPress plugins and themes: Elementor, Yoast SEO, Rank Math, All in One SEO, Contact Form 7, WP Rocket, Jetpack, WPML, Divi and Slider Revolution, most with their versions.
 
 ## [1.3.0] - 2026-11-29
 

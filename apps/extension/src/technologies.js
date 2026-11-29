@@ -40,6 +40,8 @@ export const categories = [
 	"Server framework",
 	"Website builder",
 	"CMS",
+	"E-commerce",
+	"WordPress plugin",
 	"AI builder",
 	"UI framework",
 	"JS library",
@@ -469,22 +471,6 @@ export const technologies = [
 		],
 	},
 	{
-		id: "shopify",
-		name: "Shopify",
-		website: "https://www.shopify.com",
-		category: "Website builder",
-		signals: [{ js: "Shopify.shop" }, { resource: /cdn\.shopify\.com/ }],
-	},
-	{
-		id: "woocommerce",
-		name: "WooCommerce",
-		website: "https://woocommerce.com",
-		category: "Website builder",
-		implies: ["wordpress"],
-		// the plugin's own folder, which only it loads its files from
-		signals: [{ resource: /\/wp-content\/plugins\/woocommerce\// }],
-	},
-	{
 		id: "wix",
 		name: "Wix",
 		website: "https://www.wix.com",
@@ -611,6 +597,348 @@ export const technologies = [
 		website: "https://www.sanity.io",
 		category: "CMS",
 		signals: [{ resource: /cdn\.sanity\.io\/(?:images|files)\// }],
+	},
+	{
+		id: "contentful",
+		name: "Contentful",
+		website: "https://www.contentful.com",
+		category: "CMS",
+		// Each CMS below serves a site's images and files from its own host,
+		// which no other tool uses. They are read straight, or inside the
+		// address of an image proxy such as Next.js's, which writes the URL
+		// it wraps encoded: //host/ as %2F%2Fhost%2F.
+		signals: [
+			{
+				resource:
+					/(?:\/\/|%2F%2F)(?:images|videos|downloads|assets)\.ctfassets\.net(?:\/|%2F)\w+(?:\/|%2F)/,
+			},
+		],
+	},
+	{
+		id: "prismic",
+		name: "Prismic",
+		website: "https://prismic.io",
+		category: "CMS",
+		signals: [
+			{
+				resource:
+					/(?:\/\/|%2F%2F)images\.prismic\.io(?:\/|%2F)[\w-]+(?:\/|%2F)/,
+			},
+			// the toolbar its previews load, named after the site's repository
+			{ resource: /\/\/static\.cdn\.prismic\.io\/prismic\.js\?/ },
+		],
+	},
+	{
+		id: "storyblok",
+		name: "Storyblok",
+		website: "https://www.storyblok.com",
+		category: "CMS",
+		// a.storyblok.com, or a-us. and the like in other regions
+		signals: [
+			{
+				resource:
+					/(?:\/\/|%2F%2F)a(?:-[a-z]{2})?\.storyblok\.com(?:\/|%2F)f(?:\/|%2F)\d+(?:\/|%2F)/,
+			},
+		],
+	},
+	{
+		id: "builder",
+		name: "Builder.io",
+		website: "https://www.builder.io",
+		category: "CMS",
+		signals: [
+			{
+				resource:
+					/(?:\/\/|%2F%2F)cdn\.builder\.io(?:\/|%2F)api(?:\/|%2F)v\d(?:\/|%2F)/,
+			},
+		],
+	},
+	{
+		id: "strapi",
+		name: "Strapi",
+		website: "https://strapi.io",
+		category: "CMS",
+		// the media host of Strapi Cloud; a server of its own has no address
+		// that tells it apart
+		signals: [
+			{ resource: /(?:\/\/|%2F%2F)[\w-]+\.media\.strapiapp\.com(?:\/|%2F)/ },
+		],
+	},
+	{
+		id: "directus",
+		name: "Directus",
+		website: "https://directus.io",
+		category: "CMS",
+		// a file on Directus Cloud, by the id Directus gives it
+		signals: [
+			{
+				resource:
+					/(?:\/\/|%2F%2F)[\w-]+\.directus\.app(?:\/|%2F)assets(?:\/|%2F)[\da-f]{8}-[\da-f]{4}-/,
+			},
+		],
+	},
+	{
+		id: "datocms",
+		name: "DatoCMS",
+		website: "https://www.datocms.com",
+		category: "CMS",
+		signals: [
+			{
+				resource:
+					/(?:\/\/|%2F%2F)www\.datocms-assets\.com(?:\/|%2F)\d+(?:\/|%2F)/,
+			},
+		],
+	},
+	{
+		id: "contentstack",
+		name: "Contentstack",
+		website: "https://www.contentstack.com",
+		category: "CMS",
+		// images.contentstack.io, or eu-images.contentstack.com and the like,
+		// then the stack's key, which starts with blt
+		signals: [
+			{
+				resource:
+					/(?:\/\/|%2F%2F)(?:[a-z]+-)?images\.contentstack\.(?:io|com)(?:\/|%2F)v3(?:\/|%2F)assets(?:\/|%2F)blt/,
+			},
+		],
+	},
+	{
+		id: "hygraph",
+		name: "Hygraph",
+		website: "https://hygraph.com",
+		category: "CMS",
+		signals: [
+			{ resource: /(?:\/\/|%2F%2F)[\w-]+\.graphassets\.com(?:\/|%2F)\w+/ },
+		],
+	},
+	// E-commerce
+	{
+		id: "shopify",
+		name: "Shopify",
+		website: "https://www.shopify.com",
+		category: "E-commerce",
+		signals: [{ js: "Shopify.shop" }, { resource: /cdn\.shopify\.com/ }],
+	},
+	{
+		id: "woocommerce",
+		name: "WooCommerce",
+		website: "https://woocommerce.com",
+		category: "E-commerce",
+		implies: ["wordpress"],
+		// the plugin's own folder, which only it loads its files from
+		signals: [{ resource: /\/wp-content\/plugins\/woocommerce\// }],
+	},
+	{
+		id: "bigcommerce",
+		name: "BigCommerce",
+		website: "https://www.bigcommerce.com",
+		category: "E-commerce",
+		signals: [
+			// the store's own folder on BigCommerce's file host, s- and its hash
+			{ resource: /\/\/cdn\d*\.bigcommerce\.com\/s-\w+\// },
+			// what its Stencil themes hand their scripts
+			{ js: "BCData" },
+		],
+	},
+	{
+		id: "magento",
+		name: "Magento",
+		website:
+			"https://business.adobe.com/products/magento/magento-commerce.html",
+		category: "E-commerce",
+		icon: "adobe",
+		signals: [
+			// the folder it deploys a theme's files to, stamped with the deploy
+			{ resource: /\/static\/version\d+\/frontend\// },
+			// or without the stamp, then a module of Magento's own
+			{
+				resource: /\/static\/frontend\/[\w-]+\/[\w-]+\/[\w-]+\/Magento_\w+\//,
+			},
+		],
+	},
+	{
+		id: "prestashop",
+		name: "PrestaShop",
+		website: "https://www.prestashop.com",
+		category: "E-commerce",
+		signals: [
+			// the store's addresses, which its themes read since 1.7
+			{ js: "prestashop.urls" },
+			// the files it combines a theme's styles and scripts into
+			{
+				resource:
+					/\/themes\/[\w-]+\/assets\/cache\/(?:theme|head|bottom)-[\w-]+\.(?:css|js)/,
+			},
+		],
+	},
+	{
+		id: "shopware",
+		name: "Shopware",
+		website: "https://www.shopware.com",
+		category: "E-commerce",
+		signals: [
+			// the files of its Storefront, wherever the shop serves them from
+			{ resource: /\/bundles\/storefront\// },
+			// what its Storefront sets on every page, each a common name alone
+			{ js: "salesChannelId", weight: 50 },
+			{ js: "PluginManager", weight: 50 },
+		],
+	},
+	{
+		id: "ecwid",
+		name: "Ecwid",
+		website: "https://www.ecwid.com",
+		category: "E-commerce",
+		signals: [
+			{ js: "Ecwid.getOwnerId" },
+			{ resource: /\/\/app\.ecwid\.com\/script\.js/ },
+		],
+	},
+	{
+		id: "salesforce-commerce",
+		name: "Salesforce Commerce Cloud",
+		website: "https://www.salesforce.com/commerce/",
+		category: "E-commerce",
+		icon: "salesforce",
+		// the paths it serves a store from, kept from its days as Demandware
+		signals: [{ resource: /\/on\/demandware\.(?:static|store)\// }],
+	},
+	// WordPress plugin
+	{
+		id: "elementor",
+		name: "Elementor",
+		website: "https://elementor.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		// Each plugin here loads its files from its own folder under
+		// /wp-content/plugins/, which no other plugin uses.
+		signals: [
+			// its own styles and scripts carry the plugin's version
+			{
+				resource:
+					/\/wp-content\/plugins\/elementor\/assets\/(?:css|js)\/[^?]+\?ver=([\d.]+)/,
+			},
+			{ resource: /\/wp-content\/plugins\/elementor\// },
+			{ dom: "[data-elementor-type]" },
+			{ js: "elementorFrontend" },
+		],
+	},
+	{
+		id: "yoast",
+		name: "Yoast SEO",
+		website: "https://yoast.com/product/yoast-seo-wordpress/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			// the comment it writes around its tags, with its version
+			{
+				html: /<!-- This site is optimized with the Yoast SEO (?:Premium )?plugin v([\d.]+) - https:\/\/yoast\.com\//,
+				label: "Yoast's comment in the page's head",
+			},
+			{ dom: "script.yoast-schema-graph" },
+		],
+	},
+	{
+		id: "rankmath",
+		name: "Rank Math",
+		website: "https://rankmath.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				html: /<!-- Search Engine Optimization by Rank Math(?: PRO)? - https:\/\/rankmath\.com\/ -->/,
+				label: "Rank Math's comment in the page's head",
+			},
+			{ dom: "script.rank-math-schema, script.rank-math-schema-pro" },
+		],
+	},
+	{
+		id: "aioseo",
+		name: "All in One SEO",
+		website: "https://aioseo.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{
+				html: /<!-- All in One SEO (?:Pro )?([\d.]+) - aioseo\.com -->/,
+				label: "All in One SEO's comment in the page's head",
+			},
+			{ meta: ["generator", /^All in One SEO (?:Pro )?\(AIOSEO\) ([\d.]+)/] },
+		],
+	},
+	{
+		id: "contact-form-7",
+		name: "Contact Form 7",
+		website: "https://contactform7.com",
+		category: "WordPress plugin",
+		icon: "contactform7",
+		implies: ["wordpress"],
+		signals: [
+			{
+				resource: /\/wp-content\/plugins\/contact-form-7\/[^?]+\?ver=([\d.]+)/,
+			},
+			{ resource: /\/wp-content\/plugins\/contact-form-7\// },
+		],
+	},
+	{
+		id: "wp-rocket",
+		name: "WP Rocket",
+		website: "https://wp-rocket.me",
+		category: "WordPress plugin",
+		icon: "wprocket",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/wp-rocket\// },
+			// what it rewrites a script or image to, to load it late
+			{
+				dom: "script[type='rocketlazyloadscript'], [data-rocket-src], [data-rocket-defer]",
+			},
+			{ meta: ["generator", /^WP Rocket ([\d.]+)/] },
+		],
+	},
+	{
+		id: "jetpack",
+		name: "Jetpack",
+		website: "https://jetpack.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [{ resource: /\/wp-content\/plugins\/jetpack\// }],
+	},
+	{
+		id: "wpml",
+		name: "WPML",
+		website: "https://wpml.org",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ meta: ["generator", /^WPML ver:([\d.]+)/] },
+			{ resource: /\/wp-content\/plugins\/sitepress-multilingual-cms\// },
+		],
+	},
+	{
+		id: "divi",
+		name: "Divi",
+		website: "https://www.elegantthemes.com/gallery/divi/",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		// a theme, with the builder of the same name inside it
+		signals: [
+			{ resource: /\/wp-content\/themes\/Divi\// },
+			{ meta: ["generator", /^Divi v\.([\d.]+)/] },
+		],
+	},
+	{
+		id: "revslider",
+		name: "Slider Revolution",
+		website: "https://www.sliderrevolution.com",
+		category: "WordPress plugin",
+		implies: ["wordpress"],
+		signals: [
+			{ resource: /\/wp-content\/plugins\/revslider\// },
+			// the global of its seventh version, a short name alone
+			{ js: "SR7", weight: 50 },
+		],
 	},
 	// AI builder
 	{
