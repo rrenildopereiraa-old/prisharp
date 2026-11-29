@@ -1,4 +1,5 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { Skeleton } from "skullet/react";
 import { catalog, categories, logoLoaders } from "virtual:catalog/docs";
 import { LogosContext } from "@/components/logo";
 import { rank } from "@/famous";
@@ -35,7 +36,8 @@ function Logo({ tech, ready }: { tech: Tech; ready: boolean }) {
 	const icon = tech.icon ?? tech.id;
 	const file = dark && `${icon}-dark` in logos ? `${icon}-dark` : icon;
 	const box = "w:5 h:5 fs:0";
-	// a blank tile until the category's logos arrive, so no letter flashes first
+	// a blank square until the category's logos arrive, so no letter flashes
+	// first; the list draws it as a skeleton
 	if (!ready) return <span aria-hidden="true" className={`${box} bg:well`} />;
 	if (!(file in logos)) {
 		return (
@@ -131,11 +133,22 @@ export function Technologies() {
 	};
 	const predicted = useCallback((tech: Tech) => load(tech.category), [load]);
 
+	// the list and the evidence card are a skeleton until their logos are in
+	const listed = ready.has(category);
+	const card = (
+		<Skeleton
+			loading={!ready.has(picked.category)}
+			label={`Loading ${picked.name}`}
+		>
+			<Proof tech={found(picked)} />
+		</Skeleton>
+	);
+
 	return (
 		<LogosContext.Provider value={logos}>
 			<div className="d:f fd:c g:6 @lg:fd:rr @lg:ai:fs">
 				<div className="d:none jc:c p:4 bw:1 bc:line bg:well @lg:d:f @lg:p:st @lg:t:6 @lg:fs:0">
-					<Proof tech={found(picked)} />
+					{card}
 				</div>
 				<Drawer
 					container={page}
@@ -147,9 +160,7 @@ export function Technologies() {
 					title={picked.name}
 					closeLabel="Close"
 				>
-					<div className="d:f jc:c">
-						<Proof tech={found(picked)} />
-					</div>
+					<div className="d:f jc:c">{card}</div>
 				</Drawer>
 
 				<div className="d:f fd:c g:5 fg:1 min-w:0">
@@ -192,27 +203,31 @@ export function Technologies() {
 						</Drawer>
 					</div>
 
-					<ul className="m:0 p:0 sst:none d:g g:1 gtc:2 @sm:gtc:3 @lg:gtc:2 @xl:gtc:3">
-						{shown.map((tech) => {
-							const here = tech.id === picked.id;
-							return (
-								<li key={tech.id} className="min-w:0">
-									<Button
-										variant={here ? "secondary" : "ghost"}
-										size="sm"
-										shape="none"
-										aria-pressed={here}
-										title={tech.name}
-										onClick={() => pick(tech)}
-										className={`w:100% jc:fs fw:400 ${here ? "c:accent" : ""}`}
-									>
-										<Logo tech={tech} ready={ready.has(tech.category)} />
-										<span className="min-w:0 to:e ws:nw o:h">{tech.name}</span>
-									</Button>
-								</li>
-							);
-						})}
-					</ul>
+					<Skeleton loading={!listed} label={`Loading ${category}`}>
+						<ul className="m:0 p:0 sst:none d:g g:1 gtc:2 @sm:gtc:3 @lg:gtc:2 @xl:gtc:3">
+							{shown.map((tech) => {
+								const here = tech.id === picked.id;
+								return (
+									<li key={tech.id} className="min-w:0">
+										<Button
+											variant={here ? "secondary" : "ghost"}
+											size="sm"
+											shape="none"
+											aria-pressed={here}
+											title={tech.name}
+											onClick={() => pick(tech)}
+											className={`w:100% jc:fs fw:400 ${here ? "c:accent" : ""}`}
+										>
+											<Logo tech={tech} ready={ready.has(tech.category)} />
+											<span className="min-w:0 to:e ws:nw o:h">
+												{tech.name}
+											</span>
+										</Button>
+									</li>
+								);
+							})}
+						</ul>
+					</Skeleton>
 
 					<Text>
 						Missing one?{" "}

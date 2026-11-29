@@ -1,7 +1,6 @@
 import {
 	lazy,
 	StrictMode,
-	Suspense,
 	useCallback,
 	useContext,
 	useEffect,
@@ -9,6 +8,7 @@ import {
 	type ReactNode,
 } from "react";
 import { createRoot } from "react-dom/client";
+import { SkeletonSuspense, SkulletProvider } from "skullet/react";
 import { Band } from "@/components/band";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -20,6 +20,8 @@ import { useCategory } from "./category";
 import { CategoryIndex } from "./index-list";
 import { DocLink, follow, GoContext, PAGES, type Page } from "./layout";
 import { Permissions } from "./permissions";
+import { SKELETON } from "./skeleton";
+import { TechnologiesShape } from "./shape";
 import "../styles.css";
 
 // the list carries every technology and logo, so it loads on its own, and
@@ -154,11 +156,14 @@ function Docs() {
 									</h1>
 									<p className="m:0 fs:md c:hint lh:5">{VIEWS[current].lead}</p>
 								</header>
-								<Suspense
-									fallback={<p className="m:0 fs:sm c:hint">Loading…</p>}
+								{/* while the list loads, a skeleton of it in its place */}
+								<SkeletonSuspense
+									id="technologies"
+									label="Loading technologies"
+									skeleton={<TechnologiesShape category={category} />}
 								>
 									{VIEWS[current].view()}
-								</Suspense>
+								</SkeletonSuspense>
 								{next && (
 									<DocLink
 										page={next.href}
@@ -181,8 +186,10 @@ function Docs() {
 
 createRoot(document.getElementById("root") as HTMLElement).render(
 	<StrictMode>
-		<TooltipProvider>
-			<Docs />
-		</TooltipProvider>
+		<SkulletProvider mode="system" theme={SKELETON}>
+			<TooltipProvider>
+				<Docs />
+			</TooltipProvider>
+		</SkulletProvider>
 	</StrictMode>,
 );
