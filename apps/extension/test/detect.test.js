@@ -1914,3 +1914,297 @@ test("Markdown leaves out a version it doesn't know and escapes brackets", () =>
 		"**example.com** is built with:\n\n- JS library: [A \\[B\\]](https://a.dev)",
 	);
 });
+
+// Each case is what one real site that uses the technology leaves: the
+// global its script sets, or the address it loads from.
+const finds = (cases) => {
+	for (const { name, version, page: overrides } of cases) {
+		const found = detect(page(overrides), technologies).find(
+			(tech) => tech.name === name,
+		);
+		assert.ok(found, `${name} from ${JSON.stringify(overrides)}`);
+		if (version) assert.equal(found.version, version, name);
+	}
+};
+
+test("analytics tools, from their globals and the scripts they load", () => {
+	finds([
+		{ name: "Mixpanel", page: { js: { "mixpanel.__loaded": true } } },
+		{
+			name: "Mixpanel",
+			version: "2.83.0",
+			page: {
+				resources: ["https://cdn.mxpnl.com/libs/mixpanel-2.83.0.min.js"],
+			},
+		},
+		{
+			name: "Amplitude",
+			page: {
+				resources: ["https://cdn.amplitude.com/script/e3e918f2.experiment.js"],
+			},
+		},
+		{
+			name: "Amplitude",
+			page: { resources: ["https://api2.amplitude.com/2/httpapi"] },
+		},
+		{ name: "Heap", page: { js: { "heap.appid": "1489735350" } } },
+		{
+			name: "Heap",
+			page: {
+				resources: [
+					"https://cdn.us.heap-api.com/v5/heapjs-static/5.3.19/core/heap.js",
+				],
+			},
+		},
+		{ name: "FullStory", page: { js: { _fs_namespace: "FS" } } },
+		{
+			name: "FullStory",
+			page: { resources: ["https://edge.fullstory.com/s/fs.js"] },
+		},
+		{ name: "Pendo", page: { js: { "pendo.VERSION": "2.351.1_prod-io" } } },
+		{
+			name: "Pendo",
+			page: {
+				resources: ["https://cdn.pendo.io/agent/static/50ff22c7/pendo.js"],
+			},
+		},
+		{
+			name: "Mouseflow",
+			version: "19.23",
+			page: { js: { "mouseflow.version": "19.23" } },
+		},
+		{
+			name: "Mouseflow",
+			page: { resources: ["https://cdn.mouseflow.com/projects/77126e56.js"] },
+		},
+		{
+			name: "Crazy Egg",
+			page: {
+				resources: ["https://script.crazyegg.com/pages/scripts/0132/3760.js"],
+			},
+		},
+		{
+			name: "Lucky Orange",
+			page: {
+				resources: [
+					"https://tools.luckyorange.com/core/lo.js?site-id=a4e370c0",
+				],
+			},
+		},
+		{ name: "LogRocket", page: { js: { _lr_loaded: true } } },
+		{
+			name: "LogRocket",
+			page: { resources: ["https://cdn.lr-ingest.com/LogRocket.min.js"] },
+		},
+		{ name: "Simple Analytics", page: { js: { sa_loaded: true } } },
+		{
+			name: "Simple Analytics",
+			page: { resources: ["https://scripts.simpleanalyticscdn.com/latest.js"] },
+		},
+		{ name: "GoatCounter", page: { js: { "goatcounter.count": true } } },
+		{
+			name: "GoatCounter",
+			page: { resources: ["https://gc.zgo.at/count.js"] },
+		},
+		{ name: "Chartbeat", page: { js: { _sf_async_config: true } } },
+		{
+			name: "Chartbeat",
+			page: { resources: ["https://static.chartbeat.com/js/chartbeat_mab.js"] },
+		},
+		{ name: "Statcounter", page: { js: { _statcounter: true } } },
+		{
+			name: "Statcounter",
+			page: { resources: ["https://www.statcounter.com/counter/counter.js"] },
+		},
+		{ name: "Clicky", page: { js: { clicky_site_ids: true } } },
+		{
+			name: "Clicky",
+			page: { resources: ["https://static.getclicky.com/js"] },
+		},
+		{ name: "Contentsquare", page: { js: { CS_CONF: true } } },
+		{
+			name: "Contentsquare",
+			page: { resources: ["https://t.contentsquare.net/uxa/355d5ac78f8a5.js"] },
+		},
+		{ name: "RudderStack", page: { js: { RudderStackGlobals: true } } },
+		{
+			name: "RudderStack",
+			page: { resources: ["https://cdn.rudderlabs.com/v3/modern/rsa.min.js"] },
+		},
+		{
+			name: "Parse.ly",
+			version: "2.3.0",
+			page: { js: { "PARSELY.version": "2.3.0" } },
+		},
+		{
+			name: "Parse.ly",
+			page: { resources: ["https://cdn.parsely.com/keys/theverge.com/p.js"] },
+		},
+	]);
+});
+
+test("A/B testing tools, from their snippets", () => {
+	finds([
+		{
+			name: "Optimizely",
+			page: { resources: ["https://cdn.optimizely.com/js/26942930964.js"] },
+		},
+		{ name: "Optimizely", page: { js: { "optimizely.initialized": true } } },
+		{ name: "VWO", page: { js: { _vwo_acc_id: "1271785" } } },
+		{
+			name: "VWO",
+			page: {
+				resources: ["https://dev.visualwebsiteoptimizer.com/j.php?a=1271785"],
+			},
+		},
+		{
+			name: "GrowthBook",
+			version: "2.2.0",
+			page: { js: { "_growthbook.version": "2.2.0" } },
+		},
+		{
+			name: "GrowthBook",
+			page: {
+				resources: [
+					"https://cdn.jsdelivr.net/npm/@growthbook/growthbook/dist/bundles/auto.min.js",
+				],
+			},
+		},
+	]);
+	// the images of Optimizely's content platform are not its A/B testing
+	const resources = ["https://images3.cmp.optimizely.com/Zz03NDNh"];
+	assert.ok(
+		!names(detect(page({ resources }), technologies)).includes("Optimizely"),
+	);
+});
+
+test("monitoring tools, from their agents", () => {
+	finds([
+		{
+			name: "TrackJS",
+			version: "3.10.4",
+			page: { js: { "TrackJS.version": "3.10.4" } },
+		},
+		{
+			name: "TrackJS",
+			page: { resources: ["https://cdn.trackjs.com/agent/v3/latest/t.js"] },
+		},
+		{ name: "Raygun", page: { js: { rg4js: true } } },
+		{
+			name: "Raygun",
+			page: { resources: ["https://cdn.raygun.io/raygun4js/raygun.min.js"] },
+		},
+		{ name: "Honeybadger", page: { js: { "Honeybadger.notify": true } } },
+		{
+			name: "Honeybadger",
+			page: {
+				resources: ["https://js.honeybadger.io/v6.10/honeybadger.min.js"],
+			},
+		},
+		{ name: "Dynatrace", page: { js: { "dtrum.enable": true } } },
+		{
+			name: "Dynatrace",
+			page: {
+				resources: [
+					"https://shop.example.com/ruxitagentjs_ICA7NVfqrux_10349261020121938.js",
+				],
+			},
+		},
+		{ name: "SpeedCurve", page: { js: { LUX_ae: true } } },
+		{
+			name: "SpeedCurve",
+			page: { resources: ["https://cdn.speedcurve.com/js/lux.js?id=123"] },
+		},
+		{ name: "Grafana Faro", page: { js: { "faro.api": true } } },
+		{
+			name: "Grafana Faro",
+			page: {
+				resources: [
+					"https://faro-collector-prod-us-central-0.grafana.net/collect/aba60c55",
+				],
+			},
+		},
+		{ name: "OpenReplay", page: { js: { __OPENREPLAY__: true } } },
+		{
+			name: "OpenReplay",
+			page: { resources: ["https://api.openreplay.com/ingest/v1/web/start"] },
+		},
+		{
+			name: "Elastic APM",
+			page: { js: { "elasticApm.serviceFactory": true } },
+		},
+		{
+			name: "Elastic APM",
+			page: {
+				resources: [
+					"https://unpkg.com/@elastic/apm-rum@5/dist/bundles/elastic-apm-rum.umd.min.js",
+				],
+			},
+		},
+	]);
+});
+
+test("support chats, from their widgets", () => {
+	finds([
+		{ name: "Tawk.to", page: { js: { Tawk_API: true } } },
+		{
+			name: "Tawk.to",
+			page: {
+				resources: ["https://embed.tawk.to/521727297ca1334016000005/18nms7gql"],
+			},
+		},
+		{ name: "LiveChat", page: { js: { LiveChatWidget: true } } },
+		{
+			name: "LiveChat",
+			page: { resources: ["https://cdn.livechatinc.com/tracking.js"] },
+		},
+		{ name: "Tidio", page: { js: { tidioChatApi: true } } },
+		{ name: "Tidio", page: { resources: ["https://code.tidio.co/abc123.js"] } },
+		{ name: "Olark", page: { js: { "olark.configure": true } } },
+		{
+			name: "Olark",
+			page: { resources: ["https://static.olark.com/jsclient/loader.js"] },
+		},
+		{ name: "Gorgias", page: { js: { GorgiasChat: true } } },
+		{
+			name: "Gorgias",
+			page: {
+				resources: [
+					"https://config.gorgias.chat/bundle-loader/01J5V1J9ZV18ZCZZZ6ZCFDGFE5",
+				],
+			},
+		},
+		{ name: "Zoho SalesIQ", page: { js: { "$zoho.salesiq": true } } },
+		{
+			name: "Zoho SalesIQ",
+			page: { resources: ["https://salesiq.zohopublic.com/widget?wc=siq71b2"] },
+		},
+		{ name: "Chatwoot", page: { js: { chatwootSDK: true } } },
+		{
+			name: "Chatwoot",
+			page: { resources: ["https://app.chatwoot.com/packs/js/sdk.js"] },
+		},
+		{ name: "Smartsupp", page: { js: { "_smartsupp.key": "b52835d3" } } },
+		{
+			name: "Smartsupp",
+			page: { resources: ["https://www.smartsuppchat.com/loader.js?"] },
+		},
+		{ name: "JivoChat", page: { js: { jivo_api: true } } },
+		{
+			name: "JivoChat",
+			page: { resources: ["https://code.jivosite.com/widget/abc"] },
+		},
+		{ name: "Featurebase", page: { js: { Featurebase: true } } },
+		{
+			name: "Featurebase",
+			page: { resources: ["https://do.featurebase.app/js/sdk.js"] },
+		},
+		{ name: "HubSpot Chat", page: { js: { HubSpotConversations: true } } },
+		{
+			name: "HubSpot Chat",
+			page: {
+				resources: ["https://js.usemessages.com/conversations-embed.js"],
+			},
+		},
+	]);
+});

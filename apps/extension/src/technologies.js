@@ -57,6 +57,7 @@ export const categories = [
 	"Authentication",
 	"Payments",
 	"Analytics",
+	"A/B testing",
 	"Monitoring",
 	"Ads & tags",
 	"Search engine",
@@ -2344,6 +2345,239 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "mixpanel",
+		name: "Mixpanel",
+		website: "https://mixpanel.com",
+		category: "Analytics",
+		signals: [
+			// the library writes this once it has loaded over its snippet
+			{ js: "mixpanel.__loaded" },
+			// its file on the CDN carries its version, as mixpanel-2.83.0.min.js
+			{ resource: /cdn\.mxpnl\.com\/libs\/mixpanel-(\d+\.\d+\.\d+)/ },
+			{ resource: /cdn\.mxpnl\.com\/libs\/|api-js\.mixpanel\.com\// },
+		],
+	},
+	{
+		id: "amplitude",
+		name: "Amplitude",
+		website: "https://amplitude.com",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/cdn\.amplitude\.com\/(?:libs|script)\/|\/\/api(?:2|\.eu)?\.amplitude\.com\//,
+			},
+		],
+	},
+	{
+		id: "heap",
+		name: "Heap",
+		website: "https://www.heap.io",
+		category: "Analytics",
+		signals: [
+			// the project id its snippet hands the library
+			{ js: "heap.appid" },
+			{
+				resource:
+					/cdn\.(?:us\.|eu\.)?heap-api\.com\/|cdn\.heapanalytics\.com\//,
+			},
+		],
+	},
+	{
+		id: "fullstory",
+		name: "FullStory",
+		website: "https://www.fullstory.com",
+		category: "Analytics",
+		signals: [
+			// the name its snippet keeps the recorder under
+			{ js: "_fs_namespace" },
+			{
+				resource:
+					/edge\.(?:staging\.)?fullstory\.com\/s\/fs\.js|\/\/rs\.(?:staging\.)?fullstory\.com\/rec\//,
+			},
+		],
+	},
+	{
+		id: "pendo",
+		name: "Pendo",
+		website: "https://www.pendo.io",
+		category: "Analytics",
+		signals: [
+			{ js: "pendo.VERSION" },
+			{ resource: /cdn\.(?:eu\.)?pendo\.io\/agent\/static\// },
+		],
+	},
+	{
+		id: "mouseflow",
+		name: "Mouseflow",
+		website: "https://mouseflow.com",
+		category: "Analytics",
+		signals: [
+			{ js: "mouseflow.version", version: true },
+			{ resource: /cdn\.mouseflow\.com\/projects\// },
+		],
+	},
+	{
+		id: "crazyegg",
+		name: "Crazy Egg",
+		website: "https://www.crazyegg.com",
+		category: "Analytics",
+		signals: [{ resource: /script\.crazyegg\.com\/pages\// }],
+	},
+	{
+		id: "lucky-orange",
+		name: "Lucky Orange",
+		website: "https://www.luckyorange.com",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/tools\.luckyorange\.com\/core\/lo\.js|\/\/settings\.luckyorange\.com\//,
+			},
+		],
+	},
+	{
+		id: "logrocket",
+		name: "LogRocket",
+		website: "https://logrocket.com",
+		category: "Analytics",
+		signals: [
+			// what its script writes once it has started recording
+			{ js: "_lr_loaded" },
+			{
+				resource:
+					/cdn\.(?:logrocket\.io|lr-ingest\.(?:io|com)|lr-in\.com|lr-in-prod\.com|lgrckt-in\.com)\//,
+			},
+		],
+	},
+	{
+		id: "simple-analytics",
+		name: "Simple Analytics",
+		website: "https://www.simpleanalytics.com",
+		category: "Analytics",
+		icon: "simpleanalytics",
+		signals: [
+			{ js: "sa_loaded" },
+			{ resource: /(?:scripts|queue)\.simpleanalyticscdn\.com\// },
+		],
+	},
+	{
+		id: "goatcounter",
+		name: "GoatCounter",
+		website: "https://www.goatcounter.com",
+		category: "Analytics",
+		signals: [
+			{ js: "goatcounter.count" },
+			{
+				resource: /gc\.zgo\.at\/count(?:\.v\d+)?\.js|\.goatcounter\.com\/count/,
+			},
+		],
+	},
+	{
+		id: "chartbeat",
+		name: "Chartbeat",
+		website: "https://chartbeat.com",
+		category: "Analytics",
+		signals: [
+			// the settings its snippet writes for the tracker
+			{ js: "_sf_async_config" },
+			{ resource: /static\d?\.chartbeat\.com\/js\/|ping\.chartbeat\.net\// },
+		],
+	},
+	{
+		id: "statcounter",
+		name: "Statcounter",
+		website: "https://statcounter.com",
+		category: "Analytics",
+		signals: [
+			// what counter.js defines, which the snippet's settings alone don't
+			{ js: "_statcounter" },
+			{
+				resource:
+					/statcounter\.com\/counter\/counter(?:_xhtml)?\.js|\/\/c\.statcounter\.com\//,
+			},
+		],
+	},
+	{
+		id: "clicky",
+		name: "Clicky",
+		website: "https://clicky.com",
+		category: "Analytics",
+		signals: [
+			// the site ids its snippet hands the tracker
+			{ js: "clicky_site_ids" },
+			{ resource: /(?:static|in)\.getclicky\.com\// },
+		],
+	},
+	{
+		id: "contentsquare",
+		name: "Contentsquare",
+		website: "https://contentsquare.com",
+		category: "Analytics",
+		signals: [
+			// the tag's settings and its queue
+			{ js: "CS_CONF" },
+			{ js: "_uxa" },
+			{ resource: /t\.contentsquare\.net\// },
+		],
+	},
+	{
+		id: "rudderstack",
+		name: "RudderStack",
+		website: "https://www.rudderstack.com",
+		category: "Analytics",
+		signals: [
+			{ js: "RudderStackGlobals" },
+			{
+				resource: /cdn\.rudderlabs\.com\/|api\.rudderstack\.com\/sourceConfig/,
+			},
+		],
+	},
+	{
+		id: "parsely",
+		name: "Parse.ly",
+		website: "https://www.parse.ly",
+		category: "Analytics",
+		signals: [
+			{ js: "PARSELY.version", version: true },
+			{ resource: /cdn\.parsely\.com\/keys\/|\/\/p1\.parsely\.com\// },
+		],
+	},
+	// A/B testing
+	{
+		id: "optimizely",
+		name: "Optimizely",
+		website: "https://www.optimizely.com",
+		category: "A/B testing",
+		signals: [
+			// the snippet for the site's project, named for its number
+			{ resource: /cdn\.optimizely\.com\/js\/\d+\.js/ },
+			{ js: "optimizely.initialized" },
+		],
+	},
+	{
+		id: "vwo",
+		name: "VWO",
+		website: "https://vwo.com",
+		category: "A/B testing",
+		signals: [
+			// the account id its snippet sets
+			{ js: "_vwo_acc_id" },
+			{ resource: /dev\.visualwebsiteoptimizer\.com\// },
+		],
+	},
+	{
+		id: "growthbook",
+		name: "GrowthBook",
+		website: "https://www.growthbook.io",
+		category: "A/B testing",
+		signals: [
+			// the client its script-tag bundle makes, with the SDK's version
+			{ js: "_growthbook.version", version: true },
+			{ resource: /@growthbook\/growthbook\/dist\/bundles\/auto/ },
+		],
+	},
 	// Monitoring
 	{
 		id: "sentry",
@@ -2397,6 +2631,93 @@ export const technologies = [
 				resource:
 					/js-agent\.newrelic\.com\/|\/\/bam(?:-cell)?\.(?:eu01\.)?nr-data\.net\//,
 			},
+		],
+	},
+	{
+		id: "trackjs",
+		name: "TrackJS",
+		website: "https://trackjs.com",
+		category: "Monitoring",
+		signals: [
+			{ js: "TrackJS.version", version: true },
+			{ resource: /cdn\.trackjs\.com\/agent\/|usage\.trackjs\.com\// },
+		],
+	},
+	{
+		id: "raygun",
+		name: "Raygun",
+		website: "https://raygun.com",
+		category: "Monitoring",
+		signals: [
+			// the function its snippet queues calls through
+			{ js: "rg4js" },
+			{ resource: /cdn\.raygun\.io\/raygun4js\// },
+		],
+	},
+	{
+		id: "honeybadger",
+		name: "Honeybadger",
+		website: "https://www.honeybadger.io",
+		category: "Monitoring",
+		signals: [
+			{ js: "Honeybadger.notify" },
+			{ resource: /js\.honeybadger\.io\// },
+		],
+	},
+	{
+		id: "dynatrace",
+		name: "Dynatrace",
+		website: "https://www.dynatrace.com",
+		category: "Monitoring",
+		signals: [
+			// the API its real user monitoring agent gives the page
+			{ js: "dtrum.enable" },
+			// the agent, which it serves from the site's own address
+			{ resource: /\/ruxitagentjs_[\w-]+\.js/ },
+		],
+	},
+	{
+		id: "speedcurve",
+		name: "SpeedCurve",
+		website: "https://www.speedcurve.com",
+		category: "Monitoring",
+		signals: [
+			// the error queue its snippet sets up for lux.js
+			{ js: "LUX_ae" },
+			{ resource: /cdn(?:-dev)?\.speedcurve\.com\/js\/lux\.js/ },
+		],
+	},
+	{
+		id: "grafana-faro",
+		name: "Grafana Faro",
+		website: "https://grafana.com/oss/faro",
+		category: "Monitoring",
+		icon: "grafana",
+		signals: [
+			{ js: "faro.api" },
+			{ resource: /faro-collector-[\w-]+\.grafana\.net\// },
+		],
+	},
+	{
+		id: "openreplay",
+		name: "OpenReplay",
+		website: "https://openreplay.com",
+		category: "Monitoring",
+		signals: [
+			{ js: "__OPENREPLAY__" },
+			{ resource: /static\.openreplay\.com\/|api\.openreplay\.com\/ingest\// },
+		],
+	},
+	{
+		id: "elastic-apm",
+		name: "Elastic APM",
+		website:
+			"https://www.elastic.co/observability/application-performance-monitoring",
+		category: "Monitoring",
+		icon: "elastic",
+		signals: [
+			{ js: "elasticApm.serviceFactory" },
+			{ resource: /elastic-apm-rum(?:\.umd)?(?:\.min)?\.js/ },
 		],
 	},
 	// Ads & tags
@@ -2811,6 +3132,110 @@ export const technologies = [
 		signals: [
 			{ resource: /widget\.intercom\.io\/widget\/|js\.intercomcdn\.com\// },
 			{ js: "intercomSettings" },
+		],
+	},
+	{
+		id: "tawk",
+		name: "Tawk.to",
+		website: "https://www.tawk.to",
+		category: "Customer support",
+		signals: [{ js: "Tawk_API" }, { resource: /embed\.tawk\.to\// }],
+	},
+	{
+		id: "livechat",
+		name: "LiveChat",
+		website: "https://www.livechat.com",
+		category: "Customer support",
+		signals: [
+			{ js: "LiveChatWidget" },
+			{ resource: /cdn\.livechatinc\.com\/tracking\.js/ },
+		],
+	},
+	{
+		id: "tidio",
+		name: "Tidio",
+		website: "https://www.tidio.com",
+		category: "Customer support",
+		signals: [{ js: "tidioChatApi" }, { resource: /code\.tidio\.co\// }],
+	},
+	{
+		id: "olark",
+		name: "Olark",
+		website: "https://www.olark.com",
+		category: "Customer support",
+		signals: [
+			{ js: "olark.configure" },
+			{ resource: /static\.olark\.com\/jsclient\/loader/ },
+		],
+	},
+	{
+		id: "gorgias",
+		name: "Gorgias",
+		website: "https://www.gorgias.com",
+		category: "Customer support",
+		signals: [{ js: "GorgiasChat" }, { resource: /config\.gorgias\.chat\// }],
+	},
+	{
+		id: "zoho-salesiq",
+		name: "Zoho SalesIQ",
+		website: "https://www.zoho.com/salesiq/",
+		category: "Customer support",
+		icon: "zoho",
+		signals: [
+			{ js: "$zoho.salesiq" },
+			{ resource: /salesiq\.zoho(?:public)?\.[a-z.]+\/widget/ },
+		],
+	},
+	{
+		id: "chatwoot",
+		name: "Chatwoot",
+		website: "https://www.chatwoot.com",
+		category: "Customer support",
+		signals: [
+			{ js: "chatwootSDK" },
+			{ resource: /app\.chatwoot\.com\/packs\/js\/sdk\.js/ },
+		],
+	},
+	{
+		id: "smartsupp",
+		name: "Smartsupp",
+		website: "https://www.smartsupp.com",
+		category: "Customer support",
+		signals: [
+			// the site's key its snippet hands the chat
+			{ js: "_smartsupp.key" },
+			{ resource: /smartsuppchat\.com\/loader\.js/ },
+		],
+	},
+	{
+		id: "jivochat",
+		name: "JivoChat",
+		website: "https://www.jivochat.com",
+		category: "Customer support",
+		signals: [
+			{ js: "jivo_api" },
+			{ resource: /code\.jivo(?:site\.com|\.ru)\// },
+		],
+	},
+	{
+		id: "featurebase",
+		name: "Featurebase",
+		website: "https://www.featurebase.app",
+		category: "Customer support",
+		signals: [
+			{ js: "Featurebase" },
+			{ resource: /do\.featurebase\.app\/js\/sdk\.js|sdk\.featurebase\.app\// },
+		],
+	},
+	{
+		id: "hubspot-chat",
+		name: "HubSpot Chat",
+		website: "https://www.hubspot.com/products/crm/live-chat",
+		category: "Customer support",
+		icon: "hubspot",
+		signals: [
+			{ js: "HubSpotConversations" },
+			{ resource: /js\.usemessages\.com\/conversations-embed\.js/ },
 		],
 	},
 ];
