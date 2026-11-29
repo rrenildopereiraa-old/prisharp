@@ -89,6 +89,7 @@ const marks = {
 	mantine: "siMantine",
 	matomo: "siMatomo",
 	meta: "siMeta",
+	meilisearch: "siMeilisearch",
 	meteor: "siMeteor",
 	mobx: "siMobx",
 	mui: "siMui",
@@ -169,6 +170,7 @@ const icons = {
 	parcel: "Parcel",
 	polar: ["PolarLight", "PolarDark"],
 	turbopack: ["TurbopackLight", "TurbopackDark"],
+	typesense: "Typesense",
 };
 
 // Logos neither has, kept in icons/tech as files: whether each has a dark
@@ -227,6 +229,10 @@ const icons = {
 // - Cookiebot, Video.js: the favicons cookiebot.com and videojs.org serve,
 //   as drawings. CookieYes, iubenda, Didomi: the favicons their own sites
 //   serve, published only as PNGs.
+// - Fumadocs: the circle fumadocs.dev draws beside its name, shaded from its
+//   background to its primary color, in the panel's ink for each theme.
+// - Orama: the mark docs.orama.com serves as its logo, the same in both
+//   themes.
 const local = {
 	"amazon-ads": false,
 	"angular-material": true,
@@ -247,6 +253,7 @@ const local = {
 	emotion: false,
 	fancybox: false,
 	flickity: false,
+	fumadocs: true,
 	hammerjs: false,
 	hugeicons: true,
 	hydrogen: true,
@@ -264,6 +271,7 @@ const local = {
 	modernizr: false,
 	moment: false,
 	onetrust: true,
+	orama: false,
 	outsystems: false,
 	"owl-carousel": false,
 	photoswipe: false,

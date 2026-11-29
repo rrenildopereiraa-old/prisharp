@@ -752,6 +752,139 @@ test("Nextra, from its CSS variables", () => {
 	assert.ok(names(detect(page({ css }), technologies)).includes("Nextra"));
 });
 
+test("Fumadocs, from the theme variables of any version", () => {
+	for (const css of [
+		":root{--color-fd-background:hsl(0,0%,96%);--color-fd-primary:#000}",
+		":root{--fd-nav-height:56px;--fd-layout-width:1400px}",
+	]) {
+		const found = names(detect(page({ css }), technologies));
+		assert.ok(found.includes("Fumadocs"), css);
+		assert.ok(found.includes("React"), "Fumadocs implies React");
+	}
+	const nextra = ":root{--nextra-navbar-height:64px;--feed-width:20rem}";
+	assert.ok(
+		!names(detect(page({ css: nextra }), technologies)).includes("Fumadocs"),
+	);
+});
+
+test("search engines, from their cloud, their clients and their scripts", () => {
+	const cases = [
+		{
+			name: "Orama",
+			page: {
+				resources: [
+					"https://collections.orama.com/v1/collections/a283/search?api-key=x",
+				],
+			},
+		},
+		{
+			name: "Orama",
+			page: { dom: { "orama-search-box, orama-chat-box|": true } },
+		},
+		{
+			name: "Orama",
+			page: {
+				script: scripts(
+					'const DEFAULT_READER_URL="https://collections.orama.com";',
+				),
+			},
+		},
+		{
+			name: "Orama",
+			page: {
+				script: scripts(
+					"MISSING_STEMMER:`As of version 1.0.0 @orama/orama does not ship non English stemmers by default.`",
+				),
+			},
+		},
+		{
+			name: "Meilisearch",
+			page: {
+				resources: [
+					"https://ms-909f535664f8-173.lon.meilisearch.io/multi-search",
+				],
+			},
+		},
+		{
+			name: "Meilisearch",
+			page: {
+				resources: [
+					"https://cdn.jsdelivr.net/npm/meilisearch/dist/index.min.js",
+				],
+			},
+		},
+		{
+			name: "Meilisearch",
+			page: {
+				resources: [
+					"https://cdn.jsdelivr.net/npm/@meilisearch/instant-meilisearch@0.31.5/dist/index.js",
+				],
+			},
+		},
+		{
+			name: "Meilisearch",
+			page: { script: scripts('function m(t,e){let s="X-Meilisearch-Client"') },
+		},
+		{
+			name: "Typesense",
+			page: {
+				resources: [
+					"https://01brzocp328nd4xvp.a1.typesense.net/multi_search?x-typesense-api-key=abc",
+				],
+			},
+		},
+		{
+			name: "Typesense",
+			page: {
+				resources: [
+					"https://search.example.com/multi_search?x-typesense-api-key=abc",
+				],
+			},
+		},
+		{
+			name: "Typesense",
+			page: { script: scripts('(e["X-TYPESENSE-API-KEY"]=this.apiKey)') },
+		},
+	];
+	for (const { name: expected, page: overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(found.includes(expected), `${expected} in ${found.join(", ")}`);
+	}
+
+	// a link, their own analytics and an image say nothing of the search
+	const quiet = names(
+		detect(
+			page({
+				resources: [
+					"https://t.meilisearch.com/array/phc_x/config.js",
+					"https://website-assets.oramasearch.com/orama-when-dark.svg",
+				],
+				html: '<a href="https://typesense.org">Typesense</a> <a href="https://orama.com">Orama</a>',
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Orama", "Meilisearch", "Typesense"]) {
+		assert.ok(!quiet.includes(name), `${name} not in ${quiet.join(", ")}`);
+	}
+});
+
+test("Typesense's copy of DocSearch is not Algolia's", () => {
+	const found = names(
+		detect(
+			page({
+				dom: { ".DocSearch-Button, .DocSearch|": true },
+				css: ":root{--docsearch-primary-color:#1035bc}",
+				script: scripts('(e["X-TYPESENSE-API-KEY"]=this.apiKey)'),
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("Typesense"));
+	assert.ok(!found.includes("Algolia DocSearch"));
+	assert.ok(!found.includes("Algolia"));
+});
+
 test("frameworks, from the data, headers and globals they leave", () => {
 	const found = names(
 		detect(
