@@ -552,6 +552,10 @@ hr {
   white-space: nowrap;
 }
 
+.ws\:p {
+  white-space: pre;
+}
+
 @media (hover: hover) {
   .h\:bg\:paper:hover {
     background-color: light-dark(oklch(0.967 0.004 271), oklch(0.169 0.011 268));

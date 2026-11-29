@@ -81,7 +81,14 @@ const version = (value) => {
 
 const test = (regex, text) => {
 	const match = typeof text === "string" ? regex.exec(text) : null;
-	return match && { version: version(match[1]), text: match[0] };
+	return (
+		match && {
+			version: version(match[1]),
+			text: match[0],
+			index: match.index,
+			input: text,
+		}
+	);
 };
 
 // One line of a signal that matched, for the popup to show as evidence:
@@ -94,7 +101,92 @@ const clip = (text, max = 60) => {
 // A regex source, readable: without the escapes.
 const plain = (source) => source.replace(/\\(.)/g, "$1");
 
+// A few characters on each side of a match, the match apart, as collect.js
+// keeps them for what it matches inside the page.
+const flat = (text) => String(text).replace(/\s+/g, " ");
+const around = (text, index, length) => ({
+	before: flat(text.slice(Math.max(0, index - 24), index)).trimStart(),
+	match: flat(text.slice(index, index + Math.min(length, 80))),
+	after: flat(text.slice(index + length, index + length + 40)).trimEnd(),
+});
+
+// Where a match came from: the file, `window` or the page's address, or how
+// many elements carry it, with the text around it. For one on elements,
+// `elements` holds a path to each, for "Show on page". Undefined when the
+// page snapshot doesn't say.
+function locate(signal, hit, page) {
+	const where = page.where ?? {};
+	if (signal.js) {
+		const value = page.js[signal.js];
+		return {
+			from: "window",
+			before: "window.",
+			match: signal.js,
+			after: typeof value === "string" ? ` = "${clip(value, 40)}"` : "",
+		};
+	}
+	if (signal.jsPrefix) {
+		return {
+			from: "window",
+			before: "window.",
+			match: where.jsPrefix?.[signal.jsPrefix] ?? signal.jsPrefix,
+			after: "",
+		};
+	}
+	if (signal.domKey) return where.domKey?.[signal.domKey];
+	if (signal.attrPrefix) return where.attrPrefix?.[signal.attrPrefix];
+	if (signal.dom) return where.dom?.[domKey(signal)];
+	if (signal.file) return where.file?.[signal.file];
+	if (signal.script) return where.script?.[scriptKey(signal.script)];
+	if (signal.classes) {
+		const name = signal.classes.find((one) => where.classes?.[one]);
+		return name && where.classes[name];
+	}
+	// a regex that only asks whether there is a value, such as /./, matches
+	// a letter of it: show the value whole
+	const value = (hit) =>
+		hit.text.length < 3
+			? around(hit.input, 0, hit.input.length)
+			: around(hit.input, hit.index, hit.text.length);
+	if (signal.meta) {
+		const [name] = signal.meta;
+		const quoted = value(hit);
+		return { from: page.url, ...quoted, before: `${name}: ${quoted.before}` };
+	}
+	if (signal.header) {
+		const [name] = signal.header;
+		const quoted = value(hit);
+		return { from: page.url, ...quoted, before: `${name}: ${quoted.before}` };
+	}
+	if (signal.resource) {
+		return {
+			from: hit.input,
+			...around(hit.input, hit.index, hit.text.length),
+		};
+	}
+	if (signal.css) {
+		const file = page.cssFiles?.findLast(({ start }) => start <= hit.index);
+		return {
+			from: file?.from ?? page.url,
+			...around(hit.input, hit.index, hit.text.length),
+		};
+	}
+	if (signal.html || signal.url) {
+		return {
+			from: page.url,
+			...around(hit.input, hit.index, hit.text.length),
+		};
+	}
+	return undefined;
+}
+
 function describe(signal, hit, page, byId) {
+	const evidence = summary(signal, hit, page, byId);
+	const where = signal.found ? undefined : locate(signal, hit, page);
+	return where ? { ...evidence, where } : evidence;
+}
+
+function summary(signal, hit, page, byId) {
 	if (signal.js)
 		return { kind: "Global", text: `window.${signal.js}`, value: hit.version };
 	if (signal.jsPrefix) return { kind: "Global", text: `${signal.jsPrefix}…` };

@@ -20,7 +20,9 @@ export function How() {
 						<Text>
 							Click the icon and Prisharp reads the tab once. Open any result to
 							see what gave it away, like <Code>window.next</Code> or{" "}
-							<Code>/_next/static/</Code> here.
+							<Code>/_next/static/</Code> here, the file it was found in and the
+							text around it. When it's an element, Show on page outlines it on
+							the page.
 						</Text>
 					</div>
 					<div className="d:f fd:c g:2">

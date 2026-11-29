@@ -3,6 +3,10 @@
 // `chrome.scripting` serializes this function, so it cannot use anything
 // from outside its body. It reads what the probes ask for and returns plain
 // data; matching happens back in the popup or the background.
+//
+// Beside each match it also keeps where it came from, under `where`: the
+// file, a few characters around the match, and, for one on an element, how
+// many elements carry it and a path to find each again, for "Show on page".
 
 export async function collect(probes) {
 	const timeout = 2500;
@@ -49,6 +53,80 @@ export async function collect(probes) {
 		}
 	};
 
+	// A short line of text around a match, the match apart from its context.
+	const flat = (text) => String(text).replace(/\s+/g, " ");
+	const around = (text, index, length) => {
+		const start = Math.max(0, index - 24);
+		return {
+			before: flat(text.slice(start, index)).trimStart(),
+			match: flat(text.slice(index, index + Math.min(length, 80))),
+			after: flat(text.slice(index + length, index + length + 40)).trimEnd(),
+		};
+	};
+	// An element's opening tag, which is what a browser's inspector shows.
+	const tag = (element) =>
+		`<${element.localName}${[...element.attributes]
+			.map(({ name, value }) => ` ${name}="${value.slice(0, 80)}"`)
+			.join("")}>`;
+	// The tag, with `needle` picked out of it; the tag alone without one.
+	const quote = (element, needle) => {
+		const text = tag(element);
+		const index = needle ? text.indexOf(needle) : -1;
+		if (index === -1) return { before: "", match: flat(text).slice(0, 80) };
+		// an attribute's name stands for its whole `name="value"`
+		const rest = text.slice(index + needle.length);
+		const close = rest.startsWith('="') ? rest.indexOf('"', 2) : -1;
+		const length = needle.length + (close === -1 ? 0 : close + 1);
+		return around(text, index, length);
+	};
+	// A path that finds the element again from the extension's own world,
+	// where the page's variables, and so its objects, cannot be seen.
+	const path = (element) => {
+		const parts = [];
+		for (let node = element; node && node !== document.documentElement;) {
+			const parent = node.parentElement;
+			if (!parent) return null;
+			parts.unshift(`:nth-child(${[...parent.children].indexOf(node) + 1})`);
+			node = parent;
+		}
+		return ["html", ...parts].join(" > ");
+	};
+	// Up to twenty of the elements a match is on, those the reader can see.
+	const shown = (elements) => {
+		const paths = [];
+		for (const element of elements) {
+			if (paths.length === 20) break;
+			if (element.getClientRects().length === 0) continue;
+			const found = path(element);
+			if (found) paths.push(found);
+		}
+		return paths;
+	};
+	const on = (elements, needle) => ({
+		count: elements.length,
+		elements: shown(elements),
+		...quote(elements[0], needle),
+	});
+	// What part of a selector to pick out of the tag it found.
+	const needleOf = (selector) => {
+		const attribute = /\[\s*([\w:-]+)/.exec(selector);
+		if (attribute) return attribute[1];
+		const id = /#([\w-]+)/.exec(selector);
+		if (id) return `id="${id[1]}"`;
+		const name = /\.([\w-]+)/.exec(selector);
+		return name ? name[1] : null;
+	};
+
+	const where = {
+		jsPrefix: {},
+		dom: {},
+		domKey: {},
+		attrPrefix: {},
+		classes: {},
+		script: {},
+		file: {},
+	};
+
 	const js = {};
 	for (const path of probes.js) {
 		const value = read(window, path);
@@ -56,23 +134,30 @@ export async function collect(probes) {
 	}
 
 	const globals = Object.getOwnPropertyNames(window);
-	const jsPrefix = probes.jsPrefix.filter((prefix) =>
-		globals.some((name) => name.startsWith(prefix)),
-	);
+	const jsPrefix = [];
+	for (const prefix of probes.jsPrefix) {
+		const name = globals.find((global) => global.startsWith(prefix));
+		if (name === undefined) continue;
+		jsPrefix.push(prefix);
+		where.jsPrefix[prefix] = name;
+	}
 
 	const dom = {};
 	for (const { selector, attr, prop } of probes.dom) {
-		let element = null;
+		let matches = [];
 		try {
-			element = document.querySelector(selector);
+			matches = [...document.querySelectorAll(selector)];
 		} catch {}
+		const element = matches[0];
 		if (!element) continue;
 		const value = attr
 			? element.getAttribute(attr)
 			: prop
 				? read(element, prop)
 				: true;
-		dom[`${selector}|${attr ?? prop ?? ""}`] = plain(value ?? true);
+		const key = `${selector}|${attr ?? prop ?? ""}`;
+		dom[key] = plain(value ?? true);
+		where.dom[key] = on(matches, attr ?? needleOf(selector));
 	}
 
 	const elements = [...document.querySelectorAll("*")].slice(0, 3000);
@@ -81,38 +166,64 @@ export async function collect(probes) {
 	const wantedKeys = new Set(probes.domKey);
 	// keys too short to be a prefix, which only count whole
 	const exactKeys = new Set(probes.domKeyExact);
+	// the elements each key is on, and its whole name
+	const keyed = new Map();
 	for (const element of elements) {
-		if (wantedKeys.size === 0 && exactKeys.size === 0) break;
 		for (const key of Object.keys(element)) {
 			if (exactKeys.has(key)) {
-				domKey.push(key);
-				exactKeys.delete(key);
+				if (!keyed.has(key)) keyed.set(key, { name: key, elements: [] });
+				keyed.get(key).elements.push(element);
 			}
 			for (const prefix of wantedKeys) {
 				if (key.startsWith(prefix)) {
-					domKey.push(prefix);
-					wantedKeys.delete(prefix);
+					if (!keyed.has(prefix))
+						keyed.set(prefix, { name: key, elements: [] });
+					const { elements: carrying } = keyed.get(prefix);
+					if (carrying.at(-1) !== element) carrying.push(element);
 				}
 			}
 		}
 	}
+	for (const [key, { name, elements: carrying }] of keyed) {
+		domKey.push(key);
+		const { before, match, after } = quote(carrying[0]);
+		where.domKey[key] = {
+			count: carrying.length,
+			elements: shown(carrying),
+			before: "",
+			match: name,
+			after: ` on ${before}${match}${after}`.slice(0, 80),
+		};
+	}
 
 	// Attribute names a library writes, some of them built at runtime.
-	const attrPrefix = new Set();
+	const attrPrefix = new Map();
 	for (const element of elements) {
 		for (const name of element.getAttributeNames()) {
 			for (const prefix of probes.attrPrefix) {
-				if (name.startsWith(prefix)) attrPrefix.add(prefix);
+				if (!name.startsWith(prefix)) continue;
+				if (!attrPrefix.has(prefix))
+					attrPrefix.set(prefix, { name, elements: [] });
+				const { elements: carrying } = attrPrefix.get(prefix);
+				if (carrying.at(-1) !== element) carrying.push(element);
 			}
 		}
 	}
+	for (const [prefix, { name, elements: carrying }] of attrPrefix) {
+		where.attrPrefix[prefix] = on(carrying, name);
+	}
 
 	const wantedClasses = new Set(probes.classes);
-	const classes = new Set();
+	const classes = new Map();
 	for (const element of elements) {
 		for (const name of element.classList ?? []) {
-			if (wantedClasses.has(name)) classes.add(name);
+			if (!wantedClasses.has(name)) continue;
+			if (!classes.has(name)) classes.set(name, []);
+			classes.get(name).push(element);
 		}
+	}
+	for (const [name, carrying] of classes) {
+		where.classes[name] = on(carrying, name);
 	}
 
 	const resources = new Set();
@@ -189,10 +300,15 @@ export async function collect(probes) {
 	const script = {};
 	for (const { source, flags } of probes.script) {
 		const regex = new RegExp(source, flags);
-		for (const text of sources) {
+		for (const [index, text] of sources.entries()) {
 			const match = regex.exec(text);
 			if (!match) continue;
-			script[`${source}/${flags}`] = match[1] ?? true;
+			const key = `${source}/${flags}`;
+			script[key] = match[1] ?? true;
+			where.script[key] = {
+				from: scripts[index],
+				...around(text, match.index, match[0].length),
+			};
 			break;
 		}
 	}
@@ -215,7 +331,13 @@ export async function collect(probes) {
 					const type = response.headers.get("content-type") ?? "";
 					if (!response.ok || type.includes("html")) return;
 					const text = (await response.text()).slice(0, 50_000);
-					if (new RegExp(source, flags).test(text)) file.push(path);
+					const match = new RegExp(source, flags).exec(text);
+					if (!match) return;
+					file.push(path);
+					where.file[path] = {
+						from: response.url,
+						...around(text, match.index, match[0].length),
+					};
 				} catch {}
 			}),
 		);
@@ -227,13 +349,32 @@ export async function collect(probes) {
 		jsPrefix,
 		dom,
 		domKey,
-		attrPrefix: [...attrPrefix],
-		classes: [...classes],
+		attrPrefix: [...attrPrefix.keys()],
+		classes: [...classes.keys()],
 		resources: [...resources],
 		meta,
 		headers,
 		html: document.documentElement.outerHTML.slice(0, textLimit * 2),
 		css: [inlineStyles.slice(0, textLimit), ...css].join("\n"),
+		// where each stylesheet starts in `css`, to tell which one matched
+		cssFiles: css.reduce(
+			(files, text, index) => {
+				const last = files.at(-1);
+				const start = last.start + last.length + 1;
+				return [
+					...files,
+					{ from: stylesheets[index], start, length: text.length },
+				];
+			},
+			[
+				{
+					from: location.href,
+					start: 0,
+					length: inlineStyles.slice(0, textLimit).length,
+				},
+			],
+		),
+		where,
 		script,
 		file,
 	};

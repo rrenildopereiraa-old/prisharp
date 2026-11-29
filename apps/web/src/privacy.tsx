@@ -77,6 +77,15 @@ function Privacy() {
 							</Text>
 						</Section>
 
+						<Section title="Showing evidence on the page">
+							<Text>
+								When you click Show on page beside a piece of evidence, Prisharp
+								outlines those elements on the tab you are looking at. It uses
+								the same access it has when you click its icon, and asks for no
+								more. The outline is drawn in your browser and goes away on its
+								own, when you press Escape or when you click the page.
+							</Text>
+						</Section>
 						<Section title="What leaves your browser">
 							<Text>
 								Nothing. The logos in the popup ship inside the extension, so it

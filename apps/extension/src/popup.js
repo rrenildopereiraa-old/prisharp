@@ -3,6 +3,7 @@ import { collect } from "./collect.js";
 import { detect, probes } from "./detect.js";
 import { icons } from "./icons.js";
 import { markdown } from "./markdown.js";
+import { outline } from "./outline.js";
 import { set, setting } from "./settings.js";
 import { symbol } from "./symbols.js";
 import { categories, technologies } from "./technologies.js";
@@ -20,6 +21,10 @@ const copy = $("copy");
 const copyEvidence = $("copy-evidence");
 const count = $("count");
 const showCopy = $("show-copy");
+const showInspect = $("show-inspect");
+
+// The tab the popup read, for "Show on page".
+let tabId;
 
 // A square button with only an icon: Settings and Close.
 const ICON =
@@ -207,24 +212,91 @@ function tag(text, classes) {
 	return span;
 }
 
-// A match on a row of its own: its kind on a quiet line, then what matched,
-// as code, in the accent.
-function evidenceItem({ kind, text, value }) {
+// Where a match came from, short: the page itself by its address, another
+// file on its site by its path, another site's by its address, without the
+// query.
+function source(where, pageUrl) {
+	if (where.count !== undefined) {
+		return where.count === 1 ? "1 on the page" : `${where.count} on the page`;
+	}
+	if (where.from === "window") return "window";
+	try {
+		const url = new URL(where.from);
+		const page = new URL(pageUrl);
+		if (
+			url.host === page.host &&
+			url.href !== page.href &&
+			url.pathname !== "/"
+		) {
+			return url.pathname.slice(1);
+		}
+		return `${hostOf(url.href)}${url.pathname}`;
+	} catch {
+		return where.from;
+	}
+}
+
+// Outlines a match's elements on the page, from the extension's own world.
+function inspect(tech, where) {
+	if (tabId === undefined) return;
+	void chrome.scripting
+		.executeScript({
+			target: { tabId },
+			func: outline,
+			args: [where.elements, label(tech)],
+		})
+		.catch(() => {});
+}
+
+// A match on a row of its own: its kind and where it came from on a quiet
+// line, with "Show on page" when it is on elements, then what matched, in
+// the accent, with a little of the text around it.
+function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 	const item = document.createElement("li");
 	item.className = "d:f fd:c g:1 py:3 px:1 bbw:1 bbc:line";
 
+	const top = document.createElement("span");
+	top.className = "d:f ai:c g:2 min-w:0";
 	const meta = document.createElement("span");
-	meta.className = "c:hint wb:ba";
-	meta.textContent = value === undefined ? kind : `${kind} · ${value}`;
+	meta.className = where ? "fs:0 c:hint" : "c:hint wb:ba";
+	meta.textContent = value === undefined || where ? kind : `${kind} · ${value}`;
+	top.append(meta);
+
+	if (where?.from || where?.count !== undefined) {
+		const from = document.createElement("span");
+		from.className = "fg:1 min-w:0 c:hint o:h to:e ws:nw";
+		from.textContent = source(where, pageUrl);
+		if (where.from) from.title = where.from;
+		top.append(from);
+	}
+	if (where?.elements?.length && setting("showInspect")) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = `${TEXT} fs:0`;
+		button.textContent = "Show on page";
+		button.setAttribute(
+			"aria-label",
+			`Show ${kind.toLowerCase()} ${text} on the page`,
+		);
+		button.addEventListener("click", () => inspect(tech, where));
+		top.append(button);
+	}
 
 	const code = document.createElement("code");
-	code.className = "as:fs ff:mono fs:xs wb:ba";
 	const match = document.createElement("span");
 	match.className = "bg:accent/10 c:accent";
-	match.textContent = text;
-	code.append(match);
+	if (where) {
+		code.className = "d:b ff:mono fs:xs ws:p o:h to:e";
+		match.textContent = where.match;
+		code.append(where.before, match, where.after);
+		code.title = `${where.before}${where.match}${where.after}`;
+	} else {
+		code.className = "as:fs ff:mono fs:xs wb:ba";
+		match.textContent = text;
+		code.append(match);
+	}
 
-	item.append(meta, code);
+	item.append(top, code);
 	return item;
 }
 
@@ -246,7 +318,9 @@ function open(tech, all, row) {
 	const matches = tech.evidence.length;
 	$("evidence-count").textContent =
 		matches === 1 ? "1 match" : `${matches} matches`;
-	$("evidence").replaceChildren(...tech.evidence.map(evidenceItem));
+	$("evidence").replaceChildren(
+		...tech.evidence.map((item) => evidenceItem(tech, item, pageUrl)),
+	);
 
 	const website = $("website");
 	website.href = tech.website;
@@ -258,8 +332,10 @@ function open(tech, all, row) {
 			[
 				label(tech),
 				...tech.evidence.map(
-					({ kind, text, value }) =>
-						`${kind}: ${text}${value === undefined ? "" : ` (${value})`}`,
+					({ kind, text, value, where }) =>
+						`${kind}: ${text}${value === undefined ? "" : ` (${value})`}${
+							where?.from ? ` in ${where.from}` : ""
+						}`,
 				),
 			].join("\n"),
 		);
@@ -305,6 +381,8 @@ function paintCopies() {
 }
 
 let found = null;
+// The address of the page that was read.
+let pageUrl = "";
 
 function show(all, hostname) {
 	found = { all, hostname };
@@ -368,9 +446,21 @@ for (const input of document.querySelectorAll("[data-radio]")) {
 paintChoice("format");
 paintChoice("theme");
 
+paintSwitch(showInspect, setting("showInspect"));
+showInspect.addEventListener("click", () => {
+	set("showInspect", !setting("showInspect"));
+	paintSwitch(showInspect, setting("showInspect"));
+});
+
 paintSwitch(showCopy, setting("showCopy"));
 showCopy.addEventListener("click", () => {
 	set("showCopy", !setting("showCopy"));
+	paintSwitch(showInspect, setting("showInspect"));
+	showInspect.addEventListener("click", () => {
+		set("showInspect", !setting("showInspect"));
+		paintSwitch(showInspect, setting("showInspect"));
+	});
+
 	paintSwitch(showCopy, setting("showCopy"));
 	paintCopies();
 });
@@ -426,6 +516,8 @@ async function run() {
 			args: [probes(technologies)],
 		});
 		page = result.result;
+		tabId = tab.id;
+		pageUrl = page.url;
 	} catch {
 		status.textContent = "This browser doesn't let extensions read this page.";
 		return;
