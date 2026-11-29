@@ -2730,3 +2730,254 @@ test("Jetpack Boost's folder is not Jetpack", () => {
 	);
 	assert.ok(!found.includes("Jetpack"));
 });
+
+test("ad tags and pixels, from their loaders and the queues they read", () => {
+	finds([
+		{
+			name: "Taboola",
+			page: {
+				resources: [
+					"https://cdn.taboola.com/libtrc/foxcorp1-foxnews/loader.js",
+				],
+			},
+		},
+		{
+			name: "Taboola",
+			page: {
+				resources: ["https://cdn.taboola.com/libtrc/unip/1814224/tfa.js"],
+			},
+		},
+		{
+			name: "Criteo",
+			page: { resources: ["https://static.criteo.net/js/ld/ld.js"] },
+		},
+		{
+			name: "Criteo",
+			page: { resources: ["https://dynamic.criteo.com/js/ld/ld.js?a=8463"] },
+		},
+		{ name: "Criteo", page: { js: { criteo_q: true } } },
+		{
+			name: "Microsoft Advertising",
+			page: { resources: ["https://bat.bing.com/bat.js"] },
+		},
+		{ name: "Microsoft Advertising", page: { js: { uetq: true } } },
+		{
+			name: "Google Ads",
+			page: {
+				resources: [
+					"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/437246511/?random=1795973535195&cv=11",
+				],
+			},
+		},
+		{
+			name: "Pinterest Tag",
+			page: { resources: ["https://s.pinimg.com/ct/core.js"] },
+		},
+		{ name: "Pinterest Tag", page: { js: { pintrk: true } } },
+		{
+			name: "Snap Pixel",
+			page: { resources: ["https://sc-static.net/scevent.min.js"] },
+		},
+		{ name: "Snap Pixel", page: { js: { snaptr: true } } },
+		{
+			name: "Reddit Pixel",
+			page: { resources: ["https://www.redditstatic.com/ads/pixel.js"] },
+		},
+		{
+			name: "Permutive",
+			page: {
+				resources: [
+					"https://5d79bce7-5d2b-427e-a6c4-b89b6c7bf048.edge.permutive.app/4cff3edf-5ca9-48ce-a414-44c408710d4f-web.js",
+				],
+			},
+		},
+		{
+			name: "impact.com",
+			page: {
+				resources: [
+					"https://d.impactradius-event.com/A119822-1eb0-43de-95fe-3053aaab3d711.js",
+				],
+			},
+		},
+		{
+			name: "Comscore",
+			page: {
+				resources: ["https://sb.scorecardresearch.com/cs/10476312/beacon.js"],
+			},
+		},
+		{
+			name: "Comscore",
+			page: {
+				resources: [
+					"https://sb.scorecardresearch.com/b?c1=2&c2=3005086&c7=https%3A%2F%2Fwww.cbsnews.com%2F",
+				],
+			},
+		},
+		{
+			name: "Attentive",
+			page: { resources: ["https://cdn.attn.tv/casper/dtag.js"] },
+		},
+		{
+			name: "Affirm",
+			page: { resources: ["https://cdn1.affirm.com/js/v2/affirm.js"] },
+		},
+	]);
+});
+
+// An ad auction on any site calls these to match its visitors, so a site
+// that only runs one doesn't use them.
+test("an ad auction's syncs are not the tools they sync with", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://display.bidder.taboola.com/OpenRTB/TaboolaHB/auction?publisher=1853694",
+					"https://gum.criteo.com/syncframe?origin=publishertagids&topUrl=www.cbsnews.com",
+					"https://ssp-sync.criteo.com/user-sync/redirect?profile=342",
+					"https://b1sync.outbrain.com/usersync/gumgum/?puid=u_7fdf8907",
+				],
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Taboola", "Criteo"]) {
+		assert.ok(!found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});
+
+test("a Reddit global alone is not Reddit Pixel", () => {
+	const found = names(detect(page({ js: { rdt: true } }), technologies));
+	assert.ok(!found.includes("Reddit Pixel"));
+});
+
+test("cookie banners, from their scripts and globals", () => {
+	finds([
+		{
+			name: "Sourcepoint",
+			page: {
+				resources: [
+					"https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js",
+				],
+			},
+		},
+		{
+			name: "Usercentrics",
+			page: { resources: ["https://web.cmp.usercentrics.eu/ui/loader.js"] },
+		},
+		{ name: "Usercentrics", page: { js: { UC_UI: true } } },
+		{
+			name: "TrustArc",
+			page: {
+				resources: ["https://consent.trustarc.com/asset/notice.js/v/3199e04"],
+			},
+		},
+		{ name: "TrustArc", page: { js: { truste: true } } },
+		{
+			name: "Axeptio",
+			page: { resources: ["https://static.axept.io/sdk.js"] },
+		},
+		{ name: "Axeptio", page: { js: { axeptioSettings: true } } },
+		{
+			name: "Osano",
+			page: {
+				resources: [
+					"https://cmp.osano.com/2sUBzx7wRdAfu6J2kkS/8e547744-886f-4a9b-a90f-7e96a47aa604/osano.js",
+				],
+			},
+		},
+		{ name: "Osano", page: { js: { Osano: true } } },
+		{
+			name: "CookieFirst",
+			page: {
+				resources: [
+					"https://consent.cookiefirst.com/sites/doofinder.com-0ba064dd-9d44-4b09-ae5a-b8ddc43e9885/consent.js",
+				],
+			},
+		},
+		{ name: "CookieFirst", page: { js: { CookieFirst: true } } },
+	]);
+});
+
+test("site search, maps, image hosts and fonts", () => {
+	finds([
+		{
+			name: "Doofinder",
+			page: {
+				resources: ["https://cdn.doofinder.com/apps/loader/2.x/loader.min.js"],
+			},
+		},
+		{
+			name: "Doofinder",
+			page: {
+				resources: [
+					"https://eu1-config.doofinder.com/2.x/a4a57299-a4e2-4038-8f7a-a7e35c560ad4.js",
+				],
+			},
+		},
+		{ name: "Doofinder", page: { js: { doofinderApp: true } } },
+		{
+			name: "Coveo",
+			page: {
+				resources: [
+					"https://static.cloud.coveo.com/atomic/v2/themes/coveo.css",
+				],
+			},
+		},
+		{ name: "Mapbox", page: { dom: { ".mapboxgl-map|": true } } },
+		{
+			name: "Mapbox",
+			page: {
+				resources: [
+					"https://api.mapbox.com/styles/v1/mapbox/standard?sdk=js-3.23.0",
+				],
+			},
+		},
+		{ name: "OpenLayers", page: { dom: { ".ol-viewport|": true } } },
+		{
+			name: "imgix",
+			page: {
+				resources: [
+					"https://glossier-prod.imgix.net/files/fragrance-duo-01.png?auto=compress,format&cs=srgb&w=360",
+				],
+			},
+		},
+		{
+			name: "Cloudinary",
+			page: {
+				resources: [
+					"https://res.cloudinary.com/cloudinary-marketing/images/w_96,h_97,c_scale/f_auto,q_auto/v1758572742/icon.png",
+				],
+			},
+		},
+		{
+			name: "Cloudinary",
+			page: {
+				resources: [
+					"https://cloudinary-marketing-res.cloudinary.com/image/upload/v1780956720/mattel-logo-homepage-slider.svg",
+				],
+			},
+		},
+		{
+			name: "Bunny Fonts",
+			page: {
+				resources: [
+					"https://fonts.bunny.net/css?family=Rubik:400,700|Courier+Prime",
+				],
+			},
+		},
+	]);
+});
+
+test("Axeptio's own pictures on imgix are not the site using imgix", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://axeptio.imgix.net/2022/01/64b1005a-e876-41b8-ab0b-5cef6f8a6caf.png",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("imgix"));
+});

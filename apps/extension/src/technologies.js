@@ -2064,6 +2064,14 @@ export const technologies = [
 		icon: "adobefonts",
 		signals: [{ resource: /use\.typekit\.net\/|p\.typekit\.net\// }],
 	},
+	{
+		id: "bunny-fonts",
+		name: "Bunny Fonts",
+		website: "https://fonts.bunny.net",
+		category: "Font service",
+		// its stylesheet, asked for by family as Google Fonts' is
+		signals: [{ resource: /\/\/fonts\.bunny\.net\/css2?\?family=/ }],
+	},
 	// Build tool
 	{
 		id: "vite",
@@ -2327,6 +2335,33 @@ export const technologies = [
 		icon: "googlelogo",
 		signals: [{ resource: /^https:\/\/ajax\.googleapis\.com\/ajax\/libs\// }],
 	},
+	{
+		id: "imgix",
+		name: "imgix",
+		website: "https://www.imgix.com",
+		category: "CDN",
+		// a source on imgix, named by its owner. Axeptio's banner loads its own
+		// pictures from one on any site it runs on, so that one doesn't count.
+		signals: [{ resource: /\/\/(?!axeptio\.)[\w-]+\.imgix\.net\// }],
+	},
+	{
+		id: "cloudinary",
+		name: "Cloudinary",
+		website: "https://cloudinary.com",
+		category: "CDN",
+		signals: [
+			// a file by the account's cloud name, then how it is served, or its
+			// shorter address for images and videos
+			{
+				resource:
+					/\/\/res\.cloudinary\.com\/[\w-]+\/(?:(?:image|video|raw)\/(?:upload|fetch|private)|images|videos)\//,
+			},
+			// or from a host of the account's own
+			{
+				resource: /\/\/[\w-]+-res\.cloudinary\.com\/(?:image|video)\/upload\//,
+			},
+		],
+	},
 	// Web server
 	{
 		id: "nginx",
@@ -2584,6 +2619,16 @@ export const technologies = [
 		website: "https://www.klarna.com",
 		category: "Payments",
 		signals: [{ resource: /js\.klarna\.com\/|x\.klarnacdn\.net\// }],
+	},
+	{
+		id: "affirm",
+		name: "Affirm",
+		website: "https://www.affirm.com",
+		category: "Payments",
+		// the script a shop loads to show its pay-over-time offers
+		signals: [
+			{ resource: /\/\/cdn1(?:-sandbox)?\.affirm\.com\/js\/v2\/affirm\.js/ },
+		],
 	},
 	// Analytics
 	{
@@ -2935,6 +2980,17 @@ export const technologies = [
 			{ resource: /cdn\.parsely\.com\/keys\/|\/\/p1\.parsely\.com\// },
 		],
 	},
+	{
+		id: "comscore",
+		name: "Comscore",
+		website: "https://www.comscore.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/sb\.scorecardresearch\.com\/(?:cs\/\d+\/)?beacon\.js/ },
+			// the beacon it sends, with the publisher's id as c2
+			{ resource: /\/\/sb\.scorecardresearch\.com\/b2?\?c1=\d+&c2=\d+/ },
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -3209,6 +3265,110 @@ export const technologies = [
 			{ resource: /snap\.licdn\.com\/li\.lms-analytics\/insight/ },
 		],
 	},
+	{
+		id: "taboola",
+		name: "Taboola",
+		website: "https://www.taboola.com",
+		category: "Ads & tags",
+		// its widget's loader, named after the publisher, or its pixel. Ad
+		// auctions also call Taboola's bidders and syncs from any site, so
+		// those don't count.
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.taboola\.com\/libtrc\/(?:[\w-]+\/loader\.js|unip\/\d+\/tfa\.js)/,
+			},
+		],
+	},
+	{
+		id: "criteo",
+		name: "Criteo",
+		website: "https://www.criteo.com",
+		category: "Ads & tags",
+		// its OneTag, and the queue it reads; its syncs come with any ad auction
+		signals: [
+			{
+				resource:
+					/\/\/(?:static\.criteo\.net|dynamic\.criteo\.com)\/js\/ld\/ld\.js/,
+			},
+			{ js: "criteo_q" },
+		],
+	},
+	{
+		id: "microsoft-ads",
+		name: "Microsoft Advertising",
+		website: "https://ads.microsoft.com",
+		category: "Ads & tags",
+		icon: "bing",
+		// its UET tag, and the queue the tag reads
+		signals: [
+			{ resource: /\/\/bat\.bing\.(?:com|net)\/bat\.js/ },
+			{ js: "uetq" },
+		],
+	},
+	{
+		id: "google-ads",
+		name: "Google Ads",
+		website: "https://ads.google.com",
+		category: "Ads & tags",
+		// the conversion it records, by the account's id
+		signals: [
+			{
+				resource:
+					/\/\/googleads\.g\.doubleclick\.net\/pagead\/viewthroughconversion\/\d+\//,
+			},
+		],
+	},
+	{
+		id: "pinterest-tag",
+		name: "Pinterest Tag",
+		website:
+			"https://help.pinterest.com/en/business/article/track-conversions-with-pinterest-tag",
+		category: "Ads & tags",
+		icon: "pinterest",
+		signals: [
+			{ resource: /\/\/s\.pinimg\.com\/ct\/core\.js/ },
+			{ js: "pintrk" },
+		],
+	},
+	{
+		id: "snap-pixel",
+		name: "Snap Pixel",
+		website: "https://businesshelp.snapchat.com/s/article/snap-pixel-about",
+		category: "Ads & tags",
+		icon: "snapchat",
+		signals: [
+			{ resource: /\/\/sc-static\.net\/scevent\.min\.js/ },
+			{ js: "snaptr" },
+		],
+	},
+	{
+		id: "reddit-pixel",
+		name: "Reddit Pixel",
+		website: "https://business.reddithelp.com/s/article/reddit-pixel",
+		category: "Ads & tags",
+		icon: "reddit",
+		signals: [
+			{ resource: /\/\/www\.redditstatic\.com\/ads\/pixel\.js/ },
+			// a short name alone
+			{ js: "rdt", weight: 50 },
+		],
+	},
+	{
+		id: "permutive",
+		name: "Permutive",
+		website: "https://permutive.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/[\w-]+(?:\.edge)?\.permutive\.app\// }],
+	},
+	{
+		id: "impact",
+		name: "impact.com",
+		website: "https://impact.com",
+		category: "Ads & tags",
+		// its affiliate tag, named after the account
+		signals: [{ resource: /\/\/d\.impactradius-event\.com\/A[\w-]+\.js/ }],
+	},
 	// Search engine
 	{
 		id: "algolia",
@@ -3283,6 +3443,31 @@ export const technologies = [
 			},
 			// the header its JavaScript client sends the key in
 			{ script: /["'`]X-TYPESENSE-API-KEY["'`]/ },
+		],
+	},
+	{
+		id: "doofinder",
+		name: "Doofinder",
+		website: "https://www.doofinder.com",
+		category: "Search engine",
+		signals: [
+			{ resource: /\/\/cdn\.doofinder\.com\/apps\/loader\// },
+			// the store's settings, from the region that serves it
+			{ resource: /\/\/\w+-config\.doofinder\.com\// },
+			{ js: "doofinderApp" },
+		],
+	},
+	{
+		id: "coveo",
+		name: "Coveo",
+		website: "https://www.coveo.com",
+		category: "Search engine",
+		// its search components and their themes
+		signals: [
+			{
+				resource:
+					/\/\/static\.cloud\.coveo\.com\/(?:atomic|headless|searchui|relay)\//,
+			},
 		],
 	},
 	// Video player
@@ -3408,6 +3593,26 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "mapbox",
+		name: "Mapbox",
+		website: "https://www.mapbox.com",
+		category: "Maps",
+		signals: [
+			// the box Mapbox GL draws its map in
+			{ dom: ".mapboxgl-map" },
+			// the styles, tiles and fonts it asks its own API for
+			{ resource: /\/\/api\.mapbox\.com\/(?:styles|v4|fonts)\// },
+		],
+	},
+	{
+		id: "openlayers",
+		name: "OpenLayers",
+		website: "https://openlayers.org",
+		category: "Maps",
+		// the box it draws its map in
+		signals: [{ dom: ".ol-viewport" }],
+	},
 	// Bot protection
 	{
 		id: "datadome",
@@ -3525,6 +3730,70 @@ export const technologies = [
 			{ resource: /\/\/sdk\.privacy-center\.org\// },
 			{ js: "Didomi.getUserStatus" },
 			{ dom: "#didomi-host" },
+		],
+	},
+	{
+		id: "sourcepoint",
+		name: "Sourcepoint",
+		website: "https://sourcepoint.com",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/cdn\.privacy-mgmt\.com\/(?:unified|wrapper)\// },
+			{ js: "_sp_", weight: 50 },
+		],
+	},
+	{
+		id: "usercentrics",
+		name: "Usercentrics",
+		website: "https://usercentrics.com",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/(?:web\.cmp|app)\.usercentrics\.eu\// },
+			{ js: "UC_UI" },
+		],
+	},
+	{
+		id: "trustarc",
+		name: "TrustArc",
+		website: "https://trustarc.com",
+		category: "Cookie consent",
+		signals: [
+			{
+				resource: /\/\/consent\.trustarc\.com\/(?:notice|asset|autoblockasset)/,
+			},
+			// its name from when it was TRUSTe
+			{ js: "truste" },
+		],
+	},
+	{
+		id: "axeptio",
+		name: "Axeptio",
+		website: "https://www.axeptio.eu",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/static\.axept\.io\/sdk\.js/ },
+			{ js: "axeptioSettings" },
+		],
+	},
+	{
+		id: "osano",
+		name: "Osano",
+		website: "https://www.osano.com",
+		category: "Cookie consent",
+		signals: [
+			// its banner, by the customer's id and the site's
+			{ resource: /\/\/cmp\.osano\.com\/[\w-]+\/[\w-]+\/osano\.js/ },
+			{ js: "Osano" },
+		],
+	},
+	{
+		id: "cookiefirst",
+		name: "CookieFirst",
+		website: "https://cookiefirst.com",
+		category: "Cookie consent",
+		signals: [
+			{ resource: /\/\/consent\.cookiefirst\.com\// },
+			{ js: "CookieFirst" },
 		],
 	},
 	// Customer support
@@ -3779,5 +4048,13 @@ export const technologies = [
 			{ js: "__oneSignalSdkLoadCount" },
 			{ resource: /cdn\.onesignal\.com\/sdks\// },
 		],
+	},
+	{
+		id: "attentive",
+		name: "Attentive",
+		website: "https://www.attentive.com",
+		category: "Email & push",
+		// its tag, in a folder named after the shop
+		signals: [{ resource: /\/\/cdn\.attn\.tv\/[\w-]+\/dtag\.js/ }],
 	},
 ];

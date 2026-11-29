@@ -25,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Headless CMSs, from the addresses they serve a site's images and files from: Contentful, Prismic, Storyblok, Builder.io, Strapi, Directus, DatoCMS, Contentstack and Hygraph.
   - E-commerce: BigCommerce, Magento, PrestaShop, Shopware, Ecwid and Salesforce Commerce Cloud.
   - WordPress plugins and themes: Elementor, Yoast SEO, Rank Math, All in One SEO, Contact Form 7, WP Rocket, Jetpack, WPML, Divi and Slider Revolution, most with their versions.
+- 25 more: ad tags, cookie banners, site search, maps, image hosts and fonts.
+  - Ads and tags: Taboola, Criteo, Microsoft Advertising, Google Ads, Pinterest Tag, Snap Pixel, Reddit Pixel, Permutive and impact.com.
+  - Cookie consent: Sourcepoint, Usercentrics, TrustArc, Axeptio, Osano and CookieFirst.
+  - Search and maps: Doofinder, Coveo, Mapbox and OpenLayers.
+  - Image hosts and fonts: imgix, Cloudinary and Bunny Fonts.
+  - Also Affirm, Comscore and Attentive.
 
 ## [1.3.0] - 2026-11-29
 
