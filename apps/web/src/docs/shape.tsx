@@ -5,7 +5,7 @@ import type { Found } from "@/demo";
 import { Text } from "./layout";
 import { Predict } from "./predict";
 
-// names of the lengths the list's own run to, so each tile's bar is about as
+// names of the lengths the list's own run to, so each row's bar is about as
 // wide as the name that will take its place
 const NAMES = [
 	"Astro",
@@ -36,7 +36,7 @@ const SAMPLE: Found = {
 
 /**
  * The technologies page drawn from sample data, in its own layout, for the
- * skeleton shown while the list and its logos load. It has as many tiles as
+ * skeleton shown while the list and its logos load. It has as many rows as
  * the category it opens on.
  */
 export function TechnologiesShape({ category }: { category: string }) {
@@ -68,20 +68,23 @@ export function TechnologiesShape({ category }: { category: string }) {
 						Categories
 					</Button>
 				</div>
-				<ul className="m:0 p:0 sst:none d:g g:1 gtc:2 @sm:gtc:3 @lg:gtc:2 @xl:gtc:3">
+				<ul className="m:0 p:0 sst:none d:f fd:c">
 					{Array.from({ length: count }, (_, index) => (
-						<li key={index} className="min-w:0">
+						<li key={index}>
 							<Button
 								variant="ghost"
 								size="sm"
 								shape="none"
 								tabIndex={-1}
-								className="w:100% jc:fs fw:400"
+								className="w:100% h:auto min-h:10 py:2 jc:sb ta:l ws:n fw:400"
 							>
-								<span className="w:5 h:5 fs:0 bg:well" />
-								<span className="min-w:0 to:e ws:nw o:h">
-									{NAMES[index % NAMES.length]}
+								<span className="d:f ai:c g:3 min-w:0">
+									<span className="w:5 h:5 fs:0 bg:well" />
+									<span className="fs:sm ow:bw">
+										{NAMES[index % NAMES.length]}
+									</span>
 								</span>
+								<span className="fs:0 c:hint">3 traces</span>
 							</Button>
 						</li>
 					))}

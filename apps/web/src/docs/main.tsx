@@ -9,9 +9,11 @@ import {
 } from "react";
 import { createRoot } from "react-dom/client";
 import { SkeletonSuspense, SkulletProvider } from "skullet/react";
+import { count } from "virtual:catalog";
 import { Band } from "@/components/band";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import Badge from "@/components/ui/badge";
 import { TooltipProvider } from "@/components/tooltip";
 import { DarkContext, useDark } from "@/theme";
 import { Browsers } from "./browsers";
@@ -78,11 +80,17 @@ function Menu({ current }: { current: Page }) {
 								onClick={follow(go, page.href)}
 								onPointerEnter={page.href === TECHNOLOGIES ? load : undefined}
 								aria-current={here ? "page" : undefined}
-								className={`d:b py:3 px:2 fs:sm td:none ws:nw fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus @sm:px:3 @md:py:2 @md:px:8 ${
+								className={`d:f ai:c g:2 py:3 px:2 fs:sm td:none ws:nw fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus @sm:px:3 @md:py:2 @md:px:8 ${
 									here ? "c:accent fw:500" : "c:hint h:c:label"
 								}`}
 							>
 								{page.title}
+								{page.href === TECHNOLOGIES && (
+									// the catalog's own count, so it grows with it
+									<Badge size="sm" shape="none">
+										{count}
+									</Badge>
+								)}
 							</a>
 							{page.href === TECHNOLOGIES && indexed && (
 								// on a phone the page's own button opens the index instead
