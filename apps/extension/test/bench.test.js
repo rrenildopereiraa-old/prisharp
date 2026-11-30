@@ -60,3 +60,13 @@ test("verdicts score each tool's right, wrong and missed", () => {
 		versions: 0,
 	});
 });
+
+test("a verdict under * holds on every site, and aliases join two names", () => {
+	const rows = judge(
+		results,
+		{ "*": { "HTTP/3": "ignore" } },
+		{ Nextjs: "Next.js" },
+	);
+	assert.equal(rows.find((row) => row.name === "HTTP/3").verdict, "ignore");
+	assert.equal(rows.filter((row) => row.name === "Next.js").length, 1);
+});

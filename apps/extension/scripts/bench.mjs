@@ -13,7 +13,10 @@
 // wrong. One one tool found waits for a verdict in bench/verdicts.json:
 // "right", "wrong", or "ignore" for something that isn't a technology in
 // Prisharp's sense, such as HTTP/3. Until then it's listed as unchecked and
-// left out of the score.
+// left out of the score. Verdicts under "*" hold on every site.
+//
+// bench/aliases.json maps a Wappalyzer name to Prisharp's, where the two name
+// the same technology differently: "Google Font API" is Google Fonts.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -27,6 +30,8 @@ const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));
 
 const BENCH = "../bench/";
 const CACHE = at("../node_modules/.cache/wappalyzer/");
+// what each site loaded, kept on this machine to check verdicts against
+const PAGES = at("../node_modules/.cache/bench/");
 const WAPPALYZER = "gppongmhjkpfnbhagpmjfkannfbllamg";
 
 /** A name both tools would write the same way: "Next.js" and "Nextjs" match. */
@@ -135,6 +140,27 @@ async function run() {
 			const snapshot = await page.evaluate(collect, probes(technologies));
 			const ours = detect(snapshot, technologies, categories);
 			results.sites[url] = { prisharp: named(ours), wappalyzer: named(theirs) };
+			const globals = await page.evaluate(() =>
+				Object.getOwnPropertyNames(window),
+			);
+			mkdirSync(PAGES, { recursive: true });
+			writeFileSync(
+				`${PAGES}${new URL(url).hostname}.json`,
+				JSON.stringify({
+					url,
+					globals,
+					resources: snapshot.resources,
+					headers: snapshot.headers,
+					meta: snapshot.meta,
+					html: snapshot.html,
+					evidence: Object.fromEntries(
+						ours.map(({ name, evidence }) => [
+							name,
+							evidence.map(({ kind, text }) => `${kind}: ${text}`),
+						]),
+					),
+				}),
+			);
 			console.log(
 				`${url}: Prisharp ${ours.length}, Wappalyzer ${theirs.length}`,
 			);
@@ -166,7 +192,8 @@ export function judge(results, verdicts, aliases) {
 		for (const found of site.prisharp) add("prisharp", found);
 		for (const found of site.wappalyzer) add("wappalyzer", found);
 		for (const row of byKey.values()) {
-			const verdict = verdicts[url]?.[row.name];
+			// a verdict for this site, or one for every site under "*"
+			const verdict = verdicts[url]?.[row.name] ?? verdicts["*"]?.[row.name];
 			row.verdict =
 				verdict ?? (row.prisharp && row.wappalyzer ? "right" : "unchecked");
 			rows.push(row);

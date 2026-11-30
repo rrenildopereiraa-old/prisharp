@@ -1,1 +1,21 @@
-{}
+{
+	"Amazon Advertising": "Amazon Ads",
+	"Bazaarvoice Reviews": "Bazaarvoice",
+	"Cloudflare Browser Insights": "Cloudflare Web Analytics",
+	"Datadog": "Datadog RUM",
+	"Framer Sites": "Framer",
+	"Google Font API": "Google Fonts",
+	"Google Sign-in": "Sign in with Google",
+	"HubSpot": "HubSpot Analytics",
+	"Klarna Checkout": "Klarna",
+	"PerimeterX": "HUMAN",
+	"Pinterest Conversion Tag": "Pinterest Tag",
+	"Prebid": "Prebid.js",
+	"Reddit Ads": "Reddit Pixel",
+	"Snowplow Analytics": "Snowplow",
+	"Twitter Ads": "X Pixel",
+	"Vue.js": "Vue",
+	"Yotpo Reviews": "Yotpo",
+	"lit-element": "Lit",
+	"lit-html": "Lit"
+}

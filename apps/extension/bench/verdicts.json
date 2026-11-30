@@ -1,1 +1,14 @@
-{}
+{
+	"*": {
+		"Open Graph": "ignore",
+		"Priority Hints": "ignore",
+		"PWA": "ignore",
+		"RSS": "ignore",
+		"HTTP/3": "ignore",
+		"Cart Functionality": "ignore",
+		"MySQL": "ignore",
+		"PHP": "ignore",
+		"Python": "ignore",
+		"PostgreSQL": "ignore"
+	}
+}
