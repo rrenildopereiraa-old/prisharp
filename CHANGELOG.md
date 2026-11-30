@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Hosting: Google Cloud and WordPress VIP.
   - Libraries: Instant.page, RequireJS, Twemoji, Goober and Pusher.
   - Also Global-e, Boomerang, Firework, Transcend and Sailthru.
+- 14 more technologies from the list of wanted ones, each checked on a site that uses it:
+  - JS libraries: Day.js, D3.js, Chart.js, Anime.js, RxJS, Tippy.js, Flatpickr, Choices.js, SortableJS and Dropzone.
+  - UI widgets: Tom Select, SlimSelect and noUiSlider.
+  - Monitoring: Airbrake.
 - 7 more technologies, found among the head-to-head's unchecked findings and each checked on the site it was found on:
   - Libraries: Motion (formerly Framer Motion) and web-vitals.
   - Payments: Shop Pay.

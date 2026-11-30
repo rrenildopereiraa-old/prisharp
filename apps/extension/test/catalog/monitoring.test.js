@@ -1,5 +1,8 @@
+import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { finds } from "../helpers.js";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page } from "../helpers.js";
 
 test("monitoring tools, from their agents", () => {
 	finds([
@@ -65,4 +68,29 @@ test("monitoring tools, from their agents", () => {
 			},
 		},
 	]);
+});
+
+test("Airbrake, from its notifier and where it sends errors", () => {
+	finds([
+		{ name: "Airbrake", page: { js: { "Airbrake.Notifier": true } } },
+		{
+			name: "Airbrake",
+			page: { resources: ["https://cdn.jsdelivr.net/npm/@airbrake/browser"] },
+		},
+		{
+			name: "Airbrake",
+			page: {
+				resources: [
+					"https://api.airbrake.io/api/v3/projects/123/notices?key=abc",
+				],
+			},
+		},
+	]);
+	const found = names(
+		detect(
+			page({ resources: ["https://www.airbrake.io/pricing"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Airbrake"));
 });
