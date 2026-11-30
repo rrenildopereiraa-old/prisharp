@@ -1,5 +1,6 @@
 import Button from "@/components/ui/button";
 import { CATEGORIES, slug } from "./category";
+import { categoryIcon } from "./icons";
 
 /**
  * Every category A to Z with its count in grey, as a book's index lists
@@ -17,6 +18,7 @@ export function CategoryIndex({
 		<ul className="m:0 p:0 sst:none d:f fd:c">
 			{CATEGORIES.map(([name, count]) => {
 				const here = name === current;
+				const Icon = categoryIcon(name);
 				return (
 					<li key={name}>
 						<Button
@@ -29,7 +31,10 @@ export function CategoryIndex({
 							onClick={onPick}
 							className={`w:100% jc:sb fw:400 td:none ${here ? "c:accent" : "c:label"}`}
 						>
-							<span>{name}</span>
+							<span className="d:f ai:c g:2">
+								<Icon aria-hidden="true" className="fs:0 w:4 h:4" />
+								{name}
+							</span>
 							<span className="c:hint">{count}</span>
 						</Button>
 					</li>

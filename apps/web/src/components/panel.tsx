@@ -1,3 +1,4 @@
+import { IconArrowUpRight } from "@tabler/icons-react";
 import { useContext, useRef } from "react";
 import type { Evidence, Found } from "@/demo";
 import { useMorph } from "@/morph";
@@ -89,9 +90,10 @@ function Detail({ tech }: { tech: Found }) {
 					href={tech.website}
 					target="_blank"
 					rel="noreferrer"
-					className="c:accent td:none h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+					className="d:if ai:c g:1 c:accent td:none h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
 				>
-					{site} ↗
+					{site}
+					<IconArrowUpRight aria-hidden="true" className="w:3 h:3" />
 				</a>
 			</div>
 		</div>
