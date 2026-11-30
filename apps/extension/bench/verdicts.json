@@ -128,6 +128,7 @@
 		"Strapi": "right"
 	},
 	"https://react.dev/": {
+		"Radix UI": "right",
 		"Webpack": "right"
 	},
 	"https://resend.com/": {
@@ -135,6 +136,7 @@
 		"Motion": "right",
 		"Next.js App Router": "right",
 		"PostHog": "right",
+		"Radix UI": "right",
 		"React Aria": "right",
 		"Vercel": "right"
 	},
@@ -204,6 +206,7 @@
 		"Payload CMS": "right",
 		"Radix UI": "right",
 		"Sift": "right",
+		"Vercel": "right",
 		"Vercel Analytics": "right"
 	},
 	"https://vite.dev/": {
@@ -243,6 +246,8 @@
 		"Webpack": "right"
 	},
 	"https://www.bbc.com/": {
+		"AdRoll": "wrong",
+		"Amazon Web Services": "wrong",
 		"Bootstrap": "wrong",
 		"Campaign Manager 360": "wrong",
 		"DoubleVerify": "right",
@@ -252,8 +257,10 @@
 		"Google Ads": "right",
 		"Integral Ad Science": "wrong",
 		"Kaltura": "wrong",
+		"reCAPTCHA": "wrong",
 		"RequireJS": "right",
 		"RxJS": "wrong",
+		"Shopify": "wrong",
 		"Sourcepoint": "right",
 		"Taboola": "wrong"
 	},
@@ -301,6 +308,7 @@
 		"Amazon Webstore": "wrong",
 		"Boomerang": "right",
 		"Bootstrap": "right",
+		"Campaign Manager 360": "right",
 		"cdnjs": "wrong",
 		"Cloudflare": "wrong",
 		"Google Ads": "right",
@@ -316,6 +324,7 @@
 	},
 	"https://www.notion.com/": {
 		"Amazon Web Services": "right",
+		"Base UI": "wrong",
 		"Campaign Manager 360": "wrong",
 		"Cloudflare": "right",
 		"Contentful": "right",
