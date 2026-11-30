@@ -6,8 +6,8 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 
 | Tool       | Right | Wrong | Missed | Right, with a version |
 | ---------- | ----- | ----- | ------ | --------------------- |
-| Prisharp   | 479   | 0     | 91     | 93                    |
-| Wappalyzer | 471   | 12    | 99     | 93                    |
+| Prisharp   | 479   | 0     | 76     | 93                    |
+| Wappalyzer | 456   | 12    | 99     | 93                    |
 
 - **Right:** found, and really on the site.
 - **Wrong:** found, but not on the site: a false positive.
@@ -603,26 +603,26 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Admiral                          |          | ✓          | right     |
 | Amazon ALB                       |          | ✓          | unchecked |
 | Amazon Web Services              |          | ✓          | unchecked |
-| AppNexus                         |          | ✓          | right     |
+| AppNexus                         |          | ✓          | ignore    |
 | Cloudflare                       |          | ✓          | unchecked |
 | Concert                          |          | ✓          | right     |
 | Criteo                           |          | ✓          | right     |
 | DoubleClick Floodlight           |          | ✓          | unchecked |
 | DoubleClick for Publishers (DFP) |          | ✓          | right     |
-| Index Exchange                   |          | ✓          | right     |
+| Index Exchange                   |          | ✓          | ignore    |
 | MySQL                            |          | ✓          | ignore    |
 | Open Graph                       |          | ✓          | ignore    |
-| OpenX                            |          | ✓          | right     |
+| OpenX                            |          | ✓          | ignore    |
 | PHP                              |          | ✓          | ignore    |
 | Priority Hints                   |          | ✓          | ignore    |
-| PubMatic                         |          | ✓          | right     |
+| PubMatic                         |          | ✓          | ignore    |
 | RSS                              |          | ✓          | ignore    |
 | Sailthru                         |          | ✓          | right     |
 | SHE Media                        |          | ✓          | unchecked |
 | Shopify                          |          | ✓          | unchecked |
 | Tailwind CSS                     |          | ✓          | unchecked |
-| Tapad                            |          | ✓          | right     |
-| TripleLift                       |          | ✓          | right     |
+| Tapad                            |          | ✓          | ignore    |
+| TripleLift                       |          | ✓          | ignore    |
 | Vox Media                        |          | ✓          | ignore    |
 | WordPress Multisite              |          | ✓          | right     |
 
@@ -719,19 +719,19 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Funding Choices                  | ✓        | ✓          | right     |
 | HubSpot Forms                    | ✓        |            | right     |
 | Admiral                          |          | ✓          | right     |
-| Amazon Ads                       |          | ✓          | right     |
+| Amazon Ads                       |          | ✓          | ignore    |
 | Bidmatic                         |          | 1.3.4      | unchecked |
 | DoubleClick Floodlight           |          | ✓          | unchecked |
 | DoubleClick for Publishers (DFP) |          | ✓          | right     |
 | HTTP/3                           |          | ✓          | ignore    |
-| Index Exchange                   |          | ✓          | right     |
-| LiveIntent                       |          | ✓          | right     |
+| Index Exchange                   |          | ✓          | ignore    |
+| LiveIntent                       |          | ✓          | ignore    |
 | MySQL                            |          | ✓          | ignore    |
 | Open Graph                       |          | ✓          | ignore    |
 | HUMAN                            |          | ✓          | right     |
 | PHP                              |          | ✓          | ignore    |
 | Priority Hints                   |          | ✓          | ignore    |
-| PubMatic                         |          | ✓          | right     |
+| PubMatic                         |          | ✓          | ignore    |
 | RSS                              |          | ✓          | ignore    |
 | Sailthru                         |          | ✓          | right     |
 | Twitter Emoji (Twemoji)          |          | ✓          | right     |
@@ -779,21 +779,21 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Firework               |          | ✓          | unchecked |
 | Sign in with Google    |          | ✓          | unchecked |
 | HTTP/3                 |          | ✓          | ignore    |
-| Index Exchange         |          | ✓          | right     |
+| Index Exchange         |          | ✓          | ignore    |
 | Open Graph             |          | ✓          | ignore    |
-| OpenX                  |          | ✓          | right     |
+| OpenX                  |          | ✓          | ignore    |
 | Priority Hints         |          | ✓          | ignore    |
-| PubMatic               |          | ✓          | right     |
+| PubMatic               |          | ✓          | ignore    |
 | reCAPTCHA              |          | ✓          | unchecked |
 | Rokt                   |          | ✓          | right     |
 | RSS                    |          | ✓          | ignore    |
-| Magnite                |          | ✓          | right     |
+| Magnite                |          | ✓          | ignore    |
 | Sailthru               |          | ✓          | right     |
 | Skimlinks              |          | ✓          | right     |
 | SWC                    |          | ✓          | unchecked |
 | theTradeDesk           |          | ✓          | right     |
 | Treasure Data          |          | 2.2.0      | right     |
-| TripleLift             |          | ✓          | right     |
+| TripleLift             |          | ✓          | ignore    |
 | web-vitals             |          | ✓          | unchecked |
 
 ### https://wordpress.org/news/
