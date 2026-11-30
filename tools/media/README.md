@@ -47,7 +47,22 @@ node tools/media/still/render.cjs <work> tldraw.dev dragdropmath.com
 Bluesky refuses images over about 1 MB, so publish a JPEG:
 `ffmpeg -i teardown-x.png -q:v 3 teardown-x.jpg`.
 
-## 3. A video
+## 3. Chrome Web Store screenshots
+
+```sh
+cp tools/media/store/store.html tools/media/still/{v2.css,v2.js} apps/extension/fonts/*.woff2 <work>/
+node tools/media/store/capture.cjs <work>/ext <work> tools/media/store/scenes.json
+node tools/media/store/render.cjs <work> supabase.com nextjs.org nextjs.org railway.com stripe.com
+```
+
+- `scenes.json` lists the five screenshots: the list, a technology's evidence,
+  Show on page, the dark theme and the settings. A scene can open a
+  technology, click its "Show on page", or open the settings.
+- `render.cjs` saves `store-1.png` to `store-5.png` at 1280×800, the size the
+  store asks for, with the popup hanging from the toolbar button as in Chrome.
+  The hosts it takes are the scenes' sites, in the same order.
+
+## 4. A video
 
 A video is a story: a script that sets every frame from the time alone.
 `video/v1-markdown.js` is the Copy as Markdown video, the example to copy.
@@ -71,7 +86,7 @@ ffmpeg -framerate 30 -i <work>/out/frames/%05d.jpg -i <work>/out/sound.wav \
 - To read what a copy button copied, a story replaces
   `navigator.clipboard.writeText` inside the iframe, as video 1 does.
 
-## 4. Publishing
+## 5. Publishing
 
 1. Put the file in `apps/web/public/media/` and add an entry to
    `apps/web/src/media-kit.ts`, newest first, in a PR.
