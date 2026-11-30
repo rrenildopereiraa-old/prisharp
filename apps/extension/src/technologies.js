@@ -940,6 +940,13 @@ export const technologies = [
 		category: "E-commerce",
 		signals: [{ resource: /\/\/connect\.nosto\.com\/script\// }],
 	},
+	{
+		id: "global-e",
+		name: "Global-e",
+		website: "https://www.global-e.com",
+		category: "E-commerce",
+		signals: [{ resource: /\/\/crossborder-integration\.global-e\.com\// }],
+	},
 	// WordPress plugin
 	{
 		id: "elementor",
@@ -1543,6 +1550,34 @@ export const technologies = [
 		npm: "katex",
 		category: "JS library",
 		signals: [{ dom: ".katex" }, { css: /\.katex(?:-display)?\s*\{/ }],
+	},
+	{
+		id: "instant-page",
+		name: "Instant.page",
+		website: "https://instant.page",
+		npm: "instant.page",
+		category: "JS library",
+		// loaded from its own address, which carries its version
+		signals: [{ resource: /\/\/instant\.page\/(\d+\.\d+\.\d+)/ }],
+	},
+	{
+		id: "requirejs",
+		name: "RequireJS",
+		website: "https://requirejs.org",
+		npm: "requirejs",
+		category: "JS library",
+		signals: [{ js: "requirejs.version", version: true }],
+	},
+	{
+		id: "twemoji",
+		name: "Twemoji",
+		website: "https://github.com/jdecked/twemoji",
+		npm: "@twemoji/api",
+		category: "JS library",
+		signals: [
+			{ js: "twemoji.parse" },
+			{ resource: /\/twemoji(?:\.min)?\.js(?:\?|$)/ },
+		],
 	},
 	// UI widget
 	{
@@ -2374,6 +2409,15 @@ export const technologies = [
 		// the variable Panda writes into every stylesheet it generates
 		signals: [{ css: /--made-with-panda:/ }],
 	},
+	{
+		id: "goober",
+		name: "Goober",
+		website: "https://goober.rocks",
+		npm: "goober",
+		category: "CSS-in-JS",
+		// the <style> element it writes its rules into
+		signals: [{ dom: "style#_goober" }],
+	},
 	// Icon set
 	{
 		id: "lucide",
@@ -2745,6 +2789,26 @@ export const technologies = [
 			{ meta: ["readthedocs-project-slug", /./] },
 		],
 	},
+	{
+		id: "google-cloud",
+		name: "Google Cloud",
+		website: "https://cloud.google.com",
+		category: "Hosting platform",
+		signals: [
+			// "1.1 google", the Via its load balancers add
+			{ header: ["via", /(?:^|,\s*)1\.1 google(?:,|$)/i] },
+			// a file served from Cloud Storage
+			{ header: ["x-goog-generation", /^\d+$/] },
+		],
+	},
+	{
+		id: "wordpress-vip",
+		name: "WordPress VIP",
+		website: "https://wpvip.com",
+		category: "Hosting platform",
+		implies: ["wordpress"],
+		signals: [{ header: ["x-powered-by", /WordPress VIP/] }],
+	},
 	// CDN
 	{
 		id: "cloudfront",
@@ -2976,6 +3040,17 @@ export const technologies = [
 		npm: "firebase",
 		category: "Backend",
 		signals: [{ resource: /gstatic\.com\/firebasejs|\.firebaseapp\.com\// }],
+	},
+	{
+		id: "pusher",
+		name: "Pusher",
+		website: "https://pusher.com",
+		npm: "pusher-js",
+		category: "Backend",
+		signals: [
+			{ js: "Pusher.VERSION", version: true },
+			{ resource: /\/\/js\.pusher\.com\/(\d+\.\d+(?:\.\d+)?)\// },
+		],
 	},
 	// Authentication
 	{
@@ -3792,6 +3867,23 @@ export const technologies = [
 			{ js: "NOLBUNDLE" },
 		],
 	},
+	{
+		id: "treasure-data",
+		name: "Treasure Data",
+		website: "https://www.treasuredata.com",
+		category: "Analytics",
+		signals: [
+			{ resource: /\/\/cdn\.treasuredata\.com\/sdk\// },
+			{ resource: /\.records\.in\.treasuredata\.com\// },
+		],
+	},
+	{
+		id: "naver-analytics",
+		name: "Naver Analytics",
+		website: "https://analytics.naver.com",
+		category: "Analytics",
+		signals: [{ resource: /\/\/wcs\.naver\.net\/wcslog\.js/ }],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -3878,6 +3970,28 @@ export const technologies = [
 			{ resource: /\/\/cdn\.evgnet\.com\/beacon\// },
 			{ js: "SalesforceInteractions.init" },
 		],
+	},
+	{
+		id: "statsig",
+		name: "Statsig",
+		website: "https://statsig.com",
+		category: "A/B testing",
+		// the global its client registers itself on
+		signals: [{ js: "__STATSIG__" }],
+	},
+	{
+		id: "ab-tasty",
+		name: "AB Tasty",
+		website: "https://www.abtasty.com",
+		category: "A/B testing",
+		signals: [{ resource: /\/\/try\.abtasty\.com\/\w+/ }, { js: "ABTasty" }],
+	},
+	{
+		id: "intellimize",
+		name: "Intellimize",
+		website: "https://www.intellimize.com",
+		category: "A/B testing",
+		signals: [{ resource: /\/\/cdn\.intellimize\.co\/snippet\// }],
 	},
 	// Monitoring
 	{
@@ -4028,6 +4142,7 @@ export const technologies = [
 		category: "Monitoring",
 		icon: "akamai",
 		// Boomerang, the timing script it loads with the site's key
+		implies: ["boomerang"],
 		signals: [{ resource: /\/\/s\.go-mpulse\.net\/boomerang\// }],
 	},
 	{
@@ -4041,6 +4156,14 @@ export const technologies = [
 			{ js: "adrum-config.appKey" },
 			{ resource: /\/\/cdn\.appdynamics\.com\/adrum\/adrum-(\d+\.\d+\.\d+)/ },
 		],
+	},
+	{
+		id: "boomerang",
+		name: "Boomerang",
+		website: "https://akamai.github.io/boomerang/",
+		category: "Monitoring",
+		icon: "akamai",
+		signals: [{ js: "BOOMR.version", version: true }],
 	},
 	// Ads & tags
 	{
@@ -4437,6 +4560,111 @@ export const technologies = [
 		category: "Ads & tags",
 		signals: [{ resource: /\/\/a\.pub\.network\/[\w-]+\/pubfig\.min\.js/ }],
 	},
+	{
+		id: "openai-ads",
+		name: "OpenAI Ads",
+		website: "https://openai.com",
+		category: "Ads & tags",
+		// its measurement pixel's script
+		signals: [{ resource: /\/\/bzrcdn\.openai\.com\/sdk\/oaiq/ }],
+	},
+	{
+		id: "the-trade-desk",
+		name: "The Trade Desk",
+		website: "https://www.thetradedesk.com",
+		category: "Ads & tags",
+		// its universal pixel, which a site loads itself; a bid in an auction
+		// doesn't count
+		signals: [{ resource: /\/\/js\.adsrvr\.org\/up_loader\./ }],
+	},
+	{
+		id: "campaign-manager-360",
+		name: "Campaign Manager 360",
+		website: "https://marketingplatform.google.com/about/campaign-manager-360/",
+		category: "Ads & tags",
+		// a Floodlight activity, its conversion tag
+		signals: [
+			{
+				resource:
+					/\.fls\.doubleclick\.net\/activityi?;|\/\/ad\.doubleclick\.net\/activity;src=/,
+			},
+			// the Google tag loaded for a Floodlight configuration, DC-<id>
+			{ resource: /googletagmanager\.com\/gtag\/js\?id=DC-\d+/ },
+		],
+	},
+	{
+		id: "rakuten-advertising",
+		name: "Rakuten Advertising",
+		website: "https://rakutenadvertising.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/tag\.rmp\.rakuten\.com\/\d+\.ct\.js/ }],
+	},
+	{
+		id: "33across",
+		name: "33Across",
+		website: "https://www.33across.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn-ima\.33across\.com\/ima\.js/ }],
+	},
+	{
+		id: "concert",
+		name: "Concert",
+		website: "https://concert.io",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.concert\.io\/lib\// }],
+	},
+	{
+		id: "rokt",
+		name: "Rokt",
+		website: "https://www.rokt.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/apps\.rokt\.com\/\w/ }],
+	},
+	{
+		id: "skimlinks",
+		name: "Skimlinks",
+		website: "https://skimlinks.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/s\.skimresources\.com\/js\/\w+\.skimlinks\.js/ },
+			{ js: "skimlinksAPI" },
+		],
+	},
+	{
+		id: "firstpromoter",
+		name: "FirstPromoter",
+		website: "https://firstpromoter.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/cdn\.firstpromoter\.com\/fpr\.js/ }],
+	},
+	{
+		id: "partnerstack",
+		name: "PartnerStack",
+		website: "https://partnerstack.com",
+		category: "Ads & tags",
+		// its snippet still carries the name it had before, Growsumo
+		signals: [
+			{ resource: /\/\/snippet\.growsumo\.com\/growsumo/ },
+			{ js: "growsumo" },
+		],
+	},
+	{
+		id: "stackadapt",
+		name: "StackAdapt",
+		website: "https://www.stackadapt.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/tags\.srv\.stackadapt\.com\/(?:events|saq_pxl)\.js/ },
+		],
+	},
+	{
+		id: "cloudflare-zaraz",
+		name: "Cloudflare Zaraz",
+		website: "https://www.cloudflare.com/application-services/products/zaraz/",
+		category: "Ads & tags",
+		icon: "cloudflare",
+		signals: [{ resource: /\/cdn-cgi\/zaraz\// }, { js: "zarazData" }],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -4735,6 +4963,18 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "firework",
+		name: "Firework",
+		website: "https://www.firework.com",
+		category: "Video player",
+		signals: [
+			{
+				resource:
+					/\/\/fireworkapi1\.com\/embed\/|\/\/(?:asset|cdn1-api)\.fireworktv\.com\//,
+			},
+		],
+	},
 	// Maps
 	{
 		id: "google-maps",
@@ -4842,6 +5082,41 @@ export const technologies = [
 			{ resource: /\/\/(?:js\.|newassets\.)?hcaptcha\.com\// },
 			{ js: "hcaptcha.render" },
 		],
+	},
+	{
+		id: "kasada",
+		name: "Kasada",
+		website: "https://www.kasada.io",
+		category: "Bot protection",
+		signals: [{ js: "KPSDK" }, { resource: /[?&]x-kpsdk-v=/ }],
+	},
+	{
+		id: "human",
+		name: "HUMAN",
+		website: "https://www.humansecurity.com",
+		category: "Bot protection",
+		// its sensor, loaded under the site's app id
+		signals: [
+			{
+				resource:
+					/\/\/client\.(?:px-cloud\.net|perimeterx\.net)\/PX\w+\/main\.min\.js/,
+			},
+			{ js: "_pxAppId" },
+		],
+	},
+	{
+		id: "forter",
+		name: "Forter",
+		website: "https://www.forter.com",
+		category: "Bot protection",
+		signals: [{ resource: /\.cdn4\.forter\.com\/sn\/\w+\/script\.js/ }],
+	},
+	{
+		id: "sift",
+		name: "Sift",
+		website: "https://sift.com",
+		category: "Bot protection",
+		signals: [{ resource: /\/\/cdn\.sift\.com\/s\.js/ }, { js: "_sift" }],
 	},
 	// Cookie consent
 	{
@@ -4994,6 +5269,13 @@ export const technologies = [
 					/\/\/cdn\.ketchjs\.com\/ketchtag\/stable\/v(\d+\.\d+)\/ketch-sdk\.js/,
 			},
 		],
+	},
+	{
+		id: "transcend",
+		name: "Transcend",
+		website: "https://transcend.io",
+		category: "Cookie consent",
+		signals: [{ resource: /\/\/transcend-cdn\.com\/cm\/[\w-]+\/airgap\.js/ }],
 	},
 	// Customer support
 	{
@@ -5699,6 +5981,16 @@ export const technologies = [
 		// once BounceX, and some sites still load it from that address
 		signals: [
 			{ resource: /\/\/tag\.(?:wknd\.ai|bounceexchange\.com)\/\d+\/i\.js/ },
+		],
+	},
+	{
+		id: "sailthru",
+		name: "Sailthru",
+		website: "https://www.sailthru.com",
+		category: "Email & push",
+		signals: [
+			{ resource: /\/\/ak\.sail-horizon\.com\/spm\// },
+			{ js: "Sailthru" },
 		],
 	},
 	// Translation

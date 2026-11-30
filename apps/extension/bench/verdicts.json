@@ -81,7 +81,8 @@
 	},
 	"https://linear.app/": {
 		"Base UI": "right",
-		"Cloudflare": "right"
+		"Cloudflare": "right",
+		"Google Cloud": "right"
 	},
 	"https://nextjs.org/docs": {
 		"Fumadocs": "right",
@@ -130,14 +131,14 @@
 	},
 	"https://techcrunch.com/": {
 		"Admiral": "right",
-		"Amazon Ads": "right",
+		"Amazon Ads": "ignore",
 		"DoubleClick for Publishers (DFP)": "right",
 		"Google Ads": "right",
 		"HubSpot Forms": "right",
 		"HUMAN": "right",
-		"Index Exchange": "right",
-		"LiveIntent": "right",
-		"PubMatic": "right",
+		"Index Exchange": "ignore",
+		"LiveIntent": "ignore",
+		"PubMatic": "ignore",
 		"Sailthru": "right",
 		"Twitter Emoji (Twemoji)": "right",
 		"Webpack": "right",
@@ -151,6 +152,7 @@
 		"Vercel Speed Insights": "right"
 	},
 	"https://vercel.com/": {
+		"Base UI": "right",
 		"Next.js App Router": "right",
 		"Sift": "right",
 		"Vercel Analytics": "right"
@@ -269,7 +271,7 @@
 	"https://www.theverge.com/": {
 		"33Across": "right",
 		"Admiral": "right",
-		"AppNexus": "right",
+		"AppNexus": "ignore",
 		"Blockthrough": "right",
 		"Concert": "right",
 		"Coral": "right",
@@ -279,28 +281,31 @@
 		"Fastly": "right",
 		"Google Ads": "right",
 		"Google Analytics": "right",
-		"Index Exchange": "right",
+		"Index Exchange": "ignore",
 		"LiveRamp": "right",
 		"Magnite": "right",
-		"OpenX": "right",
+		"OpenX": "ignore",
 		"PhotoSwipe": "right",
-		"PubMatic": "right",
+		"PubMatic": "ignore",
 		"Rubicon Project": "right",
 		"Sailthru": "right",
-		"Tapad": "right",
-		"TripleLift": "right",
+		"Tapad": "ignore",
+		"TripleLift": "ignore",
+		"Varnish": "right",
 		"Webpack": "right",
 		"WordPress Multisite": "right",
 		"Zephr": "right"
 	},
 	"https://www.wired.com/": {
 		"Boomerang": "right",
+		"Campaign Manager 360": "right",
 		"DoubleClick Floodlight": "right",
 		"Google Ads": "right",
-		"Index Exchange": "right",
-		"Magnite": "right",
-		"OpenX": "right",
-		"PubMatic": "right",
+		"Google Fonts": "right",
+		"Index Exchange": "ignore",
+		"Magnite": "ignore",
+		"OpenX": "ignore",
+		"PubMatic": "ignore",
 		"React": "right",
 		"Rokt": "right",
 		"Rubicon Project": "right",
@@ -309,7 +314,7 @@
 		"Snap Pixel": "right",
 		"theTradeDesk": "right",
 		"Treasure Data": "right",
-		"TripleLift": "right",
+		"TripleLift": "ignore",
 		"Webpack": "right"
 	}
 }

@@ -10,9 +10,10 @@
 // terms for this, and its tracking is turned off, so it sends nothing back.
 //
 // A finding both tools agree on counts as right unless a verdict says it's
-// wrong. One one tool found waits for a verdict in bench/verdicts.json:
+// wrong. A finding only one tool made waits for a verdict in bench/verdicts.json:
 // "right", "wrong", or "ignore" for something that isn't a technology in
-// Prisharp's sense, such as HTTP/3. Until then it's listed as unchecked and
+// Prisharp's sense, such as HTTP/3, or a bidder seen only in a site's ad
+// auction, through its bid requests and ID syncs. Until then it's listed as unchecked and
 // left out of the score. Verdicts under "*" hold on every site.
 //
 // bench/aliases.json maps a Wappalyzer name to Prisharp's, where the two name
