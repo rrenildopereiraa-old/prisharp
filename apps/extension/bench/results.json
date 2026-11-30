@@ -32,6 +32,9 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Base UI"
+				},
+				{
 					"name": "Next.js"
 				},
 				{
@@ -101,12 +104,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Amazon S3"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Cart Functionality"
 				},
 				{
@@ -119,9 +116,6 @@
 				{
 					"name": "Next.js",
 					"version": "14.2.32"
-				},
-				{
-					"name": "Nginx"
 				},
 				{
 					"name": "Open Graph"
@@ -336,6 +330,9 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "core-js",
 					"version": "3.32.2"
 				},
@@ -454,6 +451,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Emotion"
 				},
 				{
@@ -463,7 +466,13 @@
 					"name": "Google Sign-in"
 				},
 				{
+					"name": "HTTP/3"
+				},
+				{
 					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Netlify"
 				},
 				{
 					"name": "Next.js",
@@ -1144,6 +1153,9 @@
 					"name": "Algolia DocSearch"
 				},
 				{
+					"name": "Base UI"
+				},
+				{
 					"name": "Cloudflare"
 				},
 				{
@@ -1417,8 +1429,7 @@
 					"name": "Google Analytics"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.80-beta"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -1446,6 +1457,9 @@
 				},
 				{
 					"name": "Datadog"
+				},
+				{
+					"name": "Framer Motion"
 				},
 				{
 					"name": "Google Analytics"
@@ -1637,7 +1651,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.37.0"
+					"version": "2.6.12"
 				},
 				{
 					"name": "Swiper"
@@ -1718,6 +1732,9 @@
 					"name": "Afterpay"
 				},
 				{
+					"name": "Amazon S3"
+				},
+				{
 					"name": "Amazon Web Services"
 				},
 				{
@@ -1737,10 +1754,14 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.37.0"
+					"version": "2.6.12"
 				},
 				{
-					"name": "Facebook Pixel"
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
 				},
 				{
 					"name": "Firework"
@@ -1822,6 +1843,12 @@
 				},
 				{
 					"name": "Priority Hints"
+				},
+				{
+					"name": "Rakuten"
+				},
+				{
+					"name": "Rakuten Advertising"
 				},
 				{
 					"name": "Recharge"
@@ -1945,6 +1972,9 @@
 					"name": "Amazon Advertising"
 				},
 				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Amazon Webstore"
 				},
 				{
@@ -2027,6 +2057,9 @@
 				},
 				{
 					"name": "VideoJS"
+				},
+				{
+					"name": "Zipkin"
 				}
 			]
 		},
@@ -2122,7 +2155,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
 				},
 				{
 					"name": "Headless UI"
@@ -2231,7 +2264,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
 				},
 				{
 					"name": "Criteo"
@@ -2298,9 +2331,6 @@
 					"name": "Priority Hints"
 				},
 				{
-					"name": "PubMatic"
-				},
-				{
 					"name": "React"
 				},
 				{
@@ -2320,9 +2350,6 @@
 				},
 				{
 					"name": "SHE Media"
-				},
-				{
-					"name": "Shopify"
 				},
 				{
 					"name": "Tailwind CSS"
@@ -2621,7 +2648,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.80-beta"
+					"version": "0.8.77"
 				},
 				{
 					"name": "HubSpot Analytics"
@@ -2733,7 +2760,8 @@
 					"name": "LiveIntent"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.77"
 				},
 				{
 					"name": "MySQL"
@@ -2767,9 +2795,6 @@
 				},
 				{
 					"name": "Sailthru"
-				},
-				{
-					"name": "Shopify"
 				},
 				{
 					"name": "Twitter Emoji (Twemoji)"
@@ -2997,9 +3022,6 @@
 				},
 				{
 					"name": "PubMatic"
-				},
-				{
-					"name": "reCAPTCHA"
 				},
 				{
 					"name": "Reddit Ads"
@@ -3434,6 +3456,9 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Cloudflare"
+				},
+				{
 					"name": "core-js",
 					"version": "3.32.2"
 				},
@@ -3668,6 +3693,9 @@
 				},
 				{
 					"name": "Google Tag Manager"
+				},
+				{
+					"name": "HTTP/3"
 				},
 				{
 					"name": "HubSpot"

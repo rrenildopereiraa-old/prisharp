@@ -227,22 +227,38 @@ export function score(rows) {
 	};
 }
 
+// A Markdown table with its columns padded, as the formatter writes one.
+function table(head, body) {
+	const all = [head, ...body];
+	const widths = head.map((_, column) =>
+		Math.max(3, ...all.map((row) => row[column].length)),
+	);
+	const line = (row) =>
+		`| ${row.map((cell, column) => cell.padEnd(widths[column])).join(" | ")} |`;
+	return [
+		line(head),
+		`| ${widths.map((width) => "-".repeat(width)).join(" | ")} |`,
+		...body.map(line),
+	];
+}
+
 function report(results, rows) {
 	const total = score(rows);
 	const sites = Object.values(results.sites);
+	const opened = sites.filter((site) => !site.error).length;
 	const line = (name, { right, wrong, missed, versions }) =>
-		`| ${name} | ${right} | ${wrong} | ${missed} | ${versions} |`;
+		[name, right, wrong, missed, versions].map(String);
 	const lines = [
 		"# Head-to-head",
 		"",
 		"What Prisharp and Wappalyzer each find on the sites in [`sites.json`](sites.json), checked by hand. Written by `pnpm bench`; see [`scripts/bench.mjs`](../scripts/bench.mjs) for how it's counted.",
 		"",
-		`Run on ${results.date}, Prisharp ${json("../manifest.json").version} against Wappalyzer ${results.wappalyzer}, on ${sites.filter((site) => !site.error).length} of ${sites.length} sites (the rest couldn't be opened).`,
+		`Run on ${results.date}, Prisharp ${json("../manifest.json").version} against Wappalyzer ${results.wappalyzer}, on ${opened} of ${sites.length} sites${opened < sites.length ? " (the rest couldn't be opened)" : ""}.`,
 		"",
-		"| Tool | Right | Wrong | Missed | Right, with a version |",
-		"| --- | --- | --- | --- | --- |",
-		line("Prisharp", total.prisharp),
-		line("Wappalyzer", total.wappalyzer),
+		...table(
+			["Tool", "Right", "Wrong", "Missed", "Right, with a version"],
+			[line("Prisharp", total.prisharp), line("Wappalyzer", total.wappalyzer)],
+		),
 		"",
 		"- **Right:** found, and really on the site.",
 		"- **Wrong:** found, but not on the site: a false positive.",
@@ -259,17 +275,21 @@ function report(results, rows) {
 			lines.push(`Couldn't be opened: ${site.error}`, "");
 			continue;
 		}
-		lines.push(
-			"| Technology | Prisharp | Wappalyzer | Verdict |",
-			"| --- | --- | --- | --- |",
-		);
 		const mark = (value) =>
 			value === undefined ? "" : value === true ? "✓" : value;
-		for (const row of rows.filter((row) => row.url === url)) {
-			lines.push(
-				`| ${row.name} | ${mark(row.prisharp)} | ${mark(row.wappalyzer)} | ${row.verdict} |`,
-			);
-		}
+		lines.push(
+			...table(
+				["Technology", "Prisharp", "Wappalyzer", "Verdict"],
+				rows
+					.filter((row) => row.url === url)
+					.map((row) => [
+						row.name,
+						mark(row.prisharp),
+						mark(row.wappalyzer),
+						row.verdict,
+					]),
+			),
+		);
 		lines.push("");
 	}
 	writeFileSync(at(`${BENCH}README.md`), lines.join("\n"));
