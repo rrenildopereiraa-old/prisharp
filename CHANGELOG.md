@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-11-30
+## [1.4.0] - 2026-11-30
 
 Prisharp now detects 487 technologies, 254 more than 1.3.0, in 13 new categories. Each one was checked on a real site that uses it, and shows only from evidence it alone leaves.
 
@@ -154,8 +154,8 @@ The first stable release, on the [Chrome Web Store](https://prisharp.com/chrome)
 - Runs only when clicked, on that tab only, with no host permissions.
 - prisharp.com, and a [privacy policy](https://prisharp.com/privacy/).
 
-[Unreleased]: https://github.com/rrenildopereiraa/prisharp/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.3.0...v2.0.0
+[Unreleased]: https://github.com/rrenildopereiraa/prisharp/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.0.0...v1.1.0
