@@ -61,6 +61,11 @@ node tools/media/store/render.cjs <work> supabase.com nextjs.org nextjs.org rail
 - `render.cjs` saves `store-1.png` to `store-5.png` at 1280×800, the size the
   store asks for, with the popup hanging from the toolbar button as in Chrome.
   The hosts it takes are the scenes' sites, in the same order.
+- `node tools/media/store/tiles.cjs <work>` makes the promotional tiles from
+  `tile.html`: `tile-small.png` (440×280) and `tile-large.png` (1400×560, with
+  the first scene's popup). Copy `tile.html` to `<work>` first, with
+  Instrument Serif's italic as `instrument-serif-italic.woff2` (from
+  `@fontsource/instrument-serif` in `node_modules`).
 
 ## 4. A video
 
