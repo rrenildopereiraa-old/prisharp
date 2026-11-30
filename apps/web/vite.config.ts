@@ -10,6 +10,7 @@ import { icons as logoFiles } from "extension/icons";
 import { CHROME_ONLY, firefox } from "extension/firefox";
 import { icons as simpleMarks } from "./src/marks";
 import { marquee, typed } from "./src/slices";
+import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
 const extension = fileURLToPath(new URL("../extension", import.meta.url));
 
@@ -249,15 +250,25 @@ function landing() {
  * The docs' technologies page: every technology with all of its evidence and
  * the categories in the popup's order, so the list can't fall out of date.
  * Each category's logos are a module of their own, loaded as it comes into
- * view, so the page doesn't wait for all of them.
+ * view, so the page doesn't wait for all of them. Each technology carries the
+ * release it first shipped in, none if it's only in the dev build so far, and
+ * the stores carry the changelog's latest release.
  */
 function docs() {
+	const firsts: Since = JSON.parse(readFileSync(SINCE, "utf8"));
+	const added = new Map(
+		Object.entries(firsts).flatMap(([version, ids]) =>
+			ids.map((id) => [id, version] as const),
+		),
+	);
+	const store = releases(readFileSync(CHANGELOG, "utf8")).at(-1);
 	const loaders = categories.map(
 		(_, index) =>
 			`() => import(${JSON.stringify(`${LOGOS}${index}`)}).then((m) => m.logos)`,
 	);
 	return [
-		`export const catalog = ${JSON.stringify(entries(true))};`,
+		`export const catalog = ${JSON.stringify(entries(true).map((tech) => ({ ...tech, since: added.get(tech.id) })))};`,
+		`export const store = ${JSON.stringify(store)};`,
 		`export const categories = ${JSON.stringify(categories)};`,
 		`export const logoLoaders = [${loaders.join(", ")}];`,
 	].join("\n");

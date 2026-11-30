@@ -1,6 +1,6 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Skeleton } from "skullet/react";
-import { catalog, categories, logoLoaders } from "virtual:catalog/docs";
+import { catalog, categories, logoLoaders, store } from "virtual:catalog/docs";
 import { LogosContext } from "@/components/logo";
 import { rank } from "@/famous";
 import { Proof } from "@/components/panel";
@@ -92,6 +92,53 @@ const BY_FAME = [...catalog].sort((a, b) => rank(a.id) - rank(b.id));
 /** How many traces Prisharp looks for, as the row's grey note says it. */
 const traces = (tech: Tech) =>
 	tech.evidence.length === 1 ? "1 trace" : `${tech.evidence.length} traces`;
+
+// the Add to Chrome dialog's dots: green for the store release, red for the
+// dev build, and blue for what the latest release added
+const STORE_DOT = "bg:green";
+const DEV_DOT = "bg:red";
+const NEW_DOT = "bg:blue";
+
+function Dot({ color }: { color: string }) {
+	return (
+		<span aria-hidden="true" className={`d:ib w:2 h:2 br:9999 fs:0 ${color}`} />
+	);
+}
+
+/** When it shipped, and so whether the stores have it yet. */
+function Since({ tech }: { tech: Tech }) {
+	const [color, text] = !tech.since
+		? [DEV_DOT, "Dev build"]
+		: tech.since === store
+			? [NEW_DOT, "New"]
+			: [STORE_DOT, `Since ${tech.since}`];
+	return (
+		<span className="d:if ai:c g:2 w:28">
+			<Dot color={color} />
+			{text}
+		</span>
+	);
+}
+
+/** What the dots mean, and which release the stores have. */
+export function Legend() {
+	return (
+		<ul className="m:0 p:0 sst:none d:f fw:w cg:4 rg:1 fs:sm c:hint">
+			<li className="d:f ai:c g:2">
+				<Dot color={NEW_DOT} />
+				New in {store}
+			</li>
+			<li className="d:f ai:c g:2">
+				<Dot color={STORE_DOT} />
+				In the stores
+			</li>
+			<li className="d:f ai:c g:2">
+				<Dot color={DEV_DOT} />
+				Dev build only
+			</li>
+		</ul>
+	);
+}
 
 const COUNTS = new Map(
 	categories.map((category) => [
@@ -207,6 +254,8 @@ export function Technologies() {
 						</Drawer>
 					</div>
 
+					<Legend />
+
 					<Skeleton loading={!listed} label={`Loading ${category}`}>
 						<ul className="m:0 p:0 sst:none d:f fd:c">
 							{shown.map((tech) => {
@@ -219,13 +268,19 @@ export function Technologies() {
 											shape="none"
 											aria-pressed={here}
 											onClick={() => pick(tech)}
-											className={`w:100% h:auto min-h:10 py:2 jc:sb ta:l ws:n fw:400 ${here ? "c:accent" : ""}`}
+											className={`w:100% h:auto min-h:10 py:2 g:3 jc:sb ta:l ws:n fw:400 ${here ? "c:accent" : ""}`}
 										>
 											<span className="d:f ai:c g:3 min-w:0">
 												<Logo tech={tech} ready={ready.has(tech.category)} />
 												<span className="fs:sm ow:bw">{tech.name}</span>
 											</span>
-											<span className="fs:0 c:hint">{traces(tech)}</span>
+											<span className="d:f ai:c g:4 fs:0 c:hint">
+												<Since tech={tech} />
+												{/* beside the evidence card, which counts them, they crowd the row */}
+												<span className="d:none w:18 ta:r @sm:d:ib @lg:d:none">
+													{traces(tech)}
+												</span>
+											</span>
 										</Button>
 									</li>
 								);
