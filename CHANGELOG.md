@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-30
+
+Prisharp now detects 487 technologies, 254 more than 1.3.0, in 13 new categories. Each one was checked on a real site that uses it, and shows only from evidence it alone leaves.
+
 ### Added
 
 - 39 more technologies, each checked on a real site that uses it, and an A/B testing category:
@@ -57,6 +61,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Shop search and reviews: Klevu, Searchanise, Boost Commerce, Bazaarvoice and PowerReviews, PowerReviews with its version.
   - Analytics and testing: Adobe Analytics, with its version, Quantum Metric, Decibel, Dynamic Yield and Salesforce Personalization.
   - Also Ensighten for tags, and LivePerson and Genesys Cloud for chat.
+- 35 more, with new categories for paywalls, comments and hiring. That makes 254 added since 1.3.0.
+  - Ad tags news sites and blogs run: DoubleVerify, Integral Ad Science, Confiant, LiveRamp, Magnite, Blockthrough, Ad Lightning, Raptive, Mediavine, Ezoic and Freestar. Each shows only from its own loader, never from the calls an ad auction makes.
+  - Paywalls: Piano, Zephr, with its version, and Poool.
+  - Comments: Disqus, giscus, utterances, OpenWeb, Viafoura and Coral.
+  - Hiring, from job boards on a careers page or hosted ones: Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Teamtailor.
+  - Analytics: Cxense, mParticle and Nielsen.
+  - Also Ketch for cookie consent, with its version, Wunderkind for email, Unbxd for shop search, AppDynamics for monitoring, Eventbrite's ticket widget and Recite Me for accessibility.
 
 ### Changed
 
@@ -143,7 +154,8 @@ The first stable release, on the [Chrome Web Store](https://prisharp.com/chrome)
 - Runs only when clicked, on that tab only, with no host permissions.
 - prisharp.com, and a [privacy policy](https://prisharp.com/privacy/).
 
-[Unreleased]: https://github.com/rrenildopereiraa/prisharp/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/rrenildopereiraa/prisharp/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/rrenildopereiraa/prisharp/compare/v1.0.0...v1.1.0
