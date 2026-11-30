@@ -202,3 +202,16 @@ test("shadcn/ui on Solid, from its slots and a theme read past what is set", () 
 	assert.ok(found.includes("shadcn/ui"), found.join(", "));
 	assert.ok(!found.includes("React"), found.join(", "));
 });
+
+test("Radix UI from the attributes its code writes, before any part opens", () => {
+	const on = (text) =>
+		names(detect(page({ script: scripts(text) }), technologies));
+	assert.ok(
+		on(
+			'return a.setAttribute("data-radix-focus-guard",""),a.tabIndex=0',
+		).includes("Radix UI"),
+	);
+	assert.ok(on(",m=`data-radix-collection-item`,h=D(p").includes("Radix UI"));
+	// a link to its docs is not its code
+	assert.ok(!on('const docs="radix-ui.com/primitives"').includes("Radix UI"));
+});

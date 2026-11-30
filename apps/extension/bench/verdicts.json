@@ -14,17 +14,28 @@
 	},
 	"https://blog.cloudflare.com/": {
 		"Cloudflare Zaraz": "right",
+		"EmDash": "right",
+		"Linkedin Ads": "wrong",
+		"Linkedin Insight Tag": "wrong",
 		"Vite": "right"
 	},
 	"https://bolt.new/": {
+		"Campaign Manager 360": "wrong",
 		"Cloudflare": "right",
 		"Goober": "right",
 		"Google Ads": "right",
+		"LaunchDarkly": "right",
+		"Motion": "right",
+		"Segment": "wrong",
+		"Supabase": "wrong",
 		"Webpack": "right"
 	},
 	"https://clerk.com/": {
 		"Bootstrap": "wrong",
+		"Campaign Manager 360": "wrong",
 		"Google Ads": "right",
+		"Monaco Editor": "right",
+		"Motion": "right",
 		"Next.js App Router": "right",
 		"Vercel": "right",
 		"Vercel Speed Insights": "right"
@@ -46,31 +57,44 @@
 		"Vite": "right"
 	},
 	"https://ghost.org/": {
-		"FirstPromoter": "right"
+		"Ahrefs Web Analytics": "right",
+		"FirstPromoter": "right",
+		"Plausible": "right"
 	},
 	"https://github.com/": {
+		"Amazon S3": "wrong",
+		"Amazon Web Services": "wrong",
 		"Contentful": "right",
 		"daisyUI": "wrong",
 		"GitHub Pages": "wrong",
+		"GSAP": "right",
 		"Tailwind CSS": "wrong"
 	},
 	"https://kyliecosmetics.com/": {
 		"AB Tasty": "right",
+		"Afterpay": "right",
 		"Amazon S3": "right",
 		"Amazon Web Services": "right",
 		"Apple Pay": "right",
 		"DoubleClick Floodlight": "right",
 		"Firework": "right",
+		"Font Awesome": "right",
 		"Forter": "right",
 		"Foursixty": "right",
 		"Global-e": "right",
 		"Google Ads": "right",
+		"Google Fonts": "right",
 		"Instant.Page": "right",
 		"ip-api": "right",
+		"Klarna": "right",
 		"Klaviyo Reviews": "right",
+		"LazySizes": "wrong",
+		"Lit": "right",
+		"PayPal": "right",
 		"Pinterest Ads": "right",
 		"Rakuten": "right",
 		"Rakuten Advertising": "right",
+		"Shop Pay": "right",
 		"ShopMy": "right",
 		"Snap Pixel": "right",
 		"theTradeDesk": "right",
@@ -82,13 +106,20 @@
 	"https://linear.app/": {
 		"Base UI": "right",
 		"Cloudflare": "right",
-		"Google Cloud": "right"
+		"Google Cloud": "right",
+		"Motion": "right",
+		"PostHog": "right"
+	},
+	"https://lovable.dev/": {
+		"AngularJS": "wrong"
 	},
 	"https://nextjs.org/docs": {
+		"Base UI": "right",
 		"Fumadocs": "right",
 		"Leafly": "wrong",
 		"Next.js App Router": "right",
 		"shadcn/ui": "right",
+		"Vercel": "right",
 		"Vercel Analytics": "right"
 	},
 	"https://overreacted.io/": {
@@ -96,19 +127,28 @@
 		"Webpack": "right"
 	},
 	"https://posthog.com/": {
-		"Bootstrap": "wrong"
+		"Bootstrap": "wrong",
+		"Motion": "right",
+		"Naver Analytics": "wrong",
+		"Strapi": "right"
 	},
 	"https://react.dev/": {
+		"Radix UI": "right",
 		"Webpack": "right"
 	},
 	"https://resend.com/": {
 		"Base UI": "right",
+		"Motion": "right",
 		"Next.js App Router": "right",
 		"PostHog": "right",
+		"Radix UI": "right",
 		"React Aria": "right",
 		"Vercel": "right"
 	},
 	"https://stripe.com/": {
+		"Amazon S3": "wrong",
+		"Amazon Web Services": "wrong",
+		"Google Analytics": "right",
 		"Nginx": "right",
 		"Webpack": "right"
 	},
@@ -116,8 +156,13 @@
 		"Base UI": "right",
 		"Google Analytics": "right",
 		"Microsoft Advertising": "right",
+		"Monaco Editor": "wrong",
+		"Motion": "right",
 		"Next.js App Router": "right",
+		"PostHog": "right",
 		"React Aria": "right",
+		"shadcn/ui": "right",
+		"Supabase": "wrong",
 		"Usercentrics": "right",
 		"Vercel": "right",
 		"Webpack": "right"
@@ -125,13 +170,17 @@
 	"https://tailwindcss.com/": {
 		"Algolia": "right",
 		"Algolia DocSearch": "right",
+		"Base UI": "wrong",
 		"Cloudflare": "right",
+		"Motion": "right",
 		"Next.js App Router": "right",
 		"Vercel": "right"
 	},
 	"https://techcrunch.com/": {
 		"Admiral": "right",
 		"Amazon Ads": "ignore",
+		"Bidmatic": "wrong",
+		"Campaign Manager 360": "wrong",
 		"DoubleClick for Publishers (DFP)": "right",
 		"Google Ads": "right",
 		"HubSpot Forms": "right",
@@ -141,12 +190,17 @@
 		"PubMatic": "ignore",
 		"Sailthru": "right",
 		"Twitter Emoji (Twemoji)": "right",
+		"web-vitals": "right",
 		"Webpack": "right",
 		"WordPress VIP": "right"
 	},
 	"https://v0.app/": {
+		"Ahrefs Web Analytics": "wrong",
+		"Amazon S3": "wrong",
+		"Amazon Web Services": "wrong",
 		"Base UI": "right",
 		"KaTeX": "right",
+		"Motion": "right",
 		"Next.js App Router": "right",
 		"Pusher": "right",
 		"Vercel Speed Insights": "right"
@@ -154,7 +208,10 @@
 	"https://vercel.com/": {
 		"Base UI": "right",
 		"Next.js App Router": "right",
+		"Payload CMS": "right",
+		"Radix UI": "right",
 		"Sift": "right",
+		"Vercel": "right",
 		"Vercel Analytics": "right"
 	},
 	"https://vite.dev/": {
@@ -170,6 +227,7 @@
 	"https://webflow.com/": {
 		"Amazon S3": "right",
 		"Amazon Web Services": "right",
+		"Campaign Manager 360": "wrong",
 		"Clearbit": "right",
 		"Google Ads": "right",
 		"Intellimize": "right",
@@ -183,18 +241,34 @@
 	"https://www.allbirds.com/": {
 		"Apple Pay": "right",
 		"Cloudflare": "right",
+		"Datadog RUM": "right",
 		"Elevar": "right",
+		"GSAP": "right",
+		"Motion": "right",
+		"PayPal": "right",
 		"React": "right",
+		"Shop Pay": "right",
 		"Webpack": "right"
 	},
 	"https://www.bbc.com/": {
+		"AdRoll": "wrong",
+		"Amazon Web Services": "wrong",
 		"Bootstrap": "wrong",
+		"Campaign Manager 360": "wrong",
+		"CUE": "wrong",
 		"DoubleVerify": "right",
 		"Fastly": "right",
+		"Font Awesome": "wrong",
 		"Fourthwall": "wrong",
 		"Google Ads": "right",
+		"Integral Ad Science": "wrong",
+		"Kaltura": "wrong",
+		"reCAPTCHA": "wrong",
 		"RequireJS": "right",
-		"Sourcepoint": "right"
+		"RxJS": "wrong",
+		"Shopify": "wrong",
+		"Sourcepoint": "right",
+		"Taboola": "wrong"
 	},
 	"https://www.etsy.com/": {
 		"Varnish": "right"
@@ -202,6 +276,8 @@
 	"https://www.figma.com/": {
 		"Amazon CloudFront": "right",
 		"Amazon Web Services": "right",
+		"Microsoft Advertising": "right",
+		"Motion": "right",
 		"Netlify": "right",
 		"Next.js App Router": "right",
 		"Statsig": "right",
@@ -210,16 +286,20 @@
 	},
 	"https://www.framer.com/": {
 		"Google Fonts": "right",
+		"Motion": "right",
 		"OpenAI Ads Measurement Pixel": "right",
 		"Shopify": "right"
 	},
 	"https://www.gymshark.com/": {
+		"Afterpay": "right",
 		"Amazon CloudFront": "right",
 		"Amazon Web Services": "right",
 		"Contentful": "right",
 		"Dynamic Yield": "right",
 		"Google Analytics": "right",
 		"jQuery": "wrong",
+		"Linkedin Insight Tag": "wrong",
+		"Loop Returns": "right",
 		"Microsoft Advertising": "right",
 		"Slick": "wrong",
 		"Webpack": "right"
@@ -229,9 +309,14 @@
 		"Vite": "right"
 	},
 	"https://www.nike.com/": {
+		"Akamai Bot Manager": "right",
+		"Amazon Web Services": "wrong",
 		"Amazon Webstore": "wrong",
 		"Boomerang": "right",
 		"Bootstrap": "right",
+		"Campaign Manager 360": "right",
+		"cdnjs": "wrong",
+		"Cloudflare": "wrong",
 		"Google Ads": "right",
 		"Google Analytics": "right",
 		"Kasada": "right",
@@ -245,6 +330,8 @@
 	},
 	"https://www.notion.com/": {
 		"Amazon Web Services": "right",
+		"Base UI": "wrong",
+		"Campaign Manager 360": "wrong",
 		"Cloudflare": "right",
 		"Contentful": "right",
 		"Google Ads": "right",
@@ -252,6 +339,7 @@
 		"OpenAI Ads Measurement Pixel": "right",
 		"PyScript": "wrong",
 		"Statsig": "right",
+		"Tailwind CSS": "right",
 		"Transcend": "right",
 		"Vercel": "right",
 		"Vercel Speed Insights": "right"
@@ -264,6 +352,7 @@
 		"Webpack": "right"
 	},
 	"https://www.theguardian.com/": {
+		"Adjust": "right",
 		"Polyfill": "right",
 		"Sourcepoint": "right",
 		"Webpack": "right"
@@ -271,8 +360,12 @@
 	"https://www.theverge.com/": {
 		"33Across": "right",
 		"Admiral": "right",
+		"Amazon ALB": "wrong",
+		"Amazon Web Services": "wrong",
 		"AppNexus": "ignore",
 		"Blockthrough": "right",
+		"Campaign Manager 360": "wrong",
+		"Cloudflare": "wrong",
 		"Concert": "right",
 		"Coral": "right",
 		"Criteo": "right",
@@ -289,6 +382,9 @@
 		"PubMatic": "ignore",
 		"Rubicon Project": "right",
 		"Sailthru": "right",
+		"SHE Media": "wrong",
+		"Shopify": "wrong",
+		"Tailwind CSS": "right",
 		"Tapad": "ignore",
 		"TripleLift": "ignore",
 		"Varnish": "right",
@@ -300,6 +396,8 @@
 		"Boomerang": "right",
 		"Campaign Manager 360": "right",
 		"DoubleClick Floodlight": "right",
+		"FingerprintJS": "right",
+		"Firework": "right",
 		"Google Ads": "right",
 		"Google Fonts": "right",
 		"Index Exchange": "ignore",
@@ -307,14 +405,18 @@
 		"OpenX": "ignore",
 		"PubMatic": "ignore",
 		"React": "right",
+		"reCAPTCHA": "wrong",
 		"Rokt": "right",
 		"Rubicon Project": "right",
 		"Sailthru": "right",
+		"Sign in with Google": "wrong",
 		"Skimlinks": "right",
 		"Snap Pixel": "right",
+		"SWC": "wrong",
 		"theTradeDesk": "right",
 		"Treasure Data": "right",
 		"TripleLift": "ignore",
+		"web-vitals": "right",
 		"Webpack": "right"
 	}
 }

@@ -8,4 +8,5 @@ export default [
 	"human",
 	"forter",
 	"sift",
+	"fingerprintjs",
 ];

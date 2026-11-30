@@ -11,4 +11,5 @@ export default [
 	"statsig",
 	"ab-tasty",
 	"intellimize",
+	"launchdarkly",
 ];

@@ -38,3 +38,32 @@ test("A/B testing tools, from their snippets", () => {
 		!names(detect(page({ resources }), technologies)).includes("Optimizely"),
 	);
 });
+
+test("LaunchDarkly, from where its client reads a visitor's flags", () => {
+	finds([
+		{
+			name: "LaunchDarkly",
+			page: {
+				resources: [
+					"https://app.launchdarkly.com/sdk/evalx/691f98ebed094f09c14ffbeb/contexts/eyJraW5k",
+				],
+			},
+		},
+		{
+			name: "LaunchDarkly",
+			page: {
+				resources: [
+					"https://clientstream.launchdarkly.com/eval/691f98ebed094f09c14ffbeb/eyJraW5k",
+				],
+			},
+		},
+	]);
+	// its docs and marketing site are not its client
+	const found = names(
+		detect(
+			page({ resources: ["https://launchdarkly.com/docs/sdk/client-side"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("LaunchDarkly"));
+});

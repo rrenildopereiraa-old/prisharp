@@ -246,3 +246,37 @@ test("a CMS's name in a link or a file name is not that CMS", () => {
 		assert.ok(!found.includes(name), `${name} in ${found.join(", ")}`);
 	}
 });
+
+test("EmDash from its media route, and Strapi from its cloud API in a site's code", () => {
+	finds([
+		{
+			name: "EmDash",
+			page: {
+				resources: [
+					"https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01M87EH",
+					"https://blog.cloudflare.com/_emdash/api/media/file/01KXJHDG7CJT3B3133XAY31N",
+				],
+			},
+		},
+		{
+			name: "Strapi",
+			page: {
+				script: scripts(
+					'fetch("https://better-animal-d658c56969.strapiapp.com/api/upload",{method:"POST"})',
+				),
+			},
+		},
+	]);
+	// a post that links to either is neither
+	const found = names(
+		detect(
+			page({
+				resources: ["https://example.com/blog/emdash-vs-wordpress"],
+				script: scripts('const docs="https://docs.strapi.io/cms/api/rest"'),
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("EmDash"));
+	assert.ok(!found.includes("Strapi"));
+});

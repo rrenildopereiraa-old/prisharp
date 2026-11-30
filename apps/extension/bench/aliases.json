@@ -1,10 +1,12 @@
 {
+	"Ahrefs": "Ahrefs Web Analytics",
 	"Amazon Advertising": "Amazon Ads",
 	"Bazaarvoice Reviews": "Bazaarvoice",
 	"Cloudflare Browser Insights": "Cloudflare Web Analytics",
 	"Datadog": "Datadog RUM",
 	"DoubleClick Floodlight": "Campaign Manager 360",
 	"DoubleClick for Publishers (DFP)": "Google Publisher Tag",
+	"Framer Motion": "Motion",
 	"Framer Sites": "Framer",
 	"Google Cloud Load Balancing": "Google Cloud",
 	"Google Cloud Storage": "Google Cloud",

@@ -35,6 +35,7 @@ const marks = {
 	buysellads: "siBuysellads",
 	calendly: "siCalendly",
 	"campaign-manager-360": "siGooglecampaignmanager360",
+	googlechrome: "siGooglechrome",
 	chakraui: "siChakraui",
 	chatwoot: "siChatwoot",
 	clerk: "siClerk",
@@ -228,6 +229,7 @@ const marks = {
 const icons = {
 	adobe: "Adobe",
 	adobefonts: "AdobeFonts",
+	ahrefs: "Ahrefs",
 	authjs: "Authjs",
 	bolt: ["BoltLight", "BoltDark"],
 	aws: ["AmazonWebServicesLight", "AmazonWebServicesDark"],
@@ -240,6 +242,7 @@ const icons = {
 	linkedin: "LinkedIn",
 	lovable: "Lovable",
 	microsoft: "Microsoft",
+	motion: ["MotionLight", "MotionDark"],
 	hcaptcha: "HCaptcha",
 	pandacss: "PandaCSS",
 	parcel: "Parcel",
@@ -393,6 +396,11 @@ const icons = {
 //   site serves its icon as WebP, kept here as a PNG. LiveRamp's, OpenWeb's
 //   and Wunderkind's dark marks get a second file in the panel's ink. Cxense
 //   shows Piano's mark, which owns it, and AppDynamics Splunk's.
+// - From the head-to-head's unchecked findings: FingerprintJS, the drawing
+//   fingerprint.com serves, and LaunchDarkly, the 96px PNG launchdarkly.com
+//   serves on its own dark square. Motion and Ahrefs Web Analytics come from
+//   svgl. Shop Pay shows Shopify's mark, EmDash Cloudflare's, and
+//   web-vitals, a library of the Chrome team, Chrome's.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -462,6 +470,7 @@ const local = {
 	ezoic: false,
 	fancybox: false,
 	featurebase: false,
+	fingerprintjs: false,
 	firework: false,
 	firstpromoter: false,
 	flickity: false,
@@ -510,6 +519,7 @@ const local = {
 	klevu: false,
 	knockout: true,
 	kobalte: false,
+	launchdarkly: false,
 	lazysizes: true,
 	leadfeeder: false,
 	lever: false,

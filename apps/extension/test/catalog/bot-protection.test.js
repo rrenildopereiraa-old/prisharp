@@ -37,3 +37,18 @@ test("hCaptcha's grecaptcha does not claim reCAPTCHA", () => {
 	);
 	assert.deepEqual(found, ["hCaptcha"]);
 });
+
+test("FingerprintJS from its globals, and reCAPTCHA not from the frame ad tags open", () => {
+	const on = (overrides) => names(detect(page(overrides), technologies));
+	assert.ok(on({ jsPrefix: ["__fpjs_"] }).includes("FingerprintJS"));
+	assert.ok(
+		on({
+			resources: ["https://www.google.com/recaptcha/api.js?render=explicit"],
+		}).includes("reCAPTCHA"),
+	);
+	const ads = on({
+		resources: ["https://www.google.com/recaptcha/api2/aframe"],
+	});
+	assert.ok(!ads.includes("reCAPTCHA"));
+	assert.ok(!ads.includes("FingerprintJS"));
+});

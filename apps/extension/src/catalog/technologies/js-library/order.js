@@ -5,6 +5,7 @@ export default [
 	"jquery-migrate",
 	"threejs",
 	"gsap",
+	"motion",
 	"mobx",
 	"core-js",
 	"prism",
@@ -18,6 +19,7 @@ export default [
 	"hammerjs",
 	"katex",
 	"instant-page",
+	"web-vitals",
 	"requirejs",
 	"twemoji",
 ];

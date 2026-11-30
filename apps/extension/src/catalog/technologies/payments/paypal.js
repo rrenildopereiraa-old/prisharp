@@ -8,5 +8,7 @@ export default {
 		{ resource: /paypal\.com\/sdk\/js|paypalobjects\.com\/api\/checkout/ },
 		{ js: "paypal.version", version: true },
 		{ dom: "[data-paypal-button], .paypal-buttons" },
+		// what a Shopify shop with PayPal checkout writes for its buttons
+		{ dom: "#in-context-paypal-metadata" },
 	],
 };

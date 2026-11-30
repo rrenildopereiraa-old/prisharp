@@ -183,3 +183,19 @@ test("ten more libraries, from the globals and banners they leave", () => {
 		assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
 	}
 });
+
+test("Motion, GSAP and web-vitals, from what they keep on window once bundled", () => {
+	const on = (overrides) => names(detect(page(overrides), technologies));
+	assert.ok(on({ js: { MotionIsMounted: true } }).includes("Motion"));
+	assert.ok(on({ js: { "gsapVersions.0": "3.12.5" } }).includes("GSAP 3.12.5"));
+	assert.ok(on({ js: { "webVitals.onLCP": true } }).includes("web-vitals"));
+	assert.ok(
+		on({
+			resources: ["https://unpkg.com/web-vitals@4.2.4/dist/web-vitals.iife.js"],
+		}).includes("web-vitals 4.2.4"),
+	);
+	// a page with neither, its own animation code named alike
+	const plain = on({ js: { motionConfig: true, webVitalsReport: true } });
+	for (const name of ["Motion", "GSAP", "web-vitals"])
+		assert.ok(!plain.some((found) => found.startsWith(name)), name);
+});

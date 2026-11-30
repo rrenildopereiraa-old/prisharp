@@ -428,3 +428,29 @@ test("Vercel Analytics bundled into a site's code, from its queue and its mode",
 	const one = names(detect(page({ js: { va: true } }), technologies));
 	assert.ok(!one.includes("Vercel Analytics"), "a global named va alone");
 });
+
+test("PostHog, Plausible and Ahrefs, from what each leaves when served from the site", () => {
+	finds([
+		{ name: "PostHog", page: { js: { _POSTHOG_REMOTE_CONFIG: true } } },
+		{ name: "PostHog", page: { js: { __PosthogExtensions__: true } } },
+		{
+			name: "Plausible",
+			page: { dom: { "[class*='plausible-event-name=']|": true } },
+		},
+		{
+			name: "Ahrefs Web Analytics",
+			page: { resources: ["https://analytics.ahrefs.com/analytics.js"] },
+		},
+	]);
+	const found = names(
+		detect(
+			page({
+				js: { posthogDocs: true },
+				resources: ["https://ahrefs.com/blog/plausible-analytics/"],
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["PostHog", "Plausible", "Ahrefs Web Analytics"])
+		assert.ok(!found.includes(name), name);
+});

@@ -16,4 +16,5 @@ export default [
 	"datocms",
 	"contentstack",
 	"hygraph",
+	"emdash",
 ];

@@ -81,3 +81,30 @@ test("payments and subscriptions, from the scripts shops load", () => {
 		},
 	]);
 });
+
+test("Shop Pay and a shop's PayPal checkout, from what Shopify loads and writes", () => {
+	finds([
+		{
+			name: "Shop Pay",
+			page: { resources: ["https://shop.app/pay/session?v=1&shop_id=1"] },
+		},
+		{
+			name: "PayPal",
+			page: { dom: { "#in-context-paypal-metadata|": true } },
+		},
+	]);
+	// Shop's other pages, and a shop without either
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://shop.app/checkouts/internal/preloads.js?shop_id=1",
+					"https://shop.app/sign-in",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Shop Pay"));
+	assert.ok(!found.includes("PayPal"));
+});

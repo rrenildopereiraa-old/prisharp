@@ -781,6 +781,11 @@ export const technologies = [
 		// that tells it apart
 		signals: [
 			{ resource: /(?:\/\/|%2F%2F)[\w-]+\.media\.strapiapp\.com(?:\/|%2F)/ },
+			// the API of a Strapi Cloud project, called from the site's code
+			{
+				script: /["'`]https:\/\/[\w-]+\.strapiapp\.com\/api\//,
+				label: "a Strapi Cloud API address in its code",
+			},
 		],
 	},
 	{
@@ -831,6 +836,16 @@ export const technologies = [
 		signals: [
 			{ resource: /(?:\/\/|%2F%2F)[\w-]+\.graphassets\.com(?:\/|%2F)\w+/ },
 		],
+	},
+	{
+		id: "emdash",
+		name: "EmDash",
+		website: "https://github.com/emdash-cms/emdash",
+		npm: "emdash",
+		category: "CMS",
+		icon: "cloudflare",
+		// the route it serves a site's media and content from
+		signals: [{ resource: /\/_emdash\/api\// }],
 	},
 	// E-commerce
 	{
@@ -1423,7 +1438,24 @@ export const technologies = [
 		website: "https://gsap.com",
 		npm: "gsap",
 		category: "JS library",
-		signals: [{ js: "gsap.version", version: true }],
+		signals: [
+			{ js: "gsap.version", version: true },
+			// the versions it lists on window as each copy loads, kept when a
+			// bundle doesn't expose gsap itself
+			{ js: "gsapVersions.0", version: true },
+		],
+	},
+	{
+		id: "motion",
+		name: "Motion",
+		website: "https://motion.dev",
+		npm: "motion",
+		category: "JS library",
+		signals: [
+			// the flag its components set once the first one mounts, for the
+			// animations the server started to hand over
+			{ js: "MotionIsMounted" },
+		],
 	},
 	{
 		id: "mobx",
@@ -1562,6 +1594,19 @@ export const technologies = [
 		category: "JS library",
 		// loaded from its own address, which carries its version
 		signals: [{ resource: /\/\/instant\.page\/(\d+\.\d+\.\d+)/ }],
+	},
+	{
+		id: "web-vitals",
+		name: "web-vitals",
+		website: "https://github.com/GoogleChrome/web-vitals",
+		npm: "web-vitals",
+		category: "JS library",
+		icon: "googlechrome",
+		signals: [
+			// the global of its IIFE build
+			{ js: "webVitals.onLCP" },
+			{ resource: /\/web-vitals@(\d+(?:\.\d+){0,2})\/dist\// },
+		],
 	},
 	{
 		id: "requirejs",
@@ -1847,6 +1892,13 @@ export const technologies = [
 		signals: [
 			{
 				dom: "[data-radix-collection-item], [data-radix-popper-content-wrapper], [data-radix-scroll-area-viewport], [id^='radix-']",
+			},
+			// the attributes its primitives write, as the strings its code
+			// keeps, for parts not open when the page loads
+			{
+				script:
+					/["'`]data-radix-(?:collection-item|popper-content-wrapper|focus-guard)["'`]/,
+				label: "a data-radix- attribute in its code",
 			},
 		],
 	},
@@ -2283,6 +2335,8 @@ export const technologies = [
 			{
 				css: /@property --tw-|--tw-(?:ring-offset-shadow|shadow|border-spacing-x):/,
 			},
+			// v3's reset, which gives every ::before and ::after its content
+			{ css: /:after\s*\{\s*--tw-content:\s*(?:""|'')/ },
 			{ resource: /cdn\.tailwindcss\.com|@tailwindcss\/browser/ },
 		],
 	},
@@ -3189,6 +3243,8 @@ export const technologies = [
 			{ resource: /paypal\.com\/sdk\/js|paypalobjects\.com\/api\/checkout/ },
 			{ js: "paypal.version", version: true },
 			{ dom: "[data-paypal-button], .paypal-buttons" },
+			// what a Shopify shop with PayPal checkout writes for its buttons
+			{ dom: "#in-context-paypal-metadata" },
 		],
 	},
 	{
@@ -3308,6 +3364,15 @@ export const technologies = [
 		category: "Payments",
 		signals: [{ resource: /\/\/js\.chargebee\.com\/v2\/chargebee\.js/ }],
 	},
+	{
+		id: "shop-pay",
+		name: "Shop Pay",
+		website: "https://shop.app/what-is-shop-pay",
+		category: "Payments",
+		icon: "shopify",
+		// the session it checks for a returning buyer, and its sign-in frame
+		signals: [{ resource: /\/\/shop\.app\/pay\/(?:session|hop)\b/ }],
+	},
 	// Analytics
 	{
 		id: "google-analytics",
@@ -3329,7 +3394,12 @@ export const technologies = [
 		website: "https://plausible.io",
 		icon: "plausibleanalytics",
 		category: "Analytics",
-		signals: [{ resource: /plausible\.io\/(?:js|api)/ }],
+		signals: [
+			{ resource: /plausible\.io\/(?:js|api)/ },
+			// the classes that name its custom events, kept when its script is
+			// served from the site's own domain
+			{ dom: "[class*='plausible-event-name=']" },
+		],
 	},
 	{
 		id: "umami",
@@ -3348,6 +3418,9 @@ export const technologies = [
 		category: "Analytics",
 		signals: [
 			{ js: "posthog.__loaded" },
+			// what its client keeps on window when bundled without the global
+			{ js: "_POSTHOG_REMOTE_CONFIG" },
+			{ js: "__PosthogExtensions__" },
 			{ resource: /\.posthog\.com\/./ },
 			// its session recorder, served through the site's own domain
 			{ resource: /\/static\/[\d.]+\/posthog-recorder\.js/ },
@@ -3882,6 +3955,13 @@ export const technologies = [
 		category: "Analytics",
 		signals: [{ resource: /\/\/wcs\.naver\.net\/wcslog\.js/ }],
 	},
+	{
+		id: "ahrefs",
+		name: "Ahrefs Web Analytics",
+		website: "https://ahrefs.com/web-analytics",
+		category: "Analytics",
+		signals: [{ resource: /\/\/analytics\.ahrefs\.com\/analytics\.js/ }],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -3990,6 +4070,19 @@ export const technologies = [
 		website: "https://www.intellimize.com",
 		category: "A/B testing",
 		signals: [{ resource: /\/\/cdn\.intellimize\.co\/snippet\// }],
+	},
+	{
+		id: "launchdarkly",
+		name: "LaunchDarkly",
+		website: "https://launchdarkly.com",
+		category: "A/B testing",
+		// where its client reads a visitor's flags and sends its events
+		signals: [
+			{
+				resource:
+					/\/\/(?:app|clientsdk|clientstream|events)\.launchdarkly\.com\//,
+			},
+		],
 	},
 	// Monitoring
 	{
@@ -4963,7 +5056,7 @@ export const technologies = [
 		signals: [
 			{
 				resource:
-					/\/\/fireworkapi1\.com\/embed\/|\/\/(?:asset|cdn1-api)\.fireworktv\.com\//,
+					/\/\/fireworkapi1\.com\/embed\/|\/\/(?:asset|cdn1-api)\.fireworktv\.com\/|\/\/asset\.fwpub1\.com\/js\//,
 			},
 		],
 	},
@@ -5057,11 +5150,12 @@ export const technologies = [
 		website: "https://developers.google.com/recaptcha",
 		icon: "googlesignin",
 		category: "Bot protection",
-		// only its script: hCaptcha defines window.grecaptcha too
+		// only its script: hCaptcha defines window.grecaptcha too. Google's ad
+		// tags open its api2/aframe on their own, on sites with no reCAPTCHA.
 		signals: [
 			{
 				resource:
-					/(?:google\.com|recaptcha\.net)\/recaptcha\/|gstatic\.com\/recaptcha\//,
+					/(?:google\.com|recaptcha\.net)\/recaptcha\/(?!api2\/aframe)|gstatic\.com\/recaptcha\//,
 			},
 		],
 	},
@@ -5109,6 +5203,14 @@ export const technologies = [
 		website: "https://sift.com",
 		category: "Bot protection",
 		signals: [{ resource: /\/\/cdn\.sift\.com\/s\.js/ }, { js: "_sift" }],
+	},
+	{
+		id: "fingerprintjs",
+		name: "FingerprintJS",
+		website: "https://fingerprint.com",
+		category: "Bot protection",
+		// the page-view id and the flags its agent keeps on window
+		signals: [{ jsPrefix: "__fpjs_" }],
 	},
 	// Cookie consent
 	{
