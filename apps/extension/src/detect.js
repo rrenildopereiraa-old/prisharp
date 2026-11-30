@@ -218,7 +218,7 @@ function summary(signal, hit, page, byId) {
 		return {
 			kind: "Meta tag",
 			text: `<meta name="${signal.meta[0]}">`,
-			value: clip(page.meta[signal.meta[0]]),
+			value: clip(hit.input ?? page.meta[signal.meta[0]]),
 		};
 	if (signal.header)
 		return {
@@ -275,8 +275,15 @@ function match(signal, page) {
 		}
 		return false;
 	}
-	if (signal.meta)
-		return test(signal.meta[1], page.meta[signal.meta[0]]) || false;
+	if (signal.meta) {
+		// each value, when the page has more than one tag of that name
+		const [name, regex] = signal.meta;
+		for (const text of page.metas?.[name] ?? [page.meta[name]]) {
+			const hit = test(regex, text);
+			if (hit) return hit;
+		}
+		return false;
+	}
 	if (signal.header)
 		return test(signal.header[1], page.headers[signal.header[0]]) || false;
 	for (const kind of ["html", "css", "url"]) {

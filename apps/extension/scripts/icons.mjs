@@ -304,6 +304,8 @@ const icons = {
 //   background to its primary color, in the panel's ink for each theme.
 // - Orama: the mark docs.orama.com serves as its logo, the same in both
 //   themes.
+// - Fontsource: the square of the logo fontsource.org draws in its header,
+//   the same in both themes.
 // - Analytics, A/B testing, monitoring and support chat added for 2.0: the
 //   icon each one's own website serves, as a drawing where it has one and
 //   otherwise as its largest PNG, cut down to 128px. A mark drawn in black
@@ -440,6 +442,7 @@ const local = {
 	fancybox: false,
 	featurebase: false,
 	flickity: false,
+	fontsource: false,
 	foundation: false,
 	freestar: false,
 	fullstory: false,

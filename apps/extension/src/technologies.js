@@ -834,7 +834,12 @@ export const technologies = [
 		name: "Shopify",
 		website: "https://www.shopify.com",
 		category: "E-commerce",
-		signals: [{ js: "Shopify.shop" }, { resource: /cdn\.shopify\.com/ }],
+		signals: [
+			{ js: "Shopify.shop" },
+			{ resource: /cdn\.shopify\.com/ },
+			// a headless store, calling the Storefront API
+			{ resource: /\.myshopify\.com\/api\/[\d-]+\/graphql/ },
+		],
 	},
 	{
 		id: "woocommerce",
@@ -1557,11 +1562,9 @@ export const technologies = [
 		npm: "slick-carousel",
 		category: "UI widget",
 		implies: ["jquery"],
-		signals: [
-			{ js: "jQuery.fn.slick" },
-			// the class it adds to each carousel it starts
-			{ dom: ".slick-initialized" },
-		],
+		// only the plugin itself: react-slick, which needs no jQuery, writes
+		// the same .slick-initialized class on its carousels
+		signals: [{ js: "jQuery.fn.slick" }],
 	},
 	{
 		id: "swiper",
@@ -2253,6 +2256,8 @@ export const technologies = [
 		category: "CSS framework",
 		signals: [
 			{ css: /Bootstrap\s+v([\d.]+)/ },
+			// its stylesheet by its own name, when the stylesheet isn't read
+			{ resource: /\/bootstrap(?:\.min)?\.css(?:\?|$)/ },
 			{ js: "bootstrap.Tooltip.VERSION", version: true },
 		],
 	},
@@ -2473,7 +2478,11 @@ export const technologies = [
 		website: "https://fonts.google.com",
 		icon: "google",
 		category: "Font service",
-		signals: [{ resource: /fonts\.(?:googleapis|gstatic)\.com/ }],
+		signals: [
+			{ resource: /fonts\.(?:googleapis|gstatic)\.com\/./ },
+			// an @font-face of the site's own pointing at Google's font files
+			{ css: /url\(["']?https:\/\/fonts\.gstatic\.com\/s\// },
+		],
 	},
 	{
 		id: "adobe-fonts",
@@ -2490,6 +2499,28 @@ export const technologies = [
 		category: "Font service",
 		// its stylesheet, asked for by family as Google Fonts' is
 		signals: [{ resource: /\/\/fonts\.bunny\.net\/css2?\?family=/ }],
+	},
+	{
+		id: "fontsource",
+		name: "Fontsource",
+		website: "https://fontsource.org",
+		category: "Font service",
+		signals: [
+			// a font file as its packages name them, family, subset, weight and
+			// style, which a bundler keeps and adds a hash to:
+			// instrument-serif-latin-400-normal-DnYpCC2O.woff2,
+			// geist-mono-latin-wght-normal.woff2
+			{
+				resource:
+					/\/[a-z0-9]+(?:-[a-z0-9]+)*-(?:latin|latin-ext|cyrillic|cyrillic-ext|greek|greek-ext|vietnamese|hebrew|arabic|devanagari|thai|math|symbols|japanese|korean|chinese-simplified|chinese-traditional)-(?:[1-9]00|wght|opsz|slnt|wdth|standard|full)-(?:normal|italic)(?:-[A-Za-z0-9_-]{6,12})?\.woff2?(?:\?|$)/,
+			},
+			// its own CDN
+			{ resource: /\/\/cdn\.jsdelivr\.net\/fontsource\/fonts\// },
+			// the comment above each @font-face, when the build keeps comments
+			{
+				css: /\/\* [a-z0-9-]+-(?:latin|latin-ext|cyrillic|greek|vietnamese)-(?:[1-9]00|wght)-(?:normal|italic) \*\//,
+			},
+		],
 	},
 	// Build tool
 	{
@@ -2735,8 +2766,13 @@ export const technologies = [
 		signals: [
 			{ header: ["x-fastly-request-id", /./] },
 			// the served-by name is Fastly's cache, the via its Varnish
-			{ header: ["x-served-by", /^cache-[a-z0-9-]+$/i], weight: 50 },
+			// one cache's name, or each one the response went through
+			{
+				header: ["x-served-by", /^cache-[a-z0-9-]+(?:, ?cache-[a-z0-9-]+)*$/i],
+				weight: 50,
+			},
 			{ header: ["via", /varnish/i], weight: 50 },
+			{ header: ["vary", /Fastly-SSL/i], weight: 50 },
 		],
 	},
 	{
@@ -2911,11 +2947,15 @@ export const technologies = [
 		// Fastly runs its own fork of Varnish and sends X-Varnish too
 		unless: [
 			{ header: ["x-fastly-request-id", /./] },
-			{ header: ["x-served-by", /^cache-[a-z0-9-]+$/i] },
+			{
+				header: ["x-served-by", /^cache-[a-z0-9-]+(?:, ?cache-[a-z0-9-]+)*$/i],
+			},
 		],
 		signals: [
 			// "1.1 <host> (Varnish/6.0)", the Via it adds to each response
 			{ header: ["via", /\(Varnish\/([\d.]+)\)/] },
+			// "1.1 varnish", the Via of Varnish 4 and later
+			{ header: ["via", /(?:^|,\s*)1\.1 varnish(?:,|$)/i] },
 			// the id of the request, and of the one that filled the cache
 			{ header: ["x-varnish", /^\d+(?: \d+)?$/] },
 		],
@@ -3201,8 +3241,10 @@ export const technologies = [
 		signals: [
 			{
 				resource:
-					/googletagmanager\.com\/gtag\/js|google-analytics\.com\/(?:analytics|g\/collect)/,
+					/googletagmanager\.com\/gtag\/js|google-analytics\.com\/(?:analytics|g\/(?:s\/)?collect)|analytics\.google\.com\/g\/collect/,
 			},
+			// a GA4 hit sent through the site's own domain, by server-side tagging
+			{ resource: /\/g\/collect\?v=2&tid=G-/ },
 		],
 	},
 	{
@@ -3228,7 +3270,12 @@ export const technologies = [
 		name: "PostHog",
 		website: "https://posthog.com",
 		category: "Analytics",
-		signals: [{ js: "posthog.__loaded" }, { resource: /\.posthog\.com\// }],
+		signals: [
+			{ js: "posthog.__loaded" },
+			{ resource: /\.posthog\.com\/./ },
+			// its session recorder, served through the site's own domain
+			{ resource: /\/static\/[\d.]+\/posthog-recorder\.js/ },
+		],
 	},
 	{
 		id: "vercel-analytics",
@@ -3241,6 +3288,9 @@ export const technologies = [
 				resource:
 					/\/_vercel\/insights\/script\.js|va\.vercel-scripts\.com\/v1\/script/,
 			},
+			// bundled into the site's own code: the queue it sets up, and its mode
+			{ js: "va", weight: 50 },
+			{ js: "vam", weight: 50 },
 		],
 	},
 	{

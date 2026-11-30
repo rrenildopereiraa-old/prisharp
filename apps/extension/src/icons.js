@@ -67,6 +67,7 @@ export const icons = {
 	"fancybox": false,
 	"featurebase": false,
 	"flickity": false,
+	"fontsource": false,
 	"foundation": false,
 	"freestar": false,
 	"fullstory": false,
