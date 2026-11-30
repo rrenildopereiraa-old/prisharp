@@ -128,6 +128,7 @@
 	},
 	"https://posthog.com/": {
 		"Bootstrap": "wrong",
+		"Day.js": "right",
 		"Motion": "right",
 		"Naver Analytics": "wrong",
 		"Strapi": "right"
@@ -189,6 +190,7 @@
 		"LiveIntent": "ignore",
 		"PubMatic": "ignore",
 		"Sailthru": "right",
+		"Shopify": "wrong",
 		"Twitter Emoji (Twemoji)": "right",
 		"web-vitals": "right",
 		"Webpack": "right",
@@ -276,10 +278,12 @@
 	"https://www.figma.com/": {
 		"Amazon CloudFront": "right",
 		"Amazon Web Services": "right",
+		"Day.js": "right",
 		"Microsoft Advertising": "right",
 		"Motion": "right",
 		"Netlify": "right",
 		"Next.js App Router": "right",
+		"RxJS": "right",
 		"Statsig": "right",
 		"Vimeo": "right",
 		"Webpack": "right"
@@ -353,6 +357,7 @@
 	},
 	"https://www.theguardian.com/": {
 		"Adjust": "right",
+		"Day.js": "right",
 		"Polyfill": "right",
 		"Sourcepoint": "right",
 		"Webpack": "right"
@@ -395,6 +400,7 @@
 	"https://www.wired.com/": {
 		"Boomerang": "right",
 		"Campaign Manager 360": "right",
+		"cdnjs": "right",
 		"DoubleClick Floodlight": "right",
 		"FingerprintJS": "right",
 		"Firework": "right",
