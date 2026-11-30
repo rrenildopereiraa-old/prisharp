@@ -82,6 +82,10 @@ pnpm test       # vp test run
 
 A technology without a logo in `icons/tech` shows its first letter. The popup never asks another server for an icon.
 
+## Measure it against Wappalyzer
+
+`pnpm bench` visits the sites in [`bench/sites.json`](bench/sites.json) with both Prisharp and Wappalyzer, and scores each tool's right, wrong and missed findings against verdicts checked by hand in [`bench/verdicts.json`](bench/verdicts.json). The latest score is in [`bench/README.md`](bench/README.md). Wappalyzer is downloaded from the Chrome Web Store on each run and never committed, its tracking is turned off so it sends nothing back, and its fingerprints are never read: it shows where to look, and Prisharp's own evidence decides. After adding verdicts, `pnpm bench --score` scores again without visiting the sites.
+
 ## Develop
 
 The popup is styled with [Yumma CSS](https://yummacss.com), in the colors and fonts of `apps/web/yummacss.config.mjs`. A color changed there changes here by hand.

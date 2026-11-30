@@ -20,11 +20,13 @@
 		"icons": "node scripts/icons.mjs",
 		"test": "vp test run",
 		"zip": "yummacss build && node scripts/zip.mjs",
-		"readme": "node scripts/readme.mjs"
+		"readme": "node scripts/readme.mjs",
+		"bench": "node scripts/bench.mjs"
 	},
 	"devDependencies": {
 		"@ridemountainpig/svgl-react": "^1.0.18",
 		"fflate": "^0.8.3",
+		"playwright": "1.63.0",
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0",
 		"simple-icons": "^16.35.0",

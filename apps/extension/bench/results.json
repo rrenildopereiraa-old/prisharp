@@ -1,0 +1,3924 @@
+{
+	"wappalyzer": "6.12.9",
+	"date": "2026-11-30",
+	"sites": {
+		"https://vercel.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.5.0-canary.67"
+				},
+				{
+					"name": "Next.js App Router"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Base UI"
+				},
+				{
+					"name": "React Aria"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Sentry"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Base UI"
+				},
+				{
+					"name": "Next.js"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Payload CMS"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "React Aria"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Sift"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Vercel Analytics"
+				}
+			]
+		},
+		"https://stripe.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "14.2.32"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Three.js",
+					"version": "178"
+				},
+				{
+					"name": "core-js",
+					"version": "3.6.5"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Nginx"
+				},
+				{
+					"name": "Sentry"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Cart Functionality"
+				},
+				{
+					"name": "core-js",
+					"version": "3.6.5"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Next.js",
+					"version": "14.2.32"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Three.js",
+					"version": "178"
+				}
+			]
+		},
+		"https://linear.app/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "1.4.5"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "MobX"
+				},
+				{
+					"name": "Base UI"
+				},
+				{
+					"name": "styled-components",
+					"version": "6.1.24"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Sentry"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "MobX"
+				},
+				{
+					"name": "Next.js",
+					"version": "1.4.5"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PostHog"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "styled-components",
+					"version": "6.1.24"
+				}
+			]
+		},
+		"https://github.com/": {
+			"prisharp": [
+				{
+					"name": "React Router",
+					"version": "8"
+				},
+				{
+					"name": "Contentful"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Lit",
+					"version": "1.3.0"
+				},
+				{
+					"name": "Turbo"
+				},
+				{
+					"name": "Three.js",
+					"version": "148"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "daisyUI"
+				},
+				{
+					"name": "GitHub Pages"
+				},
+				{
+					"name": "GSAP"
+				},
+				{
+					"name": "lit-html",
+					"version": "1.3.0"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "React Router",
+					"version": "8"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Three.js",
+					"version": "148"
+				},
+				{
+					"name": "Turbo"
+				}
+			]
+		},
+		"https://www.notion.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.4.6"
+				},
+				{
+					"name": "Contentful"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "core-js",
+					"version": "3.32.2"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Microsoft Clarity"
+				},
+				{
+					"name": "Marketo"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Vercel Speed Insights"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "LinkedIn Insight Tag"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "X Pixel"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "core-js",
+					"version": "3.32.2"
+				},
+				{
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Linkedin Insight Tag"
+				},
+				{
+					"name": "Marketo",
+					"version": "165"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Microsoft Clarity"
+				},
+				{
+					"name": "Naver Analytics"
+				},
+				{
+					"name": "Next.js",
+					"version": "16.4.6"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "OpenAI Ads Measurement Pixel"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PyScript"
+				},
+				{
+					"name": "Python"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Statsig",
+					"version": "3.33.3"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Transcend"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Twitter Ads"
+				}
+			]
+		},
+		"https://www.figma.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "15.5.24"
+				},
+				{
+					"name": "Next.js App Router"
+				},
+				{
+					"name": "Sanity"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Emotion"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Netlify"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Sign in with Google"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Vimeo"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Emotion"
+				},
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Google Sign-in"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Netlify"
+				},
+				{
+					"name": "Next.js",
+					"version": "15.5.24"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Sanity"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Statsig",
+					"version": "3.29.1"
+				}
+			]
+		},
+		"https://supabase.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.4.6"
+				},
+				{
+					"name": "Next.js App Router"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Base UI"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React Aria"
+				},
+				{
+					"name": "Tailwind CSS",
+					"version": "4.2.4"
+				},
+				{
+					"name": "Lucide"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Usercentrics"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Lucide"
+				},
+				{
+					"name": "Monaco Editor"
+				},
+				{
+					"name": "Next.js",
+					"version": "16.4.6"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PostgreSQL"
+				},
+				{
+					"name": "PostHog"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "shadcn/ui"
+				},
+				{
+					"name": "Supabase"
+				},
+				{
+					"name": "Tailwind CSS"
+				}
+			]
+		},
+		"https://posthog.com/": {
+			"prisharp": [
+				{
+					"name": "Gatsby",
+					"version": "4.25.9"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "core-js",
+					"version": "3.45.1"
+				},
+				{
+					"name": "Prism"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "Tailwind CSS",
+					"version": "3.4.17"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Cloudinary"
+				},
+				{
+					"name": "PostHog"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Bootstrap"
+				},
+				{
+					"name": "Cloudinary"
+				},
+				{
+					"name": "core-js",
+					"version": "3.45.1"
+				},
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Gatsby",
+					"version": "4.25.9"
+				},
+				{
+					"name": "Naver Analytics"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PostHog"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "Prism"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Strapi"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Webpack"
+				}
+			]
+		},
+		"https://clerk.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.4.6"
+				},
+				{
+					"name": "Next.js App Router"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React Aria"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Clerk",
+					"version": "6.48.1"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "PostHog"
+				},
+				{
+					"name": "Vercel Speed Insights"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "LinkedIn Insight Tag"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "Reddit Pixel"
+				},
+				{
+					"name": "X Pixel"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Bootstrap"
+				},
+				{
+					"name": "Clerk"
+				},
+				{
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Linkedin Insight Tag"
+				},
+				{
+					"name": "Monaco Editor"
+				},
+				{
+					"name": "Next.js",
+					"version": "16.4.6"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PostHog"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "React Aria"
+				},
+				{
+					"name": "Reddit Ads"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Twitter Ads"
+				}
+			]
+		},
+		"https://resend.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.4.6"
+				},
+				{
+					"name": "Next.js App Router"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Three.js",
+					"version": "149"
+				},
+				{
+					"name": "core-js",
+					"version": "3.49.0"
+				},
+				{
+					"name": "Prism"
+				},
+				{
+					"name": "Base UI"
+				},
+				{
+					"name": "React Aria"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "PostHog"
+				},
+				{
+					"name": "Datadog RUM",
+					"version": "7.5.0"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "core-js",
+					"version": "3.49.0"
+				},
+				{
+					"name": "Datadog"
+				},
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Next.js",
+					"version": "16.4.6"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PostHog"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "Prism"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Three.js",
+					"version": "149"
+				},
+				{
+					"name": "Turbopack"
+				}
+			]
+		},
+		"https://react.dev/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "15.1.12"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Tailwind CSS",
+					"version": "3.4.1"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Algolia"
+				},
+				{
+					"name": "Algolia DocSearch"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Algolia"
+				},
+				{
+					"name": "Algolia DocSearch"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Next.js",
+					"version": "15.1.12"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Vercel"
+				}
+			]
+		},
+		"https://nextjs.org/docs": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.5.0-canary.67"
+				},
+				{
+					"name": "Next.js App Router"
+				},
+				{
+					"name": "Fumadocs"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Base UI"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "shadcn/ui"
+				},
+				{
+					"name": "React Aria"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Base UI"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Leafly"
+				},
+				{
+					"name": "Next.js"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "React Aria"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Vercel Analytics"
+				}
+			]
+		},
+		"https://docs.astro.build/": {
+			"prisharp": [
+				{
+					"name": "Astro",
+					"version": "7.4.2"
+				},
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "Vite"
+				},
+				{
+					"name": "Rolldown"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Fathom"
+				},
+				{
+					"name": "Algolia"
+				},
+				{
+					"name": "Algolia DocSearch"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Astro",
+					"version": "7.4.2"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Fathom"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Starlight",
+					"version": "0.42.7"
+				}
+			]
+		},
+		"https://tailwindcss.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.2.6"
+				},
+				{
+					"name": "Next.js App Router"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Headless UI"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Algolia"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Algolia"
+				},
+				{
+					"name": "Algolia DocSearch"
+				},
+				{
+					"name": "Base UI"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Headless UI"
+				},
+				{
+					"name": "Next.js",
+					"version": "16.2.6"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				}
+			]
+		},
+		"https://vite.dev/": {
+			"prisharp": [
+				{
+					"name": "VitePress",
+					"version": "2.0.0"
+				},
+				{
+					"name": "Vue"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Google Fonts"
+				},
+				{
+					"name": "Vite"
+				},
+				{
+					"name": "Netlify"
+				},
+				{
+					"name": "Algolia"
+				},
+				{
+					"name": "Algolia DocSearch"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Google Font API"
+				},
+				{
+					"name": "Netlify"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Vite"
+				},
+				{
+					"name": "VitePress"
+				},
+				{
+					"name": "Vue.js"
+				}
+			]
+		},
+		"https://developer.mozilla.org/": {
+			"prisharp": [
+				{
+					"name": "Lit",
+					"version": "4.2.0"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Fastly"
+				},
+				{
+					"name": "Google Cloud"
+				},
+				{
+					"name": "Google Cloud Load Balancing"
+				},
+				{
+					"name": "Google Cloud Storage"
+				},
+				{
+					"name": "Google Cloud Trace"
+				},
+				{
+					"name": "lit-element",
+					"version": "4.2.0"
+				},
+				{
+					"name": "lit-html",
+					"version": "3.3.3"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Varnish",
+					"version": "1.1"
+				}
+			]
+		},
+		"https://svelte.dev/": {
+			"prisharp": [
+				{
+					"name": "SvelteKit"
+				},
+				{
+					"name": "Svelte",
+					"version": "5"
+				},
+				{
+					"name": "Vite"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Vercel Analytics"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "Svelte"
+				},
+				{
+					"name": "SvelteKit"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Vercel Analytics"
+				},
+				{
+					"name": "Vite"
+				}
+			]
+		},
+		"https://vuejs.org/": {
+			"prisharp": [
+				{
+					"name": "VitePress",
+					"version": "2.0.0"
+				},
+				{
+					"name": "Vue"
+				},
+				{
+					"name": "Google Fonts"
+				},
+				{
+					"name": "Vite"
+				},
+				{
+					"name": "Netlify"
+				},
+				{
+					"name": "Fathom"
+				},
+				{
+					"name": "Algolia"
+				},
+				{
+					"name": "Algolia DocSearch"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Fathom"
+				},
+				{
+					"name": "Netlify"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Vite"
+				},
+				{
+					"name": "VitePress"
+				},
+				{
+					"name": "Vue.js"
+				}
+			]
+		},
+		"https://www.allbirds.com/": {
+			"prisharp": [
+				{
+					"name": "Shopify"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Vue",
+					"version": "3.5.31"
+				},
+				{
+					"name": "core-js",
+					"version": "2.6.12"
+				},
+				{
+					"name": "Swiper"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Google Fonts"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Microsoft Clarity"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Elevar"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Attentive"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Apple Pay"
+				},
+				{
+					"name": "Attentive"
+				},
+				{
+					"name": "core-js",
+					"version": "2.6.12"
+				},
+				{
+					"name": "Datadog"
+				},
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Font API"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "GSAP"
+				},
+				{
+					"name": "Microsoft Clarity"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PayPal"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "Shop Pay"
+				},
+				{
+					"name": "Shopify"
+				},
+				{
+					"name": "Swiper"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Vue.js"
+				}
+			]
+		},
+		"https://www.gymshark.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "15.5.28"
+				},
+				{
+					"name": "Contentful"
+				},
+				{
+					"name": "Shopify"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "jQuery"
+				},
+				{
+					"name": "core-js",
+					"version": "3.32.2"
+				},
+				{
+					"name": "Slick"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "mParticle"
+				},
+				{
+					"name": "Dynamic Yield"
+				},
+				{
+					"name": "Datadog RUM",
+					"version": "6.7.0"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Algolia"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Intercom"
+				},
+				{
+					"name": "Braze"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Afterpay"
+				},
+				{
+					"name": "Algolia"
+				},
+				{
+					"name": "Braze"
+				},
+				{
+					"name": "Cart Functionality"
+				},
+				{
+					"name": "core-js",
+					"version": "3.32.2"
+				},
+				{
+					"name": "Datadog"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Intercom"
+				},
+				{
+					"name": "Loop Returns"
+				},
+				{
+					"name": "mParticle",
+					"version": "2.3"
+				},
+				{
+					"name": "Next.js",
+					"version": "15.5.28"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Shopify"
+				}
+			]
+		},
+		"https://kyliecosmetics.com/": {
+			"prisharp": [
+				{
+					"name": "Shopify"
+				},
+				{
+					"name": "Nosto"
+				},
+				{
+					"name": "Vue",
+					"version": "3.5.38"
+				},
+				{
+					"name": "Lit",
+					"version": "4.2.2"
+				},
+				{
+					"name": "core-js",
+					"version": "2.6.12"
+				},
+				{
+					"name": "Swiper"
+				},
+				{
+					"name": "Google Fonts"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "jsDelivr"
+				},
+				{
+					"name": "Klarna"
+				},
+				{
+					"name": "Recharge"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "TikTok Pixel"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "Pinterest Tag"
+				},
+				{
+					"name": "Snap Pixel"
+				},
+				{
+					"name": "Reddit Pixel"
+				},
+				{
+					"name": "ShopMy"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Yotpo"
+				},
+				{
+					"name": "Bazaarvoice"
+				},
+				{
+					"name": "Klaviyo"
+				},
+				{
+					"name": "Attentive"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "AB Tasty"
+				},
+				{
+					"name": "Afterpay"
+				},
+				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Apple Pay"
+				},
+				{
+					"name": "Attentive"
+				},
+				{
+					"name": "Bazaarvoice Reviews"
+				},
+				{
+					"name": "Cart Functionality"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "core-js",
+					"version": "2.6.12"
+				},
+				{
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Firework"
+				},
+				{
+					"name": "Font Awesome"
+				},
+				{
+					"name": "Forter"
+				},
+				{
+					"name": "Foursixty"
+				},
+				{
+					"name": "Global-e"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Font API"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Instant.Page"
+				},
+				{
+					"name": "ip-api"
+				},
+				{
+					"name": "jsDelivr"
+				},
+				{
+					"name": "Klarna Checkout"
+				},
+				{
+					"name": "Klaviyo"
+				},
+				{
+					"name": "Klaviyo Reviews"
+				},
+				{
+					"name": "LazySizes"
+				},
+				{
+					"name": "lit-element",
+					"version": "4.2.2"
+				},
+				{
+					"name": "lit-html",
+					"version": "3.3.3"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Nosto"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PayPal"
+				},
+				{
+					"name": "Pinterest Ads"
+				},
+				{
+					"name": "Pinterest Conversion Tag"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "Rakuten"
+				},
+				{
+					"name": "Rakuten Advertising"
+				},
+				{
+					"name": "Recharge"
+				},
+				{
+					"name": "Reddit Ads"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Shop Pay"
+				},
+				{
+					"name": "Shopify"
+				},
+				{
+					"name": "Swiper"
+				},
+				{
+					"name": "theTradeDesk"
+				},
+				{
+					"name": "TikTok Pixel"
+				},
+				{
+					"name": "Treasure Data",
+					"version": "4.1.0"
+				},
+				{
+					"name": "Venmo"
+				},
+				{
+					"name": "Vue.js"
+				},
+				{
+					"name": "Yotpo Loyalty & Referrals"
+				},
+				{
+					"name": "Yotpo Reviews"
+				}
+			]
+		},
+		"https://www.nike.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "15.5.11"
+				},
+				{
+					"name": "React",
+					"version": "18.3.1"
+				},
+				{
+					"name": "core-js",
+					"version": "3.47.0"
+				},
+				{
+					"name": "Lodash",
+					"version": "4.17.21"
+				},
+				{
+					"name": "Emotion"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Akamai"
+				},
+				{
+					"name": "New Relic",
+					"version": "1.324.1"
+				},
+				{
+					"name": "Akamai mPulse"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Amazon Ads"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "TikTok Pixel"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "Pinterest Tag"
+				},
+				{
+					"name": "Snap Pixel"
+				},
+				{
+					"name": "Reddit Pixel"
+				},
+				{
+					"name": "Video.js"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Akamai"
+				},
+				{
+					"name": "Akamai Bot Manager"
+				},
+				{
+					"name": "Akamai mPulse"
+				},
+				{
+					"name": "Amazon Advertising"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Amazon Webstore"
+				},
+				{
+					"name": "Boomerang"
+				},
+				{
+					"name": "Bootstrap"
+				},
+				{
+					"name": "Cart Functionality"
+				},
+				{
+					"name": "cdnjs"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "core-js",
+					"version": "3.47.0"
+				},
+				{
+					"name": "Emotion"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Kasada"
+				},
+				{
+					"name": "Lodash",
+					"version": "4.17.21"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "New Relic"
+				},
+				{
+					"name": "Next.js",
+					"version": "15.5.11"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "OpenAI Ads Measurement Pixel"
+				},
+				{
+					"name": "Pinterest Ads"
+				},
+				{
+					"name": "Pinterest Conversion Tag"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React",
+					"version": "18.3.1"
+				},
+				{
+					"name": "Reddit Ads"
+				},
+				{
+					"name": "theTradeDesk"
+				},
+				{
+					"name": "TikTok Pixel"
+				},
+				{
+					"name": "VideoJS"
+				},
+				{
+					"name": "Zipkin"
+				}
+			]
+		},
+		"https://www.ikea.com/": {
+			"prisharp": [
+				{
+					"name": "Astro"
+				},
+				{
+					"name": "Svelte",
+					"version": "5"
+				},
+				{
+					"name": "Vite"
+				},
+				{
+					"name": "Rolldown"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "OneTrust"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Astro"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Sentry",
+					"version": "9.12.0"
+				},
+				{
+					"name": "Svelte"
+				}
+			]
+		},
+		"https://www.etsy.com/": {
+			"prisharp": [
+				{
+					"name": "Fastly"
+				},
+				{
+					"name": "DataDome"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "DataDome"
+				},
+				{
+					"name": "Fastly"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Varnish",
+					"version": "1.1"
+				}
+			]
+		},
+		"https://www.theverge.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.3.0"
+				},
+				{
+					"name": "WordPress"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "MobX"
+				},
+				{
+					"name": "core-js",
+					"version": "2.5.7"
+				},
+				{
+					"name": "Headless UI"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "cdnjs"
+				},
+				{
+					"name": "Parse.ly",
+					"version": "2.3.0"
+				},
+				{
+					"name": "Comscore"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Google Publisher Tag"
+				},
+				{
+					"name": "Prebid.js",
+					"version": "11.37.0"
+				},
+				{
+					"name": "Amazon Ads"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "Permutive"
+				},
+				{
+					"name": "X Pixel"
+				},
+				{
+					"name": "DoubleVerify"
+				},
+				{
+					"name": "LiveRamp"
+				},
+				{
+					"name": "Magnite"
+				},
+				{
+					"name": "Blockthrough"
+				},
+				{
+					"name": "Zephr",
+					"version": "1.9.1"
+				},
+				{
+					"name": "reCAPTCHA"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Coral"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "33Across"
+				},
+				{
+					"name": "Admiral"
+				},
+				{
+					"name": "Amazon Advertising"
+				},
+				{
+					"name": "Amazon ALB"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "AppNexus"
+				},
+				{
+					"name": "cdnjs"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "comScore"
+				},
+				{
+					"name": "Concert"
+				},
+				{
+					"name": "core-js",
+					"version": "2.5.7"
+				},
+				{
+					"name": "Criteo"
+				},
+				{
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "DoubleClick for Publishers (DFP)"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Publisher Tag"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Headless UI"
+				},
+				{
+					"name": "Index Exchange"
+				},
+				{
+					"name": "MobX"
+				},
+				{
+					"name": "MySQL"
+				},
+				{
+					"name": "Next.js",
+					"version": "16.3.0"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "OpenX"
+				},
+				{
+					"name": "Parse.ly"
+				},
+				{
+					"name": "Permutive"
+				},
+				{
+					"name": "PHP"
+				},
+				{
+					"name": "Prebid",
+					"version": "11.37.0"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "reCAPTCHA"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Rubicon Project"
+				},
+				{
+					"name": "Sailthru"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "SHE Media"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Tapad"
+				},
+				{
+					"name": "TripleLift"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Twitter Ads"
+				},
+				{
+					"name": "Vox Media"
+				},
+				{
+					"name": "WordPress"
+				},
+				{
+					"name": "WordPress Multisite"
+				}
+			]
+		},
+		"https://www.nytimes.com/": {
+			"prisharp": [
+				{
+					"name": "DataDome"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "DataDome"
+				},
+				{
+					"name": "Fastly"
+				}
+			]
+		},
+		"https://www.bbc.com/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.2.6"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "core-js",
+					"version": "3.10.2"
+				},
+				{
+					"name": "styled-components",
+					"version": "6.1.19"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Fastly"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Chartbeat"
+				},
+				{
+					"name": "Comscore"
+				},
+				{
+					"name": "Cxense"
+				},
+				{
+					"name": "mParticle"
+				},
+				{
+					"name": "Optimizely"
+				},
+				{
+					"name": "SpeedCurve"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Google Publisher Tag"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "Permutive"
+				},
+				{
+					"name": "DoubleVerify"
+				},
+				{
+					"name": "Piano"
+				},
+				{
+					"name": "reCAPTCHA"
+				},
+				{
+					"name": "Sourcepoint"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Bootstrap"
+				},
+				{
+					"name": "Chartbeat"
+				},
+				{
+					"name": "comScore"
+				},
+				{
+					"name": "core-js",
+					"version": "3.10.2"
+				},
+				{
+					"name": "CUE"
+				},
+				{
+					"name": "Cxense"
+				},
+				{
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "Font Awesome"
+				},
+				{
+					"name": "Fourthwall"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Publisher Tag"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Integral Ad Science"
+				},
+				{
+					"name": "Kaltura"
+				},
+				{
+					"name": "mParticle"
+				},
+				{
+					"name": "Next.js",
+					"version": "16.2.6"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Optimizely"
+				},
+				{
+					"name": "Permutive"
+				},
+				{
+					"name": "Piano"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "reCAPTCHA"
+				},
+				{
+					"name": "RequireJS",
+					"version": "2.0.5"
+				},
+				{
+					"name": "RxJS"
+				},
+				{
+					"name": "SpeedCurve",
+					"version": "4.5.3"
+				},
+				{
+					"name": "styled-components",
+					"version": "6.1.19"
+				},
+				{
+					"name": "Taboola"
+				},
+				{
+					"name": "Turbopack"
+				}
+			]
+		},
+		"https://www.theguardian.com/": {
+			"prisharp": [
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "core-js",
+					"version": "3.10.2"
+				},
+				{
+					"name": "Emotion"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Sourcepoint"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Adjust"
+				},
+				{
+					"name": "Cart Functionality"
+				},
+				{
+					"name": "core-js",
+					"version": "3.10.2"
+				},
+				{
+					"name": "Emotion"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Polyfill",
+					"version": "3"
+				},
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "RSS"
+				}
+			]
+		},
+		"https://techcrunch.com/": {
+			"prisharp": [
+				{
+					"name": "WordPress",
+					"version": "6.9.12"
+				},
+				{
+					"name": "Yoast SEO"
+				},
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "jQuery",
+					"version": "3.7.1"
+				},
+				{
+					"name": "jQuery Migrate",
+					"version": "3.4.1"
+				},
+				{
+					"name": "core-js",
+					"version": "3.38.0"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "unpkg"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Microsoft Clarity",
+					"version": "0.8.77"
+				},
+				{
+					"name": "HubSpot Analytics"
+				},
+				{
+					"name": "Parse.ly",
+					"version": "2.3.0"
+				},
+				{
+					"name": "Comscore"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Google Publisher Tag"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "LinkedIn Insight Tag"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "Cloudflare Turnstile"
+				},
+				{
+					"name": "reCAPTCHA"
+				},
+				{
+					"name": "Funding Choices"
+				},
+				{
+					"name": "HubSpot Forms"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Admiral"
+				},
+				{
+					"name": "Amazon Advertising"
+				},
+				{
+					"name": "Bidmatic",
+					"version": "1.3.4"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Cloudflare Turnstile"
+				},
+				{
+					"name": "comScore"
+				},
+				{
+					"name": "core-js",
+					"version": "3.38.0"
+				},
+				{
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "DoubleClick for Publishers (DFP)"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Funding Choices"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Publisher Tag"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "HubSpot"
+				},
+				{
+					"name": "Index Exchange"
+				},
+				{
+					"name": "jQuery",
+					"version": "3.7.1"
+				},
+				{
+					"name": "jQuery Migrate",
+					"version": "3.4.1"
+				},
+				{
+					"name": "Linkedin Insight Tag"
+				},
+				{
+					"name": "LiveIntent"
+				},
+				{
+					"name": "Microsoft Clarity",
+					"version": "0.8.77"
+				},
+				{
+					"name": "MySQL"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Parse.ly"
+				},
+				{
+					"name": "PerimeterX"
+				},
+				{
+					"name": "PHP"
+				},
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PubMatic"
+				},
+				{
+					"name": "reCAPTCHA"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Sailthru"
+				},
+				{
+					"name": "Twitter Emoji (Twemoji)"
+				},
+				{
+					"name": "Unpkg"
+				},
+				{
+					"name": "web-vitals",
+					"version": "4"
+				},
+				{
+					"name": "WordPress",
+					"version": "6.9.12"
+				},
+				{
+					"name": "WordPress VIP"
+				},
+				{
+					"name": "Yoast SEO"
+				}
+			]
+		},
+		"https://www.wired.com/": {
+			"prisharp": [
+				{
+					"name": "React"
+				},
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "Lit",
+					"version": "4.0.6"
+				},
+				{
+					"name": "core-js",
+					"version": "3.35.1"
+				},
+				{
+					"name": "styled-components",
+					"version": "6.3.8"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Parcel"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "cdnjs"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Snowplow"
+				},
+				{
+					"name": "Parse.ly",
+					"version": "2.3.0"
+				},
+				{
+					"name": "Comscore"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Google Publisher Tag"
+				},
+				{
+					"name": "Prebid.js",
+					"version": "11.51.0"
+				},
+				{
+					"name": "Amazon Ads"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "TikTok Pixel"
+				},
+				{
+					"name": "LinkedIn Insight Tag"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "Snap Pixel"
+				},
+				{
+					"name": "Reddit Pixel"
+				},
+				{
+					"name": "Permutive"
+				},
+				{
+					"name": "X Pixel"
+				},
+				{
+					"name": "Integral Ad Science"
+				},
+				{
+					"name": "Gladly"
+				},
+				{
+					"name": "Wunderkind"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Amazon Advertising"
+				},
+				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Boomerang"
+				},
+				{
+					"name": "cdnjs"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "comScore"
+				},
+				{
+					"name": "core-js",
+					"version": "3.35.1"
+				},
+				{
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "FingerprintJS"
+				},
+				{
+					"name": "Firework"
+				},
+				{
+					"name": "Gladly"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Publisher Tag"
+				},
+				{
+					"name": "Google Sign-in"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Index Exchange"
+				},
+				{
+					"name": "Integral Ad Science"
+				},
+				{
+					"name": "Linkedin Insight Tag"
+				},
+				{
+					"name": "lit-element",
+					"version": "4.0.6"
+				},
+				{
+					"name": "lit-html",
+					"version": "3.1.4"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "parcel"
+				},
+				{
+					"name": "Parse.ly"
+				},
+				{
+					"name": "Permutive"
+				},
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "Prebid",
+					"version": "11.51.0"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PubMatic"
+				},
+				{
+					"name": "Reddit Ads"
+				},
+				{
+					"name": "Rokt"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Rubicon Project"
+				},
+				{
+					"name": "Sailthru"
+				},
+				{
+					"name": "Skimlinks"
+				},
+				{
+					"name": "Snowplow Analytics"
+				},
+				{
+					"name": "styled-components",
+					"version": "6.3.8"
+				},
+				{
+					"name": "SWC"
+				},
+				{
+					"name": "theTradeDesk"
+				},
+				{
+					"name": "TikTok Pixel"
+				},
+				{
+					"name": "Treasure Data",
+					"version": "2.2.0"
+				},
+				{
+					"name": "TripleLift"
+				},
+				{
+					"name": "Twitter Ads"
+				},
+				{
+					"name": "web-vitals"
+				},
+				{
+					"name": "Wunderkind"
+				}
+			]
+		},
+		"https://wordpress.org/news/": {
+			"prisharp": [
+				{
+					"name": "WordPress",
+					"version": "7.3"
+				},
+				{
+					"name": "Jetpack"
+				},
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "core-js",
+					"version": "3.39.0"
+				},
+				{
+					"name": "Nginx"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Tag Manager"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "core-js",
+					"version": "3.39.0"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Jetpack"
+				},
+				{
+					"name": "MySQL"
+				},
+				{
+					"name": "Nginx"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PHP"
+				},
+				{
+					"name": "Preact"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "WordPress",
+					"version": "7.3"
+				}
+			]
+		},
+		"https://ghost.org/": {
+			"prisharp": [
+				{
+					"name": "Hugo",
+					"version": "0.119.0"
+				},
+				{
+					"name": "Alpine.js",
+					"version": "3.10.0"
+				},
+				{
+					"name": "Tailwind CSS",
+					"version": "4.3.5"
+				},
+				{
+					"name": "Netlify"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Alpine.js",
+					"version": "3.10.0"
+				},
+				{
+					"name": "FirstPromoter"
+				},
+				{
+					"name": "Hugo",
+					"version": "0.119.0"
+				},
+				{
+					"name": "Netlify"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Plausible"
+				},
+				{
+					"name": "Tailwind CSS"
+				}
+			]
+		},
+		"https://blog.cloudflare.com/": {
+			"prisharp": [
+				{
+					"name": "Astro"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "Tailwind CSS",
+					"version": "4.3.3"
+				},
+				{
+					"name": "Vite"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Cloudflare Web Analytics"
+				},
+				{
+					"name": "OneTrust"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Astro"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Cloudflare Browser Insights"
+				},
+				{
+					"name": "Cloudflare Zaraz"
+				},
+				{
+					"name": "EmDash"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Linkedin Ads"
+				},
+				{
+					"name": "Linkedin Insight Tag"
+				},
+				{
+					"name": "OneTrust"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Tailwind CSS"
+				}
+			]
+		},
+		"https://overreacted.io/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "15.4.0-canary.23"
+				},
+				{
+					"name": "Next.js App Router"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Tailwind CSS",
+					"version": "3.3.5"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Plausible"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Next.js"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Plausible"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Tailwind CSS"
+				}
+			]
+		},
+		"https://www.smashingmagazine.com/": {
+			"prisharp": [
+				{
+					"name": "React"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Netlify"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Tag Manager"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Netlify"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "RSS"
+				}
+			]
+		},
+		"https://lovable.dev/": {
+			"prisharp": [
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Cloudflare Turnstile"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "AngularJS"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Cloudflare Turnstile"
+				},
+				{
+					"name": "HTTP/3"
+				}
+			]
+		},
+		"https://bolt.new/": {
+			"prisharp": [
+				{
+					"name": "React Router",
+					"version": "7.18.2"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "core-js",
+					"version": "3.32.2"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "UnoCSS"
+				},
+				{
+					"name": "Google Fonts"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "Sign in with Google"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "HubSpot Analytics"
+				},
+				{
+					"name": "Mixpanel"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "TikTok Pixel"
+				},
+				{
+					"name": "LinkedIn Insight Tag"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "Reddit Pixel"
+				},
+				{
+					"name": "X Pixel"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "core-js",
+					"version": "3.32.2"
+				},
+				{
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Goober"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Font API"
+				},
+				{
+					"name": "Google Sign-in"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "HubSpot"
+				},
+				{
+					"name": "HubSpot Analytics"
+				},
+				{
+					"name": "LaunchDarkly"
+				},
+				{
+					"name": "Linkedin Insight Tag"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Mixpanel"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PostgreSQL"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "React Router",
+					"version": "7.18.2"
+				},
+				{
+					"name": "Reddit Ads"
+				},
+				{
+					"name": "Segment"
+				},
+				{
+					"name": "Sentry"
+				},
+				{
+					"name": "Supabase"
+				},
+				{
+					"name": "TikTok Pixel"
+				},
+				{
+					"name": "Twitter Ads"
+				},
+				{
+					"name": "UnoCSS"
+				}
+			]
+		},
+		"https://v0.app/": {
+			"prisharp": [
+				{
+					"name": "Next.js",
+					"version": "16.5.0-canary.67"
+				},
+				{
+					"name": "Next.js App Router"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Prism"
+				},
+				{
+					"name": "KaTeX"
+				},
+				{
+					"name": "Base UI"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "shadcn/ui"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Vercel Analytics"
+				},
+				{
+					"name": "Vercel Speed Insights"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Ahrefs"
+				},
+				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Next.js"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "Prism"
+				},
+				{
+					"name": "Pusher"
+				},
+				{
+					"name": "PWA"
+				},
+				{
+					"name": "Radix UI"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "shadcn/ui"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Vercel Analytics"
+				}
+			]
+		},
+		"https://www.framer.com/": {
+			"prisharp": [
+				{
+					"name": "Framer"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Google Fonts"
+				},
+				{
+					"name": "Sign in with Google"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "HubSpot Analytics"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "LinkedIn Insight Tag"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Framer Sites"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Google Font API"
+				},
+				{
+					"name": "Google Sign-in"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "HubSpot"
+				},
+				{
+					"name": "Linkedin Insight Tag"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "OpenAI Ads Measurement Pixel"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "React"
+				},
+				{
+					"name": "Shopify"
+				}
+			]
+		},
+		"https://webflow.com/": {
+			"prisharp": [
+				{
+					"name": "Webflow"
+				},
+				{
+					"name": "jQuery",
+					"version": "3.5.1"
+				},
+				{
+					"name": "Three.js",
+					"version": "128"
+				},
+				{
+					"name": "GSAP",
+					"version": "3.15.0"
+				},
+				{
+					"name": "core-js",
+					"version": "3.32.2"
+				},
+				{
+					"name": "Swiper",
+					"version": "11.2.10"
+				},
+				{
+					"name": "Google Fonts"
+				},
+				{
+					"name": "Webpack"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "cdnjs"
+				},
+				{
+					"name": "jsDelivr"
+				},
+				{
+					"name": "Google Hosted Libraries"
+				},
+				{
+					"name": "Sign in with Google"
+				},
+				{
+					"name": "Google Analytics"
+				},
+				{
+					"name": "Marketo"
+				},
+				{
+					"name": "Clearbit"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "LinkedIn Insight Tag"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Google Ads"
+				},
+				{
+					"name": "Reddit Pixel"
+				},
+				{
+					"name": "reCAPTCHA"
+				},
+				{
+					"name": "Qualified"
+				},
+				{
+					"name": "Marketo Forms"
+				}
+			],
+			"wappalyzer": [
+				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "cdnjs"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
+					"name": "core-js",
+					"version": "3.32.2"
+				},
+				{
+					"name": "DoubleClick Floodlight"
+				},
+				{
+					"name": "Facebook Pixel",
+					"version": "2.9.441"
+				},
+				{
+					"name": "Google Analytics",
+					"version": "GA4"
+				},
+				{
+					"name": "Google Font API"
+				},
+				{
+					"name": "Google Hosted Libraries"
+				},
+				{
+					"name": "Google Sign-in"
+				},
+				{
+					"name": "Google Tag Manager"
+				},
+				{
+					"name": "GSAP",
+					"version": "3.15.0"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Intellimize"
+				},
+				{
+					"name": "Jetboost"
+				},
+				{
+					"name": "jQuery",
+					"version": "3.5.1"
+				},
+				{
+					"name": "jsDelivr"
+				},
+				{
+					"name": "Linkedin Insight Tag"
+				},
+				{
+					"name": "Marketo",
+					"version": "165"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PartnerStack"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "PyScript"
+				},
+				{
+					"name": "Python"
+				},
+				{
+					"name": "Qualified"
+				},
+				{
+					"name": "reCAPTCHA"
+				},
+				{
+					"name": "Reddit Ads"
+				},
+				{
+					"name": "StackAdapt"
+				},
+				{
+					"name": "Swiper"
+				},
+				{
+					"name": "Three.js",
+					"version": "128"
+				},
+				{
+					"name": "Transcend"
+				},
+				{
+					"name": "Webflow",
+					"version": "1.6.0"
+				},
+				{
+					"name": "Webpack"
+				}
+			]
+		}
+	}
+}
