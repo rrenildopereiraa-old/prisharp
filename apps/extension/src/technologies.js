@@ -70,9 +70,12 @@ export const categories = [
 	"Bot protection",
 	"Cookie consent",
 	"Customer support",
+	"Product tours",
 	"Forms & scheduling",
 	"Reviews",
 	"Email & push",
+	"Translation",
+	"Accessibility",
 ];
 
 export const technologies = [
@@ -3534,6 +3537,42 @@ export const technologies = [
 		category: "Analytics",
 		signals: [{ resource: /\/\/opps-widget\.getwarmly\.com\/warmly\.js/ }],
 	},
+	{
+		id: "adobe-analytics",
+		name: "Adobe Analytics",
+		website: "https://business.adobe.com/products/adobe-analytics.html",
+		category: "Analytics",
+		icon: "adobe",
+		signals: [
+			// AppMeasurement, and the hits it sends to the site's report suite
+			{ js: "s_c_il" },
+			{ resource: /\/b\/ss\/[\w,-]+\/\d+\/JS-(\d+\.\d+\.\d+)[\w-]*\// },
+		],
+	},
+	{
+		id: "quantum-metric",
+		name: "Quantum Metric",
+		website: "https://www.quantummetric.com",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.quantummetric\.com\/(?:qscripts|network-interceptor)\//,
+			},
+			{ js: "QuantumMetricAPI" },
+		],
+	},
+	{
+		id: "decibel",
+		name: "Decibel",
+		website: "https://www.medallia.com/platform/digital-experience-analytics/",
+		category: "Analytics",
+		icon: "medallia",
+		// Medallia's experience analytics, still served from Decibel's own CDN
+		signals: [
+			{ resource: /\/\/(?:cdn|collection)\.decibelinsight\.net\/i\/\d+\// },
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -3594,6 +3633,31 @@ export const technologies = [
 			// at.js, and the offers it asks the site's Target account for
 			{ js: "adobe.target.VERSION", version: true },
 			{ resource: /\/\/[\w-]+\.tt\.omtrdc\.net\/rest\/v1\/delivery/ },
+		],
+	},
+	{
+		id: "dynamic-yield",
+		name: "Dynamic Yield",
+		website: "https://www.dynamicyield.com",
+		category: "A/B testing",
+		signals: [
+			{
+				resource:
+					/\/\/cdn(?:-eu)?\.dynamicyield\.com\/api\/\d+\/api_(?:dynamic|static)\.js/,
+			},
+			{ js: "DY.recommendationContext" },
+		],
+	},
+	{
+		id: "salesforce-personalization",
+		name: "Salesforce Personalization",
+		website: "https://www.salesforce.com/marketing/personalization/",
+		category: "A/B testing",
+		icon: "salesforce",
+		// Marketing Cloud Personalization, once Evergage, and its beacon
+		signals: [
+			{ resource: /\/\/cdn\.evgnet\.com\/beacon\// },
+			{ js: "SalesforceInteractions.init" },
 		],
 	},
 	// Monitoring
@@ -4022,6 +4086,20 @@ export const technologies = [
 		category: "Ads & tags",
 		signals: [{ resource: /\/\/tr\.capterra\.com\/static\/wp\.js/ }],
 	},
+	{
+		id: "ensighten",
+		name: "Ensighten",
+		website: "https://www.ensighten.com",
+		category: "Ads & tags",
+		signals: [
+			// the bootstrap the site's account serves, and the global it sets
+			{
+				resource:
+					/\/\/nexus\.ensighten\.com\/[\w-]+\/[\w-]+\/(?:Bootstrap\.js|serverComponent\.php)/,
+			},
+			{ js: "Bootstrapper.ensightenOptions" },
+		],
+	},
 	// Search engine
 	{
 		id: "algolia",
@@ -4121,6 +4199,39 @@ export const technologies = [
 				resource:
 					/\/\/static\.cloud\.coveo\.com\/(?:atomic|headless|searchui|relay)\//,
 			},
+		],
+	},
+	{
+		id: "klevu",
+		name: "Klevu",
+		website: "https://www.klevu.com",
+		category: "Search engine",
+		signals: [{ resource: /\/\/js\.klevu\.com\/(?:core|klevu-js-v1)\// }],
+	},
+	{
+		id: "searchanise",
+		name: "Searchanise",
+		website: "https://searchanise.io",
+		category: "Search engine",
+		signals: [
+			{
+				resource:
+					/\/\/searchanise-\w+\.kxcdn\.com\/widgets\/|\/\/www\.searchanise\.com\/widgets\//,
+			},
+		],
+	},
+	{
+		id: "boost-commerce",
+		name: "Boost Commerce",
+		website: "https://boostcommerce.net",
+		category: "Search engine",
+		// the search and filter app a Shopify shop runs, and the API it calls
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.boostcommerce\.io\/|\/\/services\.mybcapps\.com\/bc-sf-filter\//,
+			},
+			{ js: "boostSDAppConfig" },
 		],
 	},
 	// Video player
@@ -4644,6 +4755,98 @@ export const technologies = [
 			{ js: "Gladly.init" },
 		],
 	},
+	{
+		id: "liveperson",
+		name: "LivePerson",
+		website: "https://www.liveperson.com",
+		category: "Customer support",
+		signals: [
+			{ resource: /\/\/lptag\.liveperson\.net\/tag\/tag\.js/ },
+			{ js: "lpTag.site", value: /^\d+$/ },
+		],
+	},
+	{
+		id: "genesys",
+		name: "Genesys Cloud",
+		website: "https://www.genesys.com/genesys-cloud",
+		category: "Customer support",
+		// the messenger bootstrap, from the region the site's account is in
+		signals: [
+			{
+				resource:
+					/\/\/apps\.(?:[\w-]+\.)?(?:pure\.cloud|mypurecloud\.(?:com|ie|de|jp)(?:\.au)?)\/genesys-bootstrap\//,
+			},
+		],
+	},
+	// Product tours
+	{
+		id: "appcues",
+		name: "Appcues",
+		website: "https://www.appcues.com",
+		category: "Product tours",
+		signals: [
+			{ resource: /\/\/fast\.appcues\.com\/\d+\.js/ },
+			{ js: "Appcues.identify" },
+		],
+	},
+	{
+		id: "userpilot",
+		name: "Userpilot",
+		website: "https://userpilot.com",
+		category: "Product tours",
+		signals: [
+			{
+				resource:
+					/\/\/js\.userpilot\.io\/sdk\/(?:version\/(\d+\.\d+\.\d+)\/|latest)/,
+			},
+		],
+	},
+	{
+		id: "walkme",
+		name: "WalkMe",
+		website: "https://www.walkme.com",
+		category: "Product tours",
+		// the snippet the site's account publishes, from its region's CDN
+		signals: [
+			{ resource: /\/\/(?:[a-z]{2}-)?cdn\.walkme\.com\/users\/\w+\// },
+			{ js: "WalkMeAPI" },
+		],
+	},
+	{
+		id: "chameleon",
+		name: "Chameleon",
+		website: "https://www.chameleon.io",
+		category: "Product tours",
+		signals: [
+			{ resource: /\/\/fast\.trychameleon\.com\/messo\// },
+			{ js: "chmln.identify" },
+		],
+	},
+	{
+		id: "navattic",
+		name: "Navattic",
+		website: "https://www.navattic.com",
+		category: "Product tours",
+		// its SDK, and the interactive demos a page frames
+		signals: [
+			{
+				resource:
+					/\/\/js\.navattic\.com\/sdk\.js|\/\/capture\.navattic\.com\/\w+/,
+			},
+		],
+	},
+	{
+		id: "storylane",
+		name: "Storylane",
+		website: "https://www.storylane.io",
+		category: "Product tours",
+		signals: [
+			{
+				resource:
+					/\/\/js\.storylane\.io\/js\/v\d\/storylane\.js|\/\/app\.storylane\.io\/(?:demo|share)\/\w+/,
+			},
+		],
+	},
 	// Forms & scheduling
 	{
 		id: "tally",
@@ -4754,6 +4957,42 @@ export const technologies = [
 			{ js: "QSI.API" },
 		],
 	},
+	{
+		id: "medallia",
+		name: "Medallia",
+		website: "https://www.medallia.com",
+		category: "Forms & scheduling",
+		// the feedback forms a site's account publishes
+		signals: [
+			{
+				resource:
+					/\/\/resources\.digital-cloud(?:-[\w]+)?\.medallia\.(?:com|eu)\/\w+\/\d+\/onsite\/embed\.js/,
+			},
+			{ js: "KAMPYLE_ONSITE_SDK" },
+		],
+	},
+	{
+		id: "usabilla",
+		name: "Usabilla",
+		website: "https://www.surveymonkey.com/usabilla/",
+		category: "Forms & scheduling",
+		signals: [
+			{ resource: /\/\/w\.usabilla\.com\/[\da-f]+\.js/ },
+			{ js: "usabilla_live" },
+		],
+	},
+	{
+		id: "survicate",
+		name: "Survicate",
+		website: "https://survicate.com",
+		category: "Forms & scheduling",
+		signals: [
+			{
+				resource:
+					/\/\/survey\.survicate\.com\/workspaces\/\w+\/web_surveys\.js/,
+			},
+		],
+	},
 	// Reviews
 	{
 		id: "trustpilot",
@@ -4817,6 +5056,24 @@ export const technologies = [
 			// its widgets, from its own CDN or its Shopify app's folder
 			{ resource: /\/\/cdn(?:widget)?\.judge\.me\/|\/judgeme-\d+\/assets\// },
 			{ js: "jdgmSettings" },
+		],
+	},
+	{
+		id: "bazaarvoice",
+		name: "Bazaarvoice",
+		website: "https://www.bazaarvoice.com",
+		category: "Reviews",
+		// the deployment the site's account publishes, also through a Shopify proxy
+		signals: [{ resource: /apps\.bazaarvoice\.com\/deployments\/[\w-]+\// }],
+	},
+	{
+		id: "powerreviews",
+		name: "PowerReviews",
+		website: "https://www.powerreviews.com",
+		category: "Reviews",
+		signals: [
+			{ resource: /\/\/ui\.powerreviews\.com\/stable\/(\d+\.\d+)\/ui\.js/ },
+			{ js: "POWERREVIEWS.display" },
 		],
 	},
 	// Email & push
@@ -4887,6 +5144,78 @@ export const technologies = [
 			{ resource: /\/\/js\.appboycdn\.com\/web-sdk\/(\d+\.\d+)\// },
 			{ resource: /\/\/sdk\.[\w-]+\.braze\.(?:com|eu)\/api\/v3\// },
 			{ js: "braze.BrazeSdkMetadata" },
+		],
+	},
+	// Translation
+	{
+		id: "weglot",
+		name: "Weglot",
+		website: "https://www.weglot.com",
+		category: "Translation",
+		signals: [
+			{ resource: /\/\/cdn\.weglot\.(?:com|us)\/weglot\.min\.js/ },
+			{ js: "Weglot.getCurrentLang" },
+		],
+	},
+	{
+		id: "localize",
+		name: "Localize",
+		website: "https://localizejs.com",
+		category: "Translation",
+		signals: [
+			{
+				resource:
+					/\/\/(?:global\.localizecdn|cdn\.localizejs)\.com\/localize\.js/,
+			},
+			{ js: "Localize.getLanguage" },
+		],
+	},
+	{
+		id: "gtranslate",
+		name: "GTranslate",
+		website: "https://gtranslate.com",
+		category: "Translation",
+		signals: [
+			{ resource: /\/\/cdn\.gtranslate\.net\/widgets\// },
+			{ js: "gtranslateSettings" },
+		],
+	},
+	// Accessibility
+	{
+		id: "userway",
+		name: "UserWay",
+		website: "https://userway.org",
+		category: "Accessibility",
+		signals: [{ resource: /\/\/cdn\.userway\.org\/widget\.js/ }],
+	},
+	{
+		id: "accessibe",
+		name: "accessiBe",
+		website: "https://accessibe.com",
+		category: "Accessibility",
+		signals: [
+			{ resource: /\/\/acsbapp\.com\/apps\/app\/dist\/js\/app\.js/ },
+			{ js: "acsbJS.init" },
+		],
+	},
+	{
+		id: "audioeye",
+		name: "AudioEye",
+		website: "https://www.audioeye.com",
+		category: "Accessibility",
+		signals: [{ resource: /\/\/(?:wsmcdn|ws)\.audioeye\.com\/aem?\.js/ }],
+	},
+	{
+		id: "equalweb",
+		name: "EqualWeb",
+		website: "https://www.equalweb.com",
+		category: "Accessibility",
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.equalweb\.com\/core\/(\d+\.\d+\.\d+)\/accessibility\.js/,
+			},
+			{ js: "interdeal.version", version: true },
 		],
 	},
 ];
