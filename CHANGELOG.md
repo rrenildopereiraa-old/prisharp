@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The docs' Technologies page says which release each technology first came in, and whether the stores have it yet or only the dev build does, with a green or red dot explained above the list. Those the latest release added are marked New.
+- The docs' Technologies page says which release each technology first came in, and whether the stores have it yet or only the dev build does, with a green or red dot explained above the list. Those the latest release added say New, with a blue dot.
 
 ### Changed
 

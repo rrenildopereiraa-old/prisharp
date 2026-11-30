@@ -4,7 +4,6 @@ import { catalog, categories, logoLoaders, store } from "virtual:catalog/docs";
 import { LogosContext } from "@/components/logo";
 import { rank } from "@/famous";
 import { Proof } from "@/components/panel";
-import Badge from "@/components/ui/badge";
 import Button from "@/components/ui/button";
 import Drawer from "@/components/ui/drawer";
 import type { Found } from "@/demo";
@@ -94,9 +93,11 @@ const BY_FAME = [...catalog].sort((a, b) => rank(a.id) - rank(b.id));
 const traces = (tech: Tech) =>
 	tech.evidence.length === 1 ? "1 trace" : `${tech.evidence.length} traces`;
 
-// the Add to Chrome dialog's dots: green for the store release, red for the dev build
+// the Add to Chrome dialog's dots: green for the store release, red for the
+// dev build, and blue for what the latest release added
 const STORE_DOT = "bg:green";
 const DEV_DOT = "bg:red";
+const NEW_DOT = "bg:blue";
 
 function Dot({ color }: { color: string }) {
 	return (
@@ -106,10 +107,15 @@ function Dot({ color }: { color: string }) {
 
 /** When it shipped, and so whether the stores have it yet. */
 function Since({ tech }: { tech: Tech }) {
+	const [color, text] = !tech.since
+		? [DEV_DOT, "Dev build"]
+		: tech.since === store
+			? [NEW_DOT, "New"]
+			: [STORE_DOT, `Since ${tech.since}`];
 	return (
 		<span className="d:if ai:c g:2 w:28">
-			<Dot color={tech.since ? STORE_DOT : DEV_DOT} />
-			{tech.since ? `Since ${tech.since}` : "Dev build"}
+			<Dot color={color} />
+			{text}
 		</span>
 	);
 }
@@ -119,8 +125,12 @@ export function Legend() {
 	return (
 		<ul className="m:0 p:0 sst:none d:f fw:w cg:4 rg:1 fs:sm c:hint">
 			<li className="d:f ai:c g:2">
+				<Dot color={NEW_DOT} />
+				New in {store}
+			</li>
+			<li className="d:f ai:c g:2">
 				<Dot color={STORE_DOT} />
-				In the stores, {store}
+				In the stores
 			</li>
 			<li className="d:f ai:c g:2">
 				<Dot color={DEV_DOT} />
@@ -263,17 +273,6 @@ export function Technologies() {
 											<span className="d:f ai:c g:3 min-w:0">
 												<Logo tech={tech} ready={ready.has(tech.category)} />
 												<span className="fs:sm ow:bw">{tech.name}</span>
-												{tech.since === store && (
-													// what the latest release added
-													<Badge
-														size="sm"
-														shape="none"
-														intent="info"
-														variant="subtle"
-													>
-														New
-													</Badge>
-												)}
 											</span>
 											<span className="d:f ai:c g:4 fs:0 c:hint">
 												<Since tech={tech} />

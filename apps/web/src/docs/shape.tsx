@@ -70,7 +70,8 @@ export function TechnologiesShape({ category }: { category: string }) {
 				</div>
 				{/* the dots' legend, as the page draws it */}
 				<ul className="m:0 p:0 sst:none d:f fw:w cg:4 rg:1 fs:sm c:hint">
-					<li>In the stores, 1.0.0</li>
+					<li>New in 1.0.0</li>
+					<li>In the stores</li>
 					<li>Dev build only</li>
 				</ul>
 				<ul className="m:0 p:0 sst:none d:f fd:c">
