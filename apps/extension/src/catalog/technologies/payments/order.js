@@ -15,4 +15,5 @@ export default [
 	"sezzle",
 	"recharge",
 	"chargebee",
+	"shop-pay",
 ];

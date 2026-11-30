@@ -17,6 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Hosting: Google Cloud and WordPress VIP.
   - Libraries: Instant.page, RequireJS, Twemoji, Goober and Pusher.
   - Also Global-e, Boomerang, Firework, Transcend and Sailthru.
+- 7 more technologies, found among the head-to-head's unchecked findings and each checked on the site it was found on:
+  - Libraries: Motion (formerly Framer Motion) and web-vitals.
+  - Payments: Shop Pay.
+  - Bot protection: FingerprintJS.
+  - CMS: EmDash.
+  - A/B testing: LaunchDarkly.
+  - Analytics: Ahrefs Web Analytics.
 - Fontsource, from the names its packages give font files, which builds keep: `inter-latin-400-normal.woff2`.
 - A "What the site offers" section under the list, with a tick or a cross beside each thing a site can offer that isn't a technology: Open Graph tags, an X card, an RSS or Atom feed, a web app manifest, a service worker, a sitemap, robots.txt, structured data, a favicon and an Apple touch icon. Open one to see the tag, link or line it was found from. It shows even on a site where no technology is found, and a setting hides it. To check robots.txt and the sitemap, Prisharp asks the site for each once, at its own address.
 - The docs' Technologies page marks what the latest release added with a blue dot and "Newly added", and what only the dev build has so far with a red dot and "Dev only".
@@ -26,6 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `<link rel="preconnect">` or `dns-prefetch` hint no longer counts as a file the page loaded, so a technology isn't shown just because a page offers to connect to its server early.
 - Slick shows only when its jQuery plugin is on the page. Sites using react-slick, which writes the same class on its carousels, no longer show Slick and jQuery.
 - Some technologies show on more sites, where they leave a trace Prisharp didn't read before: Starlight when Astro's own generator tag comes first; Fastly and Varnish from more forms of their headers; Google Analytics from its newer addresses and through a site's own domain; Vercel Analytics when it's bundled into a site's code; Bootstrap from its stylesheet's name; Shopify from a headless store; Google Fonts from a site's own @font-face pointing at its files; and PostHog from its recorder served through a site's own domain.
+- More technologies show where they're bundled into a site's code or served from its own domain: GSAP and PostHog from what they keep on window, Radix UI from the attributes its code writes before any part opens, Strapi from a Strapi Cloud address in a site's code, Tailwind CSS v3 from its reset, PayPal from a Shopify shop's PayPal checkout, Plausible from its event classes, and Firework from its newer script host.
+- reCAPTCHA no longer shows from the frame Google's ad tags open on their own.
 - The repository's README shows a table of how many technologies Prisharp detects in each category, each category linked to its list on prisharp.com, instead of naming every one, so it stays short as the list grows.
 - "Copy the list" copies the npm packages Prisharp found, on one line, such as `react, next, tailwindcss`, ready to paste into an install command or a prompt. Services, hosts and CDNs have no package, so they're left out, and the button shows only when something found has one. This replaces plain text, and Markdown is still there under "Copy as" in Settings.
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.

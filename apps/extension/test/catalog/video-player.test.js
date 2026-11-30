@@ -141,3 +141,16 @@ test("video hosts, from their players and streams", () => {
 		{ name: "Mux", page: { dom: { "mux-player, mux-video|": true } } },
 	]);
 });
+
+test("Firework, from its newer script host", () => {
+	finds([
+		{
+			name: "Firework",
+			page: { resources: ["https://asset.fwpub1.com/js/fwn.js"] },
+		},
+	]);
+	const found = names(
+		detect(page({ resources: ["https://example.com/fwn.js"] }), technologies),
+	);
+	assert.ok(!found.includes("Firework"));
+});

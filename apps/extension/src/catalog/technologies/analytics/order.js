@@ -51,4 +51,5 @@ export default [
 	"nielsen",
 	"treasure-data",
 	"naver-analytics",
+	"ahrefs",
 ];

@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 521 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 528 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
@@ -16,12 +16,12 @@ Prisharp detects 521 technologies in 43 categories. Open one to see them all on 
 | [Site generator](https://prisharp.com/docs/technologies/#site-generator)       | 15           |
 | [Server framework](https://prisharp.com/docs/technologies/#server-framework)   | 7            |
 | [Website builder](https://prisharp.com/docs/technologies/#website-builder)     | 8            |
-| [CMS](https://prisharp.com/docs/technologies/#cms)                             | 16           |
+| [CMS](https://prisharp.com/docs/technologies/#cms)                             | 17           |
 | [E-commerce](https://prisharp.com/docs/technologies/#e-commerce)               | 11           |
 | [WordPress plugin](https://prisharp.com/docs/technologies/#wordpress-plugin)   | 10           |
 | [AI builder](https://prisharp.com/docs/technologies/#ai-builder)               | 5            |
 | [UI framework](https://prisharp.com/docs/technologies/#ui-framework)           | 17           |
-| [JS library](https://prisharp.com/docs/technologies/#js-library)               | 20           |
+| [JS library](https://prisharp.com/docs/technologies/#js-library)               | 22           |
 | [UI widget](https://prisharp.com/docs/technologies/#ui-widget)                 | 10           |
 | [Code editor](https://prisharp.com/docs/technologies/#code-editor)             | 4            |
 | [Component library](https://prisharp.com/docs/technologies/#component-library) | 30           |
@@ -35,16 +35,16 @@ Prisharp detects 521 technologies in 43 categories. Open one to see them all on 
 | [Web server](https://prisharp.com/docs/technologies/#web-server)               | 6            |
 | [Backend](https://prisharp.com/docs/technologies/#backend)                     | 3            |
 | [Authentication](https://prisharp.com/docs/technologies/#authentication)       | 11           |
-| [Payments](https://prisharp.com/docs/technologies/#payments)                   | 15           |
-| [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 51           |
-| [A/B testing](https://prisharp.com/docs/technologies/#a-b-testing)             | 11           |
+| [Payments](https://prisharp.com/docs/technologies/#payments)                   | 16           |
+| [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 52           |
+| [A/B testing](https://prisharp.com/docs/technologies/#a-b-testing)             | 12           |
 | [Monitoring](https://prisharp.com/docs/technologies/#monitoring)               | 15           |
 | [Ads & tags](https://prisharp.com/docs/technologies/#ads-tags)                 | 49           |
 | [Paywall](https://prisharp.com/docs/technologies/#paywall)                     | 3            |
 | [Search engine](https://prisharp.com/docs/technologies/#search-engine)         | 11           |
 | [Video player](https://prisharp.com/docs/technologies/#video-player)           | 10           |
 | [Maps](https://prisharp.com/docs/technologies/#maps)                           | 4            |
-| [Bot protection](https://prisharp.com/docs/technologies/#bot-protection)       | 8            |
+| [Bot protection](https://prisharp.com/docs/technologies/#bot-protection)       | 9            |
 | [Cookie consent](https://prisharp.com/docs/technologies/#cookie-consent)       | 14           |
 | [Customer support](https://prisharp.com/docs/technologies/#customer-support)   | 19           |
 | [Comments](https://prisharp.com/docs/technologies/#comments)                   | 6            |

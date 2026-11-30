@@ -11,6 +11,8 @@ export default {
 		{
 			css: /@property --tw-|--tw-(?:ring-offset-shadow|shadow|border-spacing-x):/,
 		},
+		// v3's reset, which gives every ::before and ::after its content
+		{ css: /:after\s*\{\s*--tw-content:\s*(?:""|'')/ },
 		{ resource: /cdn\.tailwindcss\.com|@tailwindcss\/browser/ },
 	],
 };

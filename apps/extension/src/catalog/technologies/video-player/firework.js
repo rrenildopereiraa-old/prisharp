@@ -6,7 +6,7 @@ export default {
 	signals: [
 		{
 			resource:
-				/\/\/fireworkapi1\.com\/embed\/|\/\/(?:asset|cdn1-api)\.fireworktv\.com\//,
+				/\/\/fireworkapi1\.com\/embed\/|\/\/(?:asset|cdn1-api)\.fireworktv\.com\/|\/\/asset\.fwpub1\.com\/js\//,
 		},
 	],
 };

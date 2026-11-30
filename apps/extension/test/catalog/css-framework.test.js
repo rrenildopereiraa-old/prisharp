@@ -109,3 +109,15 @@ test("Bootstrap's stylesheet by name, but not a file of the site's own called bo
 		);
 	}
 });
+
+test("Tailwind CSS v3 from its reset, with its banner gone", () => {
+	const on = (css) => names(detect(page({ css }), technologies));
+	assert.ok(
+		on(
+			'*,:before,:after{box-sizing:border-box;border:0 solid}:before,:after{--tw-content:""}',
+		).includes("Tailwind CSS"),
+	);
+	assert.ok(on("::before,::after{--tw-content:''}").includes("Tailwind CSS"));
+	// a site's own variable of that name, set to something else
+	assert.ok(!on(".x{--tw-content:none}").includes("Tailwind CSS"));
+});
