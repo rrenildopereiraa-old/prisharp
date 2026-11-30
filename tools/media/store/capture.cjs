@@ -29,9 +29,17 @@ void (async () => {
 		await pop.setViewportSize({ width: 352, height: 600 });
 		const url = `chrome-extension://${id}/popup.html?tab=${encodeURIComponent(host)}`;
 		await pop.goto(url);
-		await pop.evaluate((v) => {
-			localStorage.setItem("prisharp:settings", JSON.stringify(v));
-		}, { theme: s.theme ?? "light", showCopy: !!s.showCopy, format: "markdown", showInspect: true });
+		await pop.evaluate(
+			(v) => {
+				localStorage.setItem("prisharp:settings", JSON.stringify(v));
+			},
+			{
+				theme: s.theme ?? "light",
+				showCopy: !!s.showCopy,
+				format: "markdown",
+				showInspect: true,
+			},
+		);
 		await pop.goto(url);
 		await pop.waitForTimeout(4000);
 		if (s.open) {
@@ -43,7 +51,10 @@ void (async () => {
 			await pop.waitForTimeout(600);
 		}
 		if (s.inspect) {
-			await pop.locator("#evidence button", { hasText: "Show on page" }).first().click();
+			await pop
+				.locator("#evidence button", { hasText: "Show on page" })
+				.first()
+				.click();
 			await page.waitForTimeout(900);
 		}
 		await page.screenshot({ path: `${out}/${i}-page.png` });
