@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.
+
 ## [1.4.0] - 2026-11-30
 
 Prisharp now detects 487 technologies, 254 more than 1.3.0, in 13 new categories. Each one was checked on a real site that uses it, and shows only from evidence it alone leaves.

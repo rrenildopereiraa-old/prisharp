@@ -89,6 +89,10 @@ const byName = (a: Tech, b: Tech) =>
 /** Every technology, best known first, as the search predicts them. */
 const BY_FAME = [...catalog].sort((a, b) => rank(a.id) - rank(b.id));
 
+/** How many traces Prisharp looks for, as the row's grey note says it. */
+const traces = (tech: Tech) =>
+	tech.evidence.length === 1 ? "1 trace" : `${tech.evidence.length} traces`;
+
 const COUNTS = new Map(
 	categories.map((category) => [
 		category,
@@ -204,24 +208,24 @@ export function Technologies() {
 					</div>
 
 					<Skeleton loading={!listed} label={`Loading ${category}`}>
-						<ul className="m:0 p:0 sst:none d:g g:1 gtc:2 @sm:gtc:3 @lg:gtc:2 @xl:gtc:3">
+						<ul className="m:0 p:0 sst:none d:f fd:c">
 							{shown.map((tech) => {
 								const here = tech.id === picked.id;
 								return (
-									<li key={tech.id} className="min-w:0">
+									<li key={tech.id}>
 										<Button
 											variant={here ? "secondary" : "ghost"}
 											size="sm"
 											shape="none"
 											aria-pressed={here}
-											title={tech.name}
 											onClick={() => pick(tech)}
-											className={`w:100% jc:fs fw:400 ${here ? "c:accent" : ""}`}
+											className={`w:100% h:auto min-h:10 py:2 jc:sb ta:l ws:n fw:400 ${here ? "c:accent" : ""}`}
 										>
-											<Logo tech={tech} ready={ready.has(tech.category)} />
-											<span className="min-w:0 to:e ws:nw o:h">
-												{tech.name}
+											<span className="d:f ai:c g:3 min-w:0">
+												<Logo tech={tech} ready={ready.has(tech.category)} />
+												<span className="fs:sm ow:bw">{tech.name}</span>
 											</span>
+											<span className="fs:0 c:hint">{traces(tech)}</span>
 										</Button>
 									</li>
 								);
