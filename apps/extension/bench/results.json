@@ -27,6 +27,9 @@
 					"name": "Vercel"
 				},
 				{
+					"name": "Vercel Analytics"
+				},
+				{
 					"name": "Sentry"
 				}
 			],
@@ -104,6 +107,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon S3"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Cart Functionality"
 				},
 				{
@@ -116,6 +125,9 @@
 				{
 					"name": "Next.js",
 					"version": "14.2.32"
+				},
+				{
+					"name": "Nginx"
 				},
 				{
 					"name": "Open Graph"
@@ -282,7 +294,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.32.2"
+					"version": "3.45.1"
 				},
 				{
 					"name": "Turbopack"
@@ -330,11 +342,8 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "core-js",
-					"version": "3.32.2"
+					"version": "3.45.1"
 				},
 				{
 					"name": "DoubleClick Floodlight"
@@ -451,12 +460,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Amazon CloudFront"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Emotion"
 				},
 				{
@@ -466,13 +469,7 @@
 					"name": "Google Sign-in"
 				},
 				{
-					"name": "HTTP/3"
-				},
-				{
 					"name": "Microsoft Advertising"
-				},
-				{
-					"name": "Netlify"
 				},
 				{
 					"name": "Next.js",
@@ -535,6 +532,9 @@
 				},
 				{
 					"name": "Vercel"
+				},
+				{
+					"name": "Google Analytics"
 				},
 				{
 					"name": "Sentry"
@@ -1016,6 +1016,9 @@
 				},
 				{
 					"name": "Vercel"
+				},
+				{
+					"name": "Vercel Analytics"
 				}
 			],
 			"wappalyzer": [
@@ -1065,6 +1068,10 @@
 				{
 					"name": "Astro",
 					"version": "7.4.2"
+				},
+				{
+					"name": "Starlight",
+					"version": "0.42.7"
 				},
 				{
 					"name": "Preact"
@@ -1261,6 +1268,9 @@
 				{
 					"name": "Lit",
 					"version": "4.2.0"
+				},
+				{
+					"name": "Fastly"
 				}
 			],
 			"wappalyzer": [
@@ -1521,14 +1531,8 @@
 					"name": "React"
 				},
 				{
-					"name": "jQuery"
-				},
-				{
 					"name": "core-js",
 					"version": "3.32.2"
-				},
-				{
-					"name": "Slick"
 				},
 				{
 					"name": "Webpack"
@@ -1538,6 +1542,9 @@
 				},
 				{
 					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Google Analytics"
 				},
 				{
 					"name": "mParticle"
@@ -1911,6 +1918,9 @@
 					"version": "4.17.21"
 				},
 				{
+					"name": "Bootstrap"
+				},
+				{
 					"name": "Emotion"
 				},
 				{
@@ -1918,6 +1928,9 @@
 				},
 				{
 					"name": "Akamai"
+				},
+				{
+					"name": "Google Analytics"
 				},
 				{
 					"name": "New Relic",
@@ -1941,9 +1954,6 @@
 				},
 				{
 					"name": "Microsoft Advertising"
-				},
-				{
-					"name": "Google Ads"
 				},
 				{
 					"name": "Pinterest Tag"
@@ -2057,9 +2067,6 @@
 				},
 				{
 					"name": "VideoJS"
-				},
-				{
-					"name": "Zipkin"
 				}
 			]
 		},
@@ -2155,7 +2162,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.5.7"
+					"version": "3.36.1"
 				},
 				{
 					"name": "Headless UI"
@@ -2167,7 +2174,13 @@
 					"name": "Webpack"
 				},
 				{
+					"name": "Fastly"
+				},
+				{
 					"name": "cdnjs"
+				},
+				{
+					"name": "Google Analytics"
 				},
 				{
 					"name": "Parse.ly",
@@ -2264,7 +2277,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.5.7"
+					"version": "3.36.1"
 				},
 				{
 					"name": "Criteo"
@@ -2331,6 +2344,9 @@
 					"name": "Priority Hints"
 				},
 				{
+					"name": "PubMatic"
+				},
+				{
 					"name": "React"
 				},
 				{
@@ -2379,6 +2395,9 @@
 		},
 		"https://www.nytimes.com/": {
 			"prisharp": [
+				{
+					"name": "Fastly"
+				},
 				{
 					"name": "DataDome"
 				}
@@ -2463,6 +2482,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "AdRoll"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Bootstrap"
 				},
 				{
@@ -2542,6 +2567,9 @@
 				},
 				{
 					"name": "RxJS"
+				},
+				{
+					"name": "Shopify"
 				},
 				{
 					"name": "SpeedCurve",
@@ -2665,6 +2693,9 @@
 				},
 				{
 					"name": "Google Publisher Tag"
+				},
+				{
+					"name": "Amazon Ads"
 				},
 				{
 					"name": "Facebook Pixel",
@@ -3002,6 +3033,9 @@
 					"name": "Open Graph"
 				},
 				{
+					"name": "OpenX"
+				},
+				{
 					"name": "parcel"
 				},
 				{
@@ -3022,6 +3056,9 @@
 				},
 				{
 					"name": "PubMatic"
+				},
+				{
+					"name": "reCAPTCHA"
 				},
 				{
 					"name": "Reddit Ads"
@@ -3456,9 +3493,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Cloudflare"
-				},
-				{
 					"name": "core-js",
 					"version": "3.32.2"
 				},
@@ -3654,6 +3688,9 @@
 					"name": "Framer"
 				},
 				{
+					"name": "Shopify"
+				},
+				{
 					"name": "React"
 				},
 				{
@@ -3693,9 +3730,6 @@
 				},
 				{
 					"name": "Google Tag Manager"
-				},
-				{
-					"name": "HTTP/3"
 				},
 				{
 					"name": "HubSpot"
