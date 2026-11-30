@@ -26,8 +26,8 @@
 // A pattern too dense to read as evidence can carry a `label`, which the
 // popup shows in its place.
 //
-// A technology that is an npm package names it in `npm`, and the popup links
-// it with the command that installs it. Services, hosts and CDNs have none.
+// A technology that is an npm package names it in `npm`, for "Copy the
+// list" to copy. Services, hosts and CDNs have none.
 //
 // A regex with a capture group reads the version from it, and a `version`
 // string is the version any match of that signal means. Each signal weighs

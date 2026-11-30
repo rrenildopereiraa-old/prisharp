@@ -6,8 +6,6 @@
 const DEFAULTS = {
 	// "Copy the list" and "Copy" are hidden until turned on
 	showCopy: false,
-	// what "Copy the list" writes: "text" or "markdown"
-	format: "text",
 	// "Show on page" on evidence found on elements
 	showInspect: true,
 	// "auto" follows the browser, "light" and "dark" hold one

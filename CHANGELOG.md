@@ -9,11 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A technology that is an npm package, such as React, Vue or Tailwind CSS, shows its package on its page in the popup and in the docs: a link to it on npmjs.com and the command that installs it, which the copy button copies when it's turned on in Settings. 130 technologies have one.
 - The docs' Technologies page says which release each technology first came in, and whether the stores have it yet or only the dev build does, with a green or red dot explained above the list. Those the latest release added say New, with a blue dot.
 
 ### Changed
 
+- "Copy the list" copies only the npm packages Prisharp found, on one line, such as `react, next, tailwindcss`, ready to paste into an install command or a prompt. Services, hosts and CDNs have no package, so they're left out, and the button shows only when something found has one. The "Copy as" setting and the Markdown format are gone.
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.
 
 ## [1.4.0] - 2026-11-30

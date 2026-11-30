@@ -2,8 +2,8 @@ import { ACCESS, counting, show as badge } from "./badge.js";
 import { collect } from "./collect.js";
 import { detect, probes } from "./detect.js";
 import { icons } from "./icons.js";
-import { markdown } from "./markdown.js";
 import { outline } from "./outline.js";
+import { packages } from "./packages.js";
 import { set, setting } from "./settings.js";
 import { symbol } from "./symbols.js";
 import { categories, technologies } from "./technologies.js";
@@ -19,7 +19,6 @@ const list = $("list");
 const copies = $("copies");
 const copy = $("copy");
 const copyEvidence = $("copy-evidence");
-const copyInstall = $("copy-install");
 const count = $("count");
 const showCopy = $("show-copy");
 const showInspect = $("show-inspect");
@@ -327,23 +326,6 @@ function open(tech, all, row) {
 	website.href = tech.website;
 	website.textContent = `${hostOf(tech.website)} ↗`;
 
-	// its npm package, if it is one, and the command that installs it
-	$("package").hidden = !tech.npm;
-	if (tech.npm) {
-		const link = $("package-link");
-		link.href = `https://www.npmjs.com/package/${tech.npm}`;
-		link.textContent = `${tech.npm} ↗`;
-		const name = document.createElement("span");
-		name.className = "bg:accent/10 c:accent";
-		name.textContent = tech.npm;
-		const command = document.createElement("span");
-		command.className = "c:hint";
-		command.textContent = "npm install ";
-		$("install").replaceChildren(command, name);
-		$("install").title = `npm install ${tech.npm}`;
-		copyInstall.onclick = () => copied(copyInstall, `npm install ${tech.npm}`);
-	}
-
 	copyEvidence.onclick = () =>
 		copied(
 			copyEvidence,
@@ -392,11 +374,12 @@ function row(tech, all) {
 	return item;
 }
 
-// The copy buttons show only when turned on in Settings.
+// The copy buttons show only when turned on in Settings, and "Copy the
+// list" only when something found is an npm package.
 function paintCopies() {
-	copies.hidden = !setting("showCopy") || list.hidden;
+	copies.hidden =
+		!setting("showCopy") || list.hidden || !packages(found?.all ?? []);
 	copyEvidence.hidden = !setting("showCopy");
-	copyInstall.hidden = !setting("showCopy");
 }
 
 let found = null;
@@ -423,14 +406,7 @@ function show(all, hostname) {
 }
 
 copy.addEventListener("click", () => {
-	if (!found) return;
-	const { all, hostname } = found;
-	copied(
-		copy,
-		setting("format") === "markdown"
-			? markdown(hostname, all)
-			: all.map(label).join("\n"),
-	);
+	if (found) copied(copy, packages(found.all));
 });
 
 // Settings
@@ -462,7 +438,6 @@ for (const input of document.querySelectorAll("[data-radio]")) {
 		if (input.name === "theme") applyTheme();
 	});
 }
-paintChoice("format");
 paintChoice("theme");
 
 paintSwitch(showInspect, setting("showInspect"));

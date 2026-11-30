@@ -84,27 +84,6 @@ function Detail({ tech }: { tech: Found }) {
 					<EvidenceItem key={`${item.kind} ${item.text}`} {...item} />
 				))}
 			</ul>
-			{tech.npm && (
-				<>
-					<p className="d:f jc:sb g:4 m:0 mt:6 mb:1 px:5 fs:xs c:hint">
-						<span>npm package</span>
-						<a
-							href={`https://www.npmjs.com/package/${tech.npm}`}
-							target="_blank"
-							rel="noreferrer"
-							className="min-w:0 c:accent td:none o:h to:e ws:nw h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
-						>
-							{tech.npm} ↗
-						</a>
-					</p>
-					<p className="m:0 mx:5 py:3 px:1 btw:1 btc:line bbw:1 bbc:line fs:xs">
-						<code className="d:b ff:mono fs:xs o:h to:e ws:nw">
-							<span className="c:hint">npm install </span>
-							<span className="bg:accent/10 c:accent">{tech.npm}</span>
-						</code>
-					</p>
-				</>
-			)}
 			<div className="p:5 fs:xs">
 				<a
 					href={tech.website}
