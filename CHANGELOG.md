@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Slick shows only when its jQuery plugin is on the page. Sites using react-slick, which writes the same class on its carousels, no longer show Slick and jQuery.
+- Some technologies show on more sites, where they leave a trace Prisharp didn't read before: Starlight when Astro's own generator tag comes first; Fastly and Varnish from more forms of their headers; Google Analytics from its newer addresses and through a site's own domain; Vercel Analytics when it's bundled into a site's code; Amazon Ads from its bids; Bootstrap from its stylesheet's name; and Shopify from a headless store.
 - The repository's README shows a table of how many technologies Prisharp detects in each category, each category linked to its list on prisharp.com, instead of naming every one, so it stays short as the list grows.
 - "Copy the list" copies the npm packages Prisharp found, on one line, such as `react, next, tailwindcss`, ready to paste into an install command or a prompt. Services, hosts and CDNs have no package, so they're left out, and the button shows only when something found has one. This replaces plain text, and Markdown is still there under "Copy as" in Settings.
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.

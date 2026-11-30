@@ -48,8 +48,6 @@
 		"FirstPromoter": "right"
 	},
 	"https://github.com/": {
-		"Amazon S3": "right",
-		"Amazon Web Services": "right",
 		"Contentful": "right",
 		"daisyUI": "wrong",
 		"GitHub Pages": "wrong",
@@ -57,7 +55,6 @@
 	},
 	"https://kyliecosmetics.com/": {
 		"AB Tasty": "right",
-		"Afterpay": "right",
 		"Amazon S3": "right",
 		"Amazon Web Services": "right",
 		"Apple Pay": "right",
@@ -70,7 +67,6 @@
 		"Instant.Page": "right",
 		"ip-api": "right",
 		"Klaviyo Reviews": "right",
-		"LazySizes": "right",
 		"Pinterest Ads": "right",
 		"Rakuten": "right",
 		"Rakuten Advertising": "right",
@@ -189,7 +185,6 @@
 		"Fastly": "right",
 		"Fourthwall": "wrong",
 		"Google Ads": "right",
-		"Integral Ad Science": "right",
 		"RequireJS": "right",
 		"Sourcepoint": "right"
 	},
@@ -225,7 +220,6 @@
 		"Amazon Webstore": "wrong",
 		"Boomerang": "right",
 		"Bootstrap": "right",
-		"cdnjs": "right",
 		"Google Ads": "right",
 		"Google Analytics": "right",
 		"Kasada": "right",

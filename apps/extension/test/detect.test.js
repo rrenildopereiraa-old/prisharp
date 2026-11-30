@@ -1097,20 +1097,32 @@ test("libraries, from the globals, classes and banners they leave", () => {
 	}
 });
 
-test("Swiper and Slick, from the class each adds to a carousel it starts", () => {
+test("Swiper, from the class it adds to a carousel it starts", () => {
 	const found = names(
 		detect(
 			page({
 				dom: {
 					".swiper-initialized, .swiper-container-initialized|": true,
-					".slick-initialized|": true,
 				},
 			}),
 			technologies,
 		),
 	);
 	assert.ok(found.includes("Swiper"));
-	assert.ok(found.includes("Slick"));
+});
+
+test("react-slick's .slick-initialized is neither Slick nor jQuery", () => {
+	const found = names(
+		detect(
+			page({
+				classes: ["slick-initialized"],
+				html: '<div class="slick-slider slick-initialized">',
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Slick"), found.join(", "));
+	assert.ok(!found.includes("jQuery"), found.join(", "));
 });
 
 test("Lodash's _.VERSION is not Underscore.js", () => {
@@ -4112,4 +4124,99 @@ test("names an npm package only for what is one, as npm spells it", () => {
 		technologies.find((tech) => tech.id === "vercel").npm,
 		undefined,
 	);
+});
+
+test("a second generator tag is read too: Astro's, then Starlight's", () => {
+	const found = names(
+		detect(
+			page({
+				meta: { generator: "Astro v5.16.0" },
+				metas: { generator: ["Astro v5.16.0", "Starlight v0.42.7"] },
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("Starlight 0.42.7"), found.join(", "));
+	assert.ok(
+		found.some((name) => name.startsWith("Astro")),
+		found.join(", "),
+	);
+});
+
+test("Fastly and Varnish, from headers that list each cache or carry no version", () => {
+	const fastly = names(
+		detect(
+			page({
+				headers: {
+					"x-served-by": "cache-chi-klot8100034-CHI, cache-chi-klot8100034-CHI",
+					vary: "Accept-Encoding, Fastly-SSL",
+				},
+			}),
+			technologies,
+		),
+	);
+	assert.ok(fastly.includes("Fastly"), fastly.join(", "));
+	const varnish = names(
+		detect(page({ headers: { via: "1.1 varnish" } }), technologies),
+	);
+	assert.ok(varnish.includes("Varnish"), varnish.join(", "));
+});
+
+test("Google Analytics, from GA4 hits to its newer addresses and through a site's own domain", () => {
+	for (const url of [
+		"https://www.google-analytics.com/g/s/collect?v=2&_gsid=abc",
+		"https://analytics.google.com/g/collect?v=2&tid=G-ABC123",
+		"https://collect.example.com/g/collect?v=2&tid=G-QTVTHYLBQS&gtm=45g9",
+	]) {
+		const found = names(detect(page({ resources: [url] }), technologies));
+		assert.ok(found.includes("Google Analytics"), url);
+	}
+});
+
+test("Vercel Analytics bundled into a site's code, from its queue and its mode", () => {
+	const found = names(
+		detect(page({ js: { va: true, vam: "production" } }), technologies),
+	);
+	assert.ok(found.includes("Vercel Analytics"), found.join(", "));
+	const one = names(detect(page({ js: { va: true } }), technologies));
+	assert.ok(!one.includes("Vercel Analytics"), "a global named va alone");
+});
+
+test("Bootstrap's stylesheet by name, but not a file of the site's own called bootstrap.js", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://example.com/assets/styles/bootstrap.min.css"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("Bootstrap"), found.join(", "));
+	for (const url of [
+		"https://clerk.example.com/npm/@clerk/clerk-js@5/dist/bootstrap.js?v=6.48.1",
+		"https://example.com/scripts/posthog-bootstrap.js",
+	]) {
+		assert.ok(
+			!names(detect(page({ resources: [url] }), technologies)).includes(
+				"Bootstrap",
+			),
+			url,
+		);
+	}
+});
+
+test("Amazon Ads from its bids, and Shopify from a headless store's Storefront API", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://aax.amazon-adsystem.com/e/dtb/bid/363618.79/0/prebid?adunitid=x",
+					"https://store.myshopify.com/api/2026-10/graphql.json",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("Amazon Ads"), found.join(", "));
+	assert.ok(found.includes("Shopify"), found.join(", "));
 });

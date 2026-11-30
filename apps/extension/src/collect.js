@@ -266,6 +266,9 @@ export async function collect(probes) {
 	}
 
 	const meta = {};
+	// every value of a name that appears more than once, as a page built
+	// with Starlight has a generator tag for Astro and one for Starlight
+	const metas = {};
 	for (const element of document.querySelectorAll(
 		"meta[name], meta[property]",
 	)) {
@@ -274,7 +277,12 @@ export async function collect(probes) {
 			call(element, "getAttribute", "property") ??
 			""
 		).toLowerCase();
-		meta[name] ??= call(element, "getAttribute", "content") ?? "";
+		const content = call(element, "getAttribute", "content") ?? "";
+		meta[name] ??= content;
+		(metas[name] ??= []).push(content);
+	}
+	for (const name of Object.keys(metas)) {
+		if (metas[name].length < 2) delete metas[name];
 	}
 
 	const headers = {};
@@ -384,6 +392,7 @@ export async function collect(probes) {
 		classes: [...classes.keys()],
 		resources: [...resources],
 		meta,
+		metas,
 		headers,
 		html: document.documentElement.outerHTML.slice(0, textLimit * 2),
 		css: [inlineStyles.slice(0, textLimit), ...css].join("\n"),
