@@ -1,0 +1,20 @@
+// The order the popup lists UI framework in, when a site uses more than one.
+export default [
+	"react",
+	"vue",
+	"svelte",
+	"solid",
+	"preact",
+	"angular",
+	"angularjs",
+	"ember",
+	"lit",
+	"alpinejs",
+	"htmx",
+	"datastar",
+	"backbone",
+	"knockout",
+	"hyperscript",
+	"turbo",
+	"stimulus",
+];

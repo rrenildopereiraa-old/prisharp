@@ -8,16 +8,16 @@ out=${1:?usage: prepare.sh <out dir>}
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
 rm -rf "$out" && mkdir -p "$out"
-cp -r "$root/apps/extension/"{manifest.json,popup.html,popup.css,offscreen.html,src,fonts,icons} "$out/"
+cp -r "$root/apps/extension/"{manifest.json,src,assets} "$out/"
 cp "$here/video/"{shim.js,stage.html,stage.js,v1-markdown.js} "$out/"
 node -e '
 const fs = require("fs"), dir = process.argv[1];
 const m = JSON.parse(fs.readFileSync(`${dir}/manifest.json`, "utf8"));
 m.host_permissions = ["<all_urls>"];
 fs.writeFileSync(`${dir}/manifest.json`, JSON.stringify(m, null, 1));
-const p = `${dir}/popup.html`;
+const p = `${dir}/src/popup/popup.html`;
 fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace(
-	`<script type="module" src="src/popup.js"></script>`,
-	`<script src="shim.js"></script><script type="module" src="src/popup.js"></script>`,
+	`<script type="module" src="popup.js"></script>`,
+	`<script src="/shim.js"></script><script type="module" src="popup.js"></script>`,
 ));' "$out"
 echo "Extension copy ready in $out"

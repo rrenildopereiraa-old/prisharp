@@ -1,0 +1,372 @@
+import assert from "node:assert/strict";
+import { test } from "vite-plus/test";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page } from "../helpers.js";
+
+test("Google Tag Manager and CloudFront, from what they load and send", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.googletagmanager.com/gtm.js?id=GTM-ABC123"],
+				headers: {
+					"x-amz-cf-id": "abc==",
+					via: "1.1 abc.cloudfront.net (CloudFront)",
+				},
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found.sort(), [
+		"Amazon CloudFront",
+		"Amazon Web Services",
+		"Google Tag Manager",
+	]);
+});
+
+test("ad tags and pixels, from their loaders and the queues they read", () => {
+	finds([
+		{
+			name: "Taboola",
+			page: {
+				resources: [
+					"https://cdn.taboola.com/libtrc/foxcorp1-foxnews/loader.js",
+				],
+			},
+		},
+		{
+			name: "Taboola",
+			page: {
+				resources: ["https://cdn.taboola.com/libtrc/unip/1814224/tfa.js"],
+			},
+		},
+		{
+			name: "Criteo",
+			page: { resources: ["https://static.criteo.net/js/ld/ld.js"] },
+		},
+		{
+			name: "Criteo",
+			page: { resources: ["https://dynamic.criteo.com/js/ld/ld.js?a=8463"] },
+		},
+		{ name: "Criteo", page: { js: { criteo_q: true } } },
+		{
+			name: "Microsoft Advertising",
+			page: { resources: ["https://bat.bing.com/bat.js"] },
+		},
+		{ name: "Microsoft Advertising", page: { js: { uetq: true } } },
+		{
+			name: "Google Ads",
+			page: {
+				resources: [
+					"https://googleads.g.doubleclick.net/pagead/viewthroughconversion/437246511/?random=1795973535195&cv=11",
+				],
+			},
+		},
+		{
+			name: "Pinterest Tag",
+			page: { resources: ["https://s.pinimg.com/ct/core.js"] },
+		},
+		{ name: "Pinterest Tag", page: { js: { pintrk: true } } },
+		{
+			name: "Snap Pixel",
+			page: { resources: ["https://sc-static.net/scevent.min.js"] },
+		},
+		{ name: "Snap Pixel", page: { js: { snaptr: true } } },
+		{
+			name: "Reddit Pixel",
+			page: { resources: ["https://www.redditstatic.com/ads/pixel.js"] },
+		},
+		{
+			name: "Permutive",
+			page: {
+				resources: [
+					"https://5d79bce7-5d2b-427e-a6c4-b89b6c7bf048.edge.permutive.app/4cff3edf-5ca9-48ce-a414-44c408710d4f-web.js",
+				],
+			},
+		},
+		{
+			name: "impact.com",
+			page: {
+				resources: [
+					"https://d.impactradius-event.com/A119822-1eb0-43de-95fe-3053aaab3d711.js",
+				],
+			},
+		},
+		{
+			name: "Comscore",
+			page: {
+				resources: ["https://sb.scorecardresearch.com/cs/10476312/beacon.js"],
+			},
+		},
+		{
+			name: "Comscore",
+			page: {
+				resources: [
+					"https://sb.scorecardresearch.com/b?c1=2&c2=3005086&c7=https%3A%2F%2Fwww.cbsnews.com%2F",
+				],
+			},
+		},
+		{
+			name: "Attentive",
+			page: { resources: ["https://cdn.attn.tv/casper/dtag.js"] },
+		},
+		{
+			name: "Affirm",
+			page: { resources: ["https://cdn1.affirm.com/js/v2/affirm.js"] },
+		},
+	]);
+});
+
+// An ad auction on any site calls these to match its visitors, so a site
+// that only runs one doesn't use them.
+test("an ad auction's syncs are not the tools they sync with", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://display.bidder.taboola.com/OpenRTB/TaboolaHB/auction?publisher=1853694",
+					"https://gum.criteo.com/syncframe?origin=publishertagids&topUrl=www.cbsnews.com",
+					"https://ssp-sync.criteo.com/user-sync/redirect?profile=342",
+					"https://b1sync.outbrain.com/usersync/gumgum/?puid=u_7fdf8907",
+				],
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Taboola", "Criteo"]) {
+		assert.ok(!found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});
+
+test("a Reddit global alone is not Reddit Pixel", () => {
+	const found = names(detect(page({ js: { rdt: true } }), technologies));
+	assert.ok(!found.includes("Reddit Pixel"));
+});
+
+test("the syncs an ad auction calls are not Outbrain or Quantcast", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://sync.outbrain.com/cookie-sync?p=criteo&uid=k-z5H3ydv2NE2LwlXDNVFPEpEnEdrzimf7CF0M5g",
+					"https://b1sync.outbrain.com/usersync/triplelift/?gdpr=0",
+					"https://cms.quantserve.com/pixel/p-FyWrHAMskJyru.gif?idmatch=0",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Outbrain"), found.join(", "));
+	assert.ok(!found.includes("Quantcast"), found.join(", "));
+});
+
+test("ad tags, audience data and paywalls on publishers' sites", () => {
+	const r = (name, url, version) => ({
+		name,
+		version,
+		page: { resources: [url] },
+	});
+	finds([
+		r("Cxense", "https://cdn.cxense.com/cx.cce.js"),
+		{ name: "Cxense", page: { js: { "cX.callQueue": true } } },
+		r(
+			"mParticle",
+			"https://jssdkcdns.mparticle.com/js/v2/65ea0b28a73c4c4abd08599774d30799/mparticle.js",
+		),
+		r(
+			"Nielsen",
+			"https://cdn-gl.imrworldwide.com/conf/P1EE9F6D5-5EA5-4638-88C3-E1861386E4FE.js",
+		),
+		{ name: "Nielsen", page: { js: { NOLBUNDLE: true } } },
+		r(
+			"DoubleVerify",
+			"https://pub.doubleverify.com/dvtag/29028254/DV1298722/pub.js",
+		),
+		r("Integral Ad Science", "https://static.adsafeprotected.com/iasPET.1.js"),
+		r(
+			"Confiant",
+			"https://cdn.confiant-integrations.net/GfBGK_P3Adzw1hvTTkQjebew6Z4/gpt_and_prebid/config.js",
+		),
+		r(
+			"LiveRamp",
+			"https://ats-wrapper.privacymanager.io/ats-modules/203e3874-5877-45ec-a8d4-5beaa84bab40/ats.js",
+		),
+		r(
+			"LiveRamp",
+			"https://launchpad-wrapper.privacymanager.io/0d9544c1-e3df-40e3-9e69-f6a687c30eeb/launchpad-liveramp.js",
+		),
+		r("Magnite", "https://micro.rubiconproject.com/prebid/dynamic/10306.js"),
+		r("Blockthrough", "https://btloader.com/tag?o=6315858775244800&upapi=true"),
+		r("Ad Lightning", "https://tagan.adlightning.com/buzzfeed/op.js"),
+		r(
+			"Raptive",
+			"https://ads.adthrive.com/sites/5531445f4f3ba0833a7842a4/ads.min.js?referrer=https%3A%2F%2Fpinchofyum.com%2F",
+		),
+		r(
+			"Mediavine",
+			"https://scripts.mediavine.com/tags/kristines-kitchen.js?ver=7.1.5",
+		),
+		r("Ezoic", "https://www.ezojs.com/ezoic/sa.min.js"),
+		r("Freestar", "https://a.pub.network/inquirer-com/pubfig.min.js"),
+		r("Piano", "https://cdn.tinypass.com/api/tinypass.min.js"),
+		r("Piano", "https://cdn.newsweek.com/api/tinypass.min.js"),
+		r(
+			"Zephr",
+			"https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js",
+			"1.9.1",
+		),
+		r("Poool", "https://assets.poool.fr/engage.min.js"),
+		r(
+			"Ketch",
+			"https://cdn.ketchjs.com/ketchtag/stable/v2.12/ketch-sdk.js",
+			"2.12",
+		),
+		r("Wunderkind", "https://tag.bounceexchange.com/2825/i.js"),
+		r("Wunderkind", "https://tag.wknd.ai/6764/i.js"),
+	]);
+});
+
+test("ad auctions alone show none of the tools that bid in them", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://fastlane.rubiconproject.com/a/api/fastlane.json?account_id=11850",
+					"https://pbs-cs.openwebmp.com/pbs-iframe?gdpr=",
+					"https://ssp.disqus.com/bid/prebid?sid=693",
+					"https://pixel.adsafeprotected.com/services/pub?anId=926268",
+					"https://api.rlcdn.com/api/identity/envelope?pid=13258",
+					"https://exchange.mediavine.com/usersync/push?partner=criteo",
+					"https://boards.greenhouse.io/",
+				],
+			}),
+			technologies,
+		),
+	);
+	for (const name of [
+		"Magnite",
+		"OpenWeb",
+		"Disqus",
+		"Integral Ad Science",
+		"LiveRamp",
+		"Mediavine",
+		"Greenhouse",
+	]) {
+		assert.ok(!found.includes(name), name);
+	}
+});
+
+test("technologies found by the head-to-head, from the traces the sites left", () => {
+	const r = (name, url, version) => ({
+		name,
+		version,
+		page: { resources: [url] },
+	});
+	const js = (name, path, value = true, version) => ({
+		name,
+		version,
+		page: { js: { [path]: value } },
+	});
+	const header = (name, key, value) => ({
+		name,
+		page: { headers: { [key]: value } },
+	});
+	finds([
+		r("Instant.page", "https://instant.page/5.2.0", "5.2.0"),
+		js("RequireJS", "requirejs.version", "2.3.6", "2.3.6"),
+		js("Twemoji", "twemoji.parse"),
+		{ name: "Goober", page: { dom: { "style#_goober|": true } } },
+		header("Google Cloud", "via", "1.1 google, 1.1 varnish"),
+		header("Google Cloud", "x-goog-generation", "1796000238184629"),
+		header(
+			"WordPress VIP",
+			"x-powered-by",
+			"WordPress VIP <https://wpvip.com>",
+		),
+		js("Pusher", "Pusher.VERSION", "8.4.0", "8.4.0"),
+		r(
+			"Global-e",
+			"https://crossborder-integration.global-e.com/resources/js/app?shop=x",
+		),
+		r("Treasure Data", "https://cdn.treasuredata.com/sdk/4.1/td.min.js"),
+		r("Naver Analytics", "https://wcs.naver.net/wcslog.js"),
+		js("Statsig", "__STATSIG__"),
+		r(
+			"AB Tasty",
+			"https://try.abtasty.com/7d655db3779c4ddeb8db201448618389.js",
+		),
+		r("Intellimize", "https://cdn.intellimize.co/snippet/117761985.js"),
+		js("Boomerang", "BOOMR.version", "1.815.60", "1.815.60"),
+		r("OpenAI Ads", "https://bzrcdn.openai.com/sdk/oaiq.min.js"),
+		r("The Trade Desk", "https://js.adsrvr.org/up_loader.1.1.0.js"),
+		r(
+			"Campaign Manager 360",
+			"https://12716976.fls.doubleclick.net/activityi;src=12716976;type=visit",
+		),
+		r(
+			"Campaign Manager 360",
+			"https://www.googletagmanager.com/gtag/js?id=DC-12275089&cx=c",
+		),
+		r("Rakuten Advertising", "https://tag.rmp.rakuten.com/123214.ct.js"),
+		r("33Across", "https://cdn-ima.33across.com/ima.js"),
+		r(
+			"Concert",
+			"https://cdn.concert.io/lib/concert-ads/v2-latest/concert_ads.js",
+		),
+		r(
+			"Rokt",
+			"https://apps.rokt.com/integrations/referral-tag/referral-tag.js",
+		),
+		r(
+			"Skimlinks",
+			"https://s.skimresources.com/js/100099X1555751.skimlinks.js",
+		),
+		r("FirstPromoter", "https://cdn.firstpromoter.com/fpr.js"),
+		r("PartnerStack", "https://snippet.growsumo.com/growsumo.min.js"),
+		r("StackAdapt", "https://tags.srv.stackadapt.com/events.js"),
+		r("Cloudflare Zaraz", "https://example.com/cdn-cgi/zaraz/s.js?z=abc"),
+		r(
+			"Firework",
+			"https://fireworkapi1.com/embed/v2/embedded_components?path=%2F",
+		),
+		js("Kasada", "KPSDK"),
+		r("HUMAN", "https://client.px-cloud.net/PXz2KODxPc/main.min.js"),
+		r(
+			"Forter",
+			"https://3fdbc400153f.cdn4.forter.com/sn/3fdbc400153f/script.js",
+		),
+		js("Sift", "_sift"),
+		r(
+			"Transcend",
+			"https://transcend-cdn.com/cm/a36a42ad-3a71-444f-9e8a-b19950129dc6/airgap.js",
+		),
+		r("Sailthru", "https://ak.sail-horizon.com/spm/spm.v1.min.js"),
+	]);
+	// Akamai mPulse runs on Boomerang
+	const mpulse = names(
+		detect(
+			page({ resources: ["https://s.go-mpulse.net/boomerang/ABC-123"] }),
+			technologies,
+		),
+	);
+	assert.ok(mpulse.includes("Boomerang"), mpulse.join(", "));
+});
+
+test("an ad exchange seen only bidding, or a site's own Via, shows none of these", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://direct.adsrvr.org/bid/bidder/condenast",
+					"https://lexicon.33across.com/v1/envelope?pid=1&src=pbjs",
+					"https://web-banner.ads.aps.amazon-adsystem.com/e/dtb/bid",
+				],
+				headers: { via: "1.1 varnish" },
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["The Trade Desk", "33Across", "Google Cloud"]) {
+		assert.ok(!found.includes(name), name);
+	}
+});

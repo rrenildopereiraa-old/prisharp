@@ -3,10 +3,10 @@ import { defineConfig } from "yummacss";
 // The popup is drawn in prisharp.com's own style: its two fonts, cool greys
 // and the one cobalt accent, light and dark. The names and values are the
 // site's, from apps/web/yummacss.config.mjs, so a color reads the same in
-// both places. The fonts ship inside the extension (see src/base.css).
+// both places. The fonts ship inside the extension (see src/popup/base.css).
 export default defineConfig({
-	source: ["./popup.html", "./src/**/*.js"],
-	output: "./popup.css",
+	source: ["./src/**/*.{html,js}"],
+	output: "./src/popup/popup.css",
 	theme: {
 		fonts: {
 			sans: '"Instrument Serif", ui-serif, Georgia, serif',

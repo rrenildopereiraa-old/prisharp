@@ -11,7 +11,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
-const CATALOG = "apps/extension/src/technologies.js";
+// where the catalog is now, and where it was before it moved
+const CATALOG = "apps/extension/src/catalog/catalog.js";
+const CATALOGS = [CATALOG, "apps/extension/src/technologies.js"];
 export const CHANGELOG = `${ROOT}CHANGELOG.md`;
 export const SINCE = fileURLToPath(
 	new URL("../src/docs/since.json", import.meta.url),
@@ -61,6 +63,17 @@ function release(version: string) {
 const ids = (source: string) =>
 	[...source.matchAll(/^\t\tid: "([^"]+)"/gm)].map((match) => match[1]);
 
+/** The catalog as it stood at a commit, at whichever path it had then. */
+function at(commit: string) {
+	for (const path of CATALOGS) {
+		// empty, where git show would fail, when the commit has no file there
+		if (git("ls-tree", "--name-only", commit, "--", path)) {
+			return git("show", `${commit}:${path}`);
+		}
+	}
+	throw new Error(`no catalog at ${commit}`);
+}
+
 /** The ids in the catalog at each release, by the first one they're in. */
 export function since(): Since {
 	const result: Since = {};
@@ -70,7 +83,7 @@ export function since(): Since {
 	for (const version of releases(readFileSync(CHANGELOG, "utf8"))) {
 		const commit = release(version);
 		const source = commit
-			? git("show", `${commit}:${CATALOG}`)
+			? at(commit)
 			: readFileSync(`${ROOT}${CATALOG}`, "utf8");
 		const added = ids(source).filter((id) => current.has(id) && !seen.has(id));
 		for (const id of added) seen.add(id);

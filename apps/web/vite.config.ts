@@ -7,22 +7,12 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite-plus";
 import { categories, technologies } from "extension/technologies";
 import { icons as logoFiles } from "extension/icons";
-import { CHROME_ONLY, firefox } from "extension/firefox";
+import { CHROME_ONLY, firefox, SHIPPED, shipped } from "extension/firefox";
 import { icons as simpleMarks } from "./src/marks";
 import { marquee, typed } from "./src/slices";
 import { CHANGELOG, releases, SINCE, type Since } from "./scripts/since";
 
 const extension = fileURLToPath(new URL("../extension", import.meta.url));
-
-const SHIPPED = [
-	"manifest.json",
-	"popup.html",
-	"offscreen.html",
-	"popup.css",
-	"src",
-	"icons",
-	"fonts",
-];
 
 const walk = (path: string): string[] =>
 	statSync(path).isDirectory()
@@ -31,10 +21,10 @@ const walk = (path: string): string[] =>
 
 const shippedFiles = () =>
 	Object.fromEntries(
-		SHIPPED.flatMap((entry) => walk(join(extension, entry))).map((file) => [
-			relative(extension, file).split("\\").join("/"),
-			readFileSync(file),
-		]),
+		SHIPPED.flatMap((entry) => walk(join(extension, entry)))
+			.map((file) => relative(extension, file).split("\\").join("/"))
+			.filter(shipped)
+			.map((file) => [file, readFileSync(join(extension, file))]),
 	);
 
 const zipExtension = () => zipSync(shippedFiles());
@@ -204,7 +194,7 @@ function logoModule(icons: string[]) {
 		);
 	const imports = files.map(
 		(file, index) =>
-			`import logo${index} from ${JSON.stringify(`${extension}/icons/tech/${file}.svg?url`)};`,
+			`import logo${index} from ${JSON.stringify(`${extension}/assets/icons/tech/${file}.svg?url`)};`,
 	);
 	const logos = files.map(
 		(file, index) => `${JSON.stringify(file)}: logo${index}`,

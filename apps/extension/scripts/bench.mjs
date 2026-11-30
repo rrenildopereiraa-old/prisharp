@@ -22,9 +22,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { unzipSync } from "fflate";
-import { collect } from "../src/collect.js";
-import { detect, probes } from "../src/detect.js";
-import { categories, technologies } from "../src/technologies.js";
+import { collect } from "../src/page/collect.js";
+import { detect, probes } from "../src/engine/detect.js";
+import { categories, technologies } from "../src/catalog/catalog.js";
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const json = (path) => JSON.parse(readFileSync(at(path), "utf8"));

@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import { test } from "vite-plus/test";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page } from "../helpers.js";
+
+test("PayPal, from its SDK", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.paypal.com/sdk/js?client-id=abc&currency=EUR"],
+				js: { "paypal.version": "5.0.475" },
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found, ["PayPal 5.0.475"]);
+});
+
+test("payment providers, from the checkout scripts they load", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://app.lemonsqueezy.com/js/lemon.js",
+					"https://cdn.paddle.com/paddle/v2/paddle.js",
+					"https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1/dist/embed.global.js",
+					"https://gumroad.com/js/gumroad.js",
+					"https://js.braintreegateway.com/web/3.97.2/js/client.min.js",
+					"https://checkoutshopper-live.adyen.com/checkoutshopper/sdk/5.0/adyen.js",
+					"https://web.squarecdn.com/v1/square.js",
+					"https://js.klarna.com/web-sdk/v1/klarna.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found.sort(), [
+		"Adyen",
+		"Braintree",
+		"Gumroad",
+		"Klarna",
+		"Lemon Squeezy",
+		"Paddle",
+		"Polar",
+		"Square",
+		"jsDelivr",
+	]);
+});
+
+test("payments and subscriptions, from the scripts shops load", () => {
+	finds([
+		{
+			name: "Afterpay",
+			page: { resources: ["https://js.afterpay.com/afterpay-1.x.js"] },
+		},
+		{
+			name: "Afterpay",
+			version: "1.32.19",
+			page: { js: { "Afterpay.version": "1.32.19" } },
+		},
+		{
+			name: "Sezzle",
+			page: {
+				resources: [
+					"https://widget.sezzle.com/v1/javascript/price-widget?uuid=4d8f7ce4",
+				],
+			},
+		},
+		{
+			name: "Recharge",
+			page: {
+				resources: [
+					"https://static.rechargecdn.com/static/js/recharge.js?shop=example.myshopify.com",
+				],
+			},
+		},
+		{
+			name: "Chargebee",
+			page: { resources: ["https://js.chargebee.com/v2/chargebee.js"] },
+		},
+	]);
+});

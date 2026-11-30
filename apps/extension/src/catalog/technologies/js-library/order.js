@@ -1,0 +1,23 @@
+// The order the popup lists JS library in, when a site uses more than one.
+export default [
+	"tanstack-router",
+	"jquery",
+	"jquery-migrate",
+	"threejs",
+	"gsap",
+	"mobx",
+	"core-js",
+	"prism",
+	"lodash",
+	"modernizr",
+	"lazysizes",
+	"popper",
+	"underscore",
+	"moment",
+	"aos",
+	"hammerjs",
+	"katex",
+	"instant-page",
+	"requirejs",
+	"twemoji",
+];

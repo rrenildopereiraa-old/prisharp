@@ -1,0 +1,105 @@
+import assert from "node:assert/strict";
+import { test } from "vite-plus/test";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page } from "../helpers.js";
+
+test("Marketo's tracker and its forms, each from its own script", () => {
+	finds([
+		{
+			name: "Marketo",
+			page: { resources: ["https://munchkin.marketo.net/munchkin.js"] },
+		},
+		{ name: "Marketo", page: { js: { "Munchkin.init": true } } },
+		{
+			name: "Marketo Forms",
+			page: {
+				resources: ["https://pages.example.com/js/forms2/js/forms2.min.js"],
+			},
+		},
+		{ name: "Marketo Forms", page: { js: { "MktoForms2.loadForm": true } } },
+	]);
+	const tracker = names(
+		detect(
+			page({ resources: ["https://munchkin.marketo.net/munchkin.js"] }),
+			technologies,
+		),
+	);
+	assert.ok(!tracker.includes("Marketo Forms"), tracker.join(", "));
+});
+
+test("video players, chat, scheduling, surveys and messaging", () => {
+	finds([
+		{
+			name: "Brightcove",
+			page: {
+				resources: [
+					"https://players.brightcove.net/6232633676001/bVxoAYQdS_default/index.min.js",
+				],
+			},
+		},
+		{
+			name: "JW Player",
+			version: "8.30.1",
+			page: {
+				js: {
+					"jwplayer.version":
+						"8.30.1+commercial_master.549.hls.js@1.4.10.jwplayer@mono",
+				},
+			},
+		},
+		{
+			name: "Qualified",
+			page: {
+				resources: [
+					"https://js.qualified.com/qualified.js?token=zCnvhQFqeieM7u15",
+				],
+			},
+		},
+		{
+			name: "Gladly",
+			page: {
+				resources: [
+					"https://cdn.gladly.com/chat-sdk/widget.js?q=1795993004394",
+				],
+			},
+		},
+		{
+			name: "Calendly",
+			page: {
+				resources: ["https://assets.calendly.com/assets/external/widget.js"],
+			},
+		},
+		{
+			name: "Calendly",
+			page: {
+				resources: [
+					"https://calendly.com/d/cxdh-4sc-qb6/call-with-aspen-admissions?embed_domain=aspenacademy.finalsite.com&embed_type=Inline",
+				],
+			},
+		},
+		{
+			name: "Formspree",
+			page: { dom: { 'form[action^="https://formspree.io/f/"]|': true } },
+		},
+		{
+			name: "Qualtrics",
+			page: {
+				resources: [
+					"https://znbcr1fe9iqohckzz-aetnadigital.siteintercept.qualtrics.com/WRSiteInterceptEngine/?Q_ZID=ZN_bCr1Fe9iQOHCKzz",
+				],
+			},
+		},
+		{
+			name: "Braze",
+			version: "6.2",
+			page: {
+				resources: ["https://js.appboycdn.com/web-sdk/6.2/braze.min.js"],
+			},
+		},
+		{
+			name: "Braze",
+			page: { resources: ["https://sdk.iad-05.braze.com/api/v3/data/"] },
+		},
+	]);
+});

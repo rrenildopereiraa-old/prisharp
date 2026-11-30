@@ -1,0 +1,185 @@
+import assert from "node:assert/strict";
+import { test } from "vite-plus/test";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { names, page, scripts } from "../helpers.js";
+
+test("small libraries read their version from their global", () => {
+	const found = names(
+		detect(
+			page({
+				js: {
+					"Alpine.version": "3.14.9",
+					"htmx.version": "2.0.4",
+					"gsap.version": "3.13.0",
+				},
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found.sort(), [
+		"Alpine.js 3.14.9",
+		"GSAP 3.13.0",
+		"htmx 2.0.4",
+	]);
+});
+
+test("an attribute alone does not claim Alpine.js or htmx", () => {
+	const found = names(
+		detect(
+			page({ dom: { "[x-data]|": true }, attrPrefix: ["hx-"] }),
+			technologies,
+		),
+	);
+	assert.deepEqual(found, []);
+});
+
+test("an Adobe stack: AEM, Launch, React Aria, MobX, core-js and S3", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://account.adobe.com/etc.clientlibs/account/clientlibs/main.js",
+					"https://assets.adobedtm.com/abc/launch-123.min.js",
+				],
+				js: {
+					"_satellite.buildInfo.turbineVersion": "29.0.0",
+					__mobxGlobals: true,
+					"__core-js_shared__.versions.0.version": "3.46.0",
+				},
+				attrPrefix: ["data-react-aria-"],
+				headers: { server: "AmazonS3" },
+			}),
+			technologies,
+		),
+	);
+	assert.deepEqual(found.sort(), [
+		"Adobe Experience Manager",
+		"Adobe Launch",
+		"Amazon S3",
+		"Amazon Web Services",
+		"MobX",
+		"React",
+		"React Aria",
+		"core-js 3.46.0",
+	]);
+});
+
+test("libraries, from the globals, classes and banners they leave", () => {
+	const found = names(
+		detect(
+			page({
+				js: {
+					"jQuery.fn.jquery": "3.7.1",
+					"jQuery.ui.version": "1.14.2",
+					"jQuery.migrateVersion": "4.0.2",
+					"jQuery.fn.slick": true,
+					"Modernizr._version": "3.13.1",
+					"lazySizes.cfg": true,
+					"Popper.createPopper": true,
+					"_.VERSION": "1.13.8",
+					"moment.version": "2.31.0",
+				},
+				script: {
+					[String.raw`Swiper (\d+\.\d+\.\d+)\s+\*\s+Most modern mobile touch slider/`]:
+						"14.4.0",
+					[String.raw`\/\*! lazysizes - v(\d+\.\d+\.\d+)/`]: "5.3.2",
+					[String.raw`@popperjs\/core v(\d+\.\d+\.\d+)/`]: "2.11.8",
+				},
+				domKey: ["__k"],
+			}),
+			technologies,
+		),
+	);
+	for (const name of [
+		"jQuery UI 1.14.2",
+		"jQuery Migrate 4.0.2",
+		"Slick",
+		"Swiper 14.4.0",
+		"Modernizr 3.13.1",
+		"LazySizes 5.3.2",
+		"Popper 2.11.8",
+		"Underscore.js 1.13.8",
+		"Moment.js 2.31.0",
+		"Preact",
+	]) {
+		assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});
+
+test("Lodash's _.VERSION is not Underscore.js", () => {
+	const found = names(
+		detect(
+			page({
+				js: {
+					"_.VERSION": "4.17.21",
+					"_.runInContext": true,
+					"_.flatMapDeep": true,
+				},
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("Lodash 4.17.21"), found.join(", "));
+	assert.ok(!found.some((name) => name.startsWith("Underscore.js")));
+});
+
+// GoDaddy's site builder ships a custom Lodash with neither runInContext
+// nor flatMapDeep
+test("a custom Lodash build is Lodash, not Underscore.js", () => {
+	const found = names(
+		detect(page({ js: { "_.VERSION": "4.17.5" } }), technologies),
+	);
+	assert.ok(found.includes("Lodash 4.17.5"), found.join(", "));
+	assert.ok(!found.some((name) => name.startsWith("Underscore.js")));
+});
+
+test("the lazyloaded class alone is not LazySizes", () => {
+	const found = names(detect(page({ classes: ["lazyloaded"] }), technologies));
+	assert.ok(!found.includes("LazySizes"));
+});
+
+test("ten more libraries, from the globals and banners they leave", () => {
+	const found = names(
+		detect(
+			page({
+				js: {
+					"jQuery.fn.jquery": "3.7.1",
+					"jQuery.fancybox.version": "3.5.7",
+					"lightbox.imageCountLabel": true,
+					"jQuery.fn.owlCarousel": true,
+					"Isotope.LayoutMode": true,
+					"jQuery.fn.select2.defaults": true,
+					PhotoSwipeUI_Default: true,
+					"AOS.refreshHard": true,
+					"Flickity.Cell": true,
+					"Hammer.VERSION": "2.0.8",
+				},
+				script: scripts(
+					"/*!\n * Lightbox v2.12.0\n * by Lokesh Dhakar",
+					"/**\n * Owl Carousel v2.3.4\n * Copyright 2013-2018 David Deutsch",
+					"/*!\n * Isotope PACKAGED v3.0.6\n *",
+					"/*! Select2 4.1.0-rc.0 | https://github.com/select2/select2 */",
+					"/*! PhotoSwipe - v4.1.3 - 2019-01-08",
+					"/*!\n * Flickity PACKAGED v3.0.0\n * Touch, responsive, flickable carousels",
+				),
+				css: "/*!\n * animate.css - https://animate.style/\n * Version - 4.1.1\n",
+			}),
+			technologies,
+		),
+	);
+	for (const name of [
+		"FancyBox 3.5.7",
+		"Lightbox 2.12.0",
+		"Owl Carousel 2.3.4",
+		"Isotope 3.0.6",
+		"Select2 4.1.0",
+		"Animate.css 4.1.1",
+		"PhotoSwipe 4.1.3",
+		"AOS",
+		"Flickity 3.0.0",
+		"Hammer.js 2.0.8",
+	]) {
+		assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});

@@ -1,0 +1,21 @@
+// The order the popup lists Hosting platform in, when a site uses more than one.
+export default [
+	"vercel",
+	"netlify",
+	"cloudflare",
+	"github",
+	"fly",
+	"render",
+	"heroku",
+	"deno-deploy",
+	"platformsh",
+	"kinsta",
+	"railway",
+	"aws",
+	"amazon-s3",
+	"hostinger",
+	"godaddy",
+	"readthedocs",
+	"google-cloud",
+	"wordpress-vip",
+];

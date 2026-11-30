@@ -32,7 +32,7 @@ instead of its own. The recorder's stage files go in with it.
 ## 2. A teardown: a site and what it's built with
 
 ```sh
-cp tools/media/still/{teardown.html,v2.css,v2.js} apps/extension/fonts/*.woff2 <work>/
+cp tools/media/still/{teardown.html,v2.css,v2.js} apps/extension/assets/fonts/*.woff2 <work>/
 node tools/media/still/capture.cjs <work>/ext <work> https://tldraw.dev/ https://dragdropmath.com/
 node tools/media/still/render.cjs <work> tldraw.dev dragdropmath.com
 ```

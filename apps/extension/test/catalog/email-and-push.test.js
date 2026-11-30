@@ -1,0 +1,103 @@
+import assert from "node:assert/strict";
+import { test } from "vite-plus/test";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page } from "../helpers.js";
+
+test("shops, help centers, forms, reviews and newsletters", () => {
+	finds([
+		{
+			name: "WooCommerce",
+			page: {
+				resources: [
+					"https://woocommerce.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css",
+				],
+			},
+		},
+		{
+			name: "Zendesk",
+			page: { headers: { "x-zendesk-origin-server": "app-server-8dc6bdcbf" } },
+		},
+		{ name: "Zendesk", page: { js: { zE: true } } },
+		{
+			name: "Zendesk",
+			page: { resources: ["https://static.zdassets.com/ekr/snippet.js?key=x"] },
+		},
+		{ name: "Tally", page: { js: { "Tally.openPopup": true } } },
+		{
+			name: "Tally",
+			page: { resources: ["https://tally.so/widgets/embed.js"] },
+		},
+		{
+			name: "Jotform",
+			page: { resources: ["https://form.jotform.com/jsform/231234567890"] },
+		},
+		{ name: "HubSpot Forms", page: { js: { "hbspt.forms": true } } },
+		{
+			name: "HubSpot Forms",
+			page: { resources: ["https://js.hsforms.net/forms/embed/v2.js"] },
+		},
+		{
+			name: "Chili Piper",
+			page: {
+				resources: [
+					"https://yotpo.chilipiper.com/concierge-js/cjs/concierge.js",
+				],
+			},
+		},
+		{
+			name: "Trustpilot",
+			page: { js: { "Trustpilot.loadFromElement": true } },
+		},
+		{
+			name: "Trustpilot",
+			page: {
+				resources: [
+					"https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+				],
+			},
+		},
+		{ name: "Yotpo", page: { js: { yotpoWidgetsContainer: true } } },
+		{
+			name: "Yotpo",
+			page: {
+				resources: [
+					"https://cdn-widgetsrepository.yotpo.com/v1/loader/MdtpPOdz",
+				],
+			},
+		},
+		{ name: "Klaviyo", page: { js: { klaviyoModulesObject: true } } },
+		{
+			name: "Klaviyo",
+			page: {
+				resources: ["https://static.klaviyo.com/onsite/js/x7dPEm/klaviyo.js"],
+			},
+		},
+		{
+			name: "Kit",
+			page: { resources: ["https://jamesclear.ck.page/b856e89372/index.js"] },
+		},
+		{
+			name: "Kit",
+			page: { resources: ["https://jane.kit.com/3556f19e7f/index.js"] },
+		},
+		{
+			name: "beehiiv",
+			page: {
+				resources: [
+					"https://embeds.beehiiv.com/2437321d-52a5-4086-bceb-1550db1eed6d",
+				],
+			},
+		},
+		{ name: "OneSignal", page: { js: { __oneSignalSdkLoadCount: 1 } } },
+		{
+			name: "OneSignal",
+			page: { resources: ["https://cdn.onesignal.com/sdks/OneSignalSDK.js"] },
+		},
+	]);
+	// a WordPress site without the plugin is not a shop
+	const resources = ["https://example.com/wp-content/plugins/akismet/a.js"];
+	assert.ok(
+		!names(detect(page({ resources }), technologies)).includes("WooCommerce"),
+	);
+});

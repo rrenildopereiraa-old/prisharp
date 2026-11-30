@@ -1,0 +1,430 @@
+import assert from "node:assert/strict";
+import { test } from "vite-plus/test";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page, scripts } from "../helpers.js";
+
+test("analytics and ad tags, from the globals their snippets set and the files they load", () => {
+	const cases = [
+		{
+			name: "Facebook Pixel 2.9.441",
+			js: { "fbq.version": "2.9.441" },
+			resources: ["https://connect.facebook.net/en_US/fbevents.js"],
+		},
+		{
+			name: "Microsoft Clarity 0.8.80-beta",
+			resources: [
+				"https://www.clarity.ms/tag/abcdefghij",
+				"https://scripts.clarity.ms/0.8.80-beta/clarity.js",
+			],
+		},
+		{
+			name: "Yandex Metrica",
+			js: { "Ya.Metrika2": true },
+			resources: ["https://mc.yandex.ru/metrika/tag.js"],
+		},
+		{
+			name: "Snowplow 4.10.3",
+			js: { GlobalSnowplowNamespace: true },
+			script: scripts(
+				"/*!\n * Web analytics for Snowplow v4.10.3 (http://bit.ly/sp-js)\n */",
+			),
+		},
+		{
+			name: "Matomo",
+			script: scripts(
+				"/*!!\n * Matomo - free/libre analytics platform\n *\n * JavaScript tracking client",
+			),
+		},
+		{ name: "Matomo", js: { "Piwik.getAsyncTrackers": true, _paq: true } },
+		{
+			name: "TikTok Pixel",
+			js: { TiktokAnalyticsObject: "ttq" },
+			resources: [
+				"https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=C123&lib=ttq",
+			],
+		},
+		{
+			name: "Hotjar",
+			js: { _hjSettings: true },
+			resources: ["https://static.hotjar.com/c/hotjar-1000.js?sv=6"],
+		},
+		{
+			name: "LinkedIn Insight Tag",
+			js: { _linkedin_data_partner_ids: "1234567" },
+			resources: ["https://snap.licdn.com/li.lms-analytics/insight.min.js"],
+		},
+		{
+			name: "New Relic 1.324.1",
+			js: { NREUM: true },
+			resources: ["https://js-agent.newrelic.com/nr-spa-1.324.1.min.js"],
+		},
+		{
+			name: "HubSpot Analytics",
+			js: { _hsq: true },
+			resources: ["https://js.hs-scripts.com/53.js"],
+		},
+	];
+	for (const { name, ...overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});
+
+test("look-alikes of analytics and ad tags are not them", () => {
+	const cases = [
+		// Facebook's login and share SDK, not its pixel
+		{
+			name: "Facebook Pixel",
+			resources: ["https://connect.facebook.net/en_US/sdk.js"],
+		},
+		// VMware's Clarity design system shares the name
+		{
+			name: "Microsoft Clarity",
+			resources: ["https://unpkg.com/@cds/core/global.min.css"],
+		},
+		// Yandex Maps, not Metrica
+		{
+			name: "Yandex Metrica",
+			resources: ["https://api-maps.yandex.ru/2.1/?lang=en_US"],
+		},
+		// a site's own global named after the tracker
+		{ name: "Snowplow", js: { snowplow: true } },
+		// Piwik PRO's tracker fills the same queue
+		{ name: "Matomo", js: { _paq: true } },
+		// a TikTok video embed
+		{ name: "TikTok Pixel", resources: ["https://www.tiktok.com/embed.js"] },
+		// a site's own `hj` helper
+		{ name: "Hotjar", js: { hj: true } },
+		// a LinkedIn profile badge
+		{
+			name: "LinkedIn Insight Tag",
+			resources: ["https://platform.linkedin.com/badges/js/profile.js"],
+		},
+		{ name: "New Relic", js: { newrelic: true } },
+		// HubSpot's forms, which load without its tracking code
+		{
+			name: "HubSpot Analytics",
+			resources: ["https://js.hsforms.net/forms/embed/v2.js"],
+		},
+	];
+	for (const { name, ...overrides } of cases) {
+		const found = names(detect(page(overrides), technologies));
+		assert.ok(
+			!found.some((item) => item.startsWith(name)),
+			`${name} not in ${found.join(", ")}`,
+		);
+	}
+});
+
+test("analytics tools, from their globals and the scripts they load", () => {
+	finds([
+		{ name: "Mixpanel", page: { js: { "mixpanel.__loaded": true } } },
+		{
+			name: "Mixpanel",
+			version: "2.83.0",
+			page: {
+				resources: ["https://cdn.mxpnl.com/libs/mixpanel-2.83.0.min.js"],
+			},
+		},
+		{
+			name: "Amplitude",
+			page: {
+				resources: ["https://cdn.amplitude.com/script/e3e918f2.experiment.js"],
+			},
+		},
+		{
+			name: "Amplitude",
+			page: { resources: ["https://api2.amplitude.com/2/httpapi"] },
+		},
+		{ name: "Heap", page: { js: { "heap.appid": "1489735350" } } },
+		{
+			name: "Heap",
+			page: {
+				resources: [
+					"https://cdn.us.heap-api.com/v5/heapjs-static/5.3.19/core/heap.js",
+				],
+			},
+		},
+		{ name: "FullStory", page: { js: { _fs_namespace: "FS" } } },
+		{
+			name: "FullStory",
+			page: { resources: ["https://edge.fullstory.com/s/fs.js"] },
+		},
+		{ name: "Pendo", page: { js: { "pendo.VERSION": "2.351.1_prod-io" } } },
+		{
+			name: "Pendo",
+			page: {
+				resources: ["https://cdn.pendo.io/agent/static/50ff22c7/pendo.js"],
+			},
+		},
+		{
+			name: "Mouseflow",
+			version: "19.23",
+			page: { js: { "mouseflow.version": "19.23" } },
+		},
+		{
+			name: "Mouseflow",
+			page: { resources: ["https://cdn.mouseflow.com/projects/77126e56.js"] },
+		},
+		{
+			name: "Crazy Egg",
+			page: {
+				resources: ["https://script.crazyegg.com/pages/scripts/0132/3760.js"],
+			},
+		},
+		{
+			name: "Lucky Orange",
+			page: {
+				resources: [
+					"https://tools.luckyorange.com/core/lo.js?site-id=a4e370c0",
+				],
+			},
+		},
+		{ name: "LogRocket", page: { js: { _lr_loaded: true } } },
+		{
+			name: "LogRocket",
+			page: { resources: ["https://cdn.lr-ingest.com/LogRocket.min.js"] },
+		},
+		{ name: "Simple Analytics", page: { js: { sa_loaded: true } } },
+		{
+			name: "Simple Analytics",
+			page: { resources: ["https://scripts.simpleanalyticscdn.com/latest.js"] },
+		},
+		{ name: "GoatCounter", page: { js: { "goatcounter.count": true } } },
+		{
+			name: "GoatCounter",
+			page: { resources: ["https://gc.zgo.at/count.js"] },
+		},
+		{ name: "Chartbeat", page: { js: { _sf_async_config: true } } },
+		{
+			name: "Chartbeat",
+			page: { resources: ["https://static.chartbeat.com/js/chartbeat_mab.js"] },
+		},
+		{ name: "Statcounter", page: { js: { _statcounter: true } } },
+		{
+			name: "Statcounter",
+			page: { resources: ["https://www.statcounter.com/counter/counter.js"] },
+		},
+		{ name: "Clicky", page: { js: { clicky_site_ids: true } } },
+		{
+			name: "Clicky",
+			page: { resources: ["https://static.getclicky.com/js"] },
+		},
+		{ name: "Contentsquare", page: { js: { CS_CONF: true } } },
+		{
+			name: "Contentsquare",
+			page: { resources: ["https://t.contentsquare.net/uxa/355d5ac78f8a5.js"] },
+		},
+		{ name: "RudderStack", page: { js: { RudderStackGlobals: true } } },
+		{
+			name: "RudderStack",
+			page: { resources: ["https://cdn.rudderlabs.com/v3/modern/rsa.min.js"] },
+		},
+		{
+			name: "Parse.ly",
+			version: "2.3.0",
+			page: { js: { "PARSELY.version": "2.3.0" } },
+		},
+		{
+			name: "Parse.ly",
+			page: { resources: ["https://cdn.parsely.com/keys/theverge.com/p.js"] },
+		},
+	]);
+});
+
+test("visitor analytics and B2B tags, from the scripts they load", () => {
+	finds([
+		{
+			name: "Segment",
+			page: {
+				resources: [
+					"https://cdn.segment.com/analytics.js/v1/NBBzVMlQO9GFFqU6upGyk4gqf6zV28TH/analytics.min.js",
+				],
+			},
+		},
+		{
+			name: "Segment",
+			page: {
+				resources: [
+					"https://cdn.segment.com/v1/projects/qbUubtShzPR7jpBCsJDHFRx2LsvwOtx1/settings",
+				],
+			},
+		},
+		{
+			name: "Quantcast",
+			page: { resources: ["https://secure.quantserve.com/quant.js"] },
+		},
+		{
+			name: "Pardot",
+			page: { resources: ["https://pi.pardot.com/pd.js"] },
+		},
+		{ name: "Pardot", page: { js: { piAId: "421422" } } },
+		{
+			name: "6sense",
+			page: {
+				resources: [
+					"https://j.6sc.co/j/e1a76594-779b-4529-b852-0284e5fe92ab.js",
+				],
+			},
+		},
+		{
+			name: "Demandbase",
+			page: { resources: ["https://tag.demandbase.com/yctzT6hf.min.js"] },
+		},
+		{
+			name: "ZoomInfo",
+			page: { resources: ["https://js.zi-scripts.com/zi-tag.js"] },
+		},
+		{
+			name: "Clearbit",
+			page: {
+				resources: [
+					"https://tag.clearbitscripts.com/v1/pk_44f2f0feca41d0f210ba762b7ed91ae7/tags.js",
+				],
+			},
+		},
+		{
+			name: "Leadfeeder",
+			page: {
+				resources: ["https://sc.lfeeder.com/lftracker_v1_Xbp1oaEoY9g7EdVj.js"],
+			},
+		},
+		{
+			name: "RB2B",
+			page: {
+				resources: [
+					"https://s3-us-west-2.amazonaws.com/b2bjsstore/b/5Z6PVLHY0D6R/reb2b.js.gz",
+				],
+			},
+		},
+		{
+			name: "Warmly",
+			page: {
+				resources: [
+					"https://opps-widget.getwarmly.com/warmly.js?clientId=15c361f2326fab22f882ca9be9bd9e32",
+				],
+			},
+		},
+		{
+			name: "Adobe Target",
+			version: "2.11.7",
+			page: { js: { "adobe.target.VERSION": "2.11.7" } },
+		},
+		{
+			name: "Adobe Target",
+			page: {
+				resources: [
+					"https://twilio.tt.omtrdc.net/rest/v1/delivery?client=twilio&version=2.11.7",
+				],
+			},
+		},
+		{
+			name: "Akamai mPulse",
+			page: {
+				resources: [
+					"https://s.go-mpulse.net/boomerang/QZZX4-MBWDA-VA3FP-ZCW7N-BZ29K",
+				],
+			},
+		},
+		{
+			name: "Tealium",
+			page: {
+				resources: ["https://tags.tiqcdn.com/utag/gusto/main/prod/utag.js"],
+			},
+		},
+		{ name: "Tealium", page: { js: { "utag.cfg.v": "ut4.51.202611231609" } } },
+		{
+			name: "X Pixel",
+			page: { resources: ["https://static.ads-twitter.com/uwt.js"] },
+		},
+		{
+			name: "Outbrain",
+			page: { resources: ["https://widgets.outbrain.com/outbrain.js"] },
+		},
+		{
+			name: "G2",
+			page: {
+				resources: [
+					"https://tracking-api.g2.com/attribution_tracking/conversions/1283.js?p=https://www.airtable.com/&e=",
+				],
+			},
+		},
+		{
+			name: "Capterra",
+			page: { resources: ["https://tr.capterra.com/static/wp.js"] },
+		},
+	]);
+});
+
+test("experience analytics, personalization and tag managers, from their scripts", () => {
+	finds([
+		{ name: "Adobe Analytics", page: { js: { s_c_il: true } } },
+		{
+			name: "Adobe Analytics",
+			version: "2.23.0",
+			page: {
+				resources: [
+					"https://smetrics.lpl.com/b/ss/lpl-global/1/JS-2.23.0-LGU4/s65610517812447?AQB=1&ndh=1",
+				],
+			},
+		},
+		{
+			name: "Quantum Metric",
+			page: {
+				resources: ["https://cdn.quantummetric.com/qscripts/quantum-usbank.js"],
+			},
+		},
+		{ name: "Quantum Metric", page: { js: { QuantumMetricAPI: true } } },
+		{
+			name: "Decibel",
+			page: {
+				resources: ["https://cdn.decibelinsight.net/i/13798/517613/di.js"],
+			},
+		},
+		{
+			name: "Dynamic Yield",
+			page: {
+				resources: ["https://cdn.dynamicyield.com/api/8777046/api_dynamic.js"],
+			},
+		},
+		{
+			name: "Salesforce Personalization",
+			page: {
+				resources: [
+					"https://cdn.evgnet.com/beacon/b55685555553mvdzw3n3n3o2745303/idexx_prod/scripts/evergage.min.js",
+				],
+			},
+		},
+		{
+			name: "Ensighten",
+			page: {
+				resources: ["https://nexus.ensighten.com/uw-jal/g_stage/Bootstrap.js"],
+			},
+		},
+		{
+			name: "Ensighten",
+			page: { js: { "Bootstrapper.ensightenOptions": true } },
+		},
+	]);
+});
+
+test("Google Analytics, from GA4 hits to its newer addresses and through a site's own domain", () => {
+	for (const url of [
+		"https://www.google-analytics.com/g/s/collect?v=2&_gsid=abc",
+		"https://analytics.google.com/g/collect?v=2&tid=G-ABC123",
+		"https://collect.example.com/g/collect?v=2&tid=G-QTVTHYLBQS&gtm=45g9",
+	]) {
+		const found = names(detect(page({ resources: [url] }), technologies));
+		assert.ok(found.includes("Google Analytics"), url);
+	}
+});
+
+test("Vercel Analytics bundled into a site's code, from its queue and its mode", () => {
+	const found = names(
+		detect(page({ js: { va: true, vam: "production" } }), technologies),
+	);
+	assert.ok(found.includes("Vercel Analytics"), found.join(", "));
+	const one = names(detect(page({ js: { va: true } }), technologies));
+	assert.ok(!one.includes("Vercel Analytics"), "a global named va alone");
+});
