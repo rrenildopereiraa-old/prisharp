@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The docs' Technologies page marks what the latest release added with a blue dot and "Just landed", and what only the dev build has so far with a red dot and "Dev only".
+- The docs' Technologies page marks what the latest release added with a blue dot and "Newly added", and what only the dev build has so far with a red dot and "Dev only".
 
 ### Changed
 

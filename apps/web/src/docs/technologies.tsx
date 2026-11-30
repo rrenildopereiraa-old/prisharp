@@ -103,7 +103,7 @@ function Since({ tech }: { tech: Tech }) {
 	const [color, text] = !tech.since
 		? [DEV_DOT, "Dev only"]
 		: tech.since === store
-			? [NEW_DOT, "Just landed"]
+			? [NEW_DOT, "Newly added"]
 			: [];
 	// an empty one keeps the traces lined up in a column
 	return (
