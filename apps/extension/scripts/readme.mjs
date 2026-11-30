@@ -1,6 +1,8 @@
-// Writes the list of technologies into the repository's README, between the
-// technologies markers, from src/technologies.js. A test fails when the two
-// drift, so run `pnpm readme` after adding a technology.
+// Writes how many technologies Prisharp detects, in total and per category,
+// into the repository's README between the technologies markers, from
+// src/technologies.js. The full list lives on prisharp.com, so the README
+// stays short as the list grows. A test fails when the two drift, so run
+// `pnpm readme` after adding a technology.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -13,24 +15,22 @@ export const README = fileURLToPath(
 const START = "<!-- technologies:start -->";
 const END = "<!-- technologies:end -->";
 
-const link = ({ name, website }) => (website ? `[${name}](${website})` : name);
+const DOCS = "https://prisharp.com/docs/technologies/";
 
 export function list() {
-	const rows = categories
+	const counts = categories
 		.map((category) => {
-			const names = technologies
-				.filter((tech) => tech.category === category)
-				.map(link);
-			return names.length ? `- **${category}:** ${names.join(", ")}` : "";
+			const count = technologies.filter(
+				(tech) => tech.category === category,
+			).length;
+			return count ? `${category} ${count}` : "";
 		})
 		.filter(Boolean);
 
 	return [
 		START,
 		"",
-		`Prisharp detects ${technologies.length} technologies.`,
-		"",
-		...rows,
+		`Prisharp detects ${technologies.length} technologies: ${counts.join(", ")}. [See them all](${DOCS}).`,
 		"",
 		END,
 	].join("\n");
