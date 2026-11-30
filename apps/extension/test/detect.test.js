@@ -4274,3 +4274,114 @@ test("Fontsource, from the names its packages give font files, and not from othe
 		);
 	}
 });
+
+test("technologies found by the head-to-head, from the traces the sites left", () => {
+	const r = (name, url, version) => ({
+		name,
+		version,
+		page: { resources: [url] },
+	});
+	const js = (name, path, value = true, version) => ({
+		name,
+		version,
+		page: { js: { [path]: value } },
+	});
+	const header = (name, key, value) => ({
+		name,
+		page: { headers: { [key]: value } },
+	});
+	finds([
+		r("Instant.page", "https://instant.page/5.2.0", "5.2.0"),
+		js("RequireJS", "requirejs.version", "2.3.6", "2.3.6"),
+		js("Twemoji", "twemoji.parse"),
+		{ name: "Goober", page: { dom: { "style#_goober|": true } } },
+		header("Google Cloud", "via", "1.1 google, 1.1 varnish"),
+		header("Google Cloud", "x-goog-generation", "1796000238184629"),
+		header(
+			"WordPress VIP",
+			"x-powered-by",
+			"WordPress VIP <https://wpvip.com>",
+		),
+		js("Pusher", "Pusher.VERSION", "8.4.0", "8.4.0"),
+		r(
+			"Global-e",
+			"https://crossborder-integration.global-e.com/resources/js/app?shop=x",
+		),
+		r("Treasure Data", "https://cdn.treasuredata.com/sdk/4.1/td.min.js"),
+		r("Naver Analytics", "https://wcs.naver.net/wcslog.js"),
+		js("Statsig", "__STATSIG__"),
+		r(
+			"AB Tasty",
+			"https://try.abtasty.com/7d655db3779c4ddeb8db201448618389.js",
+		),
+		r("Intellimize", "https://cdn.intellimize.co/snippet/117761985.js"),
+		js("Boomerang", "BOOMR.version", "1.815.60", "1.815.60"),
+		r("OpenAI Ads", "https://bzrcdn.openai.com/sdk/oaiq.min.js"),
+		r("The Trade Desk", "https://js.adsrvr.org/up_loader.1.1.0.js"),
+		r(
+			"Campaign Manager 360",
+			"https://12716976.fls.doubleclick.net/activityi;src=12716976;type=visit",
+		),
+		r("Rakuten Advertising", "https://tag.rmp.rakuten.com/123214.ct.js"),
+		r("33Across", "https://cdn-ima.33across.com/ima.js"),
+		r(
+			"Concert",
+			"https://cdn.concert.io/lib/concert-ads/v2-latest/concert_ads.js",
+		),
+		r(
+			"Rokt",
+			"https://apps.rokt.com/integrations/referral-tag/referral-tag.js",
+		),
+		r(
+			"Skimlinks",
+			"https://s.skimresources.com/js/100099X1555751.skimlinks.js",
+		),
+		r("FirstPromoter", "https://cdn.firstpromoter.com/fpr.js"),
+		r("PartnerStack", "https://snippet.growsumo.com/growsumo.min.js"),
+		r("StackAdapt", "https://tags.srv.stackadapt.com/events.js"),
+		r("Cloudflare Zaraz", "https://example.com/cdn-cgi/zaraz/s.js?z=abc"),
+		r(
+			"Firework",
+			"https://fireworkapi1.com/embed/v2/embedded_components?path=%2F",
+		),
+		js("Kasada", "KPSDK"),
+		r("HUMAN", "https://client.px-cloud.net/PXz2KODxPc/main.min.js"),
+		r(
+			"Forter",
+			"https://3fdbc400153f.cdn4.forter.com/sn/3fdbc400153f/script.js",
+		),
+		js("Sift", "_sift"),
+		r(
+			"Transcend",
+			"https://transcend-cdn.com/cm/a36a42ad-3a71-444f-9e8a-b19950129dc6/airgap.js",
+		),
+		r("Sailthru", "https://ak.sail-horizon.com/spm/spm.v1.min.js"),
+	]);
+	// Akamai mPulse runs on Boomerang
+	const mpulse = names(
+		detect(
+			page({ resources: ["https://s.go-mpulse.net/boomerang/ABC-123"] }),
+			technologies,
+		),
+	);
+	assert.ok(mpulse.includes("Boomerang"), mpulse.join(", "));
+});
+
+test("an ad exchange seen only bidding, or a site's own Via, shows none of these", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://direct.adsrvr.org/bid/bidder/condenast",
+					"https://lexicon.33across.com/v1/envelope?pid=1&src=pbjs",
+					"https://web-banner.ads.aps.amazon-adsystem.com/e/dtb/bid",
+				],
+				headers: { via: "1.1 varnish" },
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["The Trade Desk", "33Across", "Google Cloud"]) {
+		assert.ok(!found.includes(name), name);
+	}
+});

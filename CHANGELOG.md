@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 33 more technologies, found by the head-to-head with Wappalyzer and each checked on the site it was found on:
+  - Ads & tags: OpenAI Ads, The Trade Desk, Campaign Manager 360, Rakuten Advertising, 33Across, Concert, Rokt, Skimlinks, FirstPromoter, PartnerStack, StackAdapt and Cloudflare Zaraz.
+  - Bot protection: Kasada, HUMAN, Forter and Sift.
+  - A/B testing: Statsig, AB Tasty and Intellimize.
+  - Analytics: Treasure Data and Naver Analytics.
+  - Hosting: Google Cloud and WordPress VIP.
+  - Libraries: Instant.page, RequireJS, Twemoji, Goober and Pusher.
+  - Also Global-e, Boomerang, Firework, Transcend and Sailthru.
 - Fontsource, from the names its packages give font files, which builds keep: `inter-latin-400-normal.woff2`.
 - A "What the site offers" section under the list, with a tick or a cross beside each thing a site can offer that isn't a technology: Open Graph tags, an X card, an RSS or Atom feed, a web app manifest, a service worker, a sitemap, robots.txt, structured data, a favicon and an Apple touch icon. Open one to see the tag, link or line it was found from. It shows even on a site where no technology is found, and a setting hides it. To check robots.txt and the sitemap, Prisharp asks the site for each once, at its own address.
 - The docs' Technologies page marks what the latest release added with a blue dot and "Newly added", and what only the dev build has so far with a red dot and "Dev only".
