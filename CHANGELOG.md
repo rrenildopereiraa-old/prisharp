@@ -57,6 +57,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Shop search and reviews: Klevu, Searchanise, Boost Commerce, Bazaarvoice and PowerReviews, PowerReviews with its version.
   - Analytics and testing: Adobe Analytics, with its version, Quantum Metric, Decibel, Dynamic Yield and Salesforce Personalization.
   - Also Ensighten for tags, and LivePerson and Genesys Cloud for chat.
+- 35 more, with new categories for paywalls, comments and hiring. That makes 254 added since 1.3.0.
+  - Ad tags news sites and blogs run: DoubleVerify, Integral Ad Science, Confiant, LiveRamp, Magnite, Blockthrough, Ad Lightning, Raptive, Mediavine, Ezoic and Freestar. Each shows only from its own loader, never from the calls an ad auction makes.
+  - Paywalls: Piano, Zephr, with its version, and Poool.
+  - Comments: Disqus, giscus, utterances, OpenWeb, Viafoura and Coral.
+  - Hiring, from job boards on a careers page or hosted ones: Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Teamtailor.
+  - Analytics: Cxense, mParticle and Nielsen.
+  - Also Ketch for cookie consent, with its version, Wunderkind for email, Unbxd for shop search, AppDynamics for monitoring, Eventbrite's ticket widget and Recite Me for accessibility.
 
 ### Changed
 

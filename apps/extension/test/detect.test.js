@@ -3891,3 +3891,158 @@ test("translation and accessibility widgets, from the scripts they load", () => 
 		},
 	]);
 });
+
+test("ad tags, audience data and paywalls on publishers' sites", () => {
+	const r = (name, url, version) => ({
+		name,
+		version,
+		page: { resources: [url] },
+	});
+	finds([
+		r("Cxense", "https://cdn.cxense.com/cx.cce.js"),
+		{ name: "Cxense", page: { js: { "cX.callQueue": true } } },
+		r(
+			"mParticle",
+			"https://jssdkcdns.mparticle.com/js/v2/65ea0b28a73c4c4abd08599774d30799/mparticle.js",
+		),
+		r(
+			"Nielsen",
+			"https://cdn-gl.imrworldwide.com/conf/P1EE9F6D5-5EA5-4638-88C3-E1861386E4FE.js",
+		),
+		{ name: "Nielsen", page: { js: { NOLBUNDLE: true } } },
+		r(
+			"DoubleVerify",
+			"https://pub.doubleverify.com/dvtag/29028254/DV1298722/pub.js",
+		),
+		r("Integral Ad Science", "https://static.adsafeprotected.com/iasPET.1.js"),
+		r(
+			"Confiant",
+			"https://cdn.confiant-integrations.net/GfBGK_P3Adzw1hvTTkQjebew6Z4/gpt_and_prebid/config.js",
+		),
+		r(
+			"LiveRamp",
+			"https://ats-wrapper.privacymanager.io/ats-modules/203e3874-5877-45ec-a8d4-5beaa84bab40/ats.js",
+		),
+		r(
+			"LiveRamp",
+			"https://launchpad-wrapper.privacymanager.io/0d9544c1-e3df-40e3-9e69-f6a687c30eeb/launchpad-liveramp.js",
+		),
+		r("Magnite", "https://micro.rubiconproject.com/prebid/dynamic/10306.js"),
+		r("Blockthrough", "https://btloader.com/tag?o=6315858775244800&upapi=true"),
+		r("Ad Lightning", "https://tagan.adlightning.com/buzzfeed/op.js"),
+		r(
+			"Raptive",
+			"https://ads.adthrive.com/sites/5531445f4f3ba0833a7842a4/ads.min.js?referrer=https%3A%2F%2Fpinchofyum.com%2F",
+		),
+		r(
+			"Mediavine",
+			"https://scripts.mediavine.com/tags/kristines-kitchen.js?ver=7.1.5",
+		),
+		r("Ezoic", "https://www.ezojs.com/ezoic/sa.min.js"),
+		r("Freestar", "https://a.pub.network/inquirer-com/pubfig.min.js"),
+		r("Piano", "https://cdn.tinypass.com/api/tinypass.min.js"),
+		r("Piano", "https://cdn.newsweek.com/api/tinypass.min.js"),
+		r(
+			"Zephr",
+			"https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js",
+			"1.9.1",
+		),
+		r("Poool", "https://assets.poool.fr/engage.min.js"),
+		r(
+			"Ketch",
+			"https://cdn.ketchjs.com/ketchtag/stable/v2.12/ketch-sdk.js",
+			"2.12",
+		),
+		r("Wunderkind", "https://tag.bounceexchange.com/2825/i.js"),
+		r("Wunderkind", "https://tag.wknd.ai/6764/i.js"),
+	]);
+});
+
+test("ad auctions alone show none of the tools that bid in them", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://fastlane.rubiconproject.com/a/api/fastlane.json?account_id=11850",
+					"https://pbs-cs.openwebmp.com/pbs-iframe?gdpr=",
+					"https://ssp.disqus.com/bid/prebid?sid=693",
+					"https://pixel.adsafeprotected.com/services/pub?anId=926268",
+					"https://api.rlcdn.com/api/identity/envelope?pid=13258",
+					"https://exchange.mediavine.com/usersync/push?partner=criteo",
+					"https://boards.greenhouse.io/",
+				],
+			}),
+			technologies,
+		),
+	);
+	for (const name of [
+		"Magnite",
+		"OpenWeb",
+		"Disqus",
+		"Integral Ad Science",
+		"LiveRamp",
+		"Mediavine",
+		"Greenhouse",
+	]) {
+		assert.ok(!found.includes(name), name);
+	}
+});
+
+test("comments, hiring, events, search, monitoring and accessibility", () => {
+	const r = (name, url) => ({ name, page: { resources: [url] } });
+	finds([
+		r("Disqus", "https://thegatewaypundit.disqus.com/embed.js"),
+		r("Disqus", "https://scotthyoungblog.disqus.com/count.js"),
+		r("giscus", "https://giscus.app/client.js"),
+		{ name: "giscus", page: { dom: { "iframe.giscus-frame|": true } } },
+		r("utterances", "https://utteranc.es/client.js"),
+		r("OpenWeb", "https://launcher.spot.im/spot/sp_f76RE06N"),
+		r("Viafoura", "https://cdn.viafoura.net/entry/index.js"),
+		r(
+			"Coral",
+			"https://theverge.coral.coralproject.net/api/story/active.js?siteID=1ba90103",
+		),
+		r("Greenhouse", "https://job-boards.greenhouse.io/grafanalabs/"),
+		r(
+			"Greenhouse",
+			"https://api.greenhouse.io/v1/boards/scaleai/jobs?content=true",
+		),
+		r(
+			"Greenhouse",
+			"https://boards-api.greenhouse.io/v1/boards/hackerrank/departments?render_as=list",
+		),
+		{
+			name: "Greenhouse",
+			page: { url: "https://job-boards.greenhouse.io/vtex" },
+		},
+		r("Lever", "https://api.lever.co/v0/postings/olo?mode=json"),
+		r("Lever", "https://jobs.lever.co/mindtickle"),
+		{ name: "Lever", page: { url: "https://jobs.lever.co/popsockets" } },
+		r("Ashby", "https://jobs.ashbyhq.com/Kustomer/embed"),
+		r(
+			"Workable",
+			"https://apply.workable.com/api/v1/widget/accounts/250461?origin=embed",
+		),
+		{ name: "Workable", page: { url: "https://apply.workable.com/withings/" } },
+		r(
+			"SmartRecruiters",
+			"https://www.smartrecruiters.com/job-api/public/search/widgets/PaperCutSoftware/postings?offset=0",
+		),
+		r(
+			"Teamtailor",
+			"https://assets-aws.teamtailor-cdn.com/assets/careersite-6e75a45a.js",
+		),
+		r("Eventbrite", "https://www.eventbrite.com/static/widgets/eb_widgets.js"),
+		r("Unbxd", "https://d21gpk1vhmjuf5.cloudfront.net/unbxdAnalytics.js"),
+		{ name: "Unbxd", page: { js: { UnbxdSiteName: true } } },
+		{ name: "AppDynamics", page: { js: { "adrum-config.appKey": true } } },
+		{
+			name: "AppDynamics",
+			version: "23.10.0",
+			page: {
+				resources: ["https://cdn.appdynamics.com/adrum/adrum-23.10.0.4353.js"],
+			},
+		},
+		{ name: "Recite Me", page: { js: { _createReciteButton: true } } },
+	]);
+});

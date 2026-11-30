@@ -64,14 +64,17 @@ export const categories = [
 	"A/B testing",
 	"Monitoring",
 	"Ads & tags",
+	"Paywall",
 	"Search engine",
 	"Video player",
 	"Maps",
 	"Bot protection",
 	"Cookie consent",
 	"Customer support",
+	"Comments",
 	"Product tours",
 	"Forms & scheduling",
+	"Hiring",
 	"Reviews",
 	"Email & push",
 	"Translation",
@@ -3573,6 +3576,45 @@ export const technologies = [
 			{ resource: /\/\/(?:cdn|collection)\.decibelinsight\.net\/i\/\d+\// },
 		],
 	},
+	{
+		id: "cxense",
+		name: "Cxense",
+		website: "https://piano.io/product/dmp/",
+		category: "Analytics",
+		// Piano's audience data platform, still served from Cxense's own CDN
+		icon: "piano",
+		signals: [
+			{ resource: /\/\/cdn\.cxense\.com\/cx(?:\.cce)?\.js/ },
+			{ js: "cX.callQueue" },
+		],
+	},
+	{
+		id: "mparticle",
+		name: "mParticle",
+		website: "https://www.mparticle.com",
+		category: "Analytics",
+		signals: [
+			{
+				resource:
+					/\/\/jssdkcdns?\.mparticle\.com\/js\/v2\/[\w-]+\/mparticle\.js/,
+			},
+			{ js: "mParticle.Identity" },
+		],
+	},
+	{
+		id: "nielsen",
+		name: "Nielsen",
+		website: "https://www.nielsen.com",
+		category: "Analytics",
+		// the Digital Content Ratings SDK and the site's own config for it
+		signals: [
+			{
+				resource:
+					/\/\/cdn-gl\.imrworldwide\.com\/(?:conf\/[\w-]+\.js|novms\/js\/\d+\/nlsSDK\d+\.bundle\.min\.js)/,
+			},
+			{ js: "NOLBUNDLE" },
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -3810,6 +3852,18 @@ export const technologies = [
 		icon: "akamai",
 		// Boomerang, the timing script it loads with the site's key
 		signals: [{ resource: /\/\/s\.go-mpulse\.net\/boomerang\// }],
+	},
+	{
+		id: "appdynamics",
+		name: "AppDynamics",
+		website: "https://www.splunk.com/en_us/appdynamics-joins-splunk.html",
+		category: "Monitoring",
+		icon: "splunk",
+		// the settings its browser agent reads, and the agent itself
+		signals: [
+			{ js: "adrum-config.appKey" },
+			{ resource: /\/\/cdn\.appdynamics\.com\/adrum\/adrum-(\d+\.\d+\.\d+)/ },
+		],
 	},
 	// Ads & tags
 	{
@@ -4100,6 +4154,145 @@ export const technologies = [
 			{ js: "Bootstrapper.ensightenOptions" },
 		],
 	},
+	{
+		id: "doubleverify",
+		name: "DoubleVerify",
+		website: "https://doubleverify.com",
+		category: "Ads & tags",
+		// the publisher tag, under the site's own account and campaign
+		signals: [
+			{ resource: /\/\/pub\.doubleverify\.com\/dvtag\/\d+\/\w+\/pub\.js/ },
+		],
+	},
+	{
+		id: "integral-ad-science",
+		name: "Integral Ad Science",
+		website: "https://integralads.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/static\.adsafeprotected\.com\/iasPET\.\d+\.js/ },
+			{ js: "__iasPET.queue" },
+		],
+	},
+	{
+		id: "confiant",
+		name: "Confiant",
+		website: "https://www.confiant.com",
+		category: "Ads & tags",
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.confiant-integrations\.net\/[\w-]+\/[\w-]+\/config\.js/,
+			},
+		],
+	},
+	{
+		id: "liveramp",
+		name: "LiveRamp",
+		website: "https://liveramp.com",
+		category: "Ads & tags",
+		// Authenticated Traffic Solution, loaded from the site's own wrapper
+		signals: [
+			{
+				resource:
+					/\/\/(?:launchpad|ats)-wrapper\.privacymanager\.io\/(?:ats-modules\/)?[\w-]+\/(?:launchpad-liveramp|ats)\.js/,
+			},
+			{ resource: /\/\/ats\.rlcdn\.com\/ats\.js/ },
+		],
+	},
+	{
+		id: "magnite",
+		name: "Magnite",
+		website: "https://www.magnite.com",
+		category: "Ads & tags",
+		// Demand Manager, the Prebid build Magnite hosts for each publisher.
+		// Its bidder calls come from any auction, so they are not read.
+		signals: [
+			{ resource: /\/\/micro\.rubiconproject\.com\/prebid\/dynamic\/\d+\.js/ },
+		],
+	},
+	{
+		id: "blockthrough",
+		name: "Blockthrough",
+		website: "https://blockthrough.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/btloader\.com\/tag\?/ }],
+	},
+	{
+		id: "ad-lightning",
+		name: "Ad Lightning",
+		website: "https://www.adlightning.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/tagan\.adlightning\.com\/[\w-]+\/op\.js/ }],
+	},
+	{
+		id: "raptive",
+		name: "Raptive",
+		website: "https://raptive.com",
+		category: "Ads & tags",
+		// once AdThrive, and still served from its address
+		signals: [
+			{ resource: /\/\/ads\.adthrive\.com\/sites\/[0-9a-f]{24}\/ads\.min\.js/ },
+			{ js: "adthriveCLS" },
+		],
+	},
+	{
+		id: "mediavine",
+		name: "Mediavine",
+		website: "https://www.mediavine.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/scripts\.mediavine\.com\/tags\/[\w-]+\.js/ }],
+	},
+	{
+		id: "ezoic",
+		name: "Ezoic",
+		website: "https://www.ezoic.com",
+		category: "Ads & tags",
+		signals: [
+			{ resource: /\/\/(?:www\.)?ezojs\.com\/ezoic\/sa\.min\.js/ },
+			{ js: "ezstandalone" },
+		],
+	},
+	{
+		id: "freestar",
+		name: "Freestar",
+		website: "https://freestar.com",
+		category: "Ads & tags",
+		signals: [{ resource: /\/\/a\.pub\.network\/[\w-]+\/pubfig\.min\.js/ }],
+	},
+	// Paywall
+	{
+		id: "piano",
+		name: "Piano",
+		website: "https://piano.io",
+		category: "Paywall",
+		// Composer, once Tinypass, which some sites serve from their own address
+		signals: [
+			{ resource: /\/\/(?:cdn|experience)\.tinypass\.com\// },
+			{ resource: /\/api\/tinypass\.min\.js/ },
+			{ resource: /\/\/[\w-]+\.piano\.io\/xbuilder\/experience\// },
+		],
+	},
+	{
+		id: "zephr",
+		name: "Zephr",
+		website: "https://www.zuora.com/products/zephr/",
+		category: "Paywall",
+		icon: "zuora",
+		signals: [
+			{ resource: /\/\/assets\.zephr\.com\/zephr-browser\/(\d+\.\d+\.\d+)\// },
+			{ js: "zephrBrowser" },
+		],
+	},
+	{
+		id: "poool",
+		name: "Poool",
+		website: "https://www.poool.fr",
+		category: "Paywall",
+		signals: [
+			{ resource: /\/\/assets\.poool\.fr\/(?:access|engage|audit)\.min\.js/ },
+		],
+	},
 	// Search engine
 	{
 		id: "algolia",
@@ -4232,6 +4425,17 @@ export const technologies = [
 					/\/\/cdn\.boostcommerce\.io\/|\/\/services\.mybcapps\.com\/bc-sf-filter\//,
 			},
 			{ js: "boostSDAppConfig" },
+		],
+	},
+	{
+		id: "unbxd",
+		name: "Unbxd",
+		website: "https://unbxd.com",
+		category: "Search engine",
+		signals: [
+			{ resource: /\/unbxdAnalytics\.js/ },
+			{ resource: /\/\/tracker\.unbxdapi\.com\// },
+			{ js: "UnbxdSiteName" },
 		],
 	},
 	// Video player
@@ -4592,6 +4796,22 @@ export const technologies = [
 			{ js: "CookieFirst" },
 		],
 	},
+	{
+		id: "ketch",
+		name: "Ketch",
+		website: "https://www.ketch.com",
+		category: "Cookie consent",
+		signals: [
+			{
+				resource:
+					/\/\/global\.ketchcdn\.com\/web\/v\d+\/config\/[\w-]+\/[\w-]+\/boot\.js/,
+			},
+			{
+				resource:
+					/\/\/cdn\.ketchjs\.com\/ketchtag\/stable\/v(\d+\.\d+)\/ketch-sdk\.js/,
+			},
+		],
+	},
 	// Customer support
 	{
 		id: "help-scout",
@@ -4776,6 +4996,61 @@ export const technologies = [
 				resource:
 					/\/\/apps\.(?:[\w-]+\.)?(?:pure\.cloud|mypurecloud\.(?:com|ie|de|jp)(?:\.au)?)\/genesys-bootstrap\//,
 			},
+		],
+	},
+	// Comments
+	{
+		id: "disqus",
+		name: "Disqus",
+		website: "https://disqus.com",
+		category: "Comments",
+		// the embed and the comment counts, under the site's own short name
+		signals: [{ resource: /\/\/[\w-]+\.disqus\.com\/(?:embed|count)\.js/ }],
+	},
+	{
+		id: "giscus",
+		name: "giscus",
+		website: "https://giscus.app",
+		category: "Comments",
+		signals: [
+			{ resource: /\/\/giscus\.app\/client\.js/ },
+			{ dom: "iframe.giscus-frame" },
+		],
+	},
+	{
+		id: "utterances",
+		name: "utterances",
+		website: "https://utteranc.es",
+		category: "Comments",
+		signals: [
+			{ resource: /\/\/utteranc\.es\/client\.js/ },
+			{ dom: "iframe.utterances-frame" },
+		],
+	},
+	{
+		id: "openweb",
+		name: "OpenWeb",
+		website: "https://www.openweb.com",
+		category: "Comments",
+		// once Spot.IM, and still served from its address. Its ad exchange
+		// answers other sites' auctions, so only the launcher counts.
+		signals: [{ resource: /\/\/launcher\.spot\.im\/spot\/sp_\w+/ }],
+	},
+	{
+		id: "viafoura",
+		name: "Viafoura",
+		website: "https://viafoura.com",
+		category: "Comments",
+		signals: [{ resource: /\/\/cdn\.viafoura\.net\/entry\/index\.js/ }],
+	},
+	{
+		id: "coral",
+		name: "Coral",
+		website: "https://coralproject.net",
+		category: "Comments",
+		signals: [
+			{ resource: /\/\/[\w-]+\.coral\.coralproject\.net\// },
+			{ js: "Coral.createStreamEmbed" },
 		],
 	},
 	// Product tours
@@ -4993,6 +5268,93 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "eventbrite",
+		name: "Eventbrite",
+		website: "https://www.eventbrite.com",
+		category: "Forms & scheduling",
+		// the checkout widget that sells tickets on the site's own page
+		signals: [
+			{
+				resource:
+					/\/\/www\.eventbrite\.[\w.]+\/static\/widgets\/eb_widgets\.js/,
+			},
+			{ js: "EBWidgets.createWidget" },
+		],
+	},
+	// Hiring
+	{
+		id: "greenhouse",
+		name: "Greenhouse",
+		website: "https://www.greenhouse.com",
+		category: "Hiring",
+		// a job board embedded in the page, read from its API, or hosted
+		signals: [
+			{
+				resource:
+					/\/\/(?:job-)?boards(?:\.eu)?\.greenhouse\.io\/(?:embed\/job_board|[\w-]+\/?(?:\?|$))/,
+			},
+			{ resource: /\/\/(?:boards-)?api\.greenhouse\.io\/v1\/boards\// },
+			{ url: /^https:\/\/(?:job-)?boards(?:\.eu)?\.greenhouse\.io\// },
+		],
+	},
+	{
+		id: "lever",
+		name: "Lever",
+		website: "https://www.lever.co",
+		category: "Hiring",
+		signals: [
+			{ resource: /\/\/api\.lever\.co\/v0\/postings\// },
+			{ resource: /\/\/jobs(?:\.eu)?\.lever\.co\/[\w-]+/ },
+			{ url: /^https:\/\/jobs(?:\.eu)?\.lever\.co\// },
+		],
+	},
+	{
+		id: "ashby",
+		name: "Ashby",
+		website: "https://www.ashbyhq.com",
+		category: "Hiring",
+		signals: [
+			{ resource: /\/\/jobs\.ashbyhq\.com\/[\w.%-]+/ },
+			{ url: /^https:\/\/jobs\.ashbyhq\.com\// },
+		],
+	},
+	{
+		id: "workable",
+		name: "Workable",
+		website: "https://www.workable.com",
+		category: "Hiring",
+		signals: [
+			{ resource: /\/\/apply\.workable\.com\/api\/v\d+\/widget\// },
+			{ url: /^https:\/\/apply\.workable\.com\// },
+		],
+	},
+	{
+		id: "smartrecruiters",
+		name: "SmartRecruiters",
+		website: "https://www.smartrecruiters.com",
+		category: "Hiring",
+		signals: [
+			{
+				resource:
+					/\/\/(?:www\.)?smartrecruiters\.com\/job-api\/public\/search\/widgets\//,
+			},
+			{ url: /^https:\/\/(?:jobs|careers)\.smartrecruiters\.com\// },
+		],
+	},
+	{
+		id: "teamtailor",
+		name: "Teamtailor",
+		website: "https://www.teamtailor.com",
+		category: "Hiring",
+		// a career site Teamtailor hosts, often under the company's own address
+		signals: [
+			{
+				resource:
+					/\/\/assets(?:-aws)?\.teamtailor-cdn\.com\/assets\/careersite-/,
+			},
+		],
+	},
 	// Reviews
 	{
 		id: "trustpilot",
@@ -5146,6 +5508,16 @@ export const technologies = [
 			{ js: "braze.BrazeSdkMetadata" },
 		],
 	},
+	{
+		id: "wunderkind",
+		name: "Wunderkind",
+		website: "https://www.wunderkind.co",
+		category: "Email & push",
+		// once BounceX, and some sites still load it from that address
+		signals: [
+			{ resource: /\/\/tag\.(?:wknd\.ai|bounceexchange\.com)\/\d+\/i\.js/ },
+		],
+	},
 	// Translation
 	{
 		id: "weglot",
@@ -5216,6 +5588,17 @@ export const technologies = [
 					/\/\/cdn\.equalweb\.com\/core\/(\d+\.\d+\.\d+)\/accessibility\.js/,
 			},
 			{ js: "interdeal.version", version: true },
+		],
+	},
+	{
+		id: "recite-me",
+		name: "Recite Me",
+		website: "https://reciteme.com",
+		category: "Accessibility",
+		// the button its embed code draws, which loads the toolbar on a click
+		signals: [
+			{ js: "_createReciteButton" },
+			{ resource: /\/\/api\.reciteme\.com\/asset\/js\?key=/ },
 		],
 	},
 ];
