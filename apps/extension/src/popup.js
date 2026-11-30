@@ -4,6 +4,7 @@ import { detect, probes } from "./detect.js";
 import { icons } from "./icons.js";
 import { markdown } from "./markdown.js";
 import { outline } from "./outline.js";
+import { packages } from "./packages.js";
 import { set, setting } from "./settings.js";
 import { symbol } from "./symbols.js";
 import { categories, technologies } from "./technologies.js";
@@ -374,9 +375,11 @@ function row(tech, all) {
 	return item;
 }
 
-// The copy buttons show only when turned on in Settings.
+// The copy buttons show only when turned on in Settings. As a list, "Copy
+// the list" shows only when something found is an npm package.
 function paintCopies() {
-	copies.hidden = !setting("showCopy") || list.hidden;
+	const empty = setting("format") !== "markdown" && !packages(found?.all ?? []);
+	copies.hidden = !setting("showCopy") || list.hidden || empty;
 	copyEvidence.hidden = !setting("showCopy");
 }
 
@@ -408,9 +411,7 @@ copy.addEventListener("click", () => {
 	const { all, hostname } = found;
 	copied(
 		copy,
-		setting("format") === "markdown"
-			? markdown(hostname, all)
-			: all.map(label).join("\n"),
+		setting("format") === "markdown" ? markdown(hostname, all) : packages(all),
 	);
 });
 
@@ -441,6 +442,7 @@ for (const input of document.querySelectorAll("[data-radio]")) {
 		set(input.name, input.value);
 		paintChoice(input.name);
 		if (input.name === "theme") applyTheme();
+		if (input.name === "format") paintCopies();
 	});
 }
 paintChoice("format");

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "vite-plus/test";
 import { detect, probes } from "../src/detect.js";
 import { markdown } from "../src/markdown.js";
+import { packages } from "../src/packages.js";
 import { categories, technologies } from "../src/technologies.js";
 import { README, render } from "../scripts/readme.mjs";
 import { CHANGELOG, notes } from "../scripts/notes.mjs";
@@ -1876,6 +1877,30 @@ test("the CHANGELOG has a section for the manifest's version", () => {
 		notes(readFileSync(CHANGELOG, "utf8"), version),
 		`add ## [${version}] to CHANGELOG.md`,
 	);
+});
+
+test("the list copies the npm packages found, on one line", () => {
+	const found = detect(
+		page({
+			js: { "next.version": "16.4.6" },
+			css: "/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */",
+			headers: { server: "Vercel" },
+		}),
+		technologies,
+		categories,
+	);
+	assert.ok(found.some((tech) => tech.name === "Vercel"));
+	const list = packages(found).split(", ");
+	assert.ok(list.includes("next"));
+	assert.ok(list.includes("react"));
+	assert.ok(list.includes("tailwindcss"));
+	// a service has no package, and none is listed twice
+	assert.ok(!list.some((name) => /vercel/i.test(name)));
+	assert.equal(new Set(list).size, list.length);
+});
+
+test("the list is empty when nothing found is a package", () => {
+	assert.equal(packages([{ name: "Vercel" }, { name: "Stripe" }]), "");
 });
 
 test("the list copies as Markdown, in the popup's order, linked, with versions", () => {
@@ -4045,4 +4070,46 @@ test("comments, hiring, events, search, monitoring and accessibility", () => {
 		},
 		{ name: "Recite Me", page: { js: { _createReciteButton: true } } },
 	]);
+});
+
+// Services, hosts and CDNs aren't installed from npm, so they name no package.
+const NO_PACKAGE = [
+	"Website builder",
+	"WordPress plugin",
+	"AI builder",
+	"Hosting platform",
+	"CDN",
+	"Web server",
+	"Font service",
+	"Payments",
+	"Analytics",
+	"A/B testing",
+	"Monitoring",
+	"Ads & tags",
+	"Paywall",
+	"Bot protection",
+	"Cookie consent",
+	"Customer support",
+	"Comments",
+	"Product tours",
+	"Forms & scheduling",
+	"Hiring",
+	"Reviews",
+	"Email & push",
+	"Translation",
+	"Accessibility",
+];
+
+test("names an npm package only for what is one, as npm spells it", () => {
+	const packages = technologies.filter((tech) => tech.npm);
+	assert.ok(packages.length > 100);
+	for (const tech of packages) {
+		assert.ok(!NO_PACKAGE.includes(tech.category), tech.name);
+		assert.match(tech.npm, /^(@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/, tech.name);
+	}
+	assert.equal(technologies.find((tech) => tech.id === "react").npm, "react");
+	assert.equal(
+		technologies.find((tech) => tech.id === "vercel").npm,
+		undefined,
+	);
 });

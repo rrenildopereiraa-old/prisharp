@@ -22,7 +22,7 @@ The popup is drawn in prisharp.com's own style, the same in Chrome and Firefox: 
 
 The popup opens on the site's address and how many technologies it is built with, the number large in the accent, then lists them one per row: logo, name and category. Opening one shows its version, category and what it brings in as tags, then every match Prisharp found in the page, the matched text in the accent, and a link to its site. Back or Escape returns to the list.
 
-The settings page, from the gear, holds the count on the toolbar icon (above), whether to show the copy buttons (off by default), whether "Copy the list" writes plain text or Markdown, and the theme: Auto follows the browser, Light and Dark hold one. These are kept in the popup's own `localStorage` ([`src/settings.js`](src/settings.js)), so they need no permission.
+The settings page, from the gear, holds the count on the toolbar icon (above), whether to show the copy buttons (off by default), whether "Copy the list" writes the npm packages found on one line or Markdown, and the theme: Auto follows the browser, Light and Dark hold one. These are kept in the popup's own `localStorage` ([`src/settings.js`](src/settings.js)), so they need no permission.
 
 The toolbar icon and the extension's icon on `chrome://extensions` are the Prisharp mark from prisharp.com ([`apps/web/public/icon.svg`](../web/public/icon.svg)): on light toolbars in the site's accent over the mark's sky, which holds up at 16px better than the sky alone, and on dark ones in the lighter tint the site uses in dark mode.
 
