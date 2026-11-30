@@ -2478,7 +2478,11 @@ export const technologies = [
 		website: "https://fonts.google.com",
 		icon: "google",
 		category: "Font service",
-		signals: [{ resource: /fonts\.(?:googleapis|gstatic)\.com/ }],
+		signals: [
+			{ resource: /fonts\.(?:googleapis|gstatic)\.com\/./ },
+			// an @font-face of the site's own pointing at Google's font files
+			{ css: /url\(["']?https:\/\/fonts\.gstatic\.com\/s\// },
+		],
 	},
 	{
 		id: "adobe-fonts",
@@ -3244,7 +3248,12 @@ export const technologies = [
 		name: "PostHog",
 		website: "https://posthog.com",
 		category: "Analytics",
-		signals: [{ js: "posthog.__loaded" }, { resource: /\.posthog\.com\// }],
+		signals: [
+			{ js: "posthog.__loaded" },
+			{ resource: /\.posthog\.com\/./ },
+			// its session recorder, served through the site's own domain
+			{ resource: /\/static\/[\d.]+\/posthog-recorder\.js/ },
+		],
 	},
 	{
 		id: "vercel-analytics",

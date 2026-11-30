@@ -312,6 +312,9 @@
 					"name": "Microsoft Clarity"
 				},
 				{
+					"name": "Marketo"
+				},
+				{
 					"name": "Sentry"
 				},
 				{
@@ -366,6 +369,10 @@
 					"name": "Linkedin Insight Tag"
 				},
 				{
+					"name": "Marketo",
+					"version": "165"
+				},
+				{
 					"name": "Microsoft Advertising"
 				},
 				{
@@ -386,6 +393,12 @@
 				},
 				{
 					"name": "Priority Hints"
+				},
+				{
+					"name": "PyScript"
+				},
+				{
+					"name": "Python"
 				},
 				{
 					"name": "React"
@@ -453,10 +466,28 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Emotion"
 				},
 				{
 					"name": "Framer Motion"
+				},
+				{
+					"name": "Google Sign-in"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Microsoft Advertising"
+				},
+				{
+					"name": "Netlify"
 				},
 				{
 					"name": "Next.js",
@@ -846,19 +877,52 @@
 					"name": "Vercel"
 				},
 				{
-					"name": "PostHog"
-				},
-				{
 					"name": "Datadog RUM",
 					"version": "7.5.0"
 				}
 			],
 			"wappalyzer": [
 				{
-					"name": "Next.js"
+					"name": "Base UI"
+				},
+				{
+					"name": "core-js",
+					"version": "3.49.0"
+				},
+				{
+					"name": "Datadog"
+				},
+				{
+					"name": "Framer Motion"
+				},
+				{
+					"name": "Next.js",
+					"version": "16.4.6"
+				},
+				{
+					"name": "Open Graph"
+				},
+				{
+					"name": "PostHog"
+				},
+				{
+					"name": "Priority Hints"
+				},
+				{
+					"name": "Prism"
 				},
 				{
 					"name": "React"
+				},
+				{
+					"name": "RSS"
+				},
+				{
+					"name": "Tailwind CSS"
+				},
+				{
+					"name": "Three.js",
+					"version": "149"
 				},
 				{
 					"name": "Turbopack"
@@ -980,6 +1044,9 @@
 					"name": "Base UI"
 				},
 				{
+					"name": "HTTP/3"
+				},
+				{
 					"name": "Leafly"
 				},
 				{
@@ -1005,6 +1072,12 @@
 				},
 				{
 					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
+				},
+				{
+					"name": "Vercel Analytics"
 				}
 			]
 		},
@@ -1092,9 +1165,6 @@
 				},
 				{
 					"name": "Google Tag Manager"
-				},
-				{
-					"name": "Algolia"
 				}
 			],
 			"wappalyzer": [
@@ -1106,9 +1176,6 @@
 				},
 				{
 					"name": "Base UI"
-				},
-				{
-					"name": "Cloudflare"
 				},
 				{
 					"name": "Framer Motion"
@@ -1147,9 +1214,6 @@
 				},
 				{
 					"name": "Turbopack"
-				},
-				{
-					"name": "Vercel"
 				}
 			]
 		},
@@ -1164,9 +1228,6 @@
 				},
 				{
 					"name": "Tailwind CSS"
-				},
-				{
-					"name": "Google Fonts"
 				},
 				{
 					"name": "Vite"
@@ -1333,6 +1394,9 @@
 					"name": "Fathom"
 				},
 				{
+					"name": "Netlify"
+				},
+				{
 					"name": "Open Graph"
 				},
 				{
@@ -1381,7 +1445,8 @@
 					"name": "Google Analytics"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.80-beta"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -1529,12 +1594,6 @@
 					"name": "Algolia"
 				},
 				{
-					"name": "Amazon CloudFront"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Braze"
 				},
 				{
@@ -1559,9 +1618,6 @@
 				},
 				{
 					"name": "Intercom"
-				},
-				{
-					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "Loop Returns"
@@ -1609,7 +1665,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.6.12"
+					"version": "3.37.0"
 				},
 				{
 					"name": "Swiper"
@@ -1712,7 +1768,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.6.12"
+					"version": "3.37.0"
 				},
 				{
 					"name": "DoubleClick Floodlight"
@@ -1907,9 +1963,6 @@
 					"name": "Microsoft Advertising"
 				},
 				{
-					"name": "Google Ads"
-				},
-				{
 					"name": "Pinterest Tag"
 				},
 				{
@@ -1934,6 +1987,9 @@
 				},
 				{
 					"name": "Amazon Advertising"
+				},
+				{
+					"name": "Amazon Web Services"
 				},
 				{
 					"name": "Amazon Webstore"
@@ -2116,7 +2172,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.5.7"
+					"version": "3.36.1"
 				},
 				{
 					"name": "PhotoSwipe"
@@ -2234,7 +2290,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "2.5.7"
+					"version": "3.36.1"
 				},
 				{
 					"name": "Criteo"
@@ -2442,6 +2498,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "AdRoll"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Bootstrap"
 				},
 				{
@@ -2521,6 +2583,9 @@
 				},
 				{
 					"name": "RxJS"
+				},
+				{
+					"name": "Shopify"
 				},
 				{
 					"name": "SpeedCurve",
@@ -3634,9 +3699,6 @@
 				},
 				{
 					"name": "React"
-				},
-				{
-					"name": "Google Fonts"
 				},
 				{
 					"name": "Sign in with Google"

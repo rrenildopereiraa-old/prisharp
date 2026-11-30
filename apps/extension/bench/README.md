@@ -6,14 +6,14 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 
 | Tool       | Right | Wrong | Missed | Right, with a version |
 | ---------- | ----- | ----- | ------ | --------------------- |
-| Prisharp   | 473   | 0     | 87     | 89                    |
-| Wappalyzer | 460   | 10    | 100    | 89                    |
+| Prisharp   | 479   | 0     | 91     | 93                    |
+| Wappalyzer | 471   | 12    | 99     | 93                    |
 
 - **Right:** found, and really on the site.
 - **Wrong:** found, but not on the site: a false positive.
 - **Missed:** on the site, found by the other tool only.
 
-93 findings are still unchecked and left out of the score.
+87 findings are still unchecked and left out of the score.
 
 ## By site
 
@@ -105,6 +105,7 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Cloudflare                   | ✓        |            | right     |
 | Google Analytics             | ✓        | GA4        | right     |
 | Microsoft Clarity            | ✓        | ✓          | right     |
+| Marketo                      | ✓        | 165        | right     |
 | Sentry                       | ✓        | ✓          | right     |
 | Vercel Speed Insights        | ✓        |            | right     |
 | Google Tag Manager           | ✓        | ✓          | right     |
@@ -120,31 +121,35 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Open Graph                   |          | ✓          | ignore    |
 | OpenAI Ads Measurement Pixel |          | ✓          | right     |
 | Priority Hints               |          | ✓          | ignore    |
+| PyScript                     |          | ✓          | wrong     |
+| Python                       |          | ✓          | ignore    |
 | Statsig                      |          | 3.33.3     | right     |
 | Tailwind CSS                 |          | ✓          | unchecked |
 | Transcend                    |          | ✓          | right     |
 
 ### https://www.figma.com/
 
-| Technology          | Prisharp | Wappalyzer | Verdict   |
-| ------------------- | -------- | ---------- | --------- |
-| Next.js             | 15.5.24  | 15.5.24    | right     |
-| Next.js App Router  | ✓        |            | right     |
-| Sanity              | ✓        | ✓          | right     |
-| React               | ✓        | ✓          | right     |
-| Emotion             | ✓        | ✓          | right     |
-| Webpack             | ✓        |            | right     |
-| Netlify             | ✓        |            | right     |
-| Amazon Web Services | ✓        |            | right     |
-| Amazon CloudFront   | ✓        |            | right     |
-| Sign in with Google | ✓        |            | unchecked |
-| Sentry              | ✓        | ✓          | right     |
-| Vimeo               | ✓        |            | right     |
-| Framer Motion       |          | ✓          | unchecked |
-| Open Graph          |          | ✓          | ignore    |
-| Priority Hints      |          | ✓          | ignore    |
-| PWA                 |          | ✓          | ignore    |
-| Statsig             |          | 3.29.1     | right     |
+| Technology            | Prisharp | Wappalyzer | Verdict   |
+| --------------------- | -------- | ---------- | --------- |
+| Next.js               | 15.5.24  | 15.5.24    | right     |
+| Next.js App Router    | ✓        |            | right     |
+| Sanity                | ✓        | ✓          | right     |
+| React                 | ✓        | ✓          | right     |
+| Emotion               | ✓        | ✓          | right     |
+| Webpack               | ✓        |            | right     |
+| Netlify               | ✓        | ✓          | right     |
+| Amazon Web Services   | ✓        | ✓          | right     |
+| Amazon CloudFront     | ✓        | ✓          | right     |
+| Sign in with Google   | ✓        | ✓          | right     |
+| Sentry                | ✓        | ✓          | right     |
+| Vimeo                 | ✓        |            | right     |
+| Framer Motion         |          | ✓          | unchecked |
+| HTTP/3                |          | ✓          | ignore    |
+| Microsoft Advertising |          | ✓          | unchecked |
+| Open Graph            |          | ✓          | ignore    |
+| Priority Hints        |          | ✓          | ignore    |
+| PWA                   |          | ✓          | ignore    |
+| Statsig               |          | 3.29.1     | right     |
 
 ### https://supabase.com/
 
@@ -231,19 +236,23 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 
 | Technology         | Prisharp | Wappalyzer | Verdict   |
 | ------------------ | -------- | ---------- | --------- |
-| Next.js            | 16.4.6   | ✓          | right     |
+| Next.js            | 16.4.6   | 16.4.6     | right     |
 | Next.js App Router | ✓        |            | right     |
 | React              | ✓        | ✓          | right     |
-| Three.js           | 149      |            | unchecked |
-| core-js            | 3.49.0   |            | unchecked |
-| Prism              | ✓        |            | unchecked |
-| Base UI            | ✓        |            | right     |
+| Three.js           | 149      | 149        | right     |
+| core-js            | 3.49.0   | 3.49.0     | right     |
+| Prism              | ✓        | ✓          | right     |
+| Base UI            | ✓        | ✓          | right     |
 | React Aria         | ✓        |            | right     |
-| Tailwind CSS       | ✓        |            | unchecked |
+| Tailwind CSS       | ✓        | ✓          | right     |
 | Turbopack          | ✓        | ✓          | right     |
 | Vercel             | ✓        |            | right     |
-| PostHog            | ✓        |            | unchecked |
-| Datadog RUM        | 7.5.0    |            | unchecked |
+| Datadog RUM        | 7.5.0    | ✓          | right     |
+| Framer Motion      |          | ✓          | unchecked |
+| Open Graph         |          | ✓          | ignore    |
+| PostHog            |          | ✓          | right     |
+| Priority Hints     |          | ✓          | ignore    |
+| RSS                |          | ✓          | ignore    |
 
 ### https://react.dev/
 
@@ -264,23 +273,24 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 
 ### https://nextjs.org/docs
 
-| Technology         | Prisharp         | Wappalyzer | Verdict   |
-| ------------------ | ---------------- | ---------- | --------- |
-| Next.js            | 16.5.0-canary.67 | ✓          | right     |
-| Next.js App Router | ✓                |            | right     |
-| Fumadocs           | ✓                |            | right     |
-| React              | ✓                | ✓          | right     |
-| Base UI            | ✓                | ✓          | right     |
-| Radix UI           | ✓                | ✓          | right     |
-| shadcn/ui          | ✓                |            | right     |
-| React Aria         | ✓                | ✓          | right     |
-| Tailwind CSS       | ✓                | ✓          | right     |
-| Turbopack          | ✓                | ✓          | right     |
-| Vercel             | ✓                |            | unchecked |
-| Vercel Analytics   | ✓                |            | right     |
-| Leafly             |                  | ✓          | wrong     |
-| Open Graph         |                  | ✓          | ignore    |
-| Priority Hints     |                  | ✓          | ignore    |
+| Technology         | Prisharp         | Wappalyzer | Verdict |
+| ------------------ | ---------------- | ---------- | ------- |
+| Next.js            | 16.5.0-canary.67 | ✓          | right   |
+| Next.js App Router | ✓                |            | right   |
+| Fumadocs           | ✓                |            | right   |
+| React              | ✓                | ✓          | right   |
+| Base UI            | ✓                | ✓          | right   |
+| Radix UI           | ✓                | ✓          | right   |
+| shadcn/ui          | ✓                |            | right   |
+| React Aria         | ✓                | ✓          | right   |
+| Tailwind CSS       | ✓                | ✓          | right   |
+| Turbopack          | ✓                | ✓          | right   |
+| Vercel             | ✓                | ✓          | right   |
+| Vercel Analytics   | ✓                | ✓          | right   |
+| HTTP/3             |                  | ✓          | ignore  |
+| Leafly             |                  | ✓          | wrong   |
+| Open Graph         |                  | ✓          | ignore  |
+| Priority Hints     |                  | ✓          | ignore  |
 
 ### https://docs.astro.build/
 
@@ -307,11 +317,11 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Headless UI        | ✓        | ✓          | right     |
 | Tailwind CSS       | ✓        | ✓          | right     |
 | Turbopack          | ✓        | ✓          | right     |
-| Vercel             | ✓        | ✓          | right     |
-| Cloudflare         | ✓        | ✓          | right     |
+| Vercel             | ✓        |            | right     |
+| Cloudflare         | ✓        |            | right     |
 | Google Analytics   | ✓        | GA4        | right     |
 | Google Tag Manager | ✓        | ✓          | right     |
-| Algolia            | ✓        | ✓          | right     |
+| Algolia            |          | ✓          | right     |
 | Algolia DocSearch  |          | ✓          | right     |
 | Base UI            |          | ✓          | unchecked |
 | Framer Motion      |          | ✓          | unchecked |
@@ -327,11 +337,11 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | VitePress         | 2.0.0    | ✓          | right   |
 | Vue               | ✓        | ✓          | right   |
 | Tailwind CSS      | ✓        | ✓          | right   |
-| Google Fonts      | ✓        | ✓          | right   |
 | Vite              | ✓        | ✓          | right   |
 | Netlify           | ✓        | ✓          | right   |
 | Algolia           | ✓        |            | right   |
 | Algolia DocSearch | ✓        |            | right   |
+| Google Fonts      |          | ✓          | wrong   |
 | Open Graph        |          | ✓          | ignore  |
 | RSS               |          | ✓          | ignore  |
 
@@ -364,45 +374,45 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 
 ### https://vuejs.org/
 
-| Technology        | Prisharp | Wappalyzer | Verdict   |
-| ----------------- | -------- | ---------- | --------- |
-| VitePress         | 2.0.0    | ✓          | right     |
-| Vue               | ✓        | ✓          | right     |
-| Google Fonts      | ✓        |            | right     |
-| Vite              | ✓        | ✓          | right     |
-| Netlify           | ✓        |            | unchecked |
-| Fathom            | ✓        | ✓          | right     |
-| Algolia           | ✓        |            | right     |
-| Algolia DocSearch | ✓        |            | right     |
-| Open Graph        |          | ✓          | ignore    |
+| Technology        | Prisharp | Wappalyzer | Verdict |
+| ----------------- | -------- | ---------- | ------- |
+| VitePress         | 2.0.0    | ✓          | right   |
+| Vue               | ✓        | ✓          | right   |
+| Google Fonts      | ✓        |            | right   |
+| Vite              | ✓        | ✓          | right   |
+| Netlify           | ✓        | ✓          | right   |
+| Fathom            | ✓        | ✓          | right   |
+| Algolia           | ✓        |            | right   |
+| Algolia DocSearch | ✓        |            | right   |
+| Open Graph        |          | ✓          | ignore  |
 
 ### https://www.allbirds.com/
 
-| Technology         | Prisharp | Wappalyzer | Verdict   |
-| ------------------ | -------- | ---------- | --------- |
-| Shopify            | ✓        | ✓          | right     |
-| React              | ✓        |            | right     |
-| Vue                | 3.5.31   | ✓          | right     |
-| core-js            | 2.6.12   | 2.6.12     | right     |
-| Swiper             | ✓        | ✓          | right     |
-| Tailwind CSS       | ✓        | ✓          | right     |
-| Google Fonts       | ✓        | ✓          | right     |
-| Webpack            | ✓        |            | right     |
-| Cloudflare         | ✓        |            | right     |
-| Google Analytics   | ✓        | ✓          | right     |
-| Microsoft Clarity  | ✓        | ✓          | right     |
-| Google Tag Manager | ✓        | ✓          | right     |
-| Elevar             | ✓        |            | right     |
-| OneTrust           | ✓        | ✓          | right     |
-| Attentive          | ✓        | ✓          | right     |
-| Apple Pay          |          | ✓          | right     |
-| Datadog RUM        |          | ✓          | unchecked |
-| Framer Motion      |          | ✓          | unchecked |
-| GSAP               |          | ✓          | unchecked |
-| Open Graph         |          | ✓          | ignore    |
-| PayPal             |          | ✓          | unchecked |
-| Priority Hints     |          | ✓          | ignore    |
-| Shop Pay           |          | ✓          | unchecked |
+| Technology         | Prisharp    | Wappalyzer | Verdict   |
+| ------------------ | ----------- | ---------- | --------- |
+| Shopify            | ✓           | ✓          | right     |
+| React              | ✓           |            | right     |
+| Vue                | 3.5.31      | ✓          | right     |
+| core-js            | 2.6.12      | 2.6.12     | right     |
+| Swiper             | ✓           | ✓          | right     |
+| Tailwind CSS       | ✓           | ✓          | right     |
+| Google Fonts       | ✓           | ✓          | right     |
+| Webpack            | ✓           |            | right     |
+| Cloudflare         | ✓           |            | right     |
+| Google Analytics   | ✓           | ✓          | right     |
+| Microsoft Clarity  | 0.8.80-beta | ✓          | right     |
+| Google Tag Manager | ✓           | ✓          | right     |
+| Elevar             | ✓           |            | right     |
+| OneTrust           | ✓           | ✓          | right     |
+| Attentive          | ✓           | ✓          | right     |
+| Apple Pay          |             | ✓          | right     |
+| Datadog RUM        |             | ✓          | unchecked |
+| Framer Motion      |             | ✓          | unchecked |
+| GSAP               |             | ✓          | unchecked |
+| Open Graph         |             | ✓          | ignore    |
+| PayPal             |             | ✓          | unchecked |
+| Priority Hints     |             | ✓          | ignore    |
+| Shop Pay           |             | ✓          | unchecked |
 
 ### https://www.gymshark.com/
 
@@ -414,8 +424,8 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | React                 | ✓        | ✓          | right     |
 | core-js               | 3.32.2   | 3.32.2     | right     |
 | Webpack               | ✓        |            | right     |
-| Amazon Web Services   | ✓        | ✓          | right     |
-| Amazon CloudFront     | ✓        | ✓          | right     |
+| Amazon Web Services   | ✓        |            | right     |
+| Amazon CloudFront     | ✓        |            | right     |
 | Google Analytics      | ✓        | ✓          | right     |
 | mParticle             | ✓        | 2.3        | right     |
 | Dynamic Yield         | ✓        |            | right     |
@@ -429,7 +439,6 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Braze                 | ✓        | ✓          | right     |
 | Afterpay              |          | ✓          | unchecked |
 | Cart Functionality    |          | ✓          | ignore    |
-| Linkedin Insight Tag  |          | ✓          | unchecked |
 | Loop Returns          |          | ✓          | unchecked |
 | Open Graph            |          | ✓          | ignore    |
 | PWA                   |          | ✓          | ignore    |
@@ -442,7 +451,7 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Nosto                     | ✓        | ✓          | right     |
 | Vue                       | 3.5.38   | ✓          | right     |
 | Lit                       | 4.2.2    | 3.3.3      | right     |
-| core-js                   | 2.6.12   | 2.6.12     | right     |
+| core-js                   | 3.37.0   | 3.37.0     | right     |
 | Swiper                    | ✓        | ✓          | right     |
 | Google Fonts              | ✓        | ✓          | right     |
 | Webpack                   | ✓        |            | right     |
@@ -514,12 +523,12 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Facebook Pixel               | 2.9.441  | 2.9.441    | right     |
 | TikTok Pixel                 | ✓        | ✓          | right     |
 | Microsoft Advertising        | ✓        | ✓          | right     |
-| Google Ads                   | ✓        |            | right     |
 | Pinterest Tag                | ✓        | ✓          | right     |
 | Snap Pixel                   | ✓        |            | right     |
 | Reddit Pixel                 | ✓        | ✓          | right     |
 | Video.js                     | ✓        | ✓          | right     |
 | Akamai Bot Manager           |          | ✓          | unchecked |
+| Amazon Web Services          |          | ✓          | unchecked |
 | Amazon Webstore              |          | ✓          | wrong     |
 | Boomerang                    |          | ✓          | right     |
 | Cart Functionality           |          | ✓          | ignore    |
@@ -563,8 +572,8 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | WordPress                        | ✓        | ✓          | right     |
 | React                            | ✓        | ✓          | right     |
 | MobX                             | ✓        | ✓          | right     |
-| core-js                          | 2.5.7    | 2.5.7      | right     |
-| PhotoSwipe                       | ✓        |            | unchecked |
+| core-js                          | 3.36.1   | 3.36.1     | right     |
+| PhotoSwipe                       | ✓        |            | right     |
 | Headless UI                      | ✓        | ✓          | right     |
 | Turbopack                        | ✓        | ✓          | right     |
 | Webpack                          | ✓        |            | right     |
@@ -649,6 +658,8 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Piano                  | ✓        | ✓          | right     |
 | reCAPTCHA              | ✓        | ✓          | right     |
 | Sourcepoint            | ✓        |            | right     |
+| AdRoll                 |          | ✓          | unchecked |
+| Amazon Web Services    |          | ✓          | unchecked |
 | Bootstrap              |          | ✓          | wrong     |
 | CUE                    |          | ✓          | unchecked |
 | DoubleClick Floodlight |          | ✓          | unchecked |
@@ -661,6 +672,7 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | PWA                    |          | ✓          | ignore    |
 | RequireJS              |          | 2.0.5      | right     |
 | RxJS                   |          | ✓          | unchecked |
+| Shopify                |          | ✓          | unchecked |
 | Taboola                |          | ✓          | unchecked |
 
 ### https://www.theguardian.com/
@@ -761,7 +773,7 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Integral Ad Science    | ✓        | ✓          | right     |
 | Gladly                 | ✓        | ✓          | right     |
 | Wunderkind             | ✓        | ✓          | right     |
-| Boomerang              |          | ✓          | unchecked |
+| Boomerang              |          | ✓          | right     |
 | DoubleClick Floodlight |          | ✓          | right     |
 | FingerprintJS          |          | ✓          | unchecked |
 | Firework               |          | ✓          | unchecked |
@@ -940,13 +952,13 @@ Run on 2026-11-30, Prisharp 1.4.0 against Wappalyzer 6.12.9, on 40 of 40 sites.
 | Framer                       | ✓        | ✓          | right     |
 | Shopify                      | ✓        | ✓          | right     |
 | React                        | ✓        | ✓          | right     |
-| Google Fonts                 | ✓        | ✓          | right     |
 | Sign in with Google          | ✓        | ✓          | right     |
 | Google Analytics             | ✓        | ✓          | right     |
 | HubSpot Analytics            | ✓        | ✓          | right     |
 | Google Tag Manager           | ✓        | ✓          | right     |
 | LinkedIn Insight Tag         | ✓        | ✓          | right     |
 | Framer Motion                |          | ✓          | unchecked |
+| Google Fonts                 |          | ✓          | right     |
 | HTTP/3                       |          | ✓          | ignore    |
 | Open Graph                   |          | ✓          | ignore    |
 | OpenAI Ads Measurement Pixel |          | ✓          | right     |

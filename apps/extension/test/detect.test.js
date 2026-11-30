@@ -4216,3 +4216,32 @@ test("Shopify from a headless store's Storefront API", () => {
 	);
 	assert.ok(found.includes("Shopify"), found.join(", "));
 });
+
+test("a preconnect address alone shows nothing, and Google Fonts and PostHog show from what they load", () => {
+	const bare = names(
+		detect(
+			page({
+				resources: [
+					"https://fonts.googleapis.com/",
+					"https://us.i.posthog.com/",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!bare.includes("Google Fonts"), bare.join(", "));
+	assert.ok(!bare.includes("PostHog"), bare.join(", "));
+	const found = names(
+		detect(
+			page({
+				css: "@font-face{font-family:EB Garamond;src:url(https://fonts.gstatic.com/s/ebgaramond/v33/a.woff2)}",
+				resources: [
+					"https://resend.com/relay-qWzP/static/1.438.21/posthog-recorder.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("Google Fonts"), found.join(", "));
+	assert.ok(found.includes("PostHog"), found.join(", "));
+});

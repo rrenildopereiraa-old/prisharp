@@ -103,6 +103,7 @@
 	"https://resend.com/": {
 		"Base UI": "right",
 		"Next.js App Router": "right",
+		"PostHog": "right",
 		"React Aria": "right",
 		"Vercel": "right"
 	},
@@ -121,8 +122,11 @@
 		"Webpack": "right"
 	},
 	"https://tailwindcss.com/": {
+		"Algolia": "right",
 		"Algolia DocSearch": "right",
-		"Next.js App Router": "right"
+		"Cloudflare": "right",
+		"Next.js App Router": "right",
+		"Vercel": "right"
 	},
 	"https://techcrunch.com/": {
 		"Admiral": "right",
@@ -153,7 +157,8 @@
 	},
 	"https://vite.dev/": {
 		"Algolia": "right",
-		"Algolia DocSearch": "right"
+		"Algolia DocSearch": "right",
+		"Google Fonts": "wrong"
 	},
 	"https://vuejs.org/": {
 		"Algolia": "right",
@@ -202,6 +207,7 @@
 		"Webpack": "right"
 	},
 	"https://www.framer.com/": {
+		"Google Fonts": "right",
 		"OpenAI Ads Measurement Pixel": "right",
 		"Shopify": "right"
 	},
@@ -277,6 +283,7 @@
 		"LiveRamp": "right",
 		"Magnite": "right",
 		"OpenX": "right",
+		"PhotoSwipe": "right",
 		"PubMatic": "right",
 		"Rubicon Project": "right",
 		"Sailthru": "right",
@@ -287,6 +294,7 @@
 		"Zephr": "right"
 	},
 	"https://www.wired.com/": {
+		"Boomerang": "right",
 		"DoubleClick Floodlight": "right",
 		"Google Ads": "right",
 		"Index Exchange": "right",
