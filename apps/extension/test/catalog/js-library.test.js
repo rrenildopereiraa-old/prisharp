@@ -236,7 +236,7 @@ test("charts, dates, animation and streams, from their globals and the keys they
 		[{ js: { "Dropzone.version": "6.0.0-beta.2" } }, "Dropzone 6.0.0-beta.2"],
 		[{ domKey: ["dropzone"] }, "Dropzone"],
 	];
-	for (const [overrides, name] of cases)
+	for (const [overrides, name] of /** @type {[object, string][]} */ (cases))
 		assert.ok(
 			on(overrides).includes(name),
 			`${name} from ${JSON.stringify(overrides)}`,

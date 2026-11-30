@@ -86,6 +86,7 @@ const marks = {
 	"google-ads": "siGoogleads",
 	"google-analytics": "siGoogleanalytics",
 	"google-cloud": "siGooglecloud",
+	googleadsense: "siGoogleadsense",
 	googlechrome: "siGooglechrome",
 	googlemaps: "siGooglemaps",
 	googlesignin: "siGoogle",
@@ -411,6 +412,8 @@ const icons = {
 //   SortableJS the logo its site shows. SlimSelect's site serves only a
 //   16px icon. Tom Select and noUiSlider have never published a logo, so
 //   each is its initial, in the panel's ink.
+// - Starlight: the star starlight.astro.build serves as its favicon, in its
+//   own gradient, the same in both themes.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -622,6 +625,7 @@ const local = {
 	speedcurve: false,
 	stackadapt: false,
 	stamped: true,
+	starlight: false,
 	statcounter: false,
 	statsig: false,
 	storylane: false,

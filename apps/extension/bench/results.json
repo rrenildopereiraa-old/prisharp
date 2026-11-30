@@ -376,6 +376,9 @@
 					"name": "Amazon Web Services"
 				},
 				{
+					"name": "Base UI"
+				},
+				{
 					"name": "core-js",
 					"version": "3.32.2"
 				},
@@ -471,6 +474,12 @@
 					"name": "Motion"
 				},
 				{
+					"name": "Day.js"
+				},
+				{
+					"name": "RxJS"
+				},
+				{
 					"name": "Emotion"
 				},
 				{
@@ -516,9 +525,6 @@
 				},
 				{
 					"name": "HTTP/3"
-				},
-				{
-					"name": "Microsoft Advertising"
 				},
 				{
 					"name": "Netlify"
@@ -684,6 +690,9 @@
 				},
 				{
 					"name": "Prism"
+				},
+				{
+					"name": "Day.js"
 				},
 				{
 					"name": "Radix UI"
@@ -1099,6 +1108,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Base UI"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
 					"name": "Leafly"
 				},
 				{
@@ -1124,6 +1139,9 @@
 				},
 				{
 					"name": "Turbopack"
+				},
+				{
+					"name": "Vercel"
 				},
 				{
 					"name": "Vercel Analytics"
@@ -1516,8 +1534,7 @@
 					"name": "Google Analytics"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.80-beta"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -1562,6 +1579,9 @@
 					"name": "GSAP"
 				},
 				{
+					"name": "Material UI"
+				},
+				{
 					"name": "Microsoft Clarity"
 				},
 				{
@@ -1575,6 +1595,9 @@
 				},
 				{
 					"name": "Priority Hints"
+				},
+				{
+					"name": "React"
 				},
 				{
 					"name": "Shop Pay"
@@ -1902,6 +1925,9 @@
 					"version": "GA4"
 				},
 				{
+					"name": "Google Font API"
+				},
+				{
 					"name": "Google Tag Manager"
 				},
 				{
@@ -1917,6 +1943,9 @@
 					"name": "jsDelivr"
 				},
 				{
+					"name": "Klarna Checkout"
+				},
+				{
 					"name": "Klaviyo"
 				},
 				{
@@ -1924,6 +1953,14 @@
 				},
 				{
 					"name": "LazySizes"
+				},
+				{
+					"name": "lit-element",
+					"version": "4.2.2"
+				},
+				{
+					"name": "lit-html",
+					"version": "3.3.3"
 				},
 				{
 					"name": "Microsoft Advertising"
@@ -2073,9 +2110,6 @@
 					"name": "The Trade Desk"
 				},
 				{
-					"name": "Campaign Manager 360"
-				},
-				{
 					"name": "Video.js"
 				},
 				{
@@ -2094,9 +2128,6 @@
 				},
 				{
 					"name": "Amazon Advertising"
-				},
-				{
-					"name": "Amazon Web Services"
 				},
 				{
 					"name": "Amazon Webstore"
@@ -2730,6 +2761,9 @@
 					"version": "3.10.2"
 				},
 				{
+					"name": "Day.js"
+				},
+				{
 					"name": "Emotion"
 				},
 				{
@@ -2819,7 +2853,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.77"
+					"version": "0.8.80-beta"
 				},
 				{
 					"name": "HubSpot Analytics"
@@ -2904,6 +2938,9 @@
 					"name": "Funding Choices"
 				},
 				{
+					"name": "Google AdSense"
+				},
+				{
 					"name": "Google Analytics",
 					"version": "GA4"
 				},
@@ -2937,8 +2974,7 @@
 					"name": "LiveIntent"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.77"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "MySQL"

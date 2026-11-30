@@ -319,7 +319,6 @@ export const technologies = [
 		website: "https://starlight.astro.build",
 		npm: "@astrojs/starlight",
 		category: "Site generator",
-		icon: "astro",
 		implies: ["astro"],
 		signals: [{ meta: ["generator", /^Starlight v?([\d.]+)/i] }],
 	},
@@ -4921,6 +4920,21 @@ export const technologies = [
 		category: "Ads & tags",
 		icon: "cloudflare",
 		signals: [{ resource: /\/cdn-cgi\/zaraz\// }, { js: "zarazData" }],
+	},
+	{
+		id: "google-adsense",
+		name: "Google AdSense",
+		website: "https://adsense.google.com",
+		category: "Ads & tags",
+		icon: "googleadsense",
+		// the script every AdSense ad unit loads, and the queue its units push to
+		signals: [
+			{
+				resource:
+					/\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/,
+			},
+			{ js: "adsbygoogle.loaded" },
+		],
 	},
 	// Paywall
 	{
