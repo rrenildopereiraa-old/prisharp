@@ -3651,3 +3651,243 @@ test("video players, chat, scheduling, surveys and messaging", () => {
 		},
 	]);
 });
+
+test("experience analytics, personalization and tag managers, from their scripts", () => {
+	finds([
+		{ name: "Adobe Analytics", page: { js: { s_c_il: true } } },
+		{
+			name: "Adobe Analytics",
+			version: "2.23.0",
+			page: {
+				resources: [
+					"https://smetrics.lpl.com/b/ss/lpl-global/1/JS-2.23.0-LGU4/s65610517812447?AQB=1&ndh=1",
+				],
+			},
+		},
+		{
+			name: "Quantum Metric",
+			page: {
+				resources: ["https://cdn.quantummetric.com/qscripts/quantum-usbank.js"],
+			},
+		},
+		{ name: "Quantum Metric", page: { js: { QuantumMetricAPI: true } } },
+		{
+			name: "Decibel",
+			page: {
+				resources: ["https://cdn.decibelinsight.net/i/13798/517613/di.js"],
+			},
+		},
+		{
+			name: "Dynamic Yield",
+			page: {
+				resources: ["https://cdn.dynamicyield.com/api/8777046/api_dynamic.js"],
+			},
+		},
+		{
+			name: "Salesforce Personalization",
+			page: {
+				resources: [
+					"https://cdn.evgnet.com/beacon/b55685555553mvdzw3n3n3o2745303/idexx_prod/scripts/evergage.min.js",
+				],
+			},
+		},
+		{
+			name: "Ensighten",
+			page: {
+				resources: ["https://nexus.ensighten.com/uw-jal/g_stage/Bootstrap.js"],
+			},
+		},
+		{
+			name: "Ensighten",
+			page: { js: { "Bootstrapper.ensightenOptions": true } },
+		},
+	]);
+});
+
+test("shop search, reviews and chat, from the scripts they load", () => {
+	finds([
+		{
+			name: "Klevu",
+			page: { resources: ["https://js.klevu.com/core/v2/klevu.js"] },
+		},
+		{
+			name: "Searchanise",
+			page: {
+				resources: [
+					"https://searchanise-ef84.kxcdn.com/widgets/shopify/init.js?a=4C5v9X2D6x&shop=ad-jewelers.myshopify.com",
+				],
+			},
+		},
+		{
+			name: "Boost Commerce",
+			page: {
+				resources: [
+					"https://cdn.boostcommerce.io/widget-integration/1.74.0/bc-widget-integration.js",
+				],
+			},
+		},
+		{
+			name: "Boost Commerce",
+			page: {
+				resources: [
+					"https://services.mybcapps.com/bc-sf-filter/search/products?shop=bulbheadstore2.myshopify.com",
+				],
+			},
+		},
+		{
+			name: "Bazaarvoice",
+			page: {
+				resources: [
+					"https://apps.bazaarvoice.com/deployments/maurices/sfcc_site/production/en_US/bv.js",
+				],
+			},
+		},
+		{
+			name: "Bazaarvoice",
+			page: {
+				resources: [
+					"https://cdn.shopify.com/proxy/a9ad6b821f009761f140758b00d6a40784495ea7c0702239644ff542622779be/apps.bazaarvoice.com/deployments/orgain/main_site/production/en_US/bv.js",
+				],
+			},
+		},
+		{
+			name: "PowerReviews",
+			version: "4.1",
+			page: { resources: ["https://ui.powerreviews.com/stable/4.1/ui.js"] },
+		},
+		{
+			name: "LivePerson",
+			page: {
+				resources: ["https://lptag.liveperson.net/tag/tag.js?site=41916303"],
+			},
+		},
+		{ name: "LivePerson", page: { js: { "lpTag.site": "41916303" } } },
+		{
+			name: "Genesys Cloud",
+			page: {
+				resources: [
+					"https://apps.usw2.pure.cloud/genesys-bootstrap/genesys.min.js",
+				],
+			},
+		},
+	]);
+});
+
+test("product tours and feedback surveys, from the scripts they load", () => {
+	finds([
+		{
+			name: "Appcues",
+			page: { resources: ["https://fast.appcues.com/73984.js"] },
+		},
+		{
+			name: "Userpilot",
+			version: "1.8.37",
+			page: {
+				resources: ["https://js.userpilot.io/sdk/version/1.8.37/app.js"],
+			},
+		},
+		{
+			name: "Userpilot",
+			page: { resources: ["https://js.userpilot.io/sdk/latest.js"] },
+		},
+		{
+			name: "WalkMe",
+			page: {
+				resources: [
+					"https://eu-cdn.walkme.com/users/40a2e45a97ea4609bedd5df31a46a24f/walkme_40a2e45a97ea4609bedd5df31a46a24f_https.js",
+				],
+			},
+		},
+		{
+			name: "Chameleon",
+			page: {
+				resources: [
+					"https://fast.trychameleon.com/messo/S81l30GKEAEg0lVvoPxjgZH2I2VJXaEsGpSwG8N8zmqtJ4-1HFTyk-BsCqJyX7n5fV70OO/messo.min.js",
+				],
+			},
+		},
+		{
+			name: "Navattic",
+			page: {
+				resources: [
+					"https://js.navattic.com/sdk.js?key=pkey_cm34kfo6g00onrs3b37ac1gyi",
+				],
+			},
+		},
+		{
+			name: "Storylane",
+			page: { resources: ["https://js.storylane.io/js/v1/storylane.js"] },
+		},
+		{
+			name: "Medallia",
+			page: {
+				resources: [
+					"https://resources.digital-cloud-west.medallia.com/wdcwest/280885/onsite/embed.js",
+				],
+			},
+		},
+		{
+			name: "Usabilla",
+			page: { resources: ["https://w.usabilla.com/5f7593a51496.js?lv=1"] },
+		},
+		{
+			name: "Survicate",
+			page: {
+				resources: [
+					"https://survey.survicate.com/workspaces/345b9209909deb5ddc63e14cbed02c7a/web_surveys.js",
+				],
+			},
+		},
+	]);
+});
+
+test("translation and accessibility widgets, from the scripts they load", () => {
+	finds([
+		{
+			name: "Weglot",
+			page: { resources: ["https://cdn.weglot.com/weglot.min.js"] },
+		},
+		{
+			name: "Localize",
+			page: { resources: ["https://global.localizecdn.com/localize.js"] },
+		},
+		{
+			name: "Localize",
+			page: { resources: ["https://cdn.localizejs.com/localize.js"] },
+		},
+		{
+			name: "GTranslate",
+			page: {
+				resources: ["https://cdn.gtranslate.net/widgets/latest/dropdown.js"],
+			},
+		},
+		{
+			name: "UserWay",
+			page: { resources: ["https://cdn.userway.org/widget.js"] },
+		},
+		{
+			name: "accessiBe",
+			page: { resources: ["https://acsbapp.com/apps/app/dist/js/app.js"] },
+		},
+		{
+			name: "AudioEye",
+			page: { resources: ["https://wsmcdn.audioeye.com/aem.js"] },
+		},
+		{
+			name: "AudioEye",
+			page: { resources: ["https://ws.audioeye.com/ae.js"] },
+		},
+		{
+			name: "EqualWeb",
+			version: "5.0.10",
+			page: {
+				resources: ["https://cdn.equalweb.com/core/5.0.10/accessibility.js"],
+			},
+		},
+		{
+			name: "EqualWeb",
+			version: "4.5.12",
+			page: { js: { "interdeal.version": "4.5.12" } },
+		},
+	]);
+});

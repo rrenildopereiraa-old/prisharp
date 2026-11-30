@@ -49,6 +49,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Video: Brightcove, and JW Player with its version.
   - Chat, booking and surveys: Qualified, Gladly, Calendly, Formspree and Qualtrics.
   - Messaging: Braze, with its version.
+- 29 more, with new categories for product tours, translation and accessibility.
+  - Product tours: Appcues, Userpilot, with its version, WalkMe, Chameleon, Navattic and Storylane.
+  - Translation: Weglot, Localize and GTranslate.
+  - Accessibility widgets: UserWay, accessiBe, AudioEye and EqualWeb, EqualWeb with its version.
+  - Feedback surveys: Medallia, Usabilla and Survicate.
+  - Shop search and reviews: Klevu, Searchanise, Boost Commerce, Bazaarvoice and PowerReviews, PowerReviews with its version.
+  - Analytics and testing: Adobe Analytics, with its version, Quantum Metric, Decibel, Dynamic Yield and Salesforce Personalization.
+  - Also Ensighten for tags, and LivePerson and Genesys Cloud for chat.
 
 ### Changed
 
