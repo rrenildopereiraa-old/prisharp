@@ -83,10 +83,13 @@
 		"Foursixty": "right",
 		"Global-e": "right",
 		"Google Ads": "right",
+		"Google Fonts": "right",
 		"Instant.Page": "right",
 		"ip-api": "right",
+		"Klarna": "right",
 		"Klaviyo Reviews": "right",
 		"LazySizes": "wrong",
+		"Lit": "right",
 		"PayPal": "right",
 		"Pinterest Ads": "right",
 		"Rakuten": "right",
@@ -111,10 +114,12 @@
 		"AngularJS": "wrong"
 	},
 	"https://nextjs.org/docs": {
+		"Base UI": "right",
 		"Fumadocs": "right",
 		"Leafly": "wrong",
 		"Next.js App Router": "right",
 		"shadcn/ui": "right",
+		"Vercel": "right",
 		"Vercel Analytics": "right"
 	},
 	"https://overreacted.io/": {
@@ -250,6 +255,7 @@
 		"Amazon Web Services": "wrong",
 		"Bootstrap": "wrong",
 		"Campaign Manager 360": "wrong",
+		"CUE": "wrong",
 		"DoubleVerify": "right",
 		"Fastly": "right",
 		"Font Awesome": "wrong",
