@@ -46,7 +46,12 @@ declare module "virtual:catalog/all" {
 
 /** The docs' list: every technology with all of its evidence. */
 declare module "virtual:catalog/docs" {
-	export const catalog: CatalogEntry[];
+	export const catalog: (CatalogEntry & {
+		/** The release it first shipped in; none while it's only in the dev build. */
+		since?: string;
+	})[];
+	/** The release in the stores: the latest in the changelog. */
+	export const store: string;
 	/** The categories, in the order the popup lists them. */
 	export const categories: string[];
 	/** Loads one category's logo files, by file name, in the order of `categories`. */

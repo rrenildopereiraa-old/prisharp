@@ -68,6 +68,11 @@ export function TechnologiesShape({ category }: { category: string }) {
 						Categories
 					</Button>
 				</div>
+				{/* the dots' legend, as the page draws it */}
+				<ul className="m:0 p:0 sst:none d:f fw:w cg:4 rg:1 fs:sm c:hint">
+					<li>In the stores, 1.0.0</li>
+					<li>Dev build only</li>
+				</ul>
 				<ul className="m:0 p:0 sst:none d:f fd:c">
 					{Array.from({ length: count }, (_, index) => (
 						<li key={index}>
@@ -76,7 +81,7 @@ export function TechnologiesShape({ category }: { category: string }) {
 								size="sm"
 								shape="none"
 								tabIndex={-1}
-								className="w:100% h:auto min-h:10 py:2 jc:sb ta:l ws:n fw:400"
+								className="w:100% h:auto min-h:10 py:2 g:3 jc:sb ta:l ws:n fw:400"
 							>
 								<span className="d:f ai:c g:3 min-w:0">
 									<span className="w:5 h:5 fs:0 bg:well" />
@@ -84,7 +89,12 @@ export function TechnologiesShape({ category }: { category: string }) {
 										{NAMES[index % NAMES.length]}
 									</span>
 								</span>
-								<span className="fs:0 c:hint">3 traces</span>
+								<span className="d:f ai:c g:4 fs:0 c:hint">
+									<span className="w:28">Since 1.0.0</span>
+									<span className="d:none w:18 ta:r @sm:d:ib @lg:d:none">
+										3 traces
+									</span>
+								</span>
 							</Button>
 						</li>
 					))}

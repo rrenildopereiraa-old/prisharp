@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The docs' Technologies page says which release each technology first came in, and whether the stores have it yet or only the dev build does, with a green or red dot explained above the list. Those the latest release added are marked New.
+
 ### Changed
 
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.
