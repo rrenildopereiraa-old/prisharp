@@ -294,7 +294,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.45.1"
+					"version": "3.32.2"
 				},
 				{
 					"name": "Turbopack"
@@ -310,9 +310,6 @@
 				},
 				{
 					"name": "Microsoft Clarity"
-				},
-				{
-					"name": "Marketo"
 				},
 				{
 					"name": "Sentry"
@@ -342,8 +339,14 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Base UI"
+				},
+				{
 					"name": "core-js",
-					"version": "3.45.1"
+					"version": "3.32.2"
 				},
 				{
 					"name": "DoubleClick Floodlight"
@@ -361,10 +364,6 @@
 				},
 				{
 					"name": "Linkedin Insight Tag"
-				},
-				{
-					"name": "Marketo",
-					"version": "165"
 				},
 				{
 					"name": "Microsoft Advertising"
@@ -387,12 +386,6 @@
 				},
 				{
 					"name": "Priority Hints"
-				},
-				{
-					"name": "PyScript"
-				},
-				{
-					"name": "Python"
 				},
 				{
 					"name": "React"
@@ -464,12 +457,6 @@
 				},
 				{
 					"name": "Framer Motion"
-				},
-				{
-					"name": "Google Sign-in"
-				},
-				{
-					"name": "Microsoft Advertising"
 				},
 				{
 					"name": "Next.js",
@@ -868,43 +855,10 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "core-js",
-					"version": "3.49.0"
-				},
-				{
-					"name": "Datadog"
-				},
-				{
-					"name": "Framer Motion"
-				},
-				{
-					"name": "Next.js",
-					"version": "16.4.6"
-				},
-				{
-					"name": "Open Graph"
-				},
-				{
-					"name": "PostHog"
-				},
-				{
-					"name": "Priority Hints"
-				},
-				{
-					"name": "Prism"
+					"name": "Next.js"
 				},
 				{
 					"name": "React"
-				},
-				{
-					"name": "RSS"
-				},
-				{
-					"name": "Tailwind CSS"
-				},
-				{
-					"name": "Three.js",
-					"version": "149"
 				},
 				{
 					"name": "Turbopack"
@@ -1026,9 +980,6 @@
 					"name": "Base UI"
 				},
 				{
-					"name": "HTTP/3"
-				},
-				{
 					"name": "Leafly"
 				},
 				{
@@ -1054,12 +1005,6 @@
 				},
 				{
 					"name": "Turbopack"
-				},
-				{
-					"name": "Vercel"
-				},
-				{
-					"name": "Vercel Analytics"
 				}
 			]
 		},
@@ -1388,9 +1333,6 @@
 					"name": "Fathom"
 				},
 				{
-					"name": "Netlify"
-				},
-				{
 					"name": "Open Graph"
 				},
 				{
@@ -1587,6 +1529,12 @@
 					"name": "Algolia"
 				},
 				{
+					"name": "Amazon CloudFront"
+				},
+				{
+					"name": "Amazon Web Services"
+				},
+				{
 					"name": "Braze"
 				},
 				{
@@ -1611,6 +1559,9 @@
 				},
 				{
 					"name": "Intercom"
+				},
+				{
+					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "Loop Returns"
@@ -1956,6 +1907,9 @@
 					"name": "Microsoft Advertising"
 				},
 				{
+					"name": "Google Ads"
+				},
+				{
 					"name": "Pinterest Tag"
 				},
 				{
@@ -1980,9 +1934,6 @@
 				},
 				{
 					"name": "Amazon Advertising"
-				},
-				{
-					"name": "Amazon Web Services"
 				},
 				{
 					"name": "Amazon Webstore"
@@ -2067,6 +2018,9 @@
 				},
 				{
 					"name": "VideoJS"
+				},
+				{
+					"name": "Zipkin"
 				}
 			]
 		},
@@ -2162,7 +2116,10 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
+				},
+				{
+					"name": "PhotoSwipe"
 				},
 				{
 					"name": "Headless UI"
@@ -2277,7 +2234,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
 				},
 				{
 					"name": "Criteo"
@@ -2366,6 +2323,9 @@
 				},
 				{
 					"name": "SHE Media"
+				},
+				{
+					"name": "Shopify"
 				},
 				{
 					"name": "Tailwind CSS"
@@ -2482,12 +2442,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "AdRoll"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Bootstrap"
 				},
 				{
@@ -2567,9 +2521,6 @@
 				},
 				{
 					"name": "RxJS"
-				},
-				{
-					"name": "Shopify"
 				},
 				{
 					"name": "SpeedCurve",
@@ -2693,9 +2644,6 @@
 				},
 				{
 					"name": "Google Publisher Tag"
-				},
-				{
-					"name": "Amazon Ads"
 				},
 				{
 					"name": "Facebook Pixel",
@@ -3544,9 +3492,6 @@
 					"name": "Open Graph"
 				},
 				{
-					"name": "PostgreSQL"
-				},
-				{
 					"name": "Priority Hints"
 				},
 				{
@@ -3570,9 +3515,6 @@
 				},
 				{
 					"name": "Sentry"
-				},
-				{
-					"name": "Supabase"
 				},
 				{
 					"name": "TikTok Pixel"
@@ -3730,6 +3672,9 @@
 				},
 				{
 					"name": "Google Tag Manager"
+				},
+				{
+					"name": "HTTP/3"
 				},
 				{
 					"name": "HubSpot"
