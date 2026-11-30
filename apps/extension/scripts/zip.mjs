@@ -14,17 +14,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { strToU8, zipSync } from "fflate";
-import { CHROME_ONLY, firefox } from "./firefox.mjs";
-
-const SHIPPED = [
-	"manifest.json",
-	"popup.html",
-	"offscreen.html",
-	"popup.css",
-	"src",
-	"icons",
-	"fonts",
-];
+import { CHROME_ONLY, firefox, SHIPPED, shipped } from "./firefox.mjs";
 
 const walk = (path) =>
 	statSync(path).isDirectory()
@@ -38,10 +28,10 @@ for (const name of readdirSync(".")) {
 }
 
 const files = Object.fromEntries(
-	SHIPPED.flatMap(walk).map((file) => [
-		file.split("\\").join("/"),
-		readFileSync(file),
-	]),
+	SHIPPED.flatMap(walk)
+		.map((file) => file.split("\\").join("/"))
+		.filter(shipped)
+		.map((file) => [file, readFileSync(file)]),
 );
 
 const write = (out, contents) => {

@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import { test } from "vite-plus/test";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page } from "../helpers.js";
+
+test("Tailwind CSS reads its version from the banner", () => {
+	const css =
+		"/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */";
+	assert.deepEqual(names(detect(page({ css }), technologies)), [
+		"Tailwind CSS 4.3.3",
+	]);
+});
+
+test("Yumma CSS shows from its stylesheet or its classes", () => {
+	const css = ".ai\\:c{align-items:center}.d\\:f{display:flex}";
+	assert.deepEqual(names(detect(page({ css }), technologies)), ["Yumma CSS"]);
+	assert.deepEqual(
+		names(detect(page({ classes: ["d:f", "jc:sb"] }), technologies)),
+		["Yumma CSS"],
+	);
+	assert.deepEqual(names(detect(page({ classes: ["d:f"] }), technologies)), []);
+});
+
+test("Yumma CSS shows from its config on a dev server", () => {
+	const found = names(
+		detect(page({ file: ["/yumma.config.mjs"] }), technologies),
+	);
+	assert.deepEqual(found, ["Yumma CSS"]);
+});
+
+test("Tailwind CSS shows without its banner", () => {
+	// as Next.js minifies Tailwind v4, and as Tailwind v3 resets its variables
+	const v4 =
+		'@layer properties{@supports ((-webkit-hyphens:none)){*{--tw-font-weight:initial;--tw-shadow:0 0 #0000}}}@property --tw-shadow{syntax:"*";inherits:false}';
+	const v3 =
+		"*,:after,:before{--tw-border-spacing-x:0;--tw-ring-offset-shadow:0 0 #0000}";
+	assert.deepEqual(names(detect(page({ css: v4 }), technologies)), [
+		"Tailwind CSS",
+	]);
+	assert.deepEqual(names(detect(page({ css: v3 }), technologies)), [
+		"Tailwind CSS",
+	]);
+});
+
+test("a stylesheet that only names its animations like Animate.css's is not it", () => {
+	const found = names(
+		detect(
+			page({
+				css: ".animated{animation-duration:1s}@keyframes bounce{}",
+				classes: ["animated"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Animate.css"));
+});
+
+test("CSS frameworks, from their globals and the variables they write", () => {
+	finds([
+		{
+			name: "UIkit",
+			version: "3.25.31",
+			page: { js: { "UIkit.version": "3.25.31" } },
+		},
+		{
+			name: "Foundation",
+			version: "6.3.1",
+			page: { js: { "Foundation.version": "6.3.1" } },
+		},
+		{
+			name: "Pico CSS",
+			version: "2.1.1",
+			page: {
+				css: "/*! Pico CSS ✨ v2.1.1 | MIT License | https://picocss.com */",
+			},
+		},
+		{
+			name: "Pico CSS",
+			page: { css: ":root{--pico-font-family-emoji:x;--pico-line-height:1.5}" },
+		},
+		{
+			name: "UnoCSS",
+			page: { css: '*,:before,:after{--un-rotate:0;--un-content:""}' },
+		},
+		{ name: "Panda CSS", page: { css: ":root{--made-with-panda:'🐼'}" } },
+	]);
+});
+
+test("Bootstrap's stylesheet by name, but not a file of the site's own called bootstrap.js", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://example.com/assets/styles/bootstrap.min.css"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("Bootstrap"), found.join(", "));
+	for (const url of [
+		"https://clerk.example.com/npm/@clerk/clerk-js@5/dist/bootstrap.js?v=6.48.1",
+		"https://example.com/scripts/posthog-bootstrap.js",
+	]) {
+		assert.ok(
+			!names(detect(page({ resources: [url] }), technologies)).includes(
+				"Bootstrap",
+			),
+			url,
+		);
+	}
+});

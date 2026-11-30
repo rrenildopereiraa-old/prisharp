@@ -1,0 +1,22 @@
+// The order the popup lists Customer support in, when a site uses more than one.
+export default [
+	"help-scout",
+	"crisp",
+	"intercom",
+	"tawk",
+	"livechat",
+	"tidio",
+	"olark",
+	"gorgias",
+	"zoho-salesiq",
+	"chatwoot",
+	"smartsupp",
+	"jivochat",
+	"featurebase",
+	"hubspot-chat",
+	"zendesk",
+	"qualified",
+	"gladly",
+	"liveperson",
+	"genesys",
+];

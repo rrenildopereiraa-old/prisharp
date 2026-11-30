@@ -1,0 +1,21 @@
+// The order the popup lists App framework in, when a site uses more than one.
+export default [
+	"nextjs",
+	"nextjs-app-router",
+	"tanstack-start",
+	"react-router",
+	"remix",
+	"gatsby",
+	"nuxt",
+	"sveltekit",
+	"astro",
+	"qwik",
+	"amp",
+	"blazor",
+	"inertia",
+	"meteor",
+	"hydrogen",
+	"elm",
+	"flutter",
+	"fresh",
+];

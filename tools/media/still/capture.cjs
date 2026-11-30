@@ -22,7 +22,7 @@ void (async () => {
 		const pop = await ctx.newPage();
 		await pop.setViewportSize({ width: 352, height: 600 });
 		await pop.goto(
-			`chrome-extension://${id}/popup.html?tab=${encodeURIComponent(host)}`,
+			`chrome-extension://${id}/src/popup/popup.html?tab=${encodeURIComponent(host)}`,
 		);
 		await pop.waitForTimeout(4000);
 		await pop.locator("body").screenshot({ path: `${out}/${i}-pop.png` });

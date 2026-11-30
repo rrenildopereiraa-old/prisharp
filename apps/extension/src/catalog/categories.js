@@ -1,0 +1,87 @@
+// Every technology Prisharp knows, as data: one file each, in
+// technologies/<category>/<id>.js, listed in that folder's order.js. Nothing
+// there runs: the collector reads the page, then `detect` scores each
+// entry's signals against it.
+//
+// A signal is one piece of evidence. Its kind is the key it carries:
+//
+//   js        a global path exists:            { js: "next.version", version: true }
+//             (`value` is a regex its value must match)
+//   jsPrefix  a global name starts with this:  { jsPrefix: "webpackChunk" }
+//   dom       a selector matches:              { dom: "[ng-version]", attr: "ng-version" }
+//             (`attr` or `prop` reads the version off the element)
+//   domKey    an element carries an expando:   { domKey: "__reactFiber$" }
+//             (`exact` matches the whole key, not its start)
+//   attrPrefix an attribute name starts with:  { attrPrefix: "data-base-ui-" }
+//   resource  a script, stylesheet or loaded URL matches
+//   html      the rendered document matches
+//   script    the source of any script the page loaded matches
+//   css       the page's stylesheets match
+//   meta      [name, regex] against a <meta name> or <meta property>
+//   header    [name, regex] against a response header of the page
+//   classes   at least `min` of these class names are in the DOM
+//   url       the page URL matches
+//   file      on a dev server, a file at the root whose content matches:
+//             { file: "/yumma.config.mjs", content: /yummacss/ }
+//   found     these technologies were all found too
+//
+// A pattern too dense to read as evidence can carry a `label`, which the
+// popup shows in its place.
+//
+// A technology that is an npm package names it in `npm`, for "Copy the
+// list" to copy. Services, hosts and CDNs have none.
+//
+// A regex with a capture group reads the version from it, and a `version`
+// string is the version any match of that signal means. Each signal weighs
+// 100 unless it says otherwise: a technology shows at 100, so a weak signal
+// (50) needs a second one. `implies` adds what a technology is built on;
+// `requires` drops it unless those were found too; `unless` lists signals
+// that rule it out.
+
+// The order the popup lists them in: what the site is built on first, then
+// how it looks, where it runs, and what it plugs in.
+export const categories = [
+	"App framework",
+	"Site generator",
+	"Server framework",
+	"Website builder",
+	"CMS",
+	"E-commerce",
+	"WordPress plugin",
+	"AI builder",
+	"UI framework",
+	"JS library",
+	"UI widget",
+	"Code editor",
+	"Component library",
+	"CSS framework",
+	"CSS-in-JS",
+	"Icon set",
+	"Font service",
+	"Build tool",
+	"Hosting platform",
+	"CDN",
+	"Web server",
+	"Backend",
+	"Authentication",
+	"Payments",
+	"Analytics",
+	"A/B testing",
+	"Monitoring",
+	"Ads & tags",
+	"Paywall",
+	"Search engine",
+	"Video player",
+	"Maps",
+	"Bot protection",
+	"Cookie consent",
+	"Customer support",
+	"Comments",
+	"Product tours",
+	"Forms & scheduling",
+	"Hiring",
+	"Reviews",
+	"Email & push",
+	"Translation",
+	"Accessibility",
+];

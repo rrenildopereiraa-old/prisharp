@@ -6,18 +6,19 @@
 	"license": "MIT",
 	"type": "module",
 	"exports": {
-		"./technologies": "./src/technologies.js",
-		"./detect": "./src/detect.js",
-		"./icons": "./src/icons.js",
-		"./symbols": "./src/symbols.js",
+		"./technologies": "./src/catalog/catalog.js",
+		"./detect": "./src/engine/detect.js",
+		"./icons": "./src/catalog/icons.js",
+		"./symbols": "./src/popup/symbols.js",
 		"./firefox": "./scripts/firefox.mjs",
-		"./icons/*": "./icons/tech/*"
+		"./icons/*": "./assets/icons/tech/*"
 	},
 	"scripts": {
 		"build": "yummacss build",
 		"watch": "yummacss watch",
 		"validate": "yummacss lint",
 		"icons": "node scripts/icons.mjs",
+		"catalog": "node scripts/catalog.mjs",
 		"test": "vp test run",
 		"zip": "yummacss build && node scripts/zip.mjs",
 		"readme": "node scripts/readme.mjs",

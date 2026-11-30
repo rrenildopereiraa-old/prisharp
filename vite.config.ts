@@ -7,9 +7,10 @@ export default defineConfig({
 		printWidth: 80,
 		// generated: the popup's CSS, the svgl logos and the Yumma UI components
 		ignorePatterns: [
-			"apps/extension/popup.css",
-			"apps/extension/icons/**",
-			"apps/extension/src/icons.js",
+			"apps/extension/src/popup/popup.css",
+			"apps/extension/assets/icons/**",
+			"apps/extension/src/catalog/icons.js",
+			"apps/extension/src/catalog/catalog.js",
 			"apps/web/src/components/ui/**",
 		],
 	},

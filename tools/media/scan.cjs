@@ -19,7 +19,7 @@ void (async () => {
 		await page.waitForTimeout(1500);
 		const pop = await ctx.newPage();
 		await pop.goto(
-			`chrome-extension://${id}/popup.html?tab=${encodeURIComponent(host)}`,
+			`chrome-extension://${id}/src/popup/popup.html?tab=${encodeURIComponent(host)}`,
 		);
 		await pop.waitForTimeout(3500);
 		const names = await pop

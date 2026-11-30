@@ -94,7 +94,7 @@
 			t >= 1.45 &&
 			once("open", () => {
 				ext.classList.add("on");
-				frame.src = "popup.html?tab=nextjs.org";
+				frame.src = "src/popup/popup.html?tab=nextjs.org";
 			})
 		)
 			events.push([1.45, "click"]);

@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { test } from "vite-plus/test";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page } from "../helpers.js";
+
+test("auth services, from what they call", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://acme.com/api/auth/session",
+					"https://acme.okta.com/oauth2/v1/authorize",
+					"https://cognito-idp.eu-west-1.amazonaws.com/",
+					"https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+				],
+			}),
+			technologies,
+		),
+	);
+	for (const name of [
+		"Auth.js",
+		"Okta",
+		"Amazon Cognito",
+		"Microsoft Entra ID",
+	]) {
+		assert.ok(found.includes(name), `${name} in ${found.join(", ")}`);
+	}
+});
+
+test("Better Auth's session path is not Auth.js", () => {
+	const resources = ["https://acme.com/api/auth/get-session"];
+	assert.ok(
+		!names(detect(page({ resources }), technologies)).includes("Auth.js"),
+	);
+});
+
+test("sign-in services, from the APIs their SDKs call", () => {
+	finds([
+		{
+			name: "Stytch",
+			page: {
+				resources: [
+					"https://api.stytchb2b.example.com/sdk/v1/projects/bootstrap/public-token-live-58df57a9-a1f5-4066-bc0c-2ff942db684f",
+				],
+			},
+		},
+		{
+			name: "Stytch",
+			page: { resources: ["https://web.stytch.com/sdk/v1/events"] },
+		},
+		{
+			name: "Privy",
+			page: {
+				resources: [
+					"https://auth.privy.io/api/v1/apps/clmv1d6am07asib0fs4ss7w2x",
+				],
+			},
+		},
+		{
+			name: "SuperTokens",
+			page: {
+				js: {
+					"__supertokensSessionRecipe.getAccessTokenPayloadSecurely": true,
+				},
+			},
+		},
+	]);
+});
