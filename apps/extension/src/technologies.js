@@ -4068,8 +4068,7 @@ export const technologies = [
 		name: "Amazon Ads",
 		website: "https://advertising.amazon.com",
 		category: "Ads & tags",
-		// its ad tag, and the bids it takes for publishers (Transparent Ad Marketplace)
-		signals: [{ resource: /(?:c|aax)\.amazon-adsystem\.com\/./ }],
+		signals: [{ resource: /c\.amazon-adsystem\.com\// }],
 	},
 	{
 		id: "facebook-pixel",

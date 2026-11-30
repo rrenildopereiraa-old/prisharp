@@ -17,6 +17,7 @@
 		"Vite": "right"
 	},
 	"https://bolt.new/": {
+		"Cloudflare": "right",
 		"Goober": "right",
 		"Google Ads": "right",
 		"Webpack": "right"
@@ -192,6 +193,9 @@
 		"Varnish": "right"
 	},
 	"https://www.figma.com/": {
+		"Amazon CloudFront": "right",
+		"Amazon Web Services": "right",
+		"Netlify": "right",
 		"Next.js App Router": "right",
 		"Statsig": "right",
 		"Vimeo": "right",
@@ -266,12 +270,14 @@
 		"Criteo": "right",
 		"DoubleClick for Publishers (DFP)": "right",
 		"DoubleVerify": "right",
+		"Fastly": "right",
 		"Google Ads": "right",
 		"Google Analytics": "right",
 		"Index Exchange": "right",
 		"LiveRamp": "right",
 		"Magnite": "right",
 		"OpenX": "right",
+		"PubMatic": "right",
 		"Rubicon Project": "right",
 		"Sailthru": "right",
 		"Tapad": "right",
@@ -284,6 +290,8 @@
 		"DoubleClick Floodlight": "right",
 		"Google Ads": "right",
 		"Index Exchange": "right",
+		"Magnite": "right",
+		"OpenX": "right",
 		"PubMatic": "right",
 		"React": "right",
 		"Rokt": "right",

@@ -4205,18 +4205,14 @@ test("Bootstrap's stylesheet by name, but not a file of the site's own called bo
 	}
 });
 
-test("Amazon Ads from its bids, and Shopify from a headless store's Storefront API", () => {
+test("Shopify from a headless store's Storefront API", () => {
 	const found = names(
 		detect(
 			page({
-				resources: [
-					"https://aax.amazon-adsystem.com/e/dtb/bid/363618.79/0/prebid?adunitid=x",
-					"https://store.myshopify.com/api/2026-10/graphql.json",
-				],
+				resources: ["https://store.myshopify.com/api/2026-10/graphql.json"],
 			}),
 			technologies,
 		),
 	);
-	assert.ok(found.includes("Amazon Ads"), found.join(", "));
 	assert.ok(found.includes("Shopify"), found.join(", "));
 });
