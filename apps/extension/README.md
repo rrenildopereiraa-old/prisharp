@@ -22,7 +22,9 @@ The popup is drawn in prisharp.com's own style, the same in Chrome and Firefox: 
 
 The popup opens on the site's address and how many technologies it is built with, the number large in the accent, then lists them one per row: logo, name and category. Opening one shows its version, category and what it brings in as tags, then every match Prisharp found in the page, the matched text in the accent, and a link to its site. Back or Escape returns to the list.
 
-The settings page, from the gear, holds the count on the toolbar icon (above), whether to show the copy buttons (off by default), whether "Copy the list" writes the npm packages found on one line or Markdown, and the theme: Auto follows the browser, Light and Dark hold one. These are kept in the popup's own `localStorage` ([`src/settings.js`](src/settings.js)), so they need no permission.
+Under the list, "What the site offers" shows what a site has that isn't a technology, each with a tick or a cross: Open Graph tags, an X card, an RSS or Atom feed, a web app manifest, a service worker, a sitemap, `robots.txt`, structured data, a favicon and an Apple touch icon. Opening one shows the tag, link or line it was found from, and a link to learn more. Most come from the page itself; `robots.txt` and `sitemap.xml` take one request each, to the site's own address, with the same short timeout as the rest. `offers` in [`src/collect.js`](src/collect.js) reads them and [`src/offers.js`](src/offers.js) works out what they mean. The count on the toolbar icon never reads them.
+
+The settings page, from the gear, holds the count on the toolbar icon (above), whether to show what the site offers (on by default), whether to show the copy buttons (off by default), whether "Copy the list" writes the npm packages found on one line or Markdown, and the theme: Auto follows the browser, Light and Dark hold one. These are kept in the popup's own `localStorage` ([`src/settings.js`](src/settings.js)), so they need no permission.
 
 The toolbar icon and the extension's icon on `chrome://extensions` are the Prisharp mark from prisharp.com ([`apps/web/public/icon.svg`](../web/public/icon.svg)): on light toolbars in the site's accent over the mark's sky, which holds up at 16px better than the sky alone, and on dark ones in the lighter tint the site uses in dark mode.
 
@@ -74,7 +76,7 @@ Add an entry to `src/technologies.js`, using the signal kinds listed at the top 
 ```bash
 pnpm install
 pnpm icons      # when svgl has a logo for it: add it to scripts/icons.mjs first
-pnpm readme     # list it in the repository's README
+pnpm readme     # count it in the repository's README
 pnpm test       # vp test run
 ```
 

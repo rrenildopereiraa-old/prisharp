@@ -410,3 +410,153 @@ export async function collect(probes) {
 		file,
 	};
 }
+
+// What a site offers beside its technologies, read when the popup opens and
+// its section is on: link previews, feeds, a manifest, a service worker,
+// structured data and icons, from the page itself, then robots.txt and
+// sitemap.xml, one request each to the site's own address. The count on the
+// toolbar icon never runs this. Like `collect`, it is serialized, so it uses
+// nothing from outside its body, and it returns plain data; `offers.js`
+// works out what it means.
+export async function offers() {
+	const timeout = 2500;
+	const flat = (text) =>
+		String(text ?? "")
+			.replace(/\s+/g, " ")
+			.trim();
+	const get = (element, name) => {
+		try {
+			return Element.prototype.getAttribute.call(element, name);
+		} catch {
+			return null;
+		}
+	};
+	// An element's opening tag, as the evidence shows it.
+	const tag = (element) => {
+		let attributes = [];
+		try {
+			attributes = [...element.attributes];
+		} catch {}
+		return `<${element.localName}${attributes
+			.map(({ name, value }) => ` ${name}="${flat(value).slice(0, 120)}"`)
+			.join("")}>`;
+	};
+	const absolute = (href) => {
+		try {
+			return new URL(href, document.baseURI).href;
+		} catch {
+			return href;
+		}
+	};
+
+	const meta = [...document.querySelectorAll("meta[property], meta[name]")]
+		.map((element) => ({
+			key: (get(element, "property") ?? get(element, "name") ?? "")
+				.trim()
+				.toLowerCase(),
+			content: flat(get(element, "content")).slice(0, 200),
+			tag: tag(element),
+		}))
+		.filter(({ key }) => key.startsWith("og:") || key.startsWith("twitter:"))
+		.slice(0, 40);
+
+	const links = [...document.querySelectorAll("link[rel][href]")]
+		.map((element) => ({
+			rel: (get(element, "rel") ?? "").toLowerCase().split(/\s+/),
+			type: (get(element, "type") ?? "").trim().toLowerCase(),
+			href: absolute(get(element, "href")),
+			tag: tag(element),
+		}))
+		.filter(({ rel }) =>
+			rel.some((token) =>
+				[
+					"alternate",
+					"manifest",
+					"icon",
+					"apple-touch-icon",
+					"apple-touch-icon-precomposed",
+				].includes(token),
+			),
+		)
+		.slice(0, 40);
+
+	// The kinds of thing a page describes itself as, from each JSON-LD block.
+	const data = [
+		...document.querySelectorAll('script[type="application/ld+json"]'),
+	]
+		.slice(0, 20)
+		.map((element) => {
+			const text = element.textContent ?? "";
+			const types = [];
+			const walk = (value) => {
+				if (Array.isArray(value)) return value.forEach(walk);
+				if (!value || typeof value !== "object") return;
+				for (const type of [value["@type"]].flat()) {
+					if (typeof type === "string") types.push(type);
+				}
+				if (value["@graph"]) walk(value["@graph"]);
+			};
+			try {
+				walk(JSON.parse(text));
+			} catch {}
+			return { types: [...new Set(types)], text: flat(text).slice(0, 160) };
+		});
+
+	const worker = (async () => {
+		try {
+			const registration = await Promise.race([
+				navigator.serviceWorker?.getRegistration(),
+				new Promise((resolve) => setTimeout(resolve, timeout)),
+			]);
+			const active =
+				registration?.active ??
+				registration?.waiting ??
+				registration?.installing;
+			return (
+				active?.scriptURL ??
+				navigator.serviceWorker?.controller?.scriptURL ??
+				null
+			);
+		} catch {
+			return null;
+		}
+	})();
+
+	// A file at the site's root, unless what comes back is the site's own
+	// page standing in for a missing one.
+	const file = async (path) => {
+		try {
+			const response = await fetch(new URL(path, location.origin), {
+				credentials: "same-origin",
+				signal: AbortSignal.timeout(timeout),
+			});
+			const type = response.headers.get("content-type") ?? "";
+			if (!response.ok || type.includes("html")) return null;
+			return {
+				from: response.url,
+				text: (await response.text()).slice(0, 50_000),
+			};
+		} catch {
+			return null;
+		}
+	};
+
+	const [robots, sitemap, scriptURL] = await Promise.all([
+		file("/robots.txt"),
+		file("/sitemap.xml"),
+		worker,
+	]);
+
+	return {
+		url: location.href,
+		meta,
+		links,
+		data,
+		worker: scriptURL,
+		robots,
+		sitemap: sitemap && {
+			from: sitemap.from,
+			text: sitemap.text.slice(0, 5000),
+		},
+	};
+}
