@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- A `<link rel="preconnect">` or `dns-prefetch` hint no longer counts as a file the page loaded, so a technology isn't shown just because a page offers to connect to its server early.
 - Slick shows only when its jQuery plugin is on the page. Sites using react-slick, which writes the same class on its carousels, no longer show Slick and jQuery.
 - Some technologies show on more sites, where they leave a trace Prisharp didn't read before: Starlight when Astro's own generator tag comes first; Fastly and Varnish from more forms of their headers; Google Analytics from its newer addresses and through a site's own domain; Vercel Analytics when it's bundled into a site's code; Bootstrap from its stylesheet's name; and Shopify from a headless store.
 - The repository's README shows a table of how many technologies Prisharp detects in each category, each category linked to its list on prisharp.com, instead of naming every one, so it stays short as the list grows.

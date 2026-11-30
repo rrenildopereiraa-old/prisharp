@@ -256,7 +256,11 @@ export async function collect(probes) {
 	}
 
 	const resources = new Set();
-	for (const element of document.querySelectorAll("script[src], link[href]")) {
+	// A hint to connect early, such as <link rel="preconnect">, names a server
+	// the page may never load from, so it isn't counted as one of its files.
+	for (const element of document.querySelectorAll(
+		'script[src], link[href]:not([rel~="preconnect" i], [rel~="dns-prefetch" i])',
+	)) {
 		resources.add(element.src || element.href);
 	}
 	// A heavy page loads thousands of files, and analytics come late: read
