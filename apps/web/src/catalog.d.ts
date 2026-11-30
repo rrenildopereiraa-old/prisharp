@@ -5,6 +5,8 @@ type CatalogEntry = {
 	icon?: string;
 	category: string;
 	website: string;
+	/** Its npm package, when it is one. */
+	npm?: string;
 	/** The names of what it brings in. */
 	implies: string[];
 	/** Up to three traces Prisharp looks for, without values; all of them in the docs. */

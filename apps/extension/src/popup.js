@@ -19,6 +19,7 @@ const list = $("list");
 const copies = $("copies");
 const copy = $("copy");
 const copyEvidence = $("copy-evidence");
+const copyInstall = $("copy-install");
 const count = $("count");
 const showCopy = $("show-copy");
 const showInspect = $("show-inspect");
@@ -326,6 +327,23 @@ function open(tech, all, row) {
 	website.href = tech.website;
 	website.textContent = `${hostOf(tech.website)} ↗`;
 
+	// its npm package, if it is one, and the command that installs it
+	$("package").hidden = !tech.npm;
+	if (tech.npm) {
+		const link = $("package-link");
+		link.href = `https://www.npmjs.com/package/${tech.npm}`;
+		link.textContent = `${tech.npm} ↗`;
+		const name = document.createElement("span");
+		name.className = "bg:accent/10 c:accent";
+		name.textContent = tech.npm;
+		const command = document.createElement("span");
+		command.className = "c:hint";
+		command.textContent = "npm install ";
+		$("install").replaceChildren(command, name);
+		$("install").title = `npm install ${tech.npm}`;
+		copyInstall.onclick = () => copied(copyInstall, `npm install ${tech.npm}`);
+	}
+
 	copyEvidence.onclick = () =>
 		copied(
 			copyEvidence,
@@ -378,6 +396,7 @@ function row(tech, all) {
 function paintCopies() {
 	copies.hidden = !setting("showCopy") || list.hidden;
 	copyEvidence.hidden = !setting("showCopy");
+	copyInstall.hidden = !setting("showCopy");
 }
 
 let found = null;

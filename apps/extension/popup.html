@@ -79,6 +79,37 @@
 					aria-labelledby="evidence-title"
 					class="m:0 mx:5 p:0 btw:1 btc:line fs:xs"
 				></ul>
+				<!-- An npm package, by its name, and the command that installs it.
+				     Hidden for services, hosts and CDNs, which have none. -->
+				<div id="package" hidden>
+					<h3 class="d:f jc:sb g:4 m:0 mt:6 mb:1 px:5 fs:xs fw:400 c:hint">
+						<span>npm package</span>
+						<a
+							id="package-link"
+							href="#"
+							target="_blank"
+							rel="noreferrer"
+							class="min-w:0 c:accent td:none o:h to:e ws:nw h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+						></a>
+					</h3>
+					<div
+						class="d:f ai:c g:2 mx:5 py:3 px:1 btw:1 btc:line bbw:1 bbc:line fs:xs"
+					>
+						<code
+							id="install"
+							class="fg:1 min-w:0 ff:mono fs:xs o:h to:e ws:nw"
+						></code>
+						<button
+							id="copy-install"
+							type="button"
+							hidden
+							data-text
+							aria-label="Copy the command that installs it"
+						>
+							<span data-caption>Copy</span>
+						</button>
+					</div>
+				</div>
 				<div class="d:f ai:c jc:sb g:4 p:5 fs:xs">
 					<a
 						id="website"

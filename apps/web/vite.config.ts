@@ -171,6 +171,7 @@ function entries(all = false) {
 		icon: tech.icon,
 		category: tech.category,
 		website: tech.website,
+		npm: tech.npm,
 		implies: (tech.implies ?? []).map((id) => names.get(id) ?? id),
 		evidence: (tech.signals as Signal[])
 			.flatMap((signal) =>

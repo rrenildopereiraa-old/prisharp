@@ -4046,3 +4046,45 @@ test("comments, hiring, events, search, monitoring and accessibility", () => {
 		{ name: "Recite Me", page: { js: { _createReciteButton: true } } },
 	]);
 });
+
+// Services, hosts and CDNs aren't installed from npm, so they name no package.
+const NO_PACKAGE = [
+	"Website builder",
+	"WordPress plugin",
+	"AI builder",
+	"Hosting platform",
+	"CDN",
+	"Web server",
+	"Font service",
+	"Payments",
+	"Analytics",
+	"A/B testing",
+	"Monitoring",
+	"Ads & tags",
+	"Paywall",
+	"Bot protection",
+	"Cookie consent",
+	"Customer support",
+	"Comments",
+	"Product tours",
+	"Forms & scheduling",
+	"Hiring",
+	"Reviews",
+	"Email & push",
+	"Translation",
+	"Accessibility",
+];
+
+test("names an npm package only for what is one, as npm spells it", () => {
+	const packages = technologies.filter((tech) => tech.npm);
+	assert.ok(packages.length > 100);
+	for (const tech of packages) {
+		assert.ok(!NO_PACKAGE.includes(tech.category), tech.name);
+		assert.match(tech.npm, /^(@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/, tech.name);
+	}
+	assert.equal(technologies.find((tech) => tech.id === "react").npm, "react");
+	assert.equal(
+		technologies.find((tech) => tech.id === "vercel").npm,
+		undefined,
+	);
+});

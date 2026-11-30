@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A technology that is an npm package, such as React, Vue or Tailwind CSS, shows its package on its page in the popup and in the docs: a link to it on npmjs.com and the command that installs it, which the copy button copies when it's turned on in Settings. 130 technologies have one.
 - The docs' Technologies page says which release each technology first came in, and whether the stores have it yet or only the dev build does, with a green or red dot explained above the list. Those the latest release added say New, with a blue dot.
 
 ### Changed

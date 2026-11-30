@@ -26,6 +26,9 @@
 // A pattern too dense to read as evidence can carry a `label`, which the
 // popup shows in its place.
 //
+// A technology that is an npm package names it in `npm`, and the popup links
+// it with the command that installs it. Services, hosts and CDNs have none.
+//
 // A regex with a capture group reads the version from it, and a `version`
 // string is the version any match of that signal means. Each signal weighs
 // 100 unless it says otherwise: a technology shows at 100, so a weak signal
@@ -87,6 +90,7 @@ export const technologies = [
 		id: "nextjs",
 		name: "Next.js",
 		website: "https://nextjs.org",
+		npm: "next",
 		category: "App framework",
 		implies: ["react"],
 		signals: [
@@ -112,6 +116,7 @@ export const technologies = [
 		id: "tanstack-start",
 		name: "TanStack Start",
 		website: "https://tanstack.com/start",
+		npm: "@tanstack/react-start",
 		category: "App framework",
 		icon: "tanstack",
 		implies: ["tanstack-router"],
@@ -121,6 +126,7 @@ export const technologies = [
 		id: "react-router",
 		name: "React Router",
 		website: "https://reactrouter.com",
+		npm: "react-router",
 		category: "App framework",
 		implies: ["react"],
 		signals: [
@@ -133,6 +139,7 @@ export const technologies = [
 		id: "remix",
 		name: "Remix",
 		website: "https://remix.run",
+		npm: "@remix-run/react",
 		category: "App framework",
 		implies: ["react"],
 		signals: [{ js: "__remixContext" }, { js: "__remixManifest" }],
@@ -141,6 +148,7 @@ export const technologies = [
 		id: "gatsby",
 		name: "Gatsby",
 		website: "https://www.gatsbyjs.com",
+		npm: "gatsby",
 		category: "App framework",
 		implies: ["react"],
 		signals: [
@@ -152,6 +160,7 @@ export const technologies = [
 		id: "nuxt",
 		name: "Nuxt",
 		website: "https://nuxt.com",
+		npm: "nuxt",
 		category: "App framework",
 		implies: ["vue"],
 		signals: [
@@ -165,6 +174,7 @@ export const technologies = [
 		id: "sveltekit",
 		name: "SvelteKit",
 		website: "https://svelte.dev/docs/kit",
+		npm: "@sveltejs/kit",
 		category: "App framework",
 		icon: "svelte",
 		implies: ["svelte", "vite"],
@@ -178,6 +188,7 @@ export const technologies = [
 		id: "astro",
 		name: "Astro",
 		website: "https://astro.build",
+		npm: "astro",
 		category: "App framework",
 		implies: ["vite"],
 		signals: [
@@ -190,6 +201,7 @@ export const technologies = [
 		id: "qwik",
 		name: "Qwik",
 		website: "https://qwik.dev",
+		npm: "@builder.io/qwik",
 		category: "App framework",
 		signals: [{ dom: "[q\\:container]", attr: "q:version" }],
 	},
@@ -242,6 +254,7 @@ export const technologies = [
 		id: "hydrogen",
 		name: "Hydrogen",
 		website: "https://hydrogen.shop",
+		npm: "@shopify/hydrogen",
 		category: "App framework",
 		implies: ["shopify", "react"],
 		signals: [{ header: ["powered-by", /Hydrogen/i] }],
@@ -299,6 +312,7 @@ export const technologies = [
 		id: "starlight",
 		name: "Starlight",
 		website: "https://starlight.astro.build",
+		npm: "@astrojs/starlight",
 		category: "Site generator",
 		icon: "astro",
 		implies: ["astro"],
@@ -308,6 +322,7 @@ export const technologies = [
 		id: "vitepress",
 		name: "VitePress",
 		website: "https://vitepress.dev",
+		npm: "vitepress",
 		category: "Site generator",
 		icon: "vite",
 		implies: ["vue", "vite"],
@@ -320,6 +335,7 @@ export const technologies = [
 		id: "vuepress",
 		name: "VuePress",
 		website: "https://vuepress.vuejs.org",
+		npm: "vuepress",
 		category: "Site generator",
 		icon: "vue",
 		implies: ["vue"],
@@ -329,6 +345,7 @@ export const technologies = [
 		id: "rspress",
 		name: "Rspress",
 		website: "https://rspress.rs",
+		npm: "rspress",
 		category: "Site generator",
 		implies: ["react"],
 		signals: [{ meta: ["generator", /^Rspress v?([\w.-]+)/i] }],
@@ -337,6 +354,7 @@ export const technologies = [
 		id: "nextra",
 		name: "Nextra",
 		website: "https://nextra.site",
+		npm: "nextra",
 		category: "Site generator",
 		implies: ["nextjs"],
 		signals: [{ css: /--nextra-(?:navbar-height|primary-hue|bg)/ }],
@@ -345,6 +363,7 @@ export const technologies = [
 		id: "fumadocs",
 		name: "Fumadocs",
 		website: "https://www.fumadocs.dev",
+		npm: "fumadocs-ui",
 		category: "Site generator",
 		implies: ["react"],
 		// the theme variables its UI writes: its colors since version 15,
@@ -359,6 +378,7 @@ export const technologies = [
 		id: "docusaurus",
 		name: "Docusaurus",
 		website: "https://docusaurus.io",
+		npm: "@docusaurus/core",
 		category: "Site generator",
 		implies: ["react"],
 		signals: [{ meta: ["generator", /^Docusaurus v?([\d.]+)/i] }],
@@ -374,6 +394,7 @@ export const technologies = [
 		id: "eleventy",
 		name: "Eleventy",
 		website: "https://www.11ty.dev",
+		npm: "@11ty/eleventy",
 		category: "Site generator",
 		// Eleventy 4 writes "Eleventy (Build Awesome) v4.0.0", for its new name
 		signals: [
@@ -397,6 +418,7 @@ export const technologies = [
 		id: "hexo",
 		name: "Hexo",
 		website: "https://hexo.io",
+		npm: "hexo",
 		category: "Site generator",
 		signals: [{ meta: ["generator", /^Hexo ([\d.]+)/i] }],
 	},
@@ -430,6 +452,7 @@ export const technologies = [
 		id: "docsify",
 		name: "Docsify",
 		website: "https://docsify.js.org",
+		npm: "docsify",
 		category: "Site generator",
 		signals: [
 			{ js: "Docsify.version", version: true },
@@ -471,6 +494,7 @@ export const technologies = [
 		id: "express",
 		name: "Express",
 		website: "https://expressjs.com",
+		npm: "express",
 		category: "Server framework",
 		// the header Express adds to every response unless it is turned off
 		signals: [{ header: ["x-powered-by", /^Express$/] }],
@@ -684,6 +708,7 @@ export const technologies = [
 		id: "sanity",
 		name: "Sanity",
 		website: "https://www.sanity.io",
+		npm: "sanity",
 		category: "CMS",
 		signals: [{ resource: /cdn\.sanity\.io\/(?:images|files)\// }],
 	},
@@ -746,6 +771,7 @@ export const technologies = [
 		id: "strapi",
 		name: "Strapi",
 		website: "https://strapi.io",
+		npm: "@strapi/strapi",
 		category: "CMS",
 		// the media host of Strapi Cloud; a server of its own has no address
 		// that tells it apart
@@ -757,6 +783,7 @@ export const technologies = [
 		id: "directus",
 		name: "Directus",
 		website: "https://directus.io",
+		npm: "directus",
 		category: "CMS",
 		// a file on Directus Cloud, by the id Directus gives it
 		signals: [
@@ -1112,6 +1139,7 @@ export const technologies = [
 		id: "react",
 		name: "React",
 		website: "https://react.dev",
+		npm: "react",
 		category: "UI framework",
 		signals: [
 			{ domKey: "__reactFiber$" },
@@ -1129,6 +1157,7 @@ export const technologies = [
 		id: "vue",
 		name: "Vue",
 		website: "https://vuejs.org",
+		npm: "vue",
 		category: "UI framework",
 		signals: [
 			{ dom: "[data-v-app]", prop: "__vue_app__.version" },
@@ -1145,6 +1174,7 @@ export const technologies = [
 		id: "svelte",
 		name: "Svelte",
 		website: "https://svelte.dev",
+		npm: "svelte",
 		category: "UI framework",
 		signals: [
 			{ js: "__svelte.v", version: true },
@@ -1159,6 +1189,7 @@ export const technologies = [
 		id: "solid",
 		name: "Solid",
 		website: "https://www.solidjs.com",
+		npm: "solid-js",
 		icon: "solidjs",
 		category: "UI framework",
 		signals: [
@@ -1184,6 +1215,7 @@ export const technologies = [
 		id: "preact",
 		name: "Preact",
 		website: "https://preactjs.com",
+		npm: "preact",
 		category: "UI framework",
 		signals: [
 			// the tree render() keeps on the element it renders into, under the
@@ -1197,6 +1229,7 @@ export const technologies = [
 		id: "angular",
 		name: "Angular",
 		website: "https://angular.dev",
+		npm: "@angular/core",
 		category: "UI framework",
 		signals: [
 			{ dom: "[ng-version]", attr: "ng-version" },
@@ -1207,6 +1240,7 @@ export const technologies = [
 		id: "angularjs",
 		name: "AngularJS",
 		website: "https://angularjs.org",
+		npm: "angular",
 		category: "UI framework",
 		signals: [
 			// AngularJS is 1.x; Angular, its successor, sets no such global
@@ -1220,6 +1254,7 @@ export const technologies = [
 		id: "ember",
 		name: "Ember",
 		website: "https://emberjs.com",
+		npm: "ember-source",
 		category: "UI framework",
 		signals: [{ js: "Ember.VERSION", version: true }],
 	},
@@ -1227,6 +1262,7 @@ export const technologies = [
 		id: "lit",
 		name: "Lit",
 		website: "https://lit.dev",
+		npm: "lit",
 		category: "UI framework",
 		signals: [
 			{ js: "litElementVersions", version: true },
@@ -1237,6 +1273,7 @@ export const technologies = [
 		id: "alpinejs",
 		name: "Alpine.js",
 		website: "https://alpinejs.dev",
+		npm: "alpinejs",
 		category: "UI framework",
 		signals: [
 			{ js: "Alpine.version", version: true },
@@ -1247,6 +1284,7 @@ export const technologies = [
 		id: "htmx",
 		name: "htmx",
 		website: "https://htmx.org",
+		npm: "htmx.org",
 		category: "UI framework",
 		signals: [
 			{ js: "htmx.version", version: true },
@@ -1270,6 +1308,7 @@ export const technologies = [
 		id: "backbone",
 		name: "Backbone.js",
 		website: "https://backbonejs.org",
+		npm: "backbone",
 		category: "UI framework",
 		icon: "backbonedotjs",
 		signals: [{ js: "Backbone.VERSION", version: true }],
@@ -1278,6 +1317,7 @@ export const technologies = [
 		id: "knockout",
 		name: "Knockout.js",
 		website: "https://knockoutjs.com",
+		npm: "knockout",
 		category: "UI framework",
 		signals: [{ js: "ko.version", version: true }],
 	},
@@ -1285,6 +1325,7 @@ export const technologies = [
 		id: "hyperscript",
 		name: "_hyperscript",
 		website: "https://hyperscript.org",
+		npm: "hyperscript.org",
 		category: "UI framework",
 		signals: [
 			{ js: "_hyperscript" },
@@ -1295,6 +1336,7 @@ export const technologies = [
 		id: "turbo",
 		name: "Turbo",
 		website: "https://turbo.hotwired.dev",
+		npm: "@hotwired/turbo",
 		category: "UI framework",
 		icon: "hotwire",
 		signals: [
@@ -1306,6 +1348,7 @@ export const technologies = [
 		id: "stimulus",
 		name: "Stimulus",
 		website: "https://stimulus.hotwired.dev",
+		npm: "@hotwired/stimulus",
 		category: "UI framework",
 		signals: [
 			{
@@ -1328,6 +1371,7 @@ export const technologies = [
 		id: "tanstack-router",
 		name: "TanStack Router",
 		website: "https://tanstack.com/router",
+		npm: "@tanstack/react-router",
 		category: "JS library",
 		icon: "tanstack",
 		signals: [{ js: "__TSR_ROUTER__" }],
@@ -1336,6 +1380,7 @@ export const technologies = [
 		id: "jquery",
 		name: "jQuery",
 		website: "https://jquery.com",
+		npm: "jquery",
 		category: "JS library",
 		signals: [{ js: "jQuery.fn.jquery", version: true }],
 	},
@@ -1343,6 +1388,7 @@ export const technologies = [
 		id: "jquery-migrate",
 		name: "jQuery Migrate",
 		website: "https://github.com/jquery/jquery-migrate",
+		npm: "jquery-migrate",
 		category: "JS library",
 		icon: "jquery",
 		implies: ["jquery"],
@@ -1352,6 +1398,7 @@ export const technologies = [
 		id: "threejs",
 		name: "Three.js",
 		website: "https://threejs.org",
+		npm: "three",
 		category: "JS library",
 		signals: [{ js: "__THREE__", version: true }],
 	},
@@ -1359,6 +1406,7 @@ export const technologies = [
 		id: "gsap",
 		name: "GSAP",
 		website: "https://gsap.com",
+		npm: "gsap",
 		category: "JS library",
 		signals: [{ js: "gsap.version", version: true }],
 	},
@@ -1366,6 +1414,7 @@ export const technologies = [
 		id: "mobx",
 		name: "MobX",
 		website: "https://mobx.js.org",
+		npm: "mobx",
 		category: "JS library",
 		signals: [{ js: "__mobxGlobals" }, { js: "__mobxInstanceCount" }],
 	},
@@ -1373,6 +1422,7 @@ export const technologies = [
 		id: "core-js",
 		name: "core-js",
 		website: "https://github.com/zloirock/core-js",
+		npm: "core-js",
 		category: "JS library",
 		signals: [{ js: "__core-js_shared__.versions.0.version", version: true }],
 	},
@@ -1380,6 +1430,7 @@ export const technologies = [
 		id: "prism",
 		name: "Prism",
 		website: "https://prismjs.com",
+		npm: "prismjs",
 		category: "JS library",
 		signals: [
 			{ js: "Prism.languages" },
@@ -1392,6 +1443,7 @@ export const technologies = [
 		id: "lodash",
 		name: "Lodash",
 		website: "https://lodash.com",
+		npm: "lodash",
 		category: "JS library",
 		signals: [
 			// Underscore has never left 1.x, so a `_.VERSION` of 2 or more is
@@ -1405,6 +1457,7 @@ export const technologies = [
 		id: "modernizr",
 		name: "Modernizr",
 		website: "https://modernizr.com",
+		npm: "modernizr",
 		category: "JS library",
 		signals: [{ js: "Modernizr._version", version: true }],
 	},
@@ -1412,6 +1465,7 @@ export const technologies = [
 		id: "lazysizes",
 		name: "LazySizes",
 		website: "https://github.com/aFarkas/lazysizes",
+		npm: "lazysizes",
 		category: "JS library",
 		signals: [
 			{ script: /\/\*! lazysizes - v(\d+\.\d+\.\d+)/ },
@@ -1425,6 +1479,7 @@ export const technologies = [
 		id: "popper",
 		name: "Popper",
 		website: "https://popper.js.org",
+		npm: "@popperjs/core",
 		category: "JS library",
 		signals: [
 			{ script: /@popperjs\/core v(\d+\.\d+\.\d+)/ },
@@ -1439,6 +1494,7 @@ export const technologies = [
 		id: "underscore",
 		name: "Underscore.js",
 		website: "https://underscorejs.org",
+		npm: "underscore",
 		category: "JS library",
 		icon: "underscoredotjs",
 		// Lodash sets `_.VERSION` too, and has runInContext where Underscore
@@ -1451,6 +1507,7 @@ export const technologies = [
 		id: "moment",
 		name: "Moment.js",
 		website: "https://momentjs.com",
+		npm: "moment",
 		category: "JS library",
 		signals: [{ js: "moment.version", version: true }],
 	},
@@ -1458,6 +1515,7 @@ export const technologies = [
 		id: "aos",
 		name: "AOS",
 		website: "https://michalsnik.github.io/aos/",
+		npm: "aos",
 		category: "JS library",
 		signals: [
 			{ js: "AOS.refreshHard" },
@@ -1469,6 +1527,7 @@ export const technologies = [
 		id: "hammerjs",
 		name: "Hammer.js",
 		website: "https://hammerjs.github.io",
+		npm: "hammerjs",
 		category: "JS library",
 		signals: [{ js: "Hammer.VERSION", version: true }],
 	},
@@ -1476,6 +1535,7 @@ export const technologies = [
 		id: "katex",
 		name: "KaTeX",
 		website: "https://katex.org",
+		npm: "katex",
 		category: "JS library",
 		signals: [{ dom: ".katex" }, { css: /\.katex(?:-display)?\s*\{/ }],
 	},
@@ -1484,6 +1544,7 @@ export const technologies = [
 		id: "jquery-ui",
 		name: "jQuery UI",
 		website: "https://jqueryui.com",
+		npm: "jquery-ui",
 		category: "UI widget",
 		icon: "jquery",
 		implies: ["jquery"],
@@ -1493,6 +1554,7 @@ export const technologies = [
 		id: "slick",
 		name: "Slick",
 		website: "https://kenwheeler.github.io/slick/",
+		npm: "slick-carousel",
 		category: "UI widget",
 		implies: ["jquery"],
 		signals: [
@@ -1505,6 +1567,7 @@ export const technologies = [
 		id: "swiper",
 		name: "Swiper",
 		website: "https://swiperjs.com",
+		npm: "swiper",
 		category: "UI widget",
 		signals: [
 			// the banner atop its scripts and stylesheets
@@ -1523,6 +1586,7 @@ export const technologies = [
 		id: "fancybox",
 		name: "FancyBox",
 		website: "https://fancyapps.com/fancybox/",
+		npm: "@fancyapps/ui",
 		category: "UI widget",
 		signals: [
 			// fancyBox 2 and 3, a jQuery plugin
@@ -1537,6 +1601,7 @@ export const technologies = [
 		id: "lightbox",
 		name: "Lightbox",
 		website: "https://lokeshdhakar.com/projects/lightbox2/",
+		npm: "lightbox2",
 		category: "UI widget",
 		implies: ["jquery"],
 		signals: [
@@ -1554,6 +1619,7 @@ export const technologies = [
 		id: "owl-carousel",
 		name: "Owl Carousel",
 		website: "https://owlcarousel2.github.io/OwlCarousel2/",
+		npm: "owl.carousel",
 		category: "UI widget",
 		implies: ["jquery"],
 		signals: [
@@ -1571,6 +1637,7 @@ export const technologies = [
 		id: "isotope",
 		name: "Isotope",
 		website: "https://isotope.metafizzy.co",
+		npm: "isotope-layout",
 		category: "UI widget",
 		signals: [
 			{
@@ -1586,6 +1653,7 @@ export const technologies = [
 		id: "select2",
 		name: "Select2",
 		website: "https://select2.org",
+		npm: "select2",
 		category: "UI widget",
 		implies: ["jquery"],
 		// SelectWoo, WooCommerce's fork, answers to the same plugin name and
@@ -1605,6 +1673,7 @@ export const technologies = [
 		id: "photoswipe",
 		name: "PhotoSwipe",
 		website: "https://photoswipe.com",
+		npm: "photoswipe",
 		category: "UI widget",
 		signals: [
 			// PhotoSwipe 5, its core and its lightbox
@@ -1629,6 +1698,7 @@ export const technologies = [
 		id: "flickity",
 		name: "Flickity",
 		website: "https://flickity.metafizzy.co",
+		npm: "flickity",
 		category: "UI widget",
 		signals: [
 			{
@@ -1645,6 +1715,7 @@ export const technologies = [
 		id: "monaco",
 		name: "Monaco Editor",
 		website: "https://microsoft.github.io/monaco-editor/",
+		npm: "monaco-editor",
 		category: "Code editor",
 		icon: "microsoft",
 		signals: [
@@ -1658,6 +1729,7 @@ export const technologies = [
 		id: "codemirror",
 		name: "CodeMirror",
 		website: "https://codemirror.net",
+		npm: "codemirror",
 		category: "Code editor",
 		signals: [
 			// version 5 keeps its API, and its version, on a global
@@ -1671,6 +1743,7 @@ export const technologies = [
 		id: "ace",
 		name: "Ace",
 		website: "https://ace.c9.io",
+		npm: "ace-builds",
 		category: "Code editor",
 		signals: [{ js: "ace.version", version: true }, { dom: ".ace_editor" }],
 	},
@@ -1678,6 +1751,7 @@ export const technologies = [
 		id: "sandpack",
 		name: "Sandpack",
 		website: "https://sandpack.codesandbox.io",
+		npm: "@codesandbox/sandpack-react",
 		category: "Code editor",
 		icon: "codesandbox",
 		signals: [
@@ -1709,6 +1783,7 @@ export const technologies = [
 		id: "base-ui",
 		name: "Base UI",
 		website: "https://base-ui.com",
+		npm: "@base-ui/react",
 		category: "Component library",
 		signals: [
 			// Triggers carry one at rest; open parts add more.
@@ -1726,6 +1801,7 @@ export const technologies = [
 		id: "radix",
 		name: "Radix UI",
 		website: "https://www.radix-ui.com",
+		npm: "radix-ui",
 		category: "Component library",
 		signals: [
 			{
@@ -1737,6 +1813,7 @@ export const technologies = [
 		id: "headlessui",
 		name: "Headless UI",
 		website: "https://headlessui.com",
+		npm: "@headlessui/react",
 		category: "Component library",
 		signals: [{ dom: "[data-headlessui-state], [id^='headlessui-']" }],
 	},
@@ -1761,6 +1838,7 @@ export const technologies = [
 		id: "mui",
 		name: "MUI",
 		website: "https://mui.com",
+		npm: "@mui/material",
 		category: "Component library",
 		implies: ["react"],
 		signals: [
@@ -1783,6 +1861,7 @@ export const technologies = [
 		id: "chakra-ui",
 		name: "Chakra UI",
 		website: "https://chakra-ui.com",
+		npm: "@chakra-ui/react",
 		category: "Component library",
 		icon: "chakraui",
 		implies: ["react"],
@@ -1806,6 +1885,7 @@ export const technologies = [
 		id: "mantine",
 		name: "Mantine",
 		website: "https://mantine.dev",
+		npm: "@mantine/core",
 		category: "Component library",
 		implies: ["react"],
 		signals: [
@@ -1817,6 +1897,7 @@ export const technologies = [
 		id: "ant-design",
 		name: "Ant Design",
 		website: "https://ant.design",
+		npm: "antd",
 		icon: "antdesign",
 		category: "Component library",
 		implies: ["react"],
@@ -1846,6 +1927,7 @@ export const technologies = [
 		id: "element-plus",
 		name: "Element Plus",
 		website: "https://element-plus.org",
+		npm: "element-plus",
 		category: "Component library",
 		implies: ["vue"],
 		signals: [{ css: /--el-color-primary:/ }],
@@ -1854,6 +1936,7 @@ export const technologies = [
 		id: "angular-material",
 		name: "Angular Material",
 		website: "https://material.angular.dev",
+		npm: "@angular/material",
 		category: "Component library",
 		implies: ["angular"],
 		signals: [
@@ -1877,6 +1960,7 @@ export const technologies = [
 		id: "carbon",
 		name: "Carbon",
 		website: "https://carbondesignsystem.com",
+		npm: "@carbon/react",
 		category: "Component library",
 		signals: [
 			{ css: /\.cds--[a-z]/ },
@@ -1899,6 +1983,7 @@ export const technologies = [
 		id: "heroui",
 		name: "HeroUI",
 		website: "https://www.heroui.com",
+		npm: "@heroui/react",
 		category: "Component library",
 		implies: ["react"],
 		signals: [
@@ -1912,6 +1997,7 @@ export const technologies = [
 		id: "kobalte",
 		name: "Kobalte",
 		website: "https://kobalte.dev",
+		npm: "@kobalte/core",
 		category: "Component library",
 		implies: ["solid"],
 		signals: [{ attrPrefix: "data-kb-" }],
@@ -1920,6 +2006,7 @@ export const technologies = [
 		id: "daisyui",
 		name: "daisyUI",
 		website: "https://daisyui.com",
+		npm: "daisyui",
 		category: "Component library",
 		implies: ["tailwindcss"],
 		signals: [
@@ -1932,6 +2019,7 @@ export const technologies = [
 		id: "flowbite",
 		name: "Flowbite",
 		website: "https://flowbite.com",
+		npm: "flowbite",
 		category: "Component library",
 		signals: [{ js: "initFlowbite" }, { js: "FlowbiteInstances" }],
 	},
@@ -1939,6 +2027,7 @@ export const technologies = [
 		id: "react-aria",
 		name: "React Aria",
 		website: "https://react-spectrum.adobe.com/react-aria/",
+		npm: "react-aria",
 		category: "Component library",
 		implies: ["react"],
 		signals: [{ attrPrefix: "data-react-aria-" }, { dom: "[data-rac]" }],
@@ -1947,6 +2036,7 @@ export const technologies = [
 		id: "web-awesome",
 		name: "Web Awesome",
 		website: "https://webawesome.com",
+		npm: "@awesome.me/webawesome",
 		category: "Component library",
 		icon: "webawesome",
 		signals: [
@@ -1959,6 +2049,7 @@ export const technologies = [
 		id: "primevue",
 		name: "PrimeVue",
 		website: "https://primevue.org",
+		npm: "primevue",
 		category: "Component library",
 		// PrimeVue, PrimeReact and PrimeNG share their class and attribute
 		// names, so each is the one for the framework the page runs
@@ -1969,6 +2060,7 @@ export const technologies = [
 		id: "primereact",
 		name: "PrimeReact",
 		website: "https://primereact.org",
+		npm: "primereact",
 		category: "Component library",
 		requires: ["react"],
 		signals: [{ dom: ".p-component, [data-pc-name]" }],
@@ -1977,6 +2069,7 @@ export const technologies = [
 		id: "primeng",
 		name: "PrimeNG",
 		website: "https://primeng.org",
+		npm: "primeng",
 		category: "Component library",
 		requires: ["angular"],
 		signals: [{ dom: ".p-component, [data-pc-name]" }],
@@ -1985,6 +2078,7 @@ export const technologies = [
 		id: "vuetify",
 		name: "Vuetify",
 		website: "https://vuetifyjs.com",
+		npm: "vuetify",
 		category: "Component library",
 		implies: ["vue"],
 		// the root every Vuetify app renders into
@@ -1994,6 +2088,7 @@ export const technologies = [
 		id: "quasar",
 		name: "Quasar",
 		website: "https://quasar.dev",
+		npm: "quasar",
 		category: "Component library",
 		implies: ["vue"],
 		signals: [
@@ -2013,6 +2108,7 @@ export const technologies = [
 		id: "naive-ui",
 		name: "Naive UI",
 		website: "https://www.naiveui.com",
+		npm: "naive-ui",
 		category: "Component library",
 		implies: ["vue"],
 		signals: [
@@ -2026,6 +2122,7 @@ export const technologies = [
 		id: "arco-design",
 		name: "Arco Design",
 		website: "https://arco.design",
+		npm: "@arco-design/web-react",
 		category: "Component library",
 		signals: [
 			{
@@ -2047,6 +2144,7 @@ export const technologies = [
 		id: "zag",
 		name: "Zag.js",
 		website: "https://zagjs.com",
+		npm: "@zag-js/core",
 		category: "Component library",
 		// the scope and part it names each element of a widget by, which Ark
 		// UI and Chakra UI 3 write through it, with an id built from them and
@@ -2058,6 +2156,7 @@ export const technologies = [
 		id: "reka-ui",
 		name: "Reka UI",
 		website: "https://reka-ui.com",
+		npm: "reka-ui",
 		category: "Component library",
 		icon: "rekaui",
 		implies: ["vue"],
@@ -2067,6 +2166,7 @@ export const technologies = [
 		id: "melt-ui",
 		name: "Melt UI",
 		website: "https://www.melt-ui.com",
+		npm: "@melt-ui/svelte",
 		category: "Component library",
 		implies: ["svelte"],
 		signals: [{ attrPrefix: "data-melt-" }],
@@ -2100,6 +2200,7 @@ export const technologies = [
 		id: "yummacss",
 		name: "Yumma CSS",
 		website: "https://yummacss.com",
+		npm: "yummacss",
 		category: "CSS framework",
 		signals: [
 			{ file: "/yumma.config.mjs", content: /yummacss/ },
@@ -2132,6 +2233,7 @@ export const technologies = [
 		id: "tailwindcss",
 		name: "Tailwind CSS",
 		website: "https://tailwindcss.com",
+		npm: "tailwindcss",
 		category: "CSS framework",
 		signals: [
 			{ css: /tailwindcss v([\d.]+)/ },
@@ -2147,6 +2249,7 @@ export const technologies = [
 		id: "bootstrap",
 		name: "Bootstrap",
 		website: "https://getbootstrap.com",
+		npm: "bootstrap",
 		category: "CSS framework",
 		signals: [
 			{ css: /Bootstrap\s+v([\d.]+)/ },
@@ -2157,6 +2260,7 @@ export const technologies = [
 		id: "bulma",
 		name: "Bulma",
 		website: "https://bulma.io",
+		npm: "bulma",
 		category: "CSS framework",
 		signals: [
 			{ css: /bulma\.io v([\d.]+)/ },
@@ -2167,6 +2271,7 @@ export const technologies = [
 		id: "animate-css",
 		name: "Animate.css",
 		website: "https://animate.style",
+		npm: "animate.css",
 		category: "CSS framework",
 		signals: [
 			// the banner atop its stylesheet, under each of the sites it has had
@@ -2181,6 +2286,7 @@ export const technologies = [
 		id: "uikit",
 		name: "UIkit",
 		website: "https://getuikit.com",
+		npm: "uikit",
 		category: "CSS framework",
 		signals: [{ js: "UIkit.version", version: true }],
 	},
@@ -2188,6 +2294,7 @@ export const technologies = [
 		id: "foundation",
 		name: "Foundation",
 		website: "https://get.foundation",
+		npm: "foundation-sites",
 		category: "CSS framework",
 		signals: [{ js: "Foundation.version", version: true }],
 	},
@@ -2195,6 +2302,7 @@ export const technologies = [
 		id: "pico-css",
 		name: "Pico CSS",
 		website: "https://picocss.com",
+		npm: "@picocss/pico",
 		category: "CSS framework",
 		signals: [
 			{ css: /Pico CSS ✨ v([\d.]+)/ },
@@ -2206,6 +2314,7 @@ export const technologies = [
 		id: "unocss",
 		name: "UnoCSS",
 		website: "https://unocss.dev",
+		npm: "unocss",
 		category: "CSS framework",
 		// the variables its preflight resets and its utilities read
 		signals: [
@@ -2219,6 +2328,7 @@ export const technologies = [
 		id: "stylex",
 		name: "StyleX",
 		website: "https://stylexjs.com",
+		npm: "@stylexjs/stylex",
 		category: "CSS-in-JS",
 		signals: [
 			// StyleX compiles every style to an atomic class named x and a hash,
@@ -2233,6 +2343,7 @@ export const technologies = [
 		id: "styled-components",
 		name: "styled-components",
 		website: "https://styled-components.com",
+		npm: "styled-components",
 		category: "CSS-in-JS",
 		icon: "styledcomponents",
 		signals: [
@@ -2244,6 +2355,7 @@ export const technologies = [
 		id: "emotion",
 		name: "Emotion",
 		website: "https://emotion.sh",
+		npm: "@emotion/react",
 		category: "CSS-in-JS",
 		signals: [{ dom: "style[data-emotion]" }],
 	},
@@ -2251,6 +2363,7 @@ export const technologies = [
 		id: "panda-css",
 		name: "Panda CSS",
 		website: "https://panda-css.com",
+		npm: "@pandacss/dev",
 		category: "CSS-in-JS",
 		icon: "pandacss",
 		// the variable Panda writes into every stylesheet it generates
@@ -2261,6 +2374,7 @@ export const technologies = [
 		id: "lucide",
 		name: "Lucide",
 		website: "https://lucide.dev",
+		npm: "lucide",
 		category: "Icon set",
 		// lucide-react and the lucide package both write the icon's name as a class
 		signals: [{ dom: "svg.lucide" }],
@@ -2269,6 +2383,7 @@ export const technologies = [
 		id: "tabler-icons",
 		name: "Tabler Icons",
 		website: "https://tabler.io/icons",
+		npm: "@tabler/icons",
 		category: "Icon set",
 		signals: [
 			{ dom: "svg.tabler-icon" },
@@ -2281,6 +2396,7 @@ export const technologies = [
 		id: "phosphor",
 		name: "Phosphor Icons",
 		website: "https://phosphoricons.com",
+		npm: "@phosphor-icons/web",
 		category: "Icon set",
 		signals: [
 			// @phosphor-icons/react's default context, which minifiers keep
@@ -2298,6 +2414,7 @@ export const technologies = [
 		id: "iconoir",
 		name: "Iconoir",
 		website: "https://iconoir.com",
+		npm: "iconoir",
 		category: "Icon set",
 		signals: [
 			// iconoir-react: 1.5em with a color attribute, which few others set
@@ -2312,6 +2429,7 @@ export const technologies = [
 		id: "radix-icons",
 		name: "Radix Icons",
 		website: "https://www.radix-ui.com/icons",
+		npm: "@radix-ui/react-icons",
 		category: "Icon set",
 		icon: "radix",
 		// drawn on a 15 grid, which is Radix Icons' own, but any 15px icon is
@@ -2323,6 +2441,7 @@ export const technologies = [
 		id: "hugeicons",
 		name: "Hugeicons",
 		website: "https://hugeicons.com",
+		npm: "@hugeicons/core-free-icons",
 		category: "Icon set",
 		// its markup is a plain 24px SVG; its component keeps this prop name
 		signals: [
@@ -2336,6 +2455,7 @@ export const technologies = [
 		id: "font-awesome",
 		name: "Font Awesome",
 		website: "https://fontawesome.com",
+		npm: "@fortawesome/fontawesome-free",
 		category: "Icon set",
 		icon: "fontawesome",
 		signals: [
@@ -2376,6 +2496,7 @@ export const technologies = [
 		id: "vite",
 		name: "Vite",
 		website: "https://vite.dev",
+		npm: "vite",
 		category: "Build tool",
 		signals: [
 			{ resource: /\/@vite\/client/ },
@@ -2395,6 +2516,7 @@ export const technologies = [
 		id: "rolldown",
 		name: "Rolldown",
 		website: "https://rolldown.rs",
+		npm: "rolldown",
 		category: "Build tool",
 		requires: ["vite"],
 		// Vite 8 builds with Rolldown and minifies with Oxc, which writes the
@@ -2420,6 +2542,7 @@ export const technologies = [
 		id: "webpack",
 		name: "Webpack",
 		website: "https://webpack.js.org",
+		npm: "webpack",
 		category: "Build tool",
 		signals: [{ jsPrefix: "webpackChunk" }, { js: "webpackJsonp" }],
 	},
@@ -2427,6 +2550,7 @@ export const technologies = [
 		id: "parcel",
 		name: "Parcel",
 		website: "https://parceljs.org",
+		npm: "parcel",
 		category: "Build tool",
 		signals: [{ jsPrefix: "parcelRequire" }],
 	},
@@ -2801,6 +2925,7 @@ export const technologies = [
 		id: "supabase",
 		name: "Supabase",
 		website: "https://supabase.com",
+		npm: "@supabase/supabase-js",
 		category: "Backend",
 		signals: [{ resource: /\.supabase\.co\// }],
 	},
@@ -2808,6 +2933,7 @@ export const technologies = [
 		id: "firebase",
 		name: "Firebase",
 		website: "https://firebase.google.com",
+		npm: "firebase",
 		category: "Backend",
 		signals: [{ resource: /gstatic\.com\/firebasejs|\.firebaseapp\.com\// }],
 	},
@@ -2826,6 +2952,7 @@ export const technologies = [
 		id: "authjs",
 		name: "Auth.js",
 		website: "https://authjs.dev",
+		npm: "@auth/core",
 		category: "Authentication",
 		// the session its client fetches, at its default base path
 		signals: [{ resource: /\/api\/auth\/session(?:\?|$)/ }],
@@ -4305,6 +4432,7 @@ export const technologies = [
 		id: "docsearch",
 		name: "Algolia DocSearch",
 		website: "https://docsearch.algolia.com",
+		npm: "@docsearch/js",
 		category: "Search engine",
 		icon: "algolia",
 		implies: ["algolia"],
@@ -4322,6 +4450,7 @@ export const technologies = [
 		id: "orama",
 		name: "Orama",
 		website: "https://orama.com",
+		npm: "@orama/orama",
 		category: "Search engine",
 		signals: [
 			// Orama Cloud, which its search box asks as you type
@@ -4480,6 +4609,7 @@ export const technologies = [
 		id: "videojs",
 		name: "Video.js",
 		website: "https://videojs.com",
+		npm: "video.js",
 		category: "Video player",
 		signals: [
 			{ js: "videojs.VERSION", version: true },
@@ -4576,6 +4706,7 @@ export const technologies = [
 		id: "leaflet",
 		name: "Leaflet",
 		website: "https://leafletjs.com",
+		npm: "leaflet",
 		category: "Maps",
 		signals: [
 			{
@@ -4597,6 +4728,7 @@ export const technologies = [
 		id: "mapbox",
 		name: "Mapbox",
 		website: "https://www.mapbox.com",
+		npm: "mapbox-gl",
 		category: "Maps",
 		signals: [
 			// the box Mapbox GL draws its map in
@@ -4609,6 +4741,7 @@ export const technologies = [
 		id: "openlayers",
 		name: "OpenLayers",
 		website: "https://openlayers.org",
+		npm: "ol",
 		category: "Maps",
 		// the box it draws its map in
 		signals: [{ dom: ".ol-viewport" }],
