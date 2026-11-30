@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The repository's README says how many technologies Prisharp detects in each category and links to the full list on prisharp.com, instead of naming every one, so it stays short as the list grows.
+- The repository's README shows a table of how many technologies Prisharp detects in each category, each category linked to its list on prisharp.com, instead of naming every one, so it stays short as the list grows.
 - "Copy the list" copies the npm packages Prisharp found, on one line, such as `react, next, tailwindcss`, ready to paste into an install command or a prompt. Services, hosts and CDNs have no package, so they're left out, and the button shows only when something found has one. This replaces plain text, and Markdown is still there under "Copy as" in Settings.
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.
 - The docs draw their icons with Tabler Icons instead of text symbols, so they look the same on every computer: each page and category in the side menu has one, as do the arrow after "Next:", the arrow keys in the search's hint, and the arrow after a site's link in the evidence card.
