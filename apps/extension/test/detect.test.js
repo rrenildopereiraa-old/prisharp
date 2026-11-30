@@ -4245,3 +4245,32 @@ test("a preconnect address alone shows nothing, and Google Fonts and PostHog sho
 	assert.ok(found.includes("Google Fonts"), found.join(", "));
 	assert.ok(found.includes("PostHog"), found.join(", "));
 });
+
+test("Fontsource, from the names its packages give font files, and not from other fonts", () => {
+	for (const url of [
+		"https://www.prisharp.com/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+		"https://www.prisharp.com/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2",
+		"https://example.com/files/inter-cyrillic-ext-700-italic.woff",
+		"https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.woff2",
+	]) {
+		assert.ok(
+			names(detect(page({ resources: [url] }), technologies)).includes(
+				"Fontsource",
+			),
+			url,
+		);
+	}
+	for (const url of [
+		"https://example.com/_next/static/media/inter-latin.9a3b1bc220d426ef.woff2",
+		"https://example.com/fonts/inter-v12-latin-regular.woff2",
+		"https://example.com/fonts/InterVariable.woff2",
+		"https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2",
+	]) {
+		assert.ok(
+			!names(detect(page({ resources: [url] }), technologies)).includes(
+				"Fontsource",
+			),
+			url,
+		);
+	}
+});
