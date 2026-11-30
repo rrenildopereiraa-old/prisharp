@@ -7,6 +7,7 @@ import {
 	useState,
 	type ReactNode,
 } from "react";
+import { IconArrowRight } from "@tabler/icons-react";
 import { createRoot } from "react-dom/client";
 import { SkeletonSuspense, SkulletProvider } from "skullet/react";
 import { count } from "virtual:catalog";
@@ -19,6 +20,7 @@ import { DarkContext, useDark } from "@/theme";
 import { Browsers } from "./browsers";
 import { How } from "./how";
 import { useCategory } from "./category";
+import { PAGE_ICONS } from "./icons";
 import { CategoryIndex } from "./index-list";
 import { DocLink, follow, GoContext, PAGES, type Page } from "./layout";
 import { Permissions } from "./permissions";
@@ -73,6 +75,7 @@ function Menu({ current }: { current: Page }) {
 			>
 				{PAGES.map((page) => {
 					const here = page.href === current;
+					const Icon = PAGE_ICONS[page.href];
 					return (
 						<li key={page.href} className="fs:0">
 							<a
@@ -84,6 +87,7 @@ function Menu({ current }: { current: Page }) {
 									here ? "c:accent fw:500" : "c:hint h:c:label"
 								}`}
 							>
+								<Icon aria-hidden="true" className="fs:0 w:4 h:4" />
 								{page.title}
 								{page.href === TECHNOLOGIES && (
 									// the catalog's own count, so it grows with it
@@ -175,9 +179,12 @@ function Docs() {
 								{next && (
 									<DocLink
 										page={next.href}
-										className="as:fs fs:sm c:hint td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
+										className="as:fs d:if ai:c g:1 fs:sm c:hint td:none h:c:accent fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus"
 									>
-										Next: <span className="c:label">{next.title}</span> →
+										<span>
+											Next: <span className="c:label">{next.title}</span>
+										</span>
+										<IconArrowRight aria-hidden="true" className="w:4 h:4" />
 									</DocLink>
 								)}
 							</article>

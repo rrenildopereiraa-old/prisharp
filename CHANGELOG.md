@@ -9,12 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The docs' Technologies page says which release each technology first came in, and whether the stores have it yet or only the dev build does, with a green or red dot explained above the list. Those the latest release added say New, with a blue dot.
+- The docs' Technologies page marks what the latest release added with a blue dot and "Newly added", and what only the dev build has so far with a red dot and "Dev only".
 
 ### Changed
 
 - "Copy the list" copies the npm packages Prisharp found, on one line, such as `react, next, tailwindcss`, ready to paste into an install command or a prompt. Services, hosts and CDNs have no package, so they're left out, and the button shows only when something found has one. This replaces plain text, and Markdown is still there under "Copy as" in Settings.
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.
+- The docs draw their icons with Tabler Icons instead of text symbols, so they look the same on every computer: each page and category in the side menu has one, as do the arrow after "Next:", the arrow keys in the search's hint, and the arrow after a site's link in the evidence card.
 
 ## [1.4.0] - 2026-11-30
 

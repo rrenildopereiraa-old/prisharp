@@ -93,50 +93,29 @@ const BY_FAME = [...catalog].sort((a, b) => rank(a.id) - rank(b.id));
 const traces = (tech: Tech) =>
 	tech.evidence.length === 1 ? "1 trace" : `${tech.evidence.length} traces`;
 
-// the Add to Chrome dialog's dots: green for the store release, red for the
-// dev build, and blue for what the latest release added
-const STORE_DOT = "bg:green";
-const DEV_DOT = "bg:red";
+// the Add to Chrome dialog's dots: blue for what the latest release added,
+// red for what only the dev build has. The rest say nothing: everyone has it.
 const NEW_DOT = "bg:blue";
+const DEV_DOT = "bg:red";
 
-function Dot({ color }: { color: string }) {
-	return (
-		<span aria-hidden="true" className={`d:ib w:2 h:2 br:9999 fs:0 ${color}`} />
-	);
-}
-
-/** When it shipped, and so whether the stores have it yet. */
+/** Whether it just arrived, or hasn't reached the stores yet. */
 function Since({ tech }: { tech: Tech }) {
 	const [color, text] = !tech.since
-		? [DEV_DOT, "Dev build"]
+		? [DEV_DOT, "Dev only"]
 		: tech.since === store
-			? [NEW_DOT, "New"]
-			: [STORE_DOT, `Since ${tech.since}`];
+			? [NEW_DOT, "Newly added"]
+			: [];
+	// an empty one keeps the traces lined up in a column
 	return (
 		<span className="d:if ai:c g:2 w:28">
-			<Dot color={color} />
+			{color && (
+				<span
+					aria-hidden="true"
+					className={`d:ib w:2 h:2 br:9999 fs:0 ${color}`}
+				/>
+			)}
 			{text}
 		</span>
-	);
-}
-
-/** What the dots mean, and which release the stores have. */
-export function Legend() {
-	return (
-		<ul className="m:0 p:0 sst:none d:f fw:w cg:4 rg:1 fs:sm c:hint">
-			<li className="d:f ai:c g:2">
-				<Dot color={NEW_DOT} />
-				New in {store}
-			</li>
-			<li className="d:f ai:c g:2">
-				<Dot color={STORE_DOT} />
-				In the stores
-			</li>
-			<li className="d:f ai:c g:2">
-				<Dot color={DEV_DOT} />
-				Dev build only
-			</li>
-		</ul>
 	);
 }
 
@@ -253,8 +232,6 @@ export function Technologies() {
 							/>
 						</Drawer>
 					</div>
-
-					<Legend />
 
 					<Skeleton loading={!listed} label={`Loading ${category}`}>
 						<ul className="m:0 p:0 sst:none d:f fd:c">

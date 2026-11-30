@@ -1,5 +1,10 @@
 import { Input } from "@base-ui/react/input";
-import { IconSearch } from "@tabler/icons-react";
+import {
+	IconArrowDown,
+	IconArrowRight,
+	IconArrowUp,
+	IconSearch,
+} from "@tabler/icons-react";
 import {
 	type KeyboardEvent,
 	type ReactNode,
@@ -15,6 +20,9 @@ import { predict } from "./search";
 // text over it draws what was typed as well as the prediction, so the two line
 // up exactly; the box itself only draws its caret, selection and placeholder.
 const BOX = `w:100% h:11 bw:1 pl:10 pr:3 ${INPUT_TEXT}`;
+
+// an arrow in a line of text, its size and color
+const ARROW = "d:ib w:3 h:3 va:m";
 
 /**
  * A search box that finishes the name being typed in grey, with no menu: Tab,
@@ -89,14 +97,26 @@ export function Predict<T extends { name: string; category: string }>({
 
 	// what Tab does, short enough for one line; the name is in it for a
 	// screen reader, which can't see the grey text
-	const more = matches.length > 1 ? ` · ↑ ↓ ${matches.length - 1} more` : "";
-	const hint = !shown
-		? value.trim() === ""
-			? undefined
-			: "No technology by that name"
-		: taken
-			? undefined
-			: `Tab opens ${shown.tech.name}${more}`;
+	const more =
+		matches.length > 1 ? (
+			<>
+				{" · "}
+				{/* the keys, named to a screen reader, which can't see them */}
+				<IconArrowUp role="img" aria-label="Up" className={ARROW} />
+				<IconArrowDown role="img" aria-label="or down" className={ARROW} />
+				{` ${matches.length - 1} more`}
+			</>
+		) : null;
+	const hint = !shown ? (
+		value.trim() === "" ? undefined : (
+			"No technology by that name"
+		)
+	) : taken ? undefined : (
+		<>
+			Tab opens {shown.tech.name}
+			{more}
+		</>
+	);
 
 	return (
 		<div className="d:f fd:c g:2">
@@ -130,7 +150,13 @@ export function Predict<T extends { name: string; category: string }>({
 					<span className="c:label">{value}</span>
 					{shown && !taken && (
 						<span className="c:hint">
-							{shown.rest ?? `  → ${shown.tech.name}`}
+							{shown.rest ?? (
+								<>
+									{"  "}
+									<IconArrowRight className={ARROW} />
+									{` ${shown.tech.name}`}
+								</>
+							)}
 						</span>
 					)}
 				</span>

@@ -68,12 +68,6 @@ export function TechnologiesShape({ category }: { category: string }) {
 						Categories
 					</Button>
 				</div>
-				{/* the dots' legend, as the page draws it */}
-				<ul className="m:0 p:0 sst:none d:f fw:w cg:4 rg:1 fs:sm c:hint">
-					<li>New in 1.0.0</li>
-					<li>In the stores</li>
-					<li>Dev build only</li>
-				</ul>
 				<ul className="m:0 p:0 sst:none d:f fd:c">
 					{Array.from({ length: count }, (_, index) => (
 						<li key={index}>
@@ -91,7 +85,7 @@ export function TechnologiesShape({ category }: { category: string }) {
 									</span>
 								</span>
 								<span className="d:f ai:c g:4 fs:0 c:hint">
-									<span className="w:28">Since 1.0.0</span>
+									<span className="w:28" />
 									<span className="d:none w:18 ta:r @sm:d:ib @lg:d:none">
 										3 traces
 									</span>

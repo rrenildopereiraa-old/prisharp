@@ -2,6 +2,7 @@ import { technologies } from "extension/technologies";
 import { permissions } from "virtual:catalog";
 import { catalog, categories } from "virtual:catalog/docs";
 import { expect, it } from "vite-plus/test";
+import { CATEGORY_ICONS } from "./icons";
 import { matches, predict } from "./search";
 import { USES } from "./uses";
 
@@ -54,4 +55,10 @@ it("predicts the rest of a name, the full name first", () => {
 	]);
 	expect(names("wind")).toEqual([["Tailwind CSS", null]]);
 	expect(names("  ")).toEqual([]);
+});
+
+it("draws an icon for every category in the side menu", () => {
+	for (const name of categories) {
+		expect(CATEGORY_ICONS[name], name).toBeTruthy();
+	}
 });
