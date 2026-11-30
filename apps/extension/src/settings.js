@@ -6,6 +6,9 @@
 const DEFAULTS = {
 	// "Copy the list" and "Copy" are hidden until turned on
 	showCopy: false,
+	// what "Copy the list" writes: "list", the npm packages on one line, or
+	// "markdown"; "text", from before the list, now means the list
+	format: "list",
 	// "Show on page" on evidence found on elements
 	showInspect: true,
 	// "auto" follows the browser, "light" and "dark" hold one

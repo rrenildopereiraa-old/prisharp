@@ -2,6 +2,7 @@ import { ACCESS, counting, show as badge } from "./badge.js";
 import { collect } from "./collect.js";
 import { detect, probes } from "./detect.js";
 import { icons } from "./icons.js";
+import { markdown } from "./markdown.js";
 import { outline } from "./outline.js";
 import { packages } from "./packages.js";
 import { set, setting } from "./settings.js";
@@ -374,11 +375,11 @@ function row(tech, all) {
 	return item;
 }
 
-// The copy buttons show only when turned on in Settings, and "Copy the
-// list" only when something found is an npm package.
+// The copy buttons show only when turned on in Settings. As a list, "Copy
+// the list" shows only when something found is an npm package.
 function paintCopies() {
-	copies.hidden =
-		!setting("showCopy") || list.hidden || !packages(found?.all ?? []);
+	const empty = setting("format") !== "markdown" && !packages(found?.all ?? []);
+	copies.hidden = !setting("showCopy") || list.hidden || empty;
 	copyEvidence.hidden = !setting("showCopy");
 }
 
@@ -406,7 +407,12 @@ function show(all, hostname) {
 }
 
 copy.addEventListener("click", () => {
-	if (found) copied(copy, packages(found.all));
+	if (!found) return;
+	const { all, hostname } = found;
+	copied(
+		copy,
+		setting("format") === "markdown" ? markdown(hostname, all) : packages(all),
+	);
 });
 
 // Settings
@@ -436,8 +442,10 @@ for (const input of document.querySelectorAll("[data-radio]")) {
 		set(input.name, input.value);
 		paintChoice(input.name);
 		if (input.name === "theme") applyTheme();
+		if (input.name === "format") paintCopies();
 	});
 }
+paintChoice("format");
 paintChoice("theme");
 
 paintSwitch(showInspect, setting("showInspect"));
