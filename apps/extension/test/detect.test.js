@@ -4322,6 +4322,10 @@ test("technologies found by the head-to-head, from the traces the sites left", (
 			"Campaign Manager 360",
 			"https://12716976.fls.doubleclick.net/activityi;src=12716976;type=visit",
 		),
+		r(
+			"Campaign Manager 360",
+			"https://www.googletagmanager.com/gtag/js?id=DC-12275089&cx=c",
+		),
 		r("Rakuten Advertising", "https://tag.rmp.rakuten.com/123214.ct.js"),
 		r("33Across", "https://cdn-ima.33across.com/ima.js"),
 		r(

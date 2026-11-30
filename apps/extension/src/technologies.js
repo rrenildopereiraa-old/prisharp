@@ -4588,6 +4588,8 @@ export const technologies = [
 				resource:
 					/\.fls\.doubleclick\.net\/activityi?;|\/\/ad\.doubleclick\.net\/activity;src=/,
 			},
+			// the Google tag loaded for a Floodlight configuration, DC-<id>
+			{ resource: /googletagmanager\.com\/gtag\/js\?id=DC-\d+/ },
 		],
 	},
 	{

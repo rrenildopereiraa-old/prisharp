@@ -81,7 +81,8 @@
 	},
 	"https://linear.app/": {
 		"Base UI": "right",
-		"Cloudflare": "right"
+		"Cloudflare": "right",
+		"Google Cloud": "right"
 	},
 	"https://nextjs.org/docs": {
 		"Fumadocs": "right",
@@ -151,6 +152,7 @@
 		"Vercel Speed Insights": "right"
 	},
 	"https://vercel.com/": {
+		"Base UI": "right",
 		"Next.js App Router": "right",
 		"Sift": "right",
 		"Vercel Analytics": "right"
@@ -289,14 +291,17 @@
 		"Sailthru": "right",
 		"Tapad": "ignore",
 		"TripleLift": "ignore",
+		"Varnish": "right",
 		"Webpack": "right",
 		"WordPress Multisite": "right",
 		"Zephr": "right"
 	},
 	"https://www.wired.com/": {
 		"Boomerang": "right",
+		"Campaign Manager 360": "right",
 		"DoubleClick Floodlight": "right",
 		"Google Ads": "right",
+		"Google Fonts": "right",
 		"Index Exchange": "ignore",
 		"Magnite": "ignore",
 		"OpenX": "ignore",
