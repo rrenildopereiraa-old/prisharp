@@ -75,6 +75,14 @@ function Privacy() {
 								and stylesheets again, from the same servers the page already
 								loads them from, usually straight from your browser's cache.
 							</Text>
+							<Text>
+								When you click, it also looks for what the site offers beside
+								its technologies, such as link previews, a feed or a web app
+								manifest. For that it asks the site for its robots.txt and
+								sitemap.xml, one request each, to the site's own address. The
+								count on the icon never does this, and turning off "Show what
+								the site offers" in Settings stops it.
+							</Text>
 						</Section>
 
 						<Section title="Showing evidence on the page">

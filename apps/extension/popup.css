@@ -380,6 +380,10 @@ hr {
   margin: 0;
 }
 
+.max-w\:36 {
+  max-width: 9rem;
+}
+
 .mb\:1 {
   margin-bottom: .25rem;
 }

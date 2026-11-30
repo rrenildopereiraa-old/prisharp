@@ -9,6 +9,8 @@ const DEFAULTS = {
 	// what "Copy the list" writes: "list", the npm packages on one line, or
 	// "markdown"; "text", from before the list, now means the list
 	format: "list",
+	// the section under the list of what the site offers: Open Graph, feeds…
+	showOffers: true,
 	// "Show on page" on evidence found on elements
 	showInspect: true,
 	// "auto" follows the browser, "light" and "dark" hold one

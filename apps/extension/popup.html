@@ -44,6 +44,18 @@
 						<span data-caption>Copy the list</span>
 					</button>
 				</div>
+				<!-- What the site offers beside its technologies, each with a tick
+				     or a cross. Hidden by its setting. -->
+				<section id="offers" hidden aria-labelledby="offers-title">
+					<h2
+						id="offers-title"
+						class="d:f jc:sb m:0 mt:6 mb:1 px:5 fs:xs fw:400 c:hint"
+					>
+						<span>What the site offers</span>
+						<span id="offers-count"></span>
+					</h2>
+					<ul id="offers-list" class="m:0 mx:5 p:0 btw:1 btc:line"></ul>
+				</section>
 				<div class="h:5"></div>
 			</section>
 
@@ -69,7 +81,7 @@
 					id="evidence-title"
 					class="d:f jc:sb m:0 mt:6 mb:1 px:5 fs:xs fw:400 c:hint"
 				>
-					<span>Found in the page</span>
+					<span id="evidence-heading">Found in the page</span>
 					<span id="evidence-count"></span>
 				</h3>
 				<!-- Each match on a row of its own, with room on its top line for
@@ -169,9 +181,34 @@
 							</div>
 						</div>
 					</section>
+					<section aria-labelledby="popup-title">
+						<h3 id="popup-title" data-section>
+							<span class="c:accent">02</span> Popup
+						</h3>
+						<div class="btw:1 btc:line">
+							<!-- The section under the list: Open Graph, feeds, a manifest,
+							     robots.txt and the like. Off, robots.txt and sitemap.xml
+							     are not asked for either. -->
+							<div data-setting>
+								<span id="show-offers-title" class="fg:1"
+									>Show what the site offers</span
+								>
+								<button
+									id="show-offers"
+									type="button"
+									role="switch"
+									aria-checked="true"
+									aria-labelledby="show-offers-title"
+									data-key
+								>
+									On
+								</button>
+							</div>
+						</div>
+					</section>
 					<section aria-labelledby="copying-title">
 						<h3 id="copying-title" data-section>
-							<span class="c:accent">02</span> Copying
+							<span class="c:accent">03</span> Copying
 						</h3>
 						<div class="btw:1 btc:line">
 							<div data-setting>
@@ -215,7 +252,7 @@
 					</section>
 					<section aria-labelledby="evidence-setting-title">
 						<h3 id="evidence-setting-title" data-section>
-							<span class="c:accent">03</span> Evidence
+							<span class="c:accent">04</span> Evidence
 						</h3>
 						<div class="btw:1 btc:line">
 							<!-- "Show on page" on matches found on elements. Where each
@@ -239,7 +276,7 @@
 					</section>
 					<section aria-labelledby="appearance-title">
 						<h3 id="appearance-title" data-section>
-							<span class="c:accent">04</span> Appearance
+							<span class="c:accent">05</span> Appearance
 						</h3>
 						<div class="btw:1 btc:line">
 							<div data-setting>

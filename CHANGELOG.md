@@ -9,10 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A "What the site offers" section under the list, with a tick or a cross beside each thing a site can offer that isn't a technology: Open Graph tags, an X card, an RSS or Atom feed, a web app manifest, a service worker, a sitemap, robots.txt, structured data, a favicon and an Apple touch icon. Open one to see the tag, link or line it was found from. It shows even on a site where no technology is found, and a setting hides it. To check robots.txt and the sitemap, Prisharp asks the site for each once, at its own address.
 - The docs' Technologies page marks what the latest release added with a blue dot and "Newly added", and what only the dev build has so far with a red dot and "Dev only".
 
 ### Changed
 
+- The repository's README says how many technologies Prisharp detects in each category and links to the full list on prisharp.com, instead of naming every one, so it stays short as the list grows.
 - "Copy the list" copies the npm packages Prisharp found, on one line, such as `react, next, tailwindcss`, ready to paste into an install command or a prompt. Services, hosts and CDNs have no package, so they're left out, and the button shows only when something found has one. This replaces plain text, and Markdown is still there under "Copy as" in Settings.
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.
 - The docs draw their icons with Tabler Icons instead of text symbols, so they look the same on every computer: each page and category in the side menu has one, as do the arrow after "Next:", the arrow keys in the search's hint, and the arrow after a site's link in the evidence card.

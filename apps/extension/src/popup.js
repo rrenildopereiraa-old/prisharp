@@ -1,8 +1,9 @@
 import { ACCESS, counting, show as badge } from "./badge.js";
-import { collect } from "./collect.js";
+import { collect, offers } from "./collect.js";
 import { detect, probes } from "./detect.js";
 import { icons } from "./icons.js";
 import { markdown } from "./markdown.js";
+import { offered } from "./offers.js";
 import { outline } from "./outline.js";
 import { packages } from "./packages.js";
 import { set, setting } from "./settings.js";
@@ -23,6 +24,8 @@ const copyEvidence = $("copy-evidence");
 const count = $("count");
 const showCopy = $("show-copy");
 const showInspect = $("show-inspect");
+const showOffers = $("show-offers");
+const offersSection = $("offers");
 
 // The tab the popup read, for "Show on page".
 let tabId;
@@ -45,6 +48,10 @@ const BACK_SIZE = " h:8";
 // A technology's row in the list.
 const ROW =
 	"d:f ai:c g:4 w:100% h:12 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+
+// A row of what the site offers, found: lower than a technology's.
+const OFFER =
+	"d:f ai:c g:3 w:100% h:10 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
 // A switch drawn as one of prisharp.com's keys: raised and white with "Off",
 // filled with the accent with "On".
@@ -145,12 +152,11 @@ const EASE = "cubic-bezier(0.2, 0, 0, 1)";
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const main = document.querySelector("main");
 
-// Shows one page, then eases the popup's height from the old size to the new
-// one and slides the page in. Chrome sizes the popup to its content, so the
-// window follows. Nothing moves under reduced motion.
-function go(page, from = "translateY(4px)", change = () => {}) {
+// Makes a change, then eases the popup's height from the old size to the
+// new one. Chrome sizes the popup to its content, so the window follows.
+// Nothing moves under reduced motion.
+function resize(change) {
 	const before = main.getBoundingClientRect().height;
-	for (const other of pages) other.hidden = other !== page;
 	change();
 	if (still.matches) return;
 	const after = main.getBoundingClientRect().height;
@@ -163,6 +169,15 @@ function go(page, from = "translateY(4px)", change = () => {}) {
 			{ duration: 260, easing: EASE },
 		);
 	}
+}
+
+// Shows one page, easing the popup to its height, and slides the page in.
+function go(page, from = "translateY(4px)", change = () => {}) {
+	resize(() => {
+		for (const other of pages) other.hidden = other !== page;
+		change();
+	});
+	if (still.matches) return;
 	page.animate(
 		[
 			{ opacity: 0, transform: from },
@@ -301,20 +316,14 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 	return item;
 }
 
-function open(tech, all, row) {
-	$("back-label").textContent = `All ${all.length}`;
+// The page for one technology, or one thing the site offers: its name and
+// badge, its tags, every match, and a link to learn more.
+function view(tech, { back, badge, tags, heading }, row) {
+	$("back-label").textContent = back;
 	$("name").textContent = tech.name;
-	$("badge").replaceChildren(icon(tech, "w:8 h:8"));
-
-	const implied = brings(tech, all);
-	const tags = [
-		tech.version && tag(`v${tech.version}`, "bg:accent/10 c:accent"),
-		tag(tech.category, "bw:1 bc:line c:hint"),
-		...implied.map((name) => tag(`+ ${name}`, "bw:1 bc:line c:hint")),
-	].filter(Boolean);
-	if (tech.version)
-		tags[0].setAttribute("aria-label", `Version ${tech.version}`);
+	$("badge").replaceChildren(badge);
 	$("tags").replaceChildren(...tags);
+	$("evidence-heading").textContent = heading;
 
 	const matches = tech.evidence.length;
 	$("evidence-count").textContent =
@@ -344,6 +353,125 @@ function open(tech, all, row) {
 	returnTo = row;
 	go(detail, "translateX(16px)");
 	$("back").focus();
+}
+
+function open(tech, all, row) {
+	const implied = brings(tech, all);
+	const tags = [
+		tech.version && tag(`v${tech.version}`, "bg:accent/10 c:accent"),
+		tag(tech.category, "bw:1 bc:line c:hint"),
+		...implied.map((name) => tag(`+ ${name}`, "bw:1 bc:line c:hint")),
+	].filter(Boolean);
+	if (tech.version)
+		tags[0].setAttribute("aria-label", `Version ${tech.version}`);
+	view(
+		tech,
+		{
+			back: `All ${all.length}`,
+			badge: icon(tech, "w:8 h:8"),
+			tags,
+			heading: "Found in the page",
+		},
+		row,
+	);
+}
+
+// A tick in the accent for what the site offers, a cross in the hint for
+// what it doesn't, each named for screen readers.
+function mark(found, size) {
+	const svg = symbol(
+		found ? "check" : "close",
+		`d:b fs:0 ${size} ${found ? "c:accent" : "c:hint"}`,
+	);
+	svg.removeAttribute("aria-hidden");
+	svg.setAttribute("role", "img");
+	svg.setAttribute("aria-label", found ? "Found" : "Not found");
+	return svg;
+}
+
+function openOffer(item, row) {
+	view(
+		item,
+		{
+			back: "Back",
+			badge: mark(true, "w:8 h:8"),
+			tags: [
+				tag(item.summary, "bg:accent/10 c:accent"),
+				tag("What the site offers", "bw:1 bc:line c:hint"),
+			],
+			heading: "What was found",
+		},
+		row,
+	);
+}
+
+// One thing the site can offer: found, a row that opens what was found;
+// not found, a quiet row with a cross.
+function offerRow(item) {
+	const li = document.createElement("li");
+	li.className = "bbw:1 bbc:line";
+	const name = document.createElement("span");
+	name.className = `min-w:0 o:h to:e ws:nw ${item.found ? "c:label" : "c:hint"}`;
+	name.textContent = item.name;
+	const spacer = document.createElement("span");
+	spacer.className = "fg:1";
+	const parts = [mark(item.found, "w:4 h:4"), name, spacer];
+
+	if (!item.found) {
+		const row = document.createElement("span");
+		row.className = "d:f ai:c g:3 h:10 px:1 fs:xs";
+		row.append(...parts);
+		li.append(row);
+		return li;
+	}
+	const summary = document.createElement("span");
+	summary.className = "fs:0 max-w:36 c:hint o:h to:e ws:nw";
+	summary.textContent = item.summary;
+	const button = document.createElement("button");
+	button.type = "button";
+	button.className = OFFER;
+	button.setAttribute(
+		"aria-label",
+		`${item.name}, ${item.summary}. Show what was found`,
+	);
+	button.append(...parts, summary);
+	button.addEventListener("click", () => openOffer(item, button));
+	li.append(button);
+	return li;
+}
+
+// What the site offers, read once when its section is on: the page's own
+// tags, then robots.txt and sitemap.xml.
+let offerTab = null;
+let offerItems = null;
+
+async function readOffers() {
+	if (!offerTab || offerItems) return;
+	const tab = offerTab;
+	let page;
+	try {
+		const [result] = await chrome.scripting.executeScript({
+			target: { tabId: tab.id },
+			world: "MAIN",
+			func: offers,
+		});
+		page = result.result;
+	} catch {
+		return;
+	}
+	if (!page || offerItems) return;
+	offerItems = offered(page, tab.favIconUrl);
+	const found = offerItems.filter((item) => item.found).length;
+	$("offers-count").textContent = `${found} of ${offerItems.length}`;
+	$("offers-list").replaceChildren(...offerItems.map(offerRow));
+	paintOffers();
+}
+
+function paintOffers() {
+	const hide = !setting("showOffers") || !offerItems;
+	if (offersSection.hidden === hide) return;
+	if (home.hidden) offersSection.hidden = hide;
+	else resize(() => (offersSection.hidden = hide));
 }
 
 // A technology's row opens its evidence: its logo, its name in the serif,
@@ -454,6 +582,14 @@ showInspect.addEventListener("click", () => {
 	paintSwitch(showInspect, setting("showInspect"));
 });
 
+paintSwitch(showOffers, setting("showOffers"));
+showOffers.addEventListener("click", () => {
+	set("showOffers", !setting("showOffers"));
+	paintSwitch(showOffers, setting("showOffers"));
+	paintOffers();
+	if (setting("showOffers")) void readOffers();
+});
+
 paintSwitch(showCopy, setting("showCopy"));
 showCopy.addEventListener("click", () => {
 	set("showCopy", !setting("showCopy"));
@@ -518,6 +654,10 @@ async function run() {
 		status.textContent = "This browser doesn't let extensions read this page.";
 		return;
 	}
+
+	// read beside the list, so robots.txt never holds it up
+	offerTab = tab;
+	if (setting("showOffers")) void readOffers();
 
 	const all = detect(page, technologies, categories);
 	// keep the icon's count in step with the list
