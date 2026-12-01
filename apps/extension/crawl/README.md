@@ -4,7 +4,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 
 7654 of 10000 sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; `pnpm crawl --report <id>` lists the sites that show one technology.
 
-77 of 554 technologies show on none of them.
+77 of 558 technologies show on none of them.
 
 | Technology                 | Category           | Sites |
 | -------------------------- | ------------------ | ----- |
@@ -271,6 +271,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Mouseflow                  | Analytics          | 20    |
 | Brightcove                 | Video player       | 19    |
 | Angular Material           | Component library  | 18    |
+| Bugsnag                    | Monitoring         | 18    |
 | Chili Piper                | Forms & scheduling | 18    |
 | impact.com                 | Ads & tags         | 18    |
 | Rokt                       | Ads & tags         | 18    |
@@ -283,6 +284,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Heroku                     | Hosting platform   | 17    |
 | Klaviyo                    | Email & push       | 17    |
 | Phosphor Icons             | Icon set           | 17    |
+| Pingdom RUM                | Monitoring         | 17    |
 | Weglot                     | Translation        | 17    |
 | Chakra UI                  | Component library  | 16    |
 | EqualWeb                   | Accessibility      | 16    |
@@ -371,6 +373,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Judge.me                   | Reviews            | 6     |
 | MediaWiki                  | CMS                | 6     |
 | RB2B                       | Analytics          | 6     |
+| Rollbar                    | Monitoring         | 6     |
 | Squarespace                | Website builder    | 6     |
 | TrackJS                    | Monitoring         | 6     |
 | Usabilla                   | Forms & scheduling | 6     |
@@ -422,6 +425,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Read the Docs              | Hosting platform   | 3     |
 | Simple Analytics           | Analytics          | 3     |
 | Supabase                   | Backend            | 3     |
+| Typeform                   | Forms & scheduling | 3     |
 | Adyen                      | Payments           | 2     |
 | Ashby                      | Hiring             | 2     |
 | Chargebee                  | Payments           | 2     |
