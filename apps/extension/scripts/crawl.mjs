@@ -489,11 +489,17 @@ export async function selectors(reader, html, wanted) {
 	}
 }
 
-/** A browser page to read saved pages in, offline. */
+/**
+ * A browser page to read saved pages in, offline. The network is turned off
+ * rather than each request stopped with a route: a page swapped out while a
+ * stopped request is still pending makes Playwright throw outside any catch.
+ */
 export async function reader(chromium) {
 	const browser = await chromium.launch();
-	const context = await browser.newContext({ javaScriptEnabled: false });
-	await context.route("**/*", (route) => route.abort());
+	const context = await browser.newContext({
+		javaScriptEnabled: false,
+		offline: true,
+	});
 	return { browser, context, page: await context.newPage() };
 }
 
