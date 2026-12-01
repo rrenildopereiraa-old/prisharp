@@ -95,7 +95,7 @@ A technology without a logo in `assets/icons/tech` shows its first letter. The p
 
 ## Find where a technology is used
 
-`pnpm crawl` visits the top 5,000 sites of a public ranking, the Tranco list kept in [`crawl/sites.json`](crawl/sites.json), once each, as an ordinary browser would. For each it saves what the page loaded to `node_modules/.cache/crawl`, never committed: its files, headers, the text of its scripts and stylesheets, its HTML, and the names of its globals, classes, attributes and element keys. A full crawl takes about three hours and stops and resumes where it left off; `pnpm crawl --retry` visits again the sites that didn't open.
+`pnpm crawl` visits the top 10,000 sites of a public ranking, the Tranco list kept in [`crawl/sites.json`](crawl/sites.json), once each, as an ordinary browser would. For each it saves what the page loaded to `node_modules/.cache/crawl`, never committed: its files, headers, the text of its scripts and stylesheets, its HTML, and the names of its globals, classes, attributes and element keys. A full crawl takes about five hours and stops and resumes where it left off; `pnpm crawl --retry` visits again the sites that didn't open.
 
 - `pnpm crawl --search 'js\.driftt\.com'` lists the saved sites where a regex matches, with the text around it. `--in resources,scripts` looks only in those fields.
 - `pnpm crawl --report <id>` runs the catalog on every saved site, offline, and lists the sites that show one technology, with the evidence. It reads each page as saved, so a technology added after the crawl is checked without visiting any site again.
