@@ -1,454 +1,487 @@
 # Crawl
 
-How many of the sites in [`sites.json`](sites.json), the top 5000 of Tranco list [N2V3W](https://tranco-list.eu/list/N2V3W), show each technology. Written by `pnpm crawl --report` from the pages `pnpm crawl` saved; see [`scripts/crawl.mjs`](../scripts/crawl.mjs).
+How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco list [N2V3W](https://tranco-list.eu/list/N2V3W), show each technology. Written by `pnpm crawl --report` from the pages `pnpm crawl` saved; see [`scripts/crawl.mjs`](../scripts/crawl.mjs).
 
-3689 of 5000 sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; `pnpm crawl --report <id>` lists the sites that show one technology.
+7654 of 10000 sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; `pnpm crawl --report <id>` lists the sites that show one technology.
 
-110 of 554 technologies show on none of them.
+77 of 554 technologies show on none of them.
 
 | Technology                 | Category           | Sites |
 | -------------------------- | ------------------ | ----- |
-| Google Tag Manager         | Ads & tags         | 1548  |
-| Google Analytics           | Analytics          | 1373  |
-| Cloudflare                 | Hosting platform   | 1116  |
-| core-js                    | JS library         | 1088  |
-| React                      | UI framework       | 1013  |
-| Webpack                    | Build tool         | 981   |
-| jQuery                     | JS library         | 962   |
-| Google Fonts               | Font service       | 657   |
-| Nginx                      | Web server         | 499   |
-| Amazon Web Services        | Hosting platform   | 490   |
-| Facebook Pixel             | Ads & tags         | 483   |
-| Amazon CloudFront          | CDN                | 475   |
-| Google Ads                 | Ads & tags         | 470   |
-| Tailwind CSS               | CSS framework      | 468   |
-| OneTrust                   | Cookie consent     | 418   |
-| Microsoft Advertising      | Ads & tags         | 412   |
-| Next.js                    | App framework      | 408   |
-| LinkedIn Insight Tag       | Ads & tags         | 352   |
-| Font Awesome               | Icon set           | 346   |
-| WordPress                  | CMS                | 329   |
-| Cloudflare Web Analytics   | Analytics          | 325   |
-| Swiper                     | UI widget          | 312   |
-| jsDelivr                   | CDN                | 289   |
-| Sentry                     | Monitoring         | 286   |
-| Bootstrap                  | CSS framework      | 276   |
-| Google Publisher Tag       | Ads & tags         | 264   |
-| Preact                     | UI framework       | 250   |
-| Microsoft Clarity          | Analytics          | 248   |
-| Akamai                     | CDN                | 247   |
-| Day.js                     | JS library         | 237   |
-| Next.js App Router         | App framework      | 230   |
-| Reddit Pixel               | Ads & tags         | 225   |
-| Lit                        | UI framework       | 206   |
-| Vue                        | UI framework       | 205   |
-| Cloudflare Turnstile       | Bot protection     | 202   |
-| Campaign Manager 360       | Ads & tags         | 196   |
-| RxJS                       | JS library         | 192   |
-| Apache HTTP Server         | Web server         | 185   |
-| Yoast SEO                  | WordPress plugin   | 177   |
-| Radix UI                   | Component library  | 176   |
-| GSAP                       | JS library         | 174   |
-| Vite                       | Build tool         | 172   |
-| reCAPTCHA                  | Bot protection     | 166   |
-| Adobe Analytics            | Analytics          | 161   |
-| cdnjs                      | CDN                | 161   |
-| Fastly                     | CDN                | 160   |
-| jQuery Migrate             | JS library         | 157   |
-| jQuery UI                  | UI widget          | 157   |
-| HubSpot Analytics          | Analytics          | 156   |
-| Turbopack                  | Build tool         | 156   |
-| X Pixel                    | Ads & tags         | 156   |
-| Adobe Launch               | Ads & tags         | 154   |
-| TikTok Pixel               | Ads & tags         | 146   |
-| Amazon Ads                 | Ads & tags         | 145   |
-| Sign in with Google        | Authentication     | 137   |
-| Prebid.js                  | Ads & tags         | 135   |
-| YouTube                    | Video player       | 135   |
-| Lodash                     | JS library         | 133   |
-| Slick                      | UI widget          | 133   |
-| Funding Choices            | Cookie consent     | 132   |
-| OpenAI Ads                 | Ads & tags         | 126   |
-| Envoy                      | Web server         | 124   |
-| Motion                     | JS library         | 122   |
-| Marketo                    | Analytics          | 121   |
-| Comscore                   | Analytics          | 119   |
-| Google Cloud               | Hosting platform   | 116   |
-| Emotion                    | CSS-in-JS          | 111   |
-| Datadog RUM                | Monitoring         | 109   |
-| Drupal                     | CMS                | 109   |
-| LazySizes                  | JS library         | 107   |
-| styled-components          | CSS-in-JS          | 106   |
-| Goober                     | CSS-in-JS          | 103   |
-| HubSpot Forms              | Forms & scheduling | 102   |
-| Vercel                     | Hosting platform   | 102   |
-| Adobe Experience Manager   | CMS                | 101   |
-| Adobe Fonts                | Font service       | 101   |
-| Hotjar                     | Analytics          | 101   |
-| Modernizr                  | JS library         | 101   |
-| Google Hosted Libraries    | CDN                | 100   |
-| React Router               | App framework      | 99    |
-| Yandex Metrica             | Analytics          | 99    |
-| The Trade Desk             | Ads & tags         | 98    |
-| unpkg                      | CDN                | 93    |
-| Twemoji                    | JS library         | 91    |
-| web-vitals                 | JS library         | 89    |
-| Google AdSense             | Ads & tags         | 88    |
-| New Relic                  | Monitoring         | 88    |
-| Parcel                     | Build tool         | 82    |
-| Amazon S3                  | Hosting platform   | 81    |
-| ZoomInfo                   | Analytics          | 79    |
-| Popper                     | JS library         | 78    |
-| Qualified                  | Customer support   | 74    |
-| Contentsquare              | Analytics          | 73    |
-| Matomo                     | Analytics          | 73    |
-| Boomerang                  | Monitoring         | 71    |
-| Chartbeat                  | Analytics          | 68    |
-| Lucide                     | Icon set           | 68    |
-| Nuxt                       | App framework      | 67    |
-| Svelte                     | UI framework       | 67    |
-| 6sense                     | Analytics          | 65    |
-| Base UI                    | Component library  | 65    |
-| Tealium                    | Ads & tags         | 64    |
-| G2                         | Ads & tags         | 63    |
-| Webflow                    | Website builder    | 63    |
-| Snowplow                   | Analytics          | 62    |
-| Video.js                   | Video player       | 62    |
-| Pinterest Tag              | Ads & tags         | 59    |
-| Rolldown                   | Build tool         | 59    |
-| VWO                        | A/B testing        | 59    |
-| LiveRamp                   | Ads & tags         | 57    |
-| Cookiebot                  | Cookie consent     | 56    |
-| Underscore.js              | JS library         | 56    |
-| Varnish                    | Web server         | 56    |
-| Amplitude                  | Analytics          | 54    |
-| FancyBox                   | UI widget          | 54    |
-| Qualtrics                  | Forms & scheduling | 54    |
-| StackAdapt                 | Ads & tags         | 53    |
-| TrustArc                   | Cookie consent     | 53    |
-| Optimizely                 | A/B testing        | 52    |
-| Akamai mPulse              | Monitoring         | 50    |
-| Snap Pixel                 | Ads & tags         | 50    |
-| Contentful                 | CMS                | 49    |
-| DataDome                   | Bot protection     | 49    |
-| Taboola                    | Ads & tags         | 48    |
-| Adobe Target               | A/B testing        | 47    |
-| Permutive                  | Ads & tags         | 46    |
-| AOS                        | JS library         | 45    |
-| Astro                      | App framework      | 44    |
-| MobX                       | JS library         | 44    |
-| Owl Carousel               | UI widget          | 44    |
-| Parse.ly                   | Analytics          | 44    |
-| React Aria                 | Component library  | 44    |
-| Alpine.js                  | UI framework       | 43    |
-| Cxense                     | Analytics          | 42    |
-| Prism                      | JS library         | 42    |
-| Statsig                    | A/B testing        | 42    |
-| Vimeo                      | Video player       | 42    |
-| Crazy Egg                  | Analytics          | 41    |
-| Osano                      | Cookie consent     | 41    |
-| PostHog                    | Analytics          | 41    |
-| Select2                    | UI widget          | 40    |
-| Azure Front Door           | CDN                | 39    |
-| CookieYes                  | Cookie consent     | 39    |
-| Moment.js                  | JS library         | 39    |
-| Blockthrough               | Ads & tags         | 38    |
-| Demandbase                 | Analytics          | 38    |
-| Didomi                     | Cookie consent     | 38    |
-| RequireJS                  | JS library         | 38    |
-| Usercentrics               | Cookie consent     | 38    |
-| Segment                    | Analytics          | 37    |
-| Elementor                  | WordPress plugin   | 36    |
-| Netlify                    | Hosting platform   | 36    |
-| Piano                      | Paywall            | 36    |
-| Angular                    | UI framework       | 34    |
-| WPML                       | WordPress plugin   | 34    |
-| Marketo Forms              | Forms & scheduling | 33    |
-| Ketch                      | Cookie consent     | 32    |
-| Ruby on Rails              | Server framework   | 32    |
-| Animate.css                | CSS framework      | 31    |
-| Intercom                   | Customer support   | 31    |
-| Express                    | Server framework   | 30    |
-| Hammer.js                  | JS library         | 30    |
-| Material Icons             | Icon set           | 30    |
-| Wistia                     | Video player       | 29    |
-| DoubleVerify               | Ads & tags         | 28    |
-| Rank Math                  | WordPress plugin   | 28    |
-| Sanity                     | CMS                | 28    |
-| JW Player                  | Video player       | 27    |
-| Nielsen                    | Analytics          | 27    |
-| Sailthru                   | Email & push       | 27    |
-| Transcend                  | Cookie consent     | 27    |
-| Vercel Speed Insights      | Monitoring         | 27    |
-| Confiant                   | Ads & tags         | 26    |
-| Hugo                       | Site generator     | 26    |
-| Imperva                    | CDN                | 26    |
-| Magnite                    | Ads & tags         | 26    |
-| Pardot                     | Analytics          | 26    |
-| Three.js                   | JS library         | 26    |
-| Tippy.js                   | JS library         | 26    |
-| Vercel Analytics           | Analytics          | 26    |
-| WP Rocket                  | WordPress plugin   | 26    |
-| Backbone.js                | UI framework       | 25    |
-| Flickity                   | UI widget          | 25    |
-| FullStory                  | Analytics          | 25    |
-| LiteSpeed                  | Web server         | 25    |
-| SpeedCurve                 | Monitoring         | 25    |
-| Stripe                     | Payments           | 25    |
-| Contact Form 7             | WordPress plugin   | 24    |
-| Headless UI                | Component library  | 24    |
-| HUMAN                      | Bot protection     | 24    |
-| mParticle                  | Analytics          | 24    |
-| Criteo                     | Ads & tags         | 23    |
-| Integral Ad Science        | Ads & tags         | 23    |
-| MUI                        | Component library  | 23    |
-| Quantcast                  | Analytics          | 23    |
-| shadcn/ui                  | Component library  | 23    |
-| HubSpot Chat               | Customer support   | 22    |
-| Ahrefs Web Analytics       | Analytics          | 21    |
-| Bootstrap Icons            | Icon set           | 21    |
-| Dynatrace                  | Monitoring         | 20    |
-| Ensighten                  | Ads & tags         | 20    |
-| Grafana Faro               | Monitoring         | 20    |
-| Heap                       | Analytics          | 20    |
-| iubenda                    | Cookie consent     | 20    |
-| Sign in with Apple         | Authentication     | 20    |
-| Trustpilot                 | Reviews            | 20    |
-| Vidyard                    | Video player       | 20    |
-| 33Across                   | Ads & tags         | 19    |
-| Braze                      | Email & push       | 19    |
-| Flatpickr                  | JS library         | 19    |
-| Fontsource                 | Font service       | 19    |
-| Isotope                    | UI widget          | 19    |
-| Plausible                  | Analytics          | 19    |
-| Stimulus                   | UI framework       | 19    |
-| Mixpanel                   | Analytics          | 18    |
-| Quantum Metric             | Analytics          | 18    |
-| StyleX                     | CSS-in-JS          | 18    |
-| UserWay                    | Accessibility      | 18    |
-| Firebase                   | Backend            | 17    |
-| Gatsby                     | App framework      | 17    |
-| Leadfeeder                 | Analytics          | 17    |
-| PartnerStack               | Ads & tags         | 17    |
-| RudderStack                | Analytics          | 17    |
-| Sourcepoint                | Cookie consent     | 17    |
-| WordPress VIP              | Hosting platform   | 17    |
-| AB Tasty                   | A/B testing        | 16    |
-| accessiBe                  | Accessibility      | 16    |
-| Capterra                   | Ads & tags         | 16    |
-| Clearbit                   | Analytics          | 16    |
-| Intellimize                | A/B testing        | 16    |
-| Medallia                   | Forms & scheduling | 16    |
-| AudioEye                   | Accessibility      | 15    |
-| Foundation                 | CSS framework      | 15    |
-| Turbo                      | UI framework       | 15    |
-| Brightcove                 | Video player       | 14    |
-| Bunny CDN                  | CDN                | 14    |
-| Cloudinary                 | CDN                | 14    |
-| Framer                     | Website builder    | 14    |
-| LaunchDarkly               | A/B testing        | 14    |
-| PhotoSwipe                 | UI widget          | 14    |
-| KaTeX                      | JS library         | 13    |
-| OneSignal                  | Email & push       | 13    |
-| AngularJS                  | UI framework       | 12    |
-| ASP.NET                    | Server framework   | 12    |
-| Google Maps                | Maps               | 12    |
-| IIS                        | Web server         | 12    |
-| Rokt                       | Ads & tags         | 12    |
-| Auth.js                    | Authentication     | 11    |
-| Bulma                      | CSS framework      | 11    |
-| Cloudflare Zaraz           | Ads & tags         | 11    |
-| Decibel                    | Analytics          | 11    |
-| Elastic APM                | Monitoring         | 11    |
-| impact.com                 | Ads & tags         | 11    |
-| Kameleoon                  | A/B testing        | 11    |
-| Leaflet                    | Maps               | 11    |
-| LiveChat                   | Customer support   | 11    |
-| Mouseflow                  | Analytics          | 11    |
-| Salesforce Personalization | A/B testing        | 11    |
-| Shopify                    | E-commerce         | 11    |
-| Skimlinks                  | Ads & tags         | 11    |
-| Solid                      | UI framework       | 11    |
-| Weglot                     | Translation        | 11    |
-| Complianz                  | Cookie consent     | 10    |
-| hCaptcha                   | Bot protection     | 10    |
-| htmx                       | UI framework       | 10    |
-| Phosphor Icons             | Icon set           | 10    |
-| SvelteKit                  | App framework      | 10    |
-| Wunderkind                 | Email & push       | 10    |
-| Zendesk                    | Customer support   | 10    |
-| Angular Material           | Component library  | 9     |
-| Chili Piper                | Forms & scheduling | 9     |
-| Freestar                   | Ads & tags         | 9     |
-| Prismic                    | CMS                | 9     |
-| Algolia                    | Search engine      | 8     |
-| Builder.io                 | CMS                | 8     |
-| EqualWeb                   | Accessibility      | 8     |
-| FingerprintJS              | Bot protection     | 8     |
-| GrowthBook                 | A/B testing        | 8     |
-| Heroku                     | Hosting platform   | 8     |
-| imgix                      | CDN                | 8     |
-| Kasada                     | Bot protection     | 8     |
-| Sift                       | Bot protection     | 8     |
-| Treasure Data              | Analytics          | 8     |
-| Umami                      | Analytics          | 8     |
-| Anime.js                   | JS library         | 7     |
-| Attentive                  | Email & push       | 7     |
-| Contentstack               | CMS                | 7     |
-| Firework                   | Video player       | 7     |
-| Klaviyo                    | Email & push       | 7     |
-| LivePerson                 | Customer support   | 7     |
-| Rakuten Advertising        | Ads & tags         | 7     |
-| Wix                        | Website builder    | 7     |
-| Algolia DocSearch          | Search engine      | 6     |
-| AppDynamics                | Monitoring         | 6     |
-| Chakra UI                  | Component library  | 6     |
-| Coveo                      | Search engine      | 6     |
-| D3.js                      | JS library         | 6     |
-| Fathom                     | Analytics          | 6     |
-| GTranslate                 | Translation        | 6     |
-| Kinsta                     | Hosting platform   | 6     |
-| Laravel                    | Server framework   | 6     |
-| Livewire                   | Server framework   | 6     |
-| Naver Analytics            | Analytics          | 6     |
-| Outbrain                   | Ads & tags         | 6     |
-| Pendo                      | Analytics          | 6     |
-| Radix Icons                | Icon set           | 6     |
-| Tabler Icons               | Icon set           | 6     |
-| Termly                     | Cookie consent     | 6     |
-| UnoCSS                     | CSS framework      | 6     |
-| Ad Lightning               | Ads & tags         | 5     |
-| Ant Design                 | Component library  | 5     |
-| Bunny Fonts                | Font service       | 5     |
-| Carbon                     | Component library  | 5     |
-| Element Plus               | Component library  | 5     |
-| Genesys Cloud              | Customer support   | 5     |
-| GitHub Pages               | Hosting platform   | 5     |
-| Lightbox                   | UI widget          | 5     |
+| Google Tag Manager         | Ads & tags         | 3388  |
+| Google Analytics           | Analytics          | 3038  |
+| Cloudflare                 | Hosting platform   | 2627  |
+| jQuery                     | JS library         | 2255  |
+| core-js                    | JS library         | 2167  |
+| Webpack                    | Build tool         | 1944  |
+| React                      | UI framework       | 1926  |
+| Google Fonts               | Font service       | 1524  |
+| Nginx                      | Web server         | 1018  |
+| Facebook Pixel             | Ads & tags         | 1014  |
+| Tailwind CSS               | CSS framework      | 941   |
+| Google Ads                 | Ads & tags         | 927   |
+| Cloudflare Web Analytics   | Analytics          | 909   |
+| Amazon Web Services        | Hosting platform   | 900   |
+| Amazon CloudFront          | CDN                | 867   |
+| Font Awesome               | Icon set           | 857   |
+| Microsoft Advertising      | Ads & tags         | 826   |
+| Next.js                    | App framework      | 782   |
+| OneTrust                   | Cookie consent     | 755   |
+| WordPress                  | CMS                | 734   |
+| jsDelivr                   | CDN                | 699   |
+| Swiper                     | UI widget          | 697   |
+| Google Publisher Tag       | Ads & tags         | 681   |
+| Bootstrap                  | CSS framework      | 651   |
+| LinkedIn Insight Tag       | Ads & tags         | 606   |
+| Microsoft Clarity          | Analytics          | 544   |
+| Preact                     | UI framework       | 537   |
+| Sentry                     | Monitoring         | 522   |
+| Cloudflare Turnstile       | Bot protection     | 488   |
+| Day.js                     | JS library         | 454   |
+| Next.js App Router         | App framework      | 435   |
+| Vue                        | UI framework       | 431   |
+| Akamai                     | CDN                | 425   |
+| cdnjs                      | CDN                | 418   |
+| jQuery UI                  | UI widget          | 414   |
+| Vite                       | Build tool         | 389   |
+| Apache HTTP Server         | Web server         | 388   |
+| Funding Choices            | Cookie consent     | 386   |
+| Yoast SEO                  | WordPress plugin   | 367   |
+| jQuery Migrate             | JS library         | 365   |
+| Reddit Pixel               | Ads & tags         | 365   |
+| Lit                        | UI framework       | 358   |
+| Campaign Manager 360       | Ads & tags         | 349   |
+| RxJS                       | JS library         | 339   |
+| Slick                      | UI widget          | 332   |
+| reCAPTCHA                  | Bot protection     | 318   |
+| Prebid.js                  | Ads & tags         | 313   |
+| Radix UI                   | Component library  | 313   |
+| GSAP                       | JS library         | 310   |
+| Amazon Ads                 | Ads & tags         | 309   |
+| TikTok Pixel               | Ads & tags         | 302   |
+| Turbopack                  | Build tool         | 301   |
+| Google AdSense             | Ads & tags         | 293   |
+| X Pixel                    | Ads & tags         | 292   |
+| HubSpot Analytics          | Analytics          | 279   |
+| Fastly                     | CDN                | 276   |
+| Sign in with Google        | Authentication     | 276   |
+| YouTube                    | Video player       | 264   |
+| LazySizes                  | JS library         | 262   |
+| Adobe Analytics            | Analytics          | 261   |
+| Adobe Launch               | Ads & tags         | 261   |
+| Lodash                     | JS library         | 258   |
+| Envoy                      | Web server         | 254   |
+| Google Hosted Libraries    | CDN                | 248   |
+| Comscore                   | Analytics          | 241   |
+| Google Cloud               | Hosting platform   | 238   |
+| Yandex Metrica             | Analytics          | 227   |
+| OpenAI Ads                 | Ads & tags         | 218   |
+| Modernizr                  | JS library         | 213   |
+| styled-components          | CSS-in-JS          | 210   |
+| Drupal                     | CMS                | 209   |
+| Emotion                    | CSS-in-JS          | 208   |
+| Adobe Fonts                | Font service       | 207   |
+| Goober                     | CSS-in-JS          | 207   |
+| Twemoji                    | JS library         | 202   |
+| Hotjar                     | Analytics          | 191   |
+| Datadog RUM                | Monitoring         | 188   |
+| Motion                     | JS library         | 188   |
+| Marketo                    | Analytics          | 186   |
+| React Router               | App framework      | 186   |
+| HubSpot Forms              | Forms & scheduling | 183   |
+| unpkg                      | CDN                | 177   |
+| Vercel                     | Hosting platform   | 173   |
+| Adobe Experience Manager   | CMS                | 168   |
+| Matomo                     | Analytics          | 166   |
+| Popper                     | JS library         | 165   |
+| The Trade Desk             | Ads & tags         | 160   |
+| New Relic                  | Monitoring         | 159   |
+| web-vitals                 | JS library         | 146   |
+| Parcel                     | Build tool         | 143   |
+| Amazon S3                  | Hosting platform   | 141   |
+| FancyBox                   | UI widget          | 141   |
+| Chartbeat                  | Analytics          | 139   |
+| Lucide                     | Icon set           | 134   |
+| Svelte                     | UI framework       | 134   |
+| Owl Carousel               | UI widget          | 129   |
+| Contentsquare              | Analytics          | 128   |
+| ZoomInfo                   | Analytics          | 128   |
+| Nuxt                       | App framework      | 127   |
+| Rolldown                   | Build tool         | 122   |
+| Varnish                    | Web server         | 119   |
+| Video.js                   | Video player       | 119   |
+| Boomerang                  | Monitoring         | 118   |
+| Didomi                     | Cookie consent     | 118   |
+| Qualified                  | Customer support   | 118   |
+| Cookiebot                  | Cookie consent     | 114   |
+| Webflow                    | Website builder    | 114   |
+| LiveRamp                   | Ads & tags         | 113   |
+| Snowplow                   | Analytics          | 113   |
+| VWO                        | A/B testing        | 113   |
+| Pinterest Tag              | Ads & tags         | 112   |
+| Underscore.js              | JS library         | 111   |
+| Amplitude                  | Analytics          | 104   |
+| Taboola                    | Ads & tags         | 104   |
+| Moment.js                  | JS library         | 103   |
+| Base UI                    | Component library  | 102   |
+| DataDome                   | Bot protection     | 102   |
+| Snap Pixel                 | Ads & tags         | 102   |
+| Select2                    | UI widget          | 101   |
+| G2                         | Ads & tags         | 98    |
+| Cxense                     | Analytics          | 97    |
+| Tealium                    | Ads & tags         | 97    |
+| 6sense                     | Analytics          | 96    |
+| Astro                      | App framework      | 94    |
+| StackAdapt                 | Ads & tags         | 94    |
+| Alpine.js                  | UI framework       | 92    |
+| Blockthrough               | Ads & tags         | 90    |
+| Qualtrics                  | Forms & scheduling | 90    |
+| Parse.ly                   | Analytics          | 89    |
+| Contentful                 | CMS                | 83    |
+| TrustArc                   | Cookie consent     | 83    |
+| Akamai mPulse              | Monitoring         | 82    |
+| Angular                    | UI framework       | 82    |
+| Material Icons             | Icon set           | 82    |
+| Permutive                  | Ads & tags         | 82    |
+| PostHog                    | Analytics          | 79    |
+| AOS                        | JS library         | 78    |
+| CookieYes                  | Cookie consent     | 77    |
+| Usercentrics               | Cookie consent     | 77    |
+| Animate.css                | CSS framework      | 76    |
+| Hammer.js                  | JS library         | 76    |
+| Adobe Target               | A/B testing        | 75    |
+| Optimizely                 | A/B testing        | 75    |
+| Vimeo                      | Video player       | 74    |
+| MobX                       | JS library         | 73    |
+| Piano                      | Paywall            | 73    |
+| Criteo                     | Ads & tags         | 71    |
+| RequireJS                  | JS library         | 71    |
+| Elementor                  | WordPress plugin   | 68    |
+| Express                    | Server framework   | 67    |
+| Osano                      | Cookie consent     | 67    |
+| Rank Math                  | WordPress plugin   | 67    |
+| Azure Front Door           | CDN                | 66    |
+| Crazy Egg                  | Analytics          | 66    |
+| Ruby on Rails              | Server framework   | 66    |
+| React Aria                 | Component library  | 65    |
+| WPML                       | WordPress plugin   | 65    |
+| Prism                      | JS library         | 64    |
+| JW Player                  | Video player       | 63    |
+| LiteSpeed                  | Web server         | 63    |
+| Quantcast                  | Analytics          | 63    |
+| Netlify                    | Hosting platform   | 62    |
+| Confiant                   | Ads & tags         | 61    |
+| Statsig                    | A/B testing        | 61    |
+| Imperva                    | CDN                | 60    |
+| Intercom                   | Customer support   | 58    |
+| Marketo Forms              | Forms & scheduling | 58    |
+| Contact Form 7             | WordPress plugin   | 57    |
+| WP Rocket                  | WordPress plugin   | 57    |
+| Segment                    | Analytics          | 56    |
+| Sailthru                   | Email & push       | 55    |
+| Wistia                     | Video player       | 55    |
+| Demandbase                 | Analytics          | 54    |
+| Magnite                    | Ads & tags         | 54    |
+| OneSignal                  | Email & push       | 52    |
+| Ahrefs Web Analytics       | Analytics          | 51    |
+| Flickity                   | UI widget          | 51    |
+| MUI                        | Component library  | 51    |
+| Tippy.js                   | JS library         | 51    |
+| Ketch                      | Cookie consent     | 50    |
+| Backbone.js                | UI framework       | 49    |
+| Bootstrap Icons            | Icon set           | 48    |
+| Trustpilot                 | Reviews            | 48    |
+| Fontsource                 | Font service       | 47    |
+| HUMAN                      | Bot protection     | 47    |
+| Nielsen                    | Analytics          | 47    |
+| Dynatrace                  | Monitoring         | 46    |
+| HubSpot Chat               | Customer support   | 45    |
+| ASP.NET                    | Server framework   | 44    |
+| Firebase                   | Backend            | 44    |
+| Flatpickr                  | JS library         | 44    |
+| Foundation                 | CSS framework      | 44    |
+| Integral Ad Science        | Ads & tags         | 44    |
+| SpeedCurve                 | Monitoring         | 44    |
+| 33Across                   | Ads & tags         | 43    |
+| shadcn/ui                  | Component library  | 43    |
+| Stripe                     | Payments           | 43    |
+| Three.js                   | JS library         | 42    |
+| DoubleVerify               | Ads & tags         | 41    |
+| Headless UI                | Component library  | 41    |
+| Transcend                  | Cookie consent     | 41    |
+| Braze                      | Email & push       | 40    |
+| Isotope                    | UI widget          | 40    |
+| Pardot                     | Analytics          | 40    |
+| PhotoSwipe                 | UI widget          | 40    |
+| Stimulus                   | UI framework       | 39    |
+| Sanity                     | CMS                | 38    |
+| Sourcepoint                | Cookie consent     | 38    |
+| AB Tasty                   | A/B testing        | 35    |
+| Ensighten                  | Ads & tags         | 35    |
+| FullStory                  | Analytics          | 35    |
+| Plausible                  | Analytics          | 35    |
+| Salesforce Personalization | A/B testing        | 35    |
+| Sign in with Apple         | Authentication     | 35    |
+| Vercel Analytics           | Analytics          | 35    |
+| Vercel Speed Insights      | Monitoring         | 35    |
+| Hugo                       | Site generator     | 34    |
+| IIS                        | Web server         | 33    |
+| iubenda                    | Cookie consent     | 33    |
+| WordPress VIP              | Hosting platform   | 33    |
+| Heap                       | Analytics          | 32    |
+| Shopify                    | E-commerce         | 32    |
+| UserWay                    | Accessibility      | 32    |
+| accessiBe                  | Accessibility      | 31    |
+| Gatsby                     | App framework      | 31    |
+| mParticle                  | Analytics          | 31    |
+| Quantum Metric             | Analytics          | 31    |
+| Google Maps                | Maps               | 30    |
+| Intellimize                | A/B testing        | 30    |
+| Kameleoon                  | A/B testing        | 30    |
+| KaTeX                      | JS library         | 30    |
+| RudderStack                | Analytics          | 30    |
+| Vidyard                    | Video player       | 30    |
+| Zendesk                    | Customer support   | 30    |
+| Grafana Faro               | Monitoring         | 29    |
+| Mixpanel                   | Analytics          | 29    |
+| Auth.js                    | Authentication     | 28    |
+| Medallia                   | Forms & scheduling | 27    |
+| Solid                      | UI framework       | 27    |
+| Turbo                      | UI framework       | 27    |
+| Wunderkind                 | Email & push       | 27    |
+| Bunny CDN                  | CDN                | 26    |
+| SvelteKit                  | App framework      | 26    |
+| AngularJS                  | UI framework       | 25    |
+| Framer                     | Website builder    | 25    |
+| Clearbit                   | Analytics          | 24    |
+| Cloudflare Zaraz           | Ads & tags         | 24    |
+| Leadfeeder                 | Analytics          | 24    |
+| PartnerStack               | Ads & tags         | 24    |
+| Skimlinks                  | Ads & tags         | 24    |
+| Capterra                   | Ads & tags         | 23    |
+| Cloudinary                 | CDN                | 23    |
+| LaunchDarkly               | A/B testing        | 23    |
+| Leaflet                    | Maps               | 23    |
+| Algolia                    | Search engine      | 22    |
+| imgix                      | CDN                | 22    |
+| htmx                       | UI framework       | 21    |
+| StyleX                     | CSS-in-JS          | 21    |
+| GTranslate                 | Translation        | 20    |
+| LiveChat                   | Customer support   | 20    |
+| Mouseflow                  | Analytics          | 20    |
+| Brightcove                 | Video player       | 19    |
+| Angular Material           | Component library  | 18    |
+| Chili Piper                | Forms & scheduling | 18    |
+| impact.com                 | Ads & tags         | 18    |
+| Rokt                       | Ads & tags         | 18    |
+| Ad Lightning               | Ads & tags         | 17    |
+| Algolia DocSearch          | Search engine      | 17    |
+| Ant Design                 | Component library  | 17    |
+| AudioEye                   | Accessibility      | 17    |
+| Elastic APM                | Monitoring         | 17    |
+| Freestar                   | Ads & tags         | 17    |
+| Heroku                     | Hosting platform   | 17    |
+| Klaviyo                    | Email & push       | 17    |
+| Phosphor Icons             | Icon set           | 17    |
+| Weglot                     | Translation        | 17    |
+| Chakra UI                  | Component library  | 16    |
+| EqualWeb                   | Accessibility      | 16    |
+| hCaptcha                   | Bot protection     | 16    |
+| Prismic                    | CMS                | 16    |
+| Umami                      | Analytics          | 16    |
+| All in One SEO             | WordPress plugin   | 15    |
+| Builder.io                 | CMS                | 15    |
+| Bulma                      | CSS framework      | 15    |
+| Complianz                  | Cookie consent     | 15    |
+| Coveo                      | Search engine      | 15    |
+| Element Plus               | Component library  | 15    |
+| Kinsta                     | Hosting platform   | 15    |
+| Naver Analytics            | Analytics          | 15    |
+| Treasure Data              | Analytics          | 15    |
+| Wix                        | Website builder    | 15    |
+| Attentive                  | Email & push       | 14    |
+| Survicate                  | Forms & scheduling | 14    |
+| Termly                     | Cookie consent     | 14    |
+| Bunny Fonts                | Font service       | 13    |
+| Chart.js                   | JS library         | 13    |
+| Contentstack               | CMS                | 13    |
+| Decibel                    | Analytics          | 13    |
+| FingerprintJS              | Bot protection     | 13    |
+| GrowthBook                 | A/B testing        | 13    |
+| Kasada                     | Bot protection     | 13    |
+| Anime.js                   | JS library         | 12    |
+| D3.js                      | JS library         | 12    |
+| Dropzone                   | JS library         | 12    |
+| Fathom                     | Analytics          | 12    |
+| Forter                     | Bot protection     | 12    |
+| Laravel                    | Server framework   | 12    |
+| Lightbox                   | UI widget          | 12    |
+| Livewire                   | Server framework   | 12    |
+| Outbrain                   | Ads & tags         | 12    |
+| Rakuten Advertising        | Ads & tags         | 12    |
+| Raptive                    | Ads & tags         | 12    |
+| Shop Pay                   | Payments           | 12    |
+| Sift                       | Bot protection     | 12    |
+| TanStack Router            | JS library         | 12    |
+| TanStack Start             | App framework      | 12    |
+| Firework                   | Video player       | 11    |
+| Platform.sh                | Hosting platform   | 11    |
+| Salesforce Commerce Cloud  | E-commerce         | 11    |
+| Tabler Icons               | Icon set           | 11    |
+| Divi                       | WordPress plugin   | 10    |
+| GitHub Pages               | Hosting platform   | 10    |
+| Joomla                     | CMS                | 10    |
+| LivePerson                 | Customer support   | 10    |
+| Panda CSS                  | CSS-in-JS          | 10    |
+| PayPal                     | Payments           | 10    |
+| Storylane                  | Product tours      | 10    |
+| UnoCSS                     | CSS framework      | 10    |
+| MapLibre GL                | Maps               | 9     |
+| Mux                        | Video player       | 9     |
+| Radix Icons                | Icon set           | 9     |
+| Viafoura                   | Comments           | 9     |
+| AppDynamics                | Monitoring         | 8     |
+| Axeptio                    | Cookie consent     | 8     |
+| Bazaarvoice                | Reviews            | 8     |
+| Genesys Cloud              | Customer support   | 8     |
+| Pendo                      | Analytics          | 8     |
+| Remix Icon                 | Icon set           | 8     |
+| Slider Revolution          | WordPress plugin   | 8     |
+| SortableJS                 | JS library         | 8     |
+| Storyblok                  | CMS                | 8     |
+| Calendly                   | Forms & scheduling | 7     |
+| DatoCMS                    | CMS                | 7     |
+| Disqus                     | Comments           | 7     |
+| Dynamic Yield              | A/B testing        | 7     |
+| Gladly                     | Customer support   | 7     |
+| GoDaddy                    | Hosting platform   | 7     |
+| Instant.page               | JS library         | 7     |
+| Klaro                      | Cookie consent     | 7     |
+| Navattic                   | Product tours      | 7     |
+| noUiSlider                 | UI widget          | 7     |
+| Vuetify                    | Component library  | 7     |
+| Zephr                      | Paywall            | 7     |
+| Carbon                     | Component library  | 6     |
+| Concert                    | Ads & tags         | 6     |
+| daisyUI                    | Component library  | 6     |
+| Flowbite                   | Component library  | 6     |
+| Help Scout                 | Customer support   | 6     |
+| Inertia.js                 | App framework      | 6     |
+| Jetpack                    | WordPress plugin   | 6     |
+| Judge.me                   | Reviews            | 6     |
+| MediaWiki                  | CMS                | 6     |
+| RB2B                       | Analytics          | 6     |
+| Squarespace                | Website builder    | 6     |
+| TrackJS                    | Monitoring         | 6     |
+| Usabilla                   | Forms & scheduling | 6     |
+| Zoho SalesIQ               | Customer support   | 6     |
+| AMP                        | App framework      | 5     |
+| BuySellAds                 | Ads & tags         | 5     |
+| Clerk                      | Authentication     | 5     |
+| CookieFirst                | Cookie consent     | 5     |
+| Knockout.js                | UI framework       | 5     |
+| Kobalte                    | Component library  | 5     |
 | Localize                   | Translation        | 5     |
-| MediaWiki                  | CMS                | 5     |
-| Mux                        | Video player       | 5     |
-| Navattic                   | Product tours      | 5     |
-| Raptive                    | Ads & tags         | 5     |
-| Slider Revolution          | WordPress plugin   | 5     |
-| Storyblok                  | CMS                | 5     |
-| Storylane                  | Product tours      | 5     |
-| Survicate                  | Forms & scheduling | 5     |
-| TanStack Router            | JS library         | 5     |
-| TanStack Start             | App framework      | 5     |
-| Viafoura                   | Comments           | 5     |
+| Microsoft Entra ID         | Authentication     | 5     |
+| Reka UI                    | Component library  | 5     |
+| Remix                      | App framework      | 5     |
+| Tawk.to                    | Customer support   | 5     |
+| Typesense                  | Search engine      | 5     |
+| UIkit                      | CSS framework      | 5     |
 | Warmly                     | Analytics          | 5     |
-| Axeptio                    | Cookie consent     | 4     |
-| Clerk                      | Authentication     | 4     |
-| DatoCMS                    | CMS                | 4     |
-| Forter                     | Bot protection     | 4     |
+| WooCommerce                | E-commerce         | 5     |
+| Yotpo                      | Reviews            | 5     |
+| Zag.js                     | Component library  | 5     |
+| Auth0                      | Authentication     | 4     |
+| Choices.js                 | JS library         | 4     |
+| Clicky                     | Analytics          | 4     |
+| Crisp                      | Customer support   | 4     |
+| FirstPromoter              | Ads & tags         | 4     |
+| Greenhouse                 | Hiring             | 4     |
 | Hugeicons                  | Icon set           | 4     |
-| Instant.page               | JS library         | 4     |
-| Joomla                     | CMS                | 4     |
-| Klaro                      | Cookie consent     | 4     |
+| JivoChat                   | Customer support   | 4     |
+| Klarna                     | Payments           | 4     |
 | LogRocket                  | Analytics          | 4     |
-| MapLibre GL                | Maps               | 4     |
-| Microsoft Entra ID         | Authentication     | 4     |
+| Lucky Orange               | Analytics          | 4     |
+| Northbeam                  | Analytics          | 4     |
 | OpenWeb                    | Comments           | 4     |
-| RB2B                       | Analytics          | 4     |
-| Zephr                      | Paywall            | 4     |
-| AMP                        | App framework      | 3     |
+| OptiMonk                   | Forms & scheduling | 4     |
+| Statcounter                | Analytics          | 4     |
+| Sucuri                     | CDN                | 4     |
+| Tally                      | Forms & scheduling | 4     |
+| Ace                        | Code editor        | 3     |
+| Affirm                     | Payments           | 3     |
 | Appcues                    | Product tours      | 3     |
-| Auth0                      | Authentication     | 3     |
-| Bazaarvoice                | Reviews            | 3     |
-| BuySellAds                 | Ads & tags         | 3     |
-| Calendly                   | Forms & scheduling | 3     |
-| Crisp                      | Customer support   | 3     |
-| daisyUI                    | Component library  | 3     |
-| Gladly                     | Customer support   | 3     |
-| GoDaddy                    | Hosting platform   | 3     |
-| Inertia.js                 | App framework      | 3     |
-| Klarna                     | Payments           | 3     |
-| noUiSlider                 | UI widget          | 3     |
-| Panda CSS                  | CSS-in-JS          | 3     |
-| PayPal                     | Payments           | 3     |
-| Platform.sh                | Hosting platform   | 3     |
-| Reka UI                    | Component library  | 3     |
-| Remix                      | App framework      | 3     |
-| Remix Icon                 | Icon set           | 3     |
-| Salesforce Commerce Cloud  | E-commerce         | 3     |
-| Shop Pay                   | Payments           | 3     |
-| Statcounter                | Analytics          | 3     |
-| Tally                      | Forms & scheduling | 3     |
-| TrackJS                    | Monitoring         | 3     |
-| Yotpo                      | Reviews            | 3     |
-| All in One SEO             | WordPress plugin   | 2     |
+| beehiiv                    | Email & push       | 3     |
+| Chatwoot                   | Customer support   | 3     |
+| CodeMirror                 | Code editor        | 3     |
+| Intelligems                | A/B testing        | 3     |
+| Magento                    | E-commerce         | 3     |
+| MailerLite                 | Email & push       | 3     |
+| Poool                      | Paywall            | 3     |
+| Read the Docs              | Hosting platform   | 3     |
+| Simple Analytics           | Analytics          | 3     |
+| Supabase                   | Backend            | 3     |
+| Adyen                      | Payments           | 2     |
+| Ashby                      | Hiring             | 2     |
 | Chargebee                  | Payments           | 2     |
-| Chart.js                   | JS library         | 2     |
-| Choices.js                 | JS library         | 2     |
-| Clicky                     | Analytics          | 2     |
-| CodeMirror                 | Code editor        | 2     |
-| Concert                    | Ads & tags         | 2     |
-| CookieFirst                | Cookie consent     | 2     |
-| Disqus                     | Comments           | 2     |
-| Divi                       | WordPress plugin   | 2     |
 | Docusaurus                 | Site generator     | 2     |
-| Dynamic Yield              | A/B testing        | 2     |
-| FirstPromoter              | Ads & tags         | 2     |
-| Flowbite                   | Component library  | 2     |
-| Help Scout                 | Customer support   | 2     |
-| Intelligems                | A/B testing        | 2     |
-| Jetpack                    | WordPress plugin   | 2     |
-| JivoChat                   | Customer support   | 2     |
+| Fly.io                     | Hosting platform   | 2     |
+| Ghost                      | CMS                | 2     |
+| HeroUI                     | Component library  | 2     |
+| Hydrogen                   | App framework      | 2     |
+| Iconoir                    | Icon set           | 2     |
+| Jekyll                     | Site generator     | 2     |
 | Jotform                    | Forms & scheduling | 2     |
-| Northbeam                  | Analytics          | 2     |
+| Mediavine                  | Ads & tags         | 2     |
+| Naive UI                   | Component library  | 2     |
+| Okta                       | Authentication     | 2     |
+| Paddle                     | Payments           | 2     |
+| Postscript                 | Email & push       | 2     |
+| PrimeNG                    | Component library  | 2     |
+| PrimeVue                   | Component library  | 2     |
+| Railway                    | Hosting platform   | 2     |
 | Raygun                     | Monitoring         | 2     |
-| Read the Docs              | Hosting platform   | 2     |
+| Recharge                   | Payments           | 2     |
+| Render                     | Hosting platform   | 2     |
 | ShopMy                     | Ads & tags         | 2     |
-| Simple Analytics           | Analytics          | 2     |
-| SortableJS                 | JS library         | 2     |
-| Sucuri                     | CDN                | 2     |
-| Supabase                   | Backend            | 2     |
-| Tawk.to                    | Customer support   | 2     |
-| Typesense                  | Search engine      | 2     |
-| UIkit                      | CSS framework      | 2     |
-| Usabilla                   | Forms & scheduling | 2     |
+| Tailwind Plus              | Component library  | 2     |
+| Tom Select                 | UI widget          | 2     |
 | Userflow                   | Product tours      | 2     |
-| Vuetify                    | Component library  | 2     |
-| WooCommerce                | E-commerce         | 2     |
-| Zoho SalesIQ               | Customer support   | 2     |
-| Ace                        | Code editor        | 1     |
-| Affirm                     | Payments           | 1     |
+| VitePress                  | Site generator     | 2     |
+| Wisepops                   | Forms & scheduling | 2     |
+| Afterpay                   | Payments           | 1     |
 | Airbrake                   | Monitoring         | 1     |
 | Arco Design                | Component library  | 1     |
-| Ashby                      | Hiring             | 1     |
-| beehiiv                    | Email & push       | 1     |
 | Braintree                  | Payments           | 1     |
 | Coral                      | Comments           | 1     |
+| Eleventy                   | Site generator     | 1     |
 | Elm                        | App framework      | 1     |
-| Fly.io                     | Hosting platform   | 1     |
-| HeroUI                     | Component library  | 1     |
+| Eventbrite                 | Forms & scheduling | 1     |
+| Ezoic                      | Ads & tags         | 1     |
+| Formspree                  | Forms & scheduling | 1     |
+| Global-e                   | E-commerce         | 1     |
 | Honeybadger                | Monitoring         | 1     |
-| Hydrogen                   | App framework      | 1     |
-| Jekyll                     | Site generator     | 1     |
-| Judge.me                   | Reviews            | 1     |
+| Hostinger                  | Hosting platform   | 1     |
 | KeyCDN                     | CDN                | 1     |
-| Knockout.js                | UI framework       | 1     |
-| Kobalte                    | Component library  | 1     |
-| MailerLite                 | Email & push       | 1     |
+| Loox                       | Reviews            | 1     |
+| Lovable                    | AI builder         | 1     |
+| Mantine                    | Component library  | 1     |
 | Mapbox                     | Maps               | 1     |
+| Meilisearch                | Search engine      | 1     |
+| Mintlify                   | Website builder    | 1     |
 | Mithril                    | UI framework       | 1     |
-| Naive UI                   | Component library  | 1     |
-| Okta                       | Authentication     | 1     |
+| Olark                      | Customer support   | 1     |
 | OpenReplay                 | Monitoring         | 1     |
-| OptiMonk                   | Forms & scheduling | 1     |
 | Orama                      | Search engine      | 1     |
-| Paddle                     | Payments           | 1     |
 | Pico CSS                   | CSS framework      | 1     |
-| Postscript                 | Email & push       | 1     |
-| PrimeVue                   | Component library  | 1     |
-| Railway                    | Hosting platform   | 1     |
-| Recharge                   | Payments           | 1     |
-| Render                     | Hosting platform   | 1     |
-| Squarespace                | Website builder    | 1     |
+| PrimeReact                 | Component library  | 1     |
+| Privy                      | Authentication     | 1     |
+| Quasar                     | Component library  | 1     |
+| Qwik                       | App framework      | 1     |
+| Sphinx                     | Site generator     | 1     |
 | Strapi                     | CMS                | 1     |
 | Stytch                     | Authentication     | 1     |
-| Tom Select                 | UI widget          | 1     |
+| Tidio                      | Customer support   | 1     |
 | WalkMe                     | Product tours      | 1     |
 | Web Awesome                | Component library  | 1     |
-| Zag.js                     | Component library  | 1     |
