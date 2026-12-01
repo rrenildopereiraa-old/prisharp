@@ -14,4 +14,5 @@ export default [
 	"usabilla",
 	"survicate",
 	"eventbrite",
+	"typeform",
 ];

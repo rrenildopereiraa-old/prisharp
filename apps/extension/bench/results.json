@@ -113,12 +113,6 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Amazon S3"
-				},
-				{
-					"name": "Amazon Web Services"
-				},
-				{
 					"name": "Cart Functionality"
 				},
 				{
@@ -131,9 +125,6 @@
 				{
 					"name": "Next.js",
 					"version": "14.2.32"
-				},
-				{
-					"name": "Nginx"
 				},
 				{
 					"name": "Open Graph"
@@ -190,25 +181,7 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Algolia"
-				},
-				{
-					"name": "Cloudflare"
-				},
-				{
 					"name": "Framer Motion"
-				},
-				{
-					"name": "Google Cloud"
-				},
-				{
-					"name": "Google Cloud CDN"
-				},
-				{
-					"name": "HTTP/3"
-				},
-				{
-					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "MobX"
@@ -231,9 +204,6 @@
 				},
 				{
 					"name": "React"
-				},
-				{
-					"name": "Sanity"
 				},
 				{
 					"name": "Sentry"
@@ -394,6 +364,12 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Amazon Web Services"
+				},
+				{
+					"name": "Base UI"
+				},
+				{
 					"name": "core-js",
 					"version": "3.32.2"
 				},
@@ -534,9 +510,6 @@
 				},
 				{
 					"name": "Framer Motion"
-				},
-				{
-					"name": "Google Sign-in"
 				},
 				{
 					"name": "HTTP/3"
@@ -1552,7 +1525,8 @@
 					"name": "Google Analytics"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.80-beta"
 				},
 				{
 					"name": "Google Tag Manager"
@@ -1967,14 +1941,6 @@
 					"name": "LazySizes"
 				},
 				{
-					"name": "lit-element",
-					"version": "4.2.2"
-				},
-				{
-					"name": "lit-html",
-					"version": "3.3.3"
-				},
-				{
 					"name": "Microsoft Advertising"
 				},
 				{
@@ -2123,6 +2089,9 @@
 				},
 				{
 					"name": "The Trade Desk"
+				},
+				{
+					"name": "Campaign Manager 360"
 				},
 				{
 					"name": "Video.js"
@@ -2451,9 +2420,6 @@
 					"name": "comScore"
 				},
 				{
-					"name": "Concert"
-				},
-				{
 					"name": "core-js",
 					"version": "3.36.1"
 				},
@@ -2471,6 +2437,9 @@
 					"version": "2.9.441"
 				},
 				{
+					"name": "Fastly"
+				},
+				{
 					"name": "Google Analytics",
 					"version": "GA4"
 				},
@@ -2482,6 +2451,9 @@
 				},
 				{
 					"name": "Headless UI"
+				},
+				{
+					"name": "HTTP/3"
 				},
 				{
 					"name": "Index Exchange"
@@ -2546,9 +2518,6 @@
 					"name": "SHE Media"
 				},
 				{
-					"name": "Shopify"
-				},
-				{
 					"name": "Tailwind CSS"
 				},
 				{
@@ -2564,13 +2533,14 @@
 					"name": "Twitter Ads"
 				},
 				{
+					"name": "Varnish",
+					"version": "1.1"
+				},
+				{
 					"name": "Vox Media"
 				},
 				{
 					"name": "WordPress"
-				},
-				{
-					"name": "WordPress Multisite"
 				}
 			]
 		},
@@ -2684,9 +2654,6 @@
 				{
 					"name": "core-js",
 					"version": "3.10.2"
-				},
-				{
-					"name": "CUE"
 				},
 				{
 					"name": "Cxense"
@@ -2903,6 +2870,9 @@
 					"name": "Google Ads"
 				},
 				{
+					"name": "Google AdSense"
+				},
+				{
 					"name": "Cloudflare Turnstile"
 				},
 				{
@@ -2959,6 +2929,9 @@
 					"name": "Funding Choices"
 				},
 				{
+					"name": "Google AdSense"
+				},
+				{
 					"name": "Google Analytics",
 					"version": "GA4"
 				},
@@ -2992,8 +2965,7 @@
 					"name": "LiveIntent"
 				},
 				{
-					"name": "Microsoft Clarity",
-					"version": "0.8.77"
+					"name": "Microsoft Clarity"
 				},
 				{
 					"name": "MySQL"
@@ -3267,9 +3239,6 @@
 					"name": "Open Graph"
 				},
 				{
-					"name": "OpenX"
-				},
-				{
 					"name": "parcel"
 				},
 				{
@@ -3290,9 +3259,6 @@
 				},
 				{
 					"name": "PubMatic"
-				},
-				{
-					"name": "reCAPTCHA"
 				},
 				{
 					"name": "Reddit Ads"
@@ -3799,6 +3765,9 @@
 					"name": "Open Graph"
 				},
 				{
+					"name": "PostgreSQL"
+				},
+				{
 					"name": "Priority Hints"
 				},
 				{
@@ -3822,6 +3791,9 @@
 				},
 				{
 					"name": "Sentry"
+				},
+				{
+					"name": "Supabase"
 				},
 				{
 					"name": "TikTok Pixel"
@@ -3988,9 +3960,6 @@
 				},
 				{
 					"name": "Google Tag Manager"
-				},
-				{
-					"name": "HTTP/3"
 				},
 				{
 					"name": "HubSpot"

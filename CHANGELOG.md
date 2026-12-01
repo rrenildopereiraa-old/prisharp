@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Cookie consent: Klaro, Termly and Complianz.
   - Icon sets: Bootstrap Icons, Remix Icon and Material Icons.
   - Also Kameleoon, MailerLite, Userflow, MapLibre GL and Mithril.
+- 4 more technologies, found by a crawl of the top 5,000 sites and each checked on a site that uses it:
+  - Monitoring: Pingdom RUM, Bugsnag and Rollbar.
+  - Forms & scheduling: Typeform.
 - Google AdSense, from the script its ad units load, found by the head-to-head on techcrunch.com.
 - 7 more technologies, found among the head-to-head's unchecked findings and each checked on the site it was found on:
   - Libraries: Motion (formerly Framer Motion) and web-vitals.

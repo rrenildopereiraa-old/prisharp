@@ -151,6 +151,7 @@ const marks = {
 	paypal: "siPaypal",
 	phoenixframework: "siPhoenixframework",
 	phosphor: "siPhosphoricons",
+	pingdom: "siPingdom",
 	pinterest: "siPinterest",
 	platformdotsh: "siPlatformdotsh",
 	plausibleanalytics: "siPlausibleanalytics",
@@ -177,6 +178,7 @@ const marks = {
 	remix: "siRemix",
 	render: "siRender",
 	replit: "siReplit",
+	rollbar: "siRollbar",
 	rolldown: "siRolldown",
 	rxjs: "siReactivex",
 	sanity: "siSanity",
@@ -204,6 +206,7 @@ const marks = {
 	threejs: "siThreedotjs",
 	tiktok: "siTiktok",
 	trustpilot: "siTrustpilot",
+	typeform: "siTypeform",
 	uikit: "siUikit",
 	umami: "siUmami",
 	underscoredotjs: "siUnderscoredotjs",
@@ -421,6 +424,8 @@ const icons = {
 //   Remix Icon and Mithril. Termly's drops the rule that turns it white in a
 //   dark theme, as its blue shows in both. Mithril's site serves only a
 //   32px icon.
+// - Bugsnag, found by a crawl of the top 5,000 sites: the icon bugsnag.com
+//   serves, published only as a PNG.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -449,6 +454,7 @@ const local = {
 	"boost-commerce": false,
 	braze: false,
 	brightcove: false,
+	bugsnag: false,
 	capterra: false,
 	carbon: false,
 	cdnjs: false,
