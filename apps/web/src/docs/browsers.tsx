@@ -50,7 +50,7 @@ const ACTION = "as:fs mt:auto us:none";
 
 export function Browsers() {
 	return (
-		<ul className="m:0 p:0 sst:none d:g g:3 @lg:gtc:3">
+		<ul className="m:0 p:0 sst:none d:g g:3 @md:gtc:2">
 			<li className={CARD}>
 				<BrowserMarks />
 				<Heading>Chrome and Chromium</Heading>
@@ -91,15 +91,19 @@ export function Browsers() {
 				</Button>
 			</li>
 			<li className={`${CARD} bg:well`}>
-				<span className="d:f ai:c g:calc(0.625rem)">
-					<Mark name="Safari" path={siSafari.path} />
-					<LadybirdMark />
-				</span>
-				<Heading>Phones, tablets, Safari, Ladybird</Heading>
+				<Mark name="Safari" path={siSafari.path} />
+				<Heading>Phones, tablets, Safari</Heading>
 				<Text>
-					Not supported. Prisharp is made for a computer, Safari only takes
-					extensions from Apple's App Store, and Ladybird, a new independent
-					browser, doesn't take extensions yet.
+					Not supported. Prisharp is made for a computer, and Safari only takes
+					extensions from Apple's App Store.
+				</Text>
+			</li>
+			<li className={`${CARD} bg:well`}>
+				<LadybirdMark />
+				<Heading>Ladybird</Heading>
+				<Text>
+					Not supported. Ladybird is a new, independent browser, and it doesn't
+					take extensions yet.
 				</Text>
 			</li>
 		</ul>
