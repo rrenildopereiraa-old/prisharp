@@ -14,6 +14,7 @@ export default [
 	"jivochat",
 	"featurebase",
 	"hubspot-chat",
+	"drift",
 	"zendesk",
 	"qualified",
 	"gladly",

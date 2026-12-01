@@ -108,3 +108,24 @@ test("Shop Pay and a shop's PayPal checkout, from what Shopify loads and writes"
 	assert.ok(!found.includes("Shop Pay"));
 	assert.ok(!found.includes("PayPal"));
 });
+
+test("Razorpay, from its checkout", () => {
+	finds([
+		{
+			name: "Razorpay",
+			page: { resources: ["https://checkout.razorpay.com/v1/checkout.js"] },
+		},
+		{ name: "Razorpay", page: { js: { "Razorpay.emi.calculatePlan": true } } },
+	]);
+	// a link to Razorpay's site, and a global of the same name
+	const found = names(
+		detect(
+			page({
+				js: { Razorpay: true },
+				resources: ["https://razorpay.com/payment-gateway/"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Razorpay"));
+});

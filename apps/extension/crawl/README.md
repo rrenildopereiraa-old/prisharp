@@ -4,7 +4,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 
 7654 of 10000 sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; `pnpm crawl --report <id>` lists the sites that show one technology.
 
-77 of 558 technologies show on none of them.
+77 of 561 technologies show on none of them.
 
 | Technology                 | Category           | Sites |
 | -------------------------- | ------------------ | ----- |
@@ -396,9 +396,11 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Yotpo                      | Reviews            | 5     |
 | Zag.js                     | Component library  | 5     |
 | Auth0                      | Authentication     | 4     |
+| Brevo                      | Email & push       | 4     |
 | Choices.js                 | JS library         | 4     |
 | Clicky                     | Analytics          | 4     |
 | Crisp                      | Customer support   | 4     |
+| Drift                      | Customer support   | 4     |
 | FirstPromoter              | Ads & tags         | 4     |
 | Greenhouse                 | Hiring             | 4     |
 | Hugeicons                  | Icon set           | 4     |
@@ -483,6 +485,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Privy                      | Authentication     | 1     |
 | Quasar                     | Component library  | 1     |
 | Qwik                       | App framework      | 1     |
+| Razorpay                   | Payments           | 1     |
 | Sphinx                     | Site generator     | 1     |
 | Strapi                     | CMS                | 1     |
 | Stytch                     | Authentication     | 1     |

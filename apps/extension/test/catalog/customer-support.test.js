@@ -100,3 +100,20 @@ test("support chats, from their widgets", () => {
 		},
 	]);
 });
+
+test("Drift, from its chat widget", () => {
+	finds([
+		{
+			name: "Drift",
+			page: {
+				resources: [
+					"https://js.driftt.com/include/1796121900000/99n26rrufgk6.js",
+				],
+			},
+		},
+		{ name: "Drift", page: { js: { "drift.embedId": "99n26rrufgk6" } } },
+	]);
+	// a global named drift that no Drift widget set
+	const found = names(detect(page({ js: { drift: true } }), technologies));
+	assert.ok(!found.includes("Drift"));
+});

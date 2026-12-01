@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 558 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 561 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
@@ -35,7 +35,7 @@ Prisharp detects 558 technologies in 43 categories. Open one to see them all on 
 | [Web server](https://prisharp.com/docs/technologies/#web-server)               | 6            |
 | [Backend](https://prisharp.com/docs/technologies/#backend)                     | 3            |
 | [Authentication](https://prisharp.com/docs/technologies/#authentication)       | 11           |
-| [Payments](https://prisharp.com/docs/technologies/#payments)                   | 16           |
+| [Payments](https://prisharp.com/docs/technologies/#payments)                   | 17           |
 | [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 52           |
 | [A/B testing](https://prisharp.com/docs/technologies/#a-b-testing)             | 13           |
 | [Monitoring](https://prisharp.com/docs/technologies/#monitoring)               | 19           |
@@ -46,13 +46,13 @@ Prisharp detects 558 technologies in 43 categories. Open one to see them all on 
 | [Maps](https://prisharp.com/docs/technologies/#maps)                           | 5            |
 | [Bot protection](https://prisharp.com/docs/technologies/#bot-protection)       | 9            |
 | [Cookie consent](https://prisharp.com/docs/technologies/#cookie-consent)       | 17           |
-| [Customer support](https://prisharp.com/docs/technologies/#customer-support)   | 19           |
+| [Customer support](https://prisharp.com/docs/technologies/#customer-support)   | 20           |
 | [Comments](https://prisharp.com/docs/technologies/#comments)                   | 6            |
 | [Product tours](https://prisharp.com/docs/technologies/#product-tours)         | 7            |
 | [Forms & scheduling](https://prisharp.com/docs/technologies/#forms-scheduling) | 15           |
 | [Hiring](https://prisharp.com/docs/technologies/#hiring)                       | 6            |
 | [Reviews](https://prisharp.com/docs/technologies/#reviews)                     | 9            |
-| [Email & push](https://prisharp.com/docs/technologies/#email-push)             | 10           |
+| [Email & push](https://prisharp.com/docs/technologies/#email-push)             | 11           |
 | [Translation](https://prisharp.com/docs/technologies/#translation)             | 3            |
 | [Accessibility](https://prisharp.com/docs/technologies/#accessibility)         | 5            |
 
