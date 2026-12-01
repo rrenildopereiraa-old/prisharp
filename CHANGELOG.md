@@ -50,7 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.
 - The docs draw their icons with Tabler Icons instead of text symbols, so they look the same on every computer: each page and category in the side menu has one, as do the arrow after "Next:", the arrow keys in the search's hint, and the arrow after a site's link in the evidence card.
 - The docs' Browsers page names each browser in a tooltip on every card and has a card for Ladybird, which doesn't take extensions yet. Each card holds a line or two, and the Firefox steps open in a dialog from "How to install", with bullets. The four cards sit two by two. The docs' category and technology tabs stay white on hover instead of turning gray.
-- prisharp.com names Helium instead of Arc among the browsers that install Prisharp from the Chrome Web Store, with Helium's mark in place of Arc's in the docs and on the home page.
+- prisharp.com lists the Chromium browsers that install Prisharp from the Chrome Web Store as Chrome, Edge, Opera, Brave, Arc and Helium, most used first, with their marks in that order in the docs and on the home page. Vivaldi is no longer named.
 
 ## [1.4.0] - 2026-11-30
 

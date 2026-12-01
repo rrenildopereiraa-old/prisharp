@@ -104,7 +104,7 @@ export function Browsers() {
 				<BrowserMarks />
 				<Heading>Chrome and Chromium</Heading>
 				<Text>
-					Chrome, Edge, Brave, Opera, Vivaldi and Helium. Updates come by
+					Chrome, Edge, Opera, Brave, Arc and Helium. Updates come by
 					themselves.
 				</Text>
 				<Button
