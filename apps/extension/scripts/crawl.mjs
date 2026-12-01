@@ -5,7 +5,8 @@
 //   pnpm crawl --limit 100        only the first 100 sites of the list, to try it
 //   pnpm crawl --retry            visit again the sites that didn't open last time
 //   pnpm crawl --search <regex>   list the saved sites where the regex matches,
-//                                 with the text around each match
+//                                 with the text around each match; give several
+//                                 --search to look for each in one pass
 //         --in <fields>           only in some fields, such as resources,scripts
 //   pnpm crawl --report           run the catalog on every saved site, offline, and
 //                                 write how many sites show each technology
@@ -284,38 +285,49 @@ async function crawl({ retry, limit }) {
 }
 
 /** The fields of a saved site a search looks in, each as lines of text. */
-export function fields(record) {
-	return {
-		resources: record.resources ?? [],
-		headers: Object.entries(record.headers ?? {}).map(
-			([name, value]) => `${name}: ${value}`,
-		),
-		meta: Object.entries(record.meta ?? {}).map(
-			([name, value]) => `${name}: ${value}`,
-		),
-		globals: paths(record.globals ?? {}),
-		classes: record.classes ?? [],
-		attributes: record.attributes ?? [],
-		keys: record.keys ?? [],
-		html: [record.html ?? ""],
-		css: [record.css ?? ""],
-		scripts: (record.files ?? []).map(({ url, text }) => `${url}\n${text}`),
+export function fields(record, only) {
+	const all = {
+		resources: () => record.resources ?? [],
+		headers: () =>
+			Object.entries(record.headers ?? {}).map(
+				([name, value]) => `${name}: ${value}`,
+			),
+		meta: () =>
+			Object.entries(record.meta ?? {}).map(
+				([name, value]) => `${name}: ${value}`,
+			),
+		globals: () => paths(record.globals ?? {}),
+		classes: () => record.classes ?? [],
+		attributes: () => record.attributes ?? [],
+		keys: () => record.keys ?? [],
+		html: () => [record.html ?? ""],
+		css: () => [record.css ?? ""],
+		scripts: () =>
+			(record.files ?? []).map(({ url, text }) => `${url}\n${text}`),
 	};
+	return Object.fromEntries(
+		Object.entries(all)
+			.filter(([field]) => !only || only.includes(field))
+			.map(([field, lines]) => [field, lines()]),
+	);
 }
 
 // a global tree as one line per path, `Kameleoon.API.Core`, with its value
-function paths(tree, prefix = "") {
+function paths(tree) {
 	const lines = [];
-	for (const [key, value] of Object.entries(tree)) {
-		const path = prefix ? `${prefix}.${key}` : key;
-		if (value && typeof value === "object") {
-			lines.push(path, ...paths(value, path));
-		} else {
-			lines.push(
-				typeof value === "string" || typeof value === "number"
-					? `${path} = ${value}`
-					: path,
-			);
+	const stack = [[tree, ""]];
+	while (stack.length) {
+		const [node, prefix] = stack.pop();
+		for (const [key, value] of Object.entries(node)) {
+			const path = prefix ? `${prefix}.${key}` : key;
+			if (value && typeof value === "object") {
+				lines.push(path);
+				stack.push([value, path]);
+			} else if (typeof value === "string" || typeof value === "number") {
+				lines.push(`${path} = ${value}`);
+			} else {
+				lines.push(path);
+			}
 		}
 	}
 	return lines;
@@ -324,8 +336,7 @@ function paths(tree, prefix = "") {
 /** Where a regex matches in a saved site: each field, and the text around it. */
 export function search(record, regex, only) {
 	const hits = [];
-	for (const [field, lines] of Object.entries(fields(record))) {
-		if (only && !only.includes(field)) continue;
+	for (const [field, lines] of Object.entries(fields(record, only))) {
 		for (const line of lines) {
 			const match = regex.exec(line);
 			if (!match) continue;
@@ -531,21 +542,27 @@ async function report(id) {
 	console.log(`Wrote ${REPORT.slice(3)}: ${opened} sites.`);
 }
 
-function find(source, only) {
-	const regex = new RegExp(source, "i");
-	let count = 0;
+// Each regex in one pass over the saved sites, as reading them is the slow part.
+function find(sources, only) {
+	const regexes = sources.map((source) => new RegExp(source, "i"));
+	const counts = sources.map(() => 0);
 	let opened = 0;
 	for (const host of saved()) {
 		const record = load(host);
 		if (record.error) continue;
 		opened++;
-		const hits = search(record, regex, only);
-		if (!hits.length) continue;
-		count++;
-		console.log(host);
-		for (const { field, text } of hits) console.log(`  ${field}: ${text}`);
+		for (const [index, regex] of regexes.entries()) {
+			const hits = search(record, regex, only);
+			if (!hits.length) continue;
+			counts[index]++;
+			console.log(sources.length > 1 ? `${host} (${sources[index]})` : host);
+			for (const { field, text } of hits) console.log(`  ${field}: ${text}`);
+		}
 	}
-	console.log(`${count} of ${opened} sites.`);
+	for (const [index, source] of sources.entries())
+		console.log(
+			`${sources.length > 1 ? `${source}: ` : ""}${counts[index]} of ${opened} sites.`,
+		);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -555,7 +572,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		return index === -1 ? undefined : (args[index + 1] ?? "");
 	};
 	if (args.includes("--search")) {
-		find(option("--search"), option("--in")?.split(","));
+		const sources = args.flatMap((arg, index) =>
+			arg === "--search" ? [args[index + 1]] : [],
+		);
+		find(sources, option("--in")?.split(","));
 	} else if (args.includes("--report")) {
 		const id = option("--report");
 		await report(id && !id.startsWith("--") ? id : undefined);
