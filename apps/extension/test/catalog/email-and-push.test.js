@@ -143,7 +143,9 @@ test("Brevo, from its tracker and its forms", () => {
 		detect(
 			page({
 				js: { Brevo: true, "Brevo.push": true },
-				resources: ["https://corp-backend.brevo.com/wp-content/uploads/logo.svg"],
+				resources: [
+					"https://corp-backend.brevo.com/wp-content/uploads/logo.svg",
+				],
 			}),
 			technologies,
 		),

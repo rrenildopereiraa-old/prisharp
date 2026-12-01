@@ -106,7 +106,9 @@ test("Drift, from its chat widget", () => {
 		{
 			name: "Drift",
 			page: {
-				resources: ["https://js.driftt.com/include/1796121900000/99n26rrufgk6.js"],
+				resources: [
+					"https://js.driftt.com/include/1796121900000/99n26rrufgk6.js",
+				],
 			},
 		},
 		{ name: "Drift", page: { js: { "drift.embedId": "99n26rrufgk6" } } },
