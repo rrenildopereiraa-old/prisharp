@@ -33,10 +33,10 @@ function LadybirdMark() {
 			<svg
 				role="img"
 				aria-label="Ladybird"
-				viewBox="212 212 600 600"
+				viewBox="254 254 516 516"
 				fill="none"
 				stroke="currentColor"
-				strokeWidth={48}
+				strokeWidth={64}
 				strokeLinejoin="round"
 				className="w:5 h:5"
 			>
