@@ -245,7 +245,7 @@ export function Technologies() {
 											shape="none"
 											aria-pressed={here}
 											onClick={() => pick(tech)}
-											className={`w:100% h:auto min-h:10 py:2 g:3 jc:sb ta:l ws:n fw:400 ${here ? "c:accent" : ""}`}
+											className={`w:100% h:auto min-h:10 py:2 g:3 jc:sb ta:l ws:n fw:400 h:bg:raised ${here ? "c:accent" : ""}`}
 										>
 											<span className="d:f ai:c g:3 min-w:0">
 												<Logo tech={tech} ready={ready.has(tech.category)} />

@@ -21,13 +21,28 @@ const BROWSERS: Browser[] = [
 	{ name: "Arc", path: siArc.path, bold: true },
 ];
 
-const NAMES = "Chrome, Edge, Brave, Opera, Vivaldi and Arc";
+/** "Chrome, Edge and Arc" */
+function list(names: string[]) {
+	return names.length < 2
+		? names.join("")
+		: `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+}
 
-/** The Chromium browsers the extension loads in, drawn in the page's ink. */
-export function BrowserMarks() {
+/**
+ * The Chromium browsers the extension loads in, drawn in the page's ink.
+ * `only` names the ones to show; all six by default.
+ */
+export function BrowserMarks({ only }: { only?: string[] }) {
+	const shown = only
+		? BROWSERS.filter((browser) => only.includes(browser.name))
+		: BROWSERS;
 	return (
-		<span role="img" aria-label={NAMES} className="d:f ai:c g:calc(0.625rem)">
-			{BROWSERS.map((browser) => (
+		<span
+			role="img"
+			aria-label={list(shown.map((browser) => browser.name))}
+			className="d:f ai:c g:calc(0.625rem)"
+		>
+			{shown.map((browser) => (
 				<Tooltip key={browser.name} label={browser.name}>
 					<svg
 						viewBox="0 0 24 24"
