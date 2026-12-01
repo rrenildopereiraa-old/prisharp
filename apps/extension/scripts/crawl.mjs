@@ -453,7 +453,10 @@ export const unlocked = (html) =>
  */
 export async function selectors(reader, html, wanted) {
 	const read = async (page) => {
-		await page.setContent(unlocked(html), { waitUntil: "domcontentloaded" });
+		await page.setContent(unlocked(html), {
+			waitUntil: "domcontentloaded",
+			timeout: 10_000,
+		});
 		return page.evaluate((list) => {
 			const dom = {};
 			for (const { selector, attr, prop } of list) {
@@ -468,13 +471,21 @@ export async function selectors(reader, html, wanted) {
 			return dom;
 		}, wanted.dom);
 	};
+	// a page that hangs or is left unusable is swapped for a new one, without
+	// waiting on the old one to close
+	const within = (page) =>
+		Promise.race([
+			read(page),
+			new Promise((_, reject) =>
+				setTimeout(() => reject(new Error("took over 15 seconds")), 15_000),
+			),
+		]);
 	try {
-		return await read(reader.page);
+		return await within(reader.page);
 	} catch {
-		// a page left unusable is swapped for a new one
-		await reader.page.close().catch(() => {});
+		reader.page.close().catch(() => {});
 		reader.page = await reader.context.newPage();
-		return read(reader.page).catch(() => ({}));
+		return within(reader.page).catch(() => ({}));
 	}
 }
 
@@ -493,7 +504,9 @@ async function report(id) {
 	const counts = new Map(technologies.map((tech) => [tech.id, []]));
 	const hosts = saved();
 	let opened = 0;
-	for (const host of hosts) {
+	for (const [index, host] of hosts.entries()) {
+		if (!id && (index + 1) % 500 === 0)
+			console.log(`${index + 1} of ${hosts.length} read.`);
 		const record = load(host);
 		if (record.error) continue;
 		opened++;
