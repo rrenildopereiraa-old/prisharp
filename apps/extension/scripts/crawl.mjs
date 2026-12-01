@@ -30,7 +30,14 @@ import {
 	readFileSync,
 	writeFileSync,
 } from "node:fs";
+import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
+import {
+	isMainThread,
+	parentPort,
+	Worker,
+	workerData,
+} from "node:worker_threads";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { collect } from "../src/page/collect.js";
 import { detect, probes } from "../src/engine/detect.js";
@@ -524,17 +531,17 @@ async function report(id) {
 		"",
 		`How many of the sites in [\`sites.json\`](sites.json), the top ${json(SITES).sites.length} of Tranco list [${list}](${url}), show each technology. Written by \`pnpm crawl --report\` from the pages \`pnpm crawl\` saved; see [\`scripts/crawl.mjs\`](../scripts/crawl.mjs).`,
 		"",
-		`${opened} of ${hosts.length} sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs.`,
+		`${opened} of ${hosts.length} sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; \`pnpm crawl --report <id>\` lists the sites that show one technology.`,
 		"",
 		`${rows.filter((row) => row.sites.length === 0).length} of ${technologies.length} technologies show on none of them.`,
 		"",
-		"| Technology | Category | Sites | For example |",
-		"| --- | --- | --- | --- |",
+		"| Technology | Category | Sites |",
+		"| --- | --- | --- |",
 		...rows
 			.filter((row) => row.sites.length > 0)
 			.map(
 				({ tech, sites }) =>
-					`| ${tech.name} | ${tech.category} | ${sites.length} | ${sites.slice(0, 3).join(", ")} |`,
+					`| ${tech.name} | ${tech.category} | ${sites.length} |`,
 			),
 		"",
 	];
@@ -542,30 +549,66 @@ async function report(id) {
 	console.log(`Wrote ${REPORT.slice(3)}: ${opened} sites.`);
 }
 
-// Each regex in one pass over the saved sites, as reading them is the slow part.
-function find(sources, only) {
+// One share of the saved sites, searched for each regex: what a worker does.
+function share(hosts, sources, only) {
 	const regexes = sources.map((source) => new RegExp(source, "i"));
-	const counts = sources.map(() => 0);
+	const found = [];
 	let opened = 0;
-	for (const host of saved()) {
+	for (const host of hosts) {
 		const record = load(host);
 		if (record.error) continue;
 		opened++;
 		for (const [index, regex] of regexes.entries()) {
 			const hits = search(record, regex, only);
-			if (!hits.length) continue;
-			counts[index]++;
-			console.log(sources.length > 1 ? `${host} (${sources[index]})` : host);
-			for (const { field, text } of hits) console.log(`  ${field}: ${text}`);
+			if (hits.length) found.push({ host, index, hits });
 		}
+	}
+	return { found, opened };
+}
+
+// Each regex in one pass over the saved sites, as reading them is the slow
+// part, shared out across the machine's cores.
+async function find(sources, only) {
+	const hosts = saved();
+	const workers = Math.max(1, availableParallelism());
+	const shares = await Promise.all(
+		Array.from(
+			{ length: workers },
+			(_, worker) =>
+				new Promise((resolve, reject) => {
+					const thread = new Worker(new URL(import.meta.url), {
+						workerData: {
+							hosts: hosts.filter((_, index) => index % workers === worker),
+							sources,
+							only,
+						},
+					});
+					thread.once("message", resolve);
+					thread.once("error", reject);
+				}),
+		),
+	);
+	const found = shares
+		.flatMap((one) => one.found)
+		.sort((a, b) => a.host.localeCompare(b.host) || a.index - b.index);
+	const opened = shares.reduce((total, one) => total + one.opened, 0);
+	for (const { host, index, hits } of found) {
+		console.log(sources.length > 1 ? `${host} (${sources[index]})` : host);
+		for (const { field, text } of hits) console.log(`  ${field}: ${text}`);
 	}
 	for (const [index, source] of sources.entries())
 		console.log(
-			`${sources.length > 1 ? `${source}: ` : ""}${counts[index]} of ${opened} sites.`,
+			`${sources.length > 1 ? `${source}: ` : ""}${found.filter((one) => one.index === index).length} of ${opened} sites.`,
 		);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (!isMainThread) {
+	const { hosts, sources, only } = workerData;
+	parentPort.postMessage(share(hosts, sources, only));
+}
+
+// run as a command, not as a search's worker or from a test
+if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) {
 	const args = process.argv.slice(2);
 	const option = (name) => {
 		const index = args.indexOf(name);
@@ -575,7 +618,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		const sources = args.flatMap((arg, index) =>
 			arg === "--search" ? [args[index + 1]] : [],
 		);
-		find(sources, option("--in")?.split(","));
+		await find(sources, option("--in")?.split(","));
 	} else if (args.includes("--report")) {
 		const id = option("--report");
 		await report(id && !id.startsWith("--") ? id : undefined);
