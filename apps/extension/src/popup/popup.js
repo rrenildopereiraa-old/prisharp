@@ -474,7 +474,7 @@ function paintOffers() {
 	else resize(() => (offersSection.hidden = hide));
 }
 
-// A technology's row opens its evidence: its logo, its name in the serif,
+// A technology's row opens its evidence: its logo, its name in Kumbh Sans,
 // and its category. The version is on its own page.
 function row(tech, all) {
 	const item = document.createElement("li");

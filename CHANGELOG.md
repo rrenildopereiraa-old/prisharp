@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The site, the docs, the share image and the popup set headings and technology names in Kumbh Sans at regular weight, in place of Instrument Serif. Geist Mono stays for the rest.
 - Starlight shows its own star instead of Astro's mark.
 - A `<link rel="preconnect">` or `dns-prefetch` hint no longer counts as a file the page loaded, so a technology isn't shown just because a page offers to connect to its server early.
 - Slick shows only when its jQuery plugin is on the page. Sites using react-slick, which writes the same class on its carousels, no longer show Slick and jQuery.

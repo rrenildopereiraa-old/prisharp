@@ -251,7 +251,7 @@ export function Hero({ onName }: { onName?: (name: string) => void }) {
 			<h1 className="m:0 ff:sans fw:400 fs:4xl @sm:fs:5xl @md:fs:6xl lh:1">
 				Was this site
 				<br />
-				built with <em className="c:accent fw:400">{name}</em>
+				built with <em className="c:accent fw:400 fs:n">{name}</em>
 				<span
 					data-caret
 					aria-hidden="true"

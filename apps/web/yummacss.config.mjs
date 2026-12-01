@@ -31,7 +31,7 @@ export default defineConfig({
 		},
 
 		fonts: {
-			sans: '"Instrument Serif", ui-serif, Georgia, serif',
+			sans: '"Kumbh Sans", ui-sans-serif, system-ui, sans-serif',
 			mono: '"Geist Mono Variable", ui-monospace, Menlo, Consolas, monospace',
 		},
 
