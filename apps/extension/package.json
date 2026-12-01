@@ -22,7 +22,8 @@
 		"test": "vp test run",
 		"zip": "yummacss build && node scripts/zip.mjs",
 		"readme": "node scripts/readme.mjs",
-		"bench": "node scripts/bench.mjs"
+		"bench": "node scripts/bench.mjs",
+		"crawl": "node scripts/crawl.mjs"
 	},
 	"devDependencies": {
 		"@ridemountainpig/svgl-react": "^1.0.18",
