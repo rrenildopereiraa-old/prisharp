@@ -9,4 +9,5 @@ export default [
 	"braze",
 	"wunderkind",
 	"sailthru",
+	"mailerlite",
 ];

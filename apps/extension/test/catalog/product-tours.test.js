@@ -1,5 +1,8 @@
+import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { finds } from "../helpers.js";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page } from "../helpers.js";
 
 test("product tours and feedback surveys, from the scripts they load", () => {
 	finds([
@@ -67,4 +70,25 @@ test("product tours and feedback surveys, from the scripts they load", () => {
 			},
 		},
 	]);
+});
+
+test("Userflow, from its script and what it keeps on window", () => {
+	finds([
+		{
+			name: "Userflow",
+			page: { resources: ["https://js.userflow.com/es2020/userflow.js"] },
+		},
+		{ name: "Userflow", page: { js: { "userflow.startFlow": true } } },
+	]);
+	// a site's own userflow object, and a link to Userflow's site
+	const found = names(
+		detect(
+			page({
+				js: { userflow: true },
+				resources: ["https://www.userflow.com/pricing"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Userflow"));
 });

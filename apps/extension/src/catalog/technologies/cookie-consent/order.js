@@ -14,4 +14,7 @@ export default [
 	"cookiefirst",
 	"ketch",
 	"transcend",
+	"klaro",
+	"termly",
+	"complianz",
 ];

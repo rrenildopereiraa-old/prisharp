@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect, probes } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { finds, page, scripts } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("a key that only starts like Preact's is not Preact", () => {
 	const wanted = probes(technologies);
@@ -29,4 +29,30 @@ test("Solid 2, from the keys it renamed", () => {
 	).find((tech) => tech.name === "Solid");
 	assert.ok(one);
 	assert.equal(one.version, undefined);
+});
+
+test("Mithril, from its redraw, its file or its messages", () => {
+	finds([
+		{ name: "Mithril", page: { js: { "m.redraw.sync": true } } },
+		{
+			name: "Mithril",
+			version: "2.3.6",
+			page: {
+				resources: ["https://unpkg.com/mithril@2.3.6/mithril.min.js"],
+			},
+		},
+		{
+			name: "Mithril",
+			page: {
+				script: scripts(
+					'if(e!=null&&typeof e.view!=="function")throw new TypeError("m.mount expects a component, not a vnode.")',
+				),
+			},
+		},
+	]);
+	// a site's own m, as many minified scripts have
+	const found = names(
+		detect(page({ js: { m: true, "m.redraw": true } }), technologies),
+	);
+	assert.ok(!found.includes("Mithril"));
 });

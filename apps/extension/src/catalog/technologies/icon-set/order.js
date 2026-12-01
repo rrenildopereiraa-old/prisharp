@@ -7,4 +7,7 @@ export default [
 	"radix-icons",
 	"hugeicons",
 	"font-awesome",
+	"bootstrap-icons",
+	"remix-icon",
+	"material-icons",
 ];

@@ -17,4 +17,5 @@ export default [
 	"hyperscript",
 	"turbo",
 	"stimulus",
+	"mithril",
 ];
