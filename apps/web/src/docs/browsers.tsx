@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { siFirefoxbrowser, siSafari } from "simple-icons";
 import { firefoxZip } from "virtual:catalog";
 import { BrowserMarks } from "@/components/browsers";
 import Button from "@/components/ui/button";
+import Dialog from "@/components/ui/dialog";
 import { Tooltip } from "@/components/tooltip";
 import { STORE } from "@/links";
 import { CARD, Code, Heading, Text } from "./layout";
@@ -48,6 +50,53 @@ function LadybirdMark() {
 
 const ACTION = "as:fs mt:auto us:none";
 
+/** Saves the Firefox .zip, as its link would. */
+function download() {
+	const link = document.createElement("a");
+	link.href = firefoxZip;
+	link.download = "";
+	link.click();
+}
+
+/** The steps to load the .zip in Firefox, in a dialog for whoever wants them. */
+function FirefoxSteps() {
+	// the docs' own wrapper, so the dialog takes its font and colors
+	const [page, setPage] = useState<HTMLElement | null>(null);
+	useEffect(
+		() => setPage(document.querySelector<HTMLElement>("[data-docs]")),
+		[],
+	);
+
+	return (
+		<Dialog
+			container={page ?? undefined}
+			render={
+				<Button variant="ghost" size="sm" shape="none">
+					How to install
+				</Button>
+			}
+			className="us:none"
+			shape="none"
+			size="sm"
+			title="Add Prisharp to Firefox"
+			description="Until it's on Firefox Add-ons, Prisharp loads from the .zip."
+			cancelLabel="Close"
+			confirmLabel="Download .zip"
+			onConfirm={download}
+		>
+			<ol className="m:0 pl:4 lst:d d:f fd:c g:1 fs:sm c:hint lh:5">
+				<li>Download the .zip</li>
+				<li>
+					Open <Code>about:debugging</Code>
+				</li>
+				<li>Pick This Firefox, then Load Temporary Add-on</li>
+				<li>Choose the .zip</li>
+			</ol>
+			<Text>It stays until Firefox restarts.</Text>
+		</Dialog>
+	);
+}
+
 export function Browsers() {
 	return (
 		<ul className="m:0 p:0 sst:none d:g g:3 @md:gtc:2">
@@ -71,40 +120,33 @@ export function Browsers() {
 			<li className={CARD}>
 				<Mark name="Firefox" path={siFirefoxbrowser.path} />
 				<Heading>Firefox 140 and later</Heading>
-				<ol className="m:0 pl:4 lst:d d:f fd:c g:1 fs:sm c:hint lh:5">
-					<li>Download the .zip</li>
-					<li>
-						Open <Code>about:debugging</Code>
-					</li>
-					<li>Load Temporary Add-on</li>
-				</ol>
-				<Text>It stays until Firefox restarts. Firefox Add-ons is coming.</Text>
-				<Button
-					render={<a href={firefoxZip} download />}
-					nativeButton={false}
-					variant="secondary"
-					size="sm"
-					shape="none"
-					className={ACTION}
-				>
-					Download .zip
-				</Button>
+				<Text>From a .zip for now. Firefox Add-ons is coming.</Text>
+				<div className={`d:f fw:w g:2 ${ACTION}`}>
+					<Button
+						render={<a href={firefoxZip} download />}
+						nativeButton={false}
+						variant="secondary"
+						size="sm"
+						shape="none"
+						className="us:none"
+					>
+						Download .zip
+					</Button>
+					<FirefoxSteps />
+				</div>
 			</li>
 			<li className={`${CARD} bg:well`}>
 				<Mark name="Safari" path={siSafari.path} />
 				<Heading>Phones, tablets, Safari</Heading>
 				<Text>
-					Not supported. Prisharp is made for a computer, and Safari only takes
-					extensions from Apple's App Store.
+					Not supported. Prisharp needs a computer, and Safari only takes App
+					Store extensions.
 				</Text>
 			</li>
 			<li className={`${CARD} bg:well`}>
 				<LadybirdMark />
 				<Heading>Ladybird</Heading>
-				<Text>
-					Not supported. Ladybird is a new, independent browser, and it doesn't
-					take extensions yet.
-				</Text>
+				<Text>Not supported. Ladybird doesn't take extensions yet.</Text>
 			</li>
 		</ul>
 	);
