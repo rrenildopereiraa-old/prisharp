@@ -3530,6 +3530,16 @@ export const technologies = [
 		],
 	},
 	{
+		id: "razorpay",
+		name: "Razorpay",
+		website: "https://razorpay.com",
+		category: "Payments",
+		signals: [
+			{ resource: /checkout\.razorpay\.com\/v1\/checkout\.js/ },
+			{ js: "Razorpay.emi.calculatePlan" },
+		],
+	},
+	{
 		id: "klarna",
 		name: "Klarna",
 		website: "https://www.klarna.com",
@@ -5857,6 +5867,16 @@ export const technologies = [
 		],
 	},
 	{
+		id: "drift",
+		name: "Drift",
+		website: "https://www.salesloft.com/platform/drift",
+		category: "Customer support",
+		signals: [
+			{ resource: /js\.driftt\.com\/include\// },
+			{ js: "drift.embedId" },
+		],
+	},
+	{
 		id: "zendesk",
 		name: "Zendesk",
 		website: "https://www.zendesk.com",
@@ -6465,6 +6485,16 @@ export const technologies = [
 			// the script its forms and pop-ups load
 			{ resource: /\/\/assets\.mailerlite\.com\/js\/universal\.js/ },
 			{ js: "ml.fn.renderPopupsAndPromotions" },
+		],
+	},
+	{
+		id: "brevo",
+		name: "Brevo",
+		website: "https://www.brevo.com",
+		category: "Email & push",
+		signals: [
+			{ resource: /sibautomation\.com\/sa\.js|\.sibforms\.com\/serve\// },
+			{ js: "Brevo.identify" },
 		],
 	},
 	// Translation

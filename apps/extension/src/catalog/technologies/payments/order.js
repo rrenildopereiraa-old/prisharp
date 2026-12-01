@@ -9,6 +9,7 @@ export default [
 	"braintree",
 	"adyen",
 	"square",
+	"razorpay",
 	"klarna",
 	"affirm",
 	"afterpay",

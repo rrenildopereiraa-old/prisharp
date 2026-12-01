@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 3 more technologies, found by the crawl of the top 10,000 sites and each checked on the sites it was found on:
+  - Email & push: Brevo.
+  - Customer support: Drift.
+  - Payments: Razorpay.
 - 33 more technologies, found by the head-to-head with Wappalyzer and each checked on the site it was found on:
   - Ads & tags: OpenAI Ads, The Trade Desk, Campaign Manager 360, Rakuten Advertising, 33Across, Concert, Rokt, Skimlinks, FirstPromoter, PartnerStack, StackAdapt and Cloudflare Zaraz.
   - Bot protection: Kasada, HUMAN, Forter and Sift.

@@ -10,4 +10,5 @@ export default [
 	"wunderkind",
 	"sailthru",
 	"mailerlite",
+	"brevo",
 ];

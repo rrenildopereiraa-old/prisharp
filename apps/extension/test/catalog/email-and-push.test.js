@@ -125,3 +125,28 @@ test("MailerLite, from the script its forms load", () => {
 	);
 	assert.ok(!found.includes("MailerLite"));
 });
+
+test("Brevo, from its tracker and its forms", () => {
+	finds([
+		{
+			name: "Brevo",
+			page: { resources: ["https://sibautomation.com/sa.js?key=abc123"] },
+		},
+		{ name: "Brevo", page: { js: { "Brevo.identify": true } } },
+		{
+			name: "Brevo",
+			page: { resources: ["https://0466f5a9.sibforms.com/serve/MUIFAN44Q"] },
+		},
+	]);
+	// the queue a site sets before the tracker loads, and Brevo's own pages
+	const found = names(
+		detect(
+			page({
+				js: { Brevo: true, "Brevo.push": true },
+				resources: ["https://corp-backend.brevo.com/wp-content/uploads/logo.svg"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Brevo"));
+});

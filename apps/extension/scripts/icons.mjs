@@ -32,6 +32,7 @@ const marks = {
 	blazor: "siBlazor",
 	bootstrap: "siBootstrap",
 	braintree: "siBraintree",
+	brevo: "siBrevo",
 	bulma: "siBulma",
 	"bunny-fonts": "siBunnydotnet",
 	buysellads: "siBuysellads",
@@ -167,6 +168,7 @@ const marks = {
 	quasar: "siQuasar",
 	qwik: "siQwik",
 	radix: "siRadixui",
+	razorpay: "siRazorpay",
 	rails: "siRubyonrails",
 	railway: "siRailway",
 	"rakuten-advertising": "siRakuten",
@@ -426,6 +428,9 @@ const icons = {
 //   32px icon.
 // - Bugsnag, found by a crawl of the top 5,000 sites: the icon bugsnag.com
 //   serves, published only as a PNG.
+// - Drift, found by the crawl of the top 10,000 sites: drift.com redirects to
+//   Salesloft, which owns it, so it shows the icon salesloft.com serves, the
+//   same in both themes.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -488,6 +493,7 @@ const local = {
 	divi: false,
 	doofinder: false,
 	doubleverify: false,
+	drift: false,
 	dropzone: false,
 	"dynamic-yield": false,
 	ecwid: false,
