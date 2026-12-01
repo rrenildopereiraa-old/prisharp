@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 554 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 558 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
@@ -38,7 +38,7 @@ Prisharp detects 554 technologies in 43 categories. Open one to see them all on 
 | [Payments](https://prisharp.com/docs/technologies/#payments)                   | 16           |
 | [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 52           |
 | [A/B testing](https://prisharp.com/docs/technologies/#a-b-testing)             | 13           |
-| [Monitoring](https://prisharp.com/docs/technologies/#monitoring)               | 16           |
+| [Monitoring](https://prisharp.com/docs/technologies/#monitoring)               | 19           |
 | [Ads & tags](https://prisharp.com/docs/technologies/#ads-tags)                 | 50           |
 | [Paywall](https://prisharp.com/docs/technologies/#paywall)                     | 3            |
 | [Search engine](https://prisharp.com/docs/technologies/#search-engine)         | 11           |
@@ -49,7 +49,7 @@ Prisharp detects 554 technologies in 43 categories. Open one to see them all on 
 | [Customer support](https://prisharp.com/docs/technologies/#customer-support)   | 19           |
 | [Comments](https://prisharp.com/docs/technologies/#comments)                   | 6            |
 | [Product tours](https://prisharp.com/docs/technologies/#product-tours)         | 7            |
-| [Forms & scheduling](https://prisharp.com/docs/technologies/#forms-scheduling) | 14           |
+| [Forms & scheduling](https://prisharp.com/docs/technologies/#forms-scheduling) | 15           |
 | [Hiring](https://prisharp.com/docs/technologies/#hiring)                       | 6            |
 | [Reviews](https://prisharp.com/docs/technologies/#reviews)                     | 9            |
 | [Email & push](https://prisharp.com/docs/technologies/#email-push)             | 10           |

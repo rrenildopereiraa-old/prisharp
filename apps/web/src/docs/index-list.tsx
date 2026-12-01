@@ -29,7 +29,7 @@ export function CategoryIndex({
 							shape="none"
 							aria-current={here ? "true" : undefined}
 							onClick={onPick}
-							className={`w:100% jc:sb fw:400 td:none ${here ? "c:accent" : "c:label"}`}
+							className={`w:100% jc:sb fw:400 td:none h:bg:raised ${here ? "c:accent" : "c:label"}`}
 						>
 							<span className="d:f ai:c g:2">
 								<Icon aria-hidden="true" className="fs:0 w:4 h:4" />

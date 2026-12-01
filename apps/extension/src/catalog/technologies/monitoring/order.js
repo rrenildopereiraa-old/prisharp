@@ -16,4 +16,7 @@ export default [
 	"appdynamics",
 	"boomerang",
 	"airbrake",
+	"bugsnag",
+	"rollbar",
+	"pingdom-rum",
 ];

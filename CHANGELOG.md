@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Cookie consent: Klaro, Termly and Complianz.
   - Icon sets: Bootstrap Icons, Remix Icon and Material Icons.
   - Also Kameleoon, MailerLite, Userflow, MapLibre GL and Mithril.
+- 4 more technologies, found by a crawl of the top 5,000 sites and each checked on a site that uses it:
+  - Monitoring: Pingdom RUM, Bugsnag and Rollbar.
+  - Forms & scheduling: Typeform.
 - Google AdSense, from the script its ad units load, found by the head-to-head on techcrunch.com.
 - 7 more technologies, found among the head-to-head's unchecked findings and each checked on the site it was found on:
   - Libraries: Motion (formerly Framer Motion) and web-vitals.
@@ -49,6 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Copy the list" copies the npm packages Prisharp found, on one line, such as `react, next, tailwindcss`, ready to paste into an install command or a prompt. Services, hosts and CDNs have no package, so they're left out, and the button shows only when something found has one. This replaces plain text, and Markdown is still there under "Copy as" in Settings.
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.
 - The docs draw their icons with Tabler Icons instead of text symbols, so they look the same on every computer: each page and category in the side menu has one, as do the arrow after "Next:", the arrow keys in the search's hint, and the arrow after a site's link in the evidence card.
+- The docs' Browsers page names each browser in a tooltip on every card and has a card for Ladybird, which doesn't take extensions yet. Each card holds a line or two, and the Firefox steps open in a dialog from "How to install", with bullets. The four cards sit two by two. The docs' category and technology tabs stay white on hover instead of turning gray.
+- prisharp.com lists the Chromium browsers that install Prisharp from the Chrome Web Store as Chrome, Edge, Opera, Brave, Arc and Helium, most used first, with their marks in that order in the docs and on the home page. Vivaldi is no longer named.
 
 ## [1.4.0] - 2026-11-30
 

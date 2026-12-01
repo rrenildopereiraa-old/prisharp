@@ -103,3 +103,24 @@ test("video players, chat, scheduling, surveys and messaging", () => {
 		},
 	]);
 });
+
+test("Typeform, from its embed script", () => {
+	finds([
+		{ name: "Typeform", page: { js: { "tf.createSidetab": true } } },
+		{
+			name: "Typeform",
+			page: { resources: ["https://embed.typeform.com/next/embed.js"] },
+		},
+	]);
+	// TensorFlow.js also sets window.tf, and a link to a form loads nothing
+	const found = names(
+		detect(
+			page({
+				js: { "tf.version": "4.22.0" },
+				html: '<a href="https://form.typeform.com/to/abc123">Sign up</a>',
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Typeform"));
+});
