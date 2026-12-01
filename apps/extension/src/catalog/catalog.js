@@ -4493,6 +4493,55 @@ export const technologies = [
 			{ resource: /\/@airbrake\/browser(?:@(\d+\.\d+\.\d+))?(?:\/|$)/ },
 		],
 	},
+	{
+		id: "bugsnag",
+		name: "Bugsnag",
+		website: "https://www.bugsnag.com",
+		category: "Monitoring",
+		signals: [
+			{ js: "Bugsnag._client._notifier.version", version: true },
+			// version 3 and earlier
+			{ js: "Bugsnag.notifyException" },
+			{ resource: /\/\/(?:sessions|notify)\.bugsnag\.com\// },
+			{
+				resource:
+					/\/\/d2wy8f7a9ursnm\.cloudfront\.net\/(?:v(\d+\.\d+\.\d+)\/)?bugsnag/,
+			},
+			// a bundler's chunk of its packages, or a CDN copy of them
+			{ resource: /\/@bugsnag(?:--|\/)(?:browser|js)\b(?:@(\d+\.\d+\.\d+))?/ },
+		],
+	},
+	{
+		id: "rollbar",
+		name: "Rollbar",
+		website: "https://rollbar.com",
+		category: "Monitoring",
+		signals: [
+			{ js: "_rollbarConfig.accessToken" },
+			{
+				resource:
+					/\/\/cdn\.rollbar\.com\/rollbarjs\/refs\/tags\/v(\d+\.\d+\.\d+)\/rollbar/,
+			},
+			{ resource: /\/\/api\.rollbar\.com\/api\/1\/item\// },
+		],
+	},
+	{
+		id: "pingdom-rum",
+		name: "Pingdom RUM",
+		website: "https://www.pingdom.com",
+		category: "Monitoring",
+		icon: "pingdom",
+		signals: [
+			{
+				resource: /\/\/rum-static\.pingdom\.net\/(?:prum\.min|pa-[0-9a-f]+)\.js/,
+			},
+			// each beacon says which version of the script sent it
+			{
+				resource:
+					/\/\/rum-collector(?:-\d+)?\.pingdom\.net\/img\/beacon\.gif\?(?:[^#]*&)?v=(\d+\.\d+\.\d+)/,
+			},
+		],
+	},
 	// Ads & tags
 	{
 		id: "google-tag-manager",
@@ -6150,6 +6199,16 @@ export const technologies = [
 				resource: /\/\/www\.eventbrite\.[\w.]+\/static\/widgets\/eb_widgets\.js/,
 			},
 			{ js: "EBWidgets.createWidget" },
+		],
+	},
+	{
+		id: "typeform",
+		name: "Typeform",
+		website: "https://www.typeform.com",
+		category: "Forms & scheduling",
+		signals: [
+			{ js: "tf.createSidetab" },
+			{ resource: /\/\/embed\.typeform\.com\/next\/embed\.js/ },
 		],
 	},
 	// Hiring

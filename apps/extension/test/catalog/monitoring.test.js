@@ -94,3 +94,112 @@ test("Airbrake, from its notifier and where it sends errors", () => {
 	);
 	assert.ok(!found.includes("Airbrake"));
 });
+
+test("Pingdom RUM, from its script and the version its beacon sends", () => {
+	finds([
+		{
+			name: "Pingdom RUM",
+			page: { resources: ["https://rum-static.pingdom.net/prum.min.js"] },
+		},
+		{
+			name: "Pingdom RUM",
+			page: {
+				resources: [
+					"https://rum-static.pingdom.net/pa-5b345aa40053dd00160000b1.js",
+				],
+			},
+		},
+		{
+			name: "Pingdom RUM",
+			version: "1.4.1",
+			page: {
+				resources: [
+					"https://rum-collector-2.pingdom.net/img/beacon.gif?id=5251d805abe53dd14b000000&s=nt&rV=0&v=1.4.1",
+				],
+			},
+		},
+	]);
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://www.pingdom.com/wp-content/themes/pingdom/js/main.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.some((name) => name.startsWith("Pingdom RUM")));
+});
+
+test("Bugsnag, from its client and where it sends sessions", () => {
+	finds([
+		{
+			name: "Bugsnag",
+			version: "9.1.0",
+			page: { js: { "Bugsnag._client._notifier.version": "9.1.0" } },
+		},
+		{ name: "Bugsnag", page: { js: { "Bugsnag.notifyException": true } } },
+		{
+			name: "Bugsnag",
+			page: { resources: ["https://sessions.bugsnag.com/"] },
+		},
+		{
+			name: "Bugsnag",
+			page: {
+				resources: ["https://d2wy8f7a9ursnm.cloudfront.net/bugsnag-3.min.js"],
+			},
+		},
+		{
+			name: "Bugsnag",
+			page: {
+				resources: [
+					"https://assets-production.dnsimple.com/assets/@bugsnag--js-fb6d35fd.js",
+				],
+			},
+		},
+	]);
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.bugsnag.com/blog/"],
+				js: { Bugsnag: true },
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.some((name) => name.startsWith("Bugsnag")));
+});
+
+test("Rollbar, from its snippet and the versioned script it loads", () => {
+	finds([
+		{ name: "Rollbar", page: { js: { "_rollbarConfig.accessToken": "abc" } } },
+		{
+			name: "Rollbar",
+			version: "4.1.0",
+			page: {
+				resources: [
+					"https://cdn.rollbar.com/rollbarjs/refs/tags/v4.1.0/rollbar.min.js",
+				],
+			},
+		},
+		{
+			name: "Rollbar",
+			page: { resources: ["https://api.rollbar.com/api/1/item/"] },
+		},
+	]);
+	// a scrollbar, or a site's own file named after Rollbar, is not Rollbar
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://example.com/js/perfect-scrollbar.min.js",
+					"https://example.com/js/scrollbar.js",
+					"https://www.wyze.com/cdn/shop/t/766/assets/custom-rollbar-min.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.some((name) => name.startsWith("Rollbar")));
+});
