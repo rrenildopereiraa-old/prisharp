@@ -48,13 +48,10 @@ function LadybirdMark() {
 
 const ACTION = "as:fs mt:auto us:none";
 
-// four across on wide screens, each card tall and narrow, all one height
-const TALL = `${CARD} @xl:p:4`;
-
 export function Browsers() {
 	return (
-		<ul className="m:0 p:0 sst:none d:g g:3 @md:gtc:2 @xl:gtc:4">
-			<li className={TALL}>
+		<ul className="m:0 p:0 sst:none d:g g:3 @md:gtc:2">
+			<li className={CARD}>
 				<BrowserMarks only={["Chrome", "Edge", "Arc"]} />
 				<Heading>Chrome and Chromium</Heading>
 				<Text>
@@ -71,10 +68,10 @@ export function Browsers() {
 					Chrome Web Store
 				</Button>
 			</li>
-			<li className={TALL}>
+			<li className={CARD}>
 				<Mark name="Firefox" path={siFirefoxbrowser.path} />
 				<Heading>Firefox 140 and later</Heading>
-				<ol className="m:0 pl:4 @xl:pl:2 lst:d d:f fd:c g:1 fs:sm c:hint lh:5">
+				<ol className="m:0 pl:4 lst:d d:f fd:c g:1 fs:sm c:hint lh:5">
 					<li>Download the .zip</li>
 					<li>
 						Open <Code>about:debugging</Code>
@@ -93,7 +90,7 @@ export function Browsers() {
 					Download .zip
 				</Button>
 			</li>
-			<li className={`${TALL} bg:well`}>
+			<li className={`${CARD} bg:well`}>
 				<Mark name="Safari" path={siSafari.path} />
 				<Heading>Phones, tablets, Safari</Heading>
 				<Text>
@@ -101,7 +98,7 @@ export function Browsers() {
 					extensions from Apple's App Store.
 				</Text>
 			</li>
-			<li className={`${TALL} bg:well`}>
+			<li className={`${CARD} bg:well`}>
 				<LadybirdMark />
 				<Heading>Ladybird</Heading>
 				<Text>
