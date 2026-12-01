@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - JS libraries: Day.js, D3.js, Chart.js, Anime.js, RxJS, Tippy.js, Flatpickr, Choices.js, SortableJS and Dropzone.
   - UI widgets: Tom Select, SlimSelect and noUiSlider.
   - Monitoring: Airbrake.
+- 11 more technologies from the list of wanted ones, each checked on a site that uses it:
+  - Cookie consent: Klaro, Termly and Complianz.
+  - Icon sets: Bootstrap Icons, Remix Icon and Material Icons.
+  - Also Kameleoon, MailerLite, Userflow, MapLibre GL and Mithril.
 - Google AdSense, from the script its ad units load, found by the head-to-head on techcrunch.com.
 - 7 more technologies, found among the head-to-head's unchecked findings and each checked on the site it was found on:
   - Libraries: Motion (formerly Framer Motion) and web-vitals.

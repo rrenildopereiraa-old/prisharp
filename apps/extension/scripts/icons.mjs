@@ -126,7 +126,9 @@ const marks = {
 	lucide: "siLucide",
 	mantine: "siMantine",
 	mapbox: "siMapbox",
+	maplibre: "siMaplibre",
 	materialformkdocs: "siMaterialformkdocs",
+	"material-icons": "siMaterialdesign",
 	matomo: "siMatomo",
 	meilisearch: "siMeilisearch",
 	meta: "siMeta",
@@ -414,6 +416,11 @@ const icons = {
 //   each is its initial, in the panel's ink.
 // - Starlight: the star starlight.astro.build serves as its favicon, in its
 //   own gradient, the same in both themes.
+// - Services, icon sets and Mithril from the owner's list, each its own
+//   site's icon: Kameleoon, MailerLite, Userflow, Klaro, Termly, Complianz,
+//   Remix Icon and Mithril. Termly's drops the rule that turns it white in a
+//   dark theme, as its blue shows in both. Mithril's site serves only a
+//   32px icon.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -452,6 +459,7 @@ const local = {
 	choices: false,
 	clearbit: false,
 	clicky: true,
+	complianz: false,
 	comscore: false,
 	concert: true,
 	confiant: false,
@@ -529,9 +537,11 @@ const local = {
 	judgeme: false,
 	junip: false,
 	"jw-player": false,
+	kameleoon: false,
 	kasada: true,
 	katex: true,
 	ketch: false,
+	klaro: false,
 	klaviyo: false,
 	klevu: false,
 	knockout: true,
@@ -549,10 +559,12 @@ const local = {
 	loox: false,
 	"lucky-orange": false,
 	magnite: false,
+	mailerlite: false,
 	medallia: false,
 	mediavine: false,
 	"melt-ui": false,
 	"microsoft-clarity": false,
+	mithril: false,
 	mkdocs: true,
 	modernizr: false,
 	moment: false,
@@ -602,6 +614,7 @@ const local = {
 	rebuy: false,
 	recharge: false,
 	"recite-me": false,
+	"remix-icon": false,
 	requirejs: false,
 	revslider: false,
 	rokt: false,
@@ -640,6 +653,7 @@ const local = {
 	tawk: false,
 	tealium: false,
 	teamtailor: false,
+	termly: false,
 	"the-trade-desk": false,
 	tidio: true,
 	tippy: false,
@@ -654,6 +668,7 @@ const local = {
 	unbxd: false,
 	usabilla: false,
 	usercentrics: false,
+	userflow: false,
 	userpilot: false,
 	userway: false,
 	utterances: false,

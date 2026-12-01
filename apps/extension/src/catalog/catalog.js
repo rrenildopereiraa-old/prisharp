@@ -1395,6 +1395,22 @@ export const technologies = [
 			{ dom: "[data-action*='->'][data-action*='#']" },
 		],
 	},
+	{
+		id: "mithril",
+		name: "Mithril",
+		website: "https://mithril.js.org",
+		npm: "mithril",
+		category: "UI framework",
+		signals: [
+			{ js: "m.redraw.sync" },
+			{ resource: /\/mithril@(\d+\.\d+\.\d+)\/mithril(?:\.min)?\.js/ },
+			// one of its error messages, which bundles keep
+			{
+				script: /["'`]m\.mount expects a component, not a vnode\.["'`]/,
+				label: "Mithril's message for m.mount",
+			},
+		],
+	},
 	// JS library
 	{
 		id: "tanstack-router",
@@ -2727,6 +2743,48 @@ export const technologies = [
 				resource: /kit\.fontawesome\.com|use\.fontawesome\.com|font-?awesome/i,
 			},
 			{ dom: "svg.svg-inline--fa" },
+		],
+	},
+	{
+		id: "bootstrap-icons",
+		name: "Bootstrap Icons",
+		website: "https://icons.getbootstrap.com",
+		npm: "bootstrap-icons",
+		category: "Icon set",
+		icon: "bootstrap",
+		signals: [
+			{ css: /Bootstrap Icons v(\d+\.\d+\.\d+)/ },
+			{ css: /font-family:\s*["']?bootstrap-icons["']?[;}]/ },
+			{
+				resource: /\/bootstrap-icons(?:@(\d+\.\d+\.\d+))?\/font\/bootstrap-icons/,
+			},
+		],
+	},
+	{
+		id: "remix-icon",
+		name: "Remix Icon",
+		website: "https://remixicon.com",
+		npm: "remixicon",
+		category: "Icon set",
+		signals: [
+			{ css: /Remix Icon v(\d+\.\d+\.\d+)/ },
+			// the font its stylesheet declares, kept when a build bundles it
+			{ css: /font-family:\s*["']?remixicon["']?[;}]/ },
+			{ resource: /\/remixicon(?:@(\d+\.\d+\.\d+))?\/fonts\/remixicon/ },
+		],
+	},
+	{
+		id: "material-icons",
+		name: "Material Icons",
+		website: "https://fonts.google.com/icons",
+		category: "Icon set",
+		// Google's icon fonts, Material Icons and the Material Symbols that
+		// followed them, each asked of Google Fonts by its family name
+		signals: [
+			{
+				resource:
+					/\/\/fonts\.googleapis\.com\/(?:icon|css2?)\?family=Material\+(?:Icons|Symbols)/,
+			},
 		],
 	},
 	// Font service
@@ -4241,6 +4299,17 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "kameleoon",
+		name: "Kameleoon",
+		website: "https://www.kameleoon.com",
+		category: "A/B testing",
+		signals: [
+			// its engine, from a host named after the site's own code
+			{ resource: /\/\/\w+\.kameleoon\.io\/engine\.js/ },
+			{ js: "Kameleoon.API.Core" },
+		],
+	},
 	// Monitoring
 	{
 		id: "sentry",
@@ -5304,6 +5373,24 @@ export const technologies = [
 		// the box it draws its map in
 		signals: [{ dom: ".ol-viewport" }],
 	},
+	{
+		id: "maplibre",
+		name: "MapLibre GL",
+		website: "https://maplibre.org",
+		npm: "maplibre-gl",
+		category: "Maps",
+		signals: [
+			// the box it draws its map in; Mapbox GL, which it forked from, writes
+			// mapboxgl- instead
+			{ dom: ".maplibregl-map" },
+			{ resource: /\/maplibre-gl@(\d+\.\d+\.\d+)\/dist\/maplibre-gl/ },
+			// the license line its build puts first, which names its version
+			{
+				script: /maplibre-gl-js\/blob\/v(\d+\.\d+\.\d+)\/LICENSE\.txt/,
+				label: "MapLibre GL's license banner",
+			},
+		],
+	},
 	// Bot protection
 	{
 		id: "datadome",
@@ -5553,6 +5640,45 @@ export const technologies = [
 		website: "https://transcend.io",
 		category: "Cookie consent",
 		signals: [{ resource: /\/\/transcend-cdn\.com\/cm\/[\w-]+\/airgap\.js/ }],
+	},
+	{
+		id: "klaro",
+		name: "Klaro",
+		website: "https://klaro.org",
+		category: "Cookie consent",
+		signals: [
+			{ js: "klaro.renderContextualConsentNotices" },
+			// its script, self-hosted or from KIProtect, who make it
+			{ resource: /\/klaro(?:-no-css|-no-translations)?(?:\.min)?\.js(?:\?|$)/ },
+			// the version it reports, which its build writes into the code
+			{
+				script: /==="v(\d+\.\d+\.\d+)"\[0\]\?"v\1"\.slice\(1\)/,
+				label: "Klaro's version",
+			},
+		],
+	},
+	{
+		id: "termly",
+		name: "Termly",
+		website: "https://termly.io",
+		category: "Cookie consent",
+		signals: [
+			// its resource blocker, or the embed its policies load
+			{ resource: /\/\/app\.termly\.io\/(?:resource-blocker|embed)/ },
+			{ js: "Termly.getConsentState" },
+		],
+	},
+	{
+		id: "complianz",
+		name: "Complianz",
+		website: "https://complianz.io",
+		category: "Cookie consent",
+		signals: [
+			// the settings its banner script reads, with the plugin's version
+			{ js: "complianz.version", version: true },
+			{ dom: "#cmplz-cookiebanner-container" },
+			{ resource: /\/wp-content\/plugins\/complianz-gdpr(?:-premium)?\// },
+		],
 	},
 	// Customer support
 	{
@@ -5856,6 +5982,16 @@ export const technologies = [
 				resource:
 					/\/\/js\.storylane\.io\/js\/v\d\/storylane\.js|\/\/app\.storylane\.io\/(?:demo|share)\/\w+/,
 			},
+		],
+	},
+	{
+		id: "userflow",
+		name: "Userflow",
+		website: "https://www.userflow.com",
+		category: "Product tours",
+		signals: [
+			{ resource: /\/\/js\.userflow\.com\// },
+			{ js: "userflow.startFlow" },
 		],
 	},
 	// Forms & scheduling
@@ -6259,6 +6395,17 @@ export const technologies = [
 		signals: [
 			{ resource: /\/\/ak\.sail-horizon\.com\/spm\// },
 			{ js: "Sailthru" },
+		],
+	},
+	{
+		id: "mailerlite",
+		name: "MailerLite",
+		website: "https://www.mailerlite.com",
+		category: "Email & push",
+		signals: [
+			// the script its forms and pop-ups load
+			{ resource: /\/\/assets\.mailerlite\.com\/js\/universal\.js/ },
+			{ js: "ml.fn.renderPopupsAndPromotions" },
 		],
 	},
 	// Translation

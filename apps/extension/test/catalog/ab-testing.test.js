@@ -67,3 +67,24 @@ test("LaunchDarkly, from where its client reads a visitor's flags", () => {
 	);
 	assert.ok(!found.includes("LaunchDarkly"));
 });
+
+test("Kameleoon, from its engine and the API it sets", () => {
+	finds([
+		{
+			name: "Kameleoon",
+			page: { resources: ["https://otv7gal6z6.kameleoon.io/engine.js"] },
+		},
+		{ name: "Kameleoon", page: { js: { "Kameleoon.API.Core": true } } },
+	]);
+	// a page that only links to its site, or names a global alike
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.kameleoon.com/en/blog"],
+				js: { kameleoonQueue: true },
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Kameleoon"));
+});

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { finds, names, page } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("look-alikes of video, map and cookie banner services are not them", () => {
 	/** @type {[string, object][]} */
@@ -102,4 +102,73 @@ test("cookie banners, from their scripts and globals", () => {
 		},
 		{ name: "CookieFirst", page: { js: { CookieFirst: true } } },
 	]);
+});
+
+test("Klaro, Termly and Complianz, from their scripts and settings", () => {
+	finds([
+		{
+			name: "Klaro",
+			page: { js: { "klaro.renderContextualConsentNotices": true } },
+		},
+		{
+			name: "Klaro",
+			page: {
+				resources: [
+					"https://api.kiprotect.com/v1/privacy-managers/39cd5ca70a9386e1510002594fc54bbb/klaro.js",
+				],
+			},
+		},
+		{
+			name: "Klaro",
+			version: "0.7.22",
+			page: {
+				script: scripts(
+					'function zn(){return"v"==="v0.7.22"[0]?"v0.7.22".slice(1):"v0.7.22"}',
+				),
+			},
+		},
+		{
+			name: "Termly",
+			page: {
+				resources: [
+					"https://app.termly.io/resource-blocker/9598d17a-6c78-437c-83a3-52d50ae899fd?autoBlock=off",
+				],
+			},
+		},
+		{ name: "Termly", page: { js: { "Termly.getConsentState": true } } },
+		{
+			name: "Complianz",
+			version: "7.6.7",
+			page: { js: { "complianz.version": "7.6.7" } },
+		},
+		{
+			name: "Complianz",
+			page: { dom: { "#cmplz-cookiebanner-container|": true } },
+		},
+		{
+			name: "Complianz",
+			page: {
+				resources: [
+					"https://example.com/wp-content/plugins/complianz-gdpr/cookiebanner/js/complianz.min.js?ver=7.6.7",
+				],
+			},
+		},
+	]);
+	// a site's own klaro object, a page about Termly, and Complianz's badge
+	// image on a site that doesn't run it
+	const found = names(
+		detect(
+			page({
+				js: { klaro: true, Termly: true, complianz: true },
+				resources: [
+					"https://example.com/js/klaro-setup.js",
+					"https://termly.io/products/cookie-consent-manager/",
+					"https://complianz.io/wp-content/uploads/badge.svg",
+				],
+			}),
+			technologies,
+		),
+	);
+	for (const name of ["Klaro", "Termly", "Complianz"])
+		assert.ok(!found.some((one) => one.startsWith(name)), name);
 });

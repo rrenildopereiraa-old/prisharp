@@ -101,3 +101,27 @@ test("shops, help centers, forms, reviews and newsletters", () => {
 		!names(detect(page({ resources }), technologies)).includes("WooCommerce"),
 	);
 });
+
+test("MailerLite, from the script its forms load", () => {
+	finds([
+		{
+			name: "MailerLite",
+			page: { resources: ["https://assets.mailerlite.com/js/universal.js"] },
+		},
+		{
+			name: "MailerLite",
+			page: { js: { "ml.fn.renderPopupsAndPromotions": true } },
+		},
+	]);
+	// a site's own function named ml, and a link to MailerLite's site
+	const found = names(
+		detect(
+			page({
+				js: { ml: true },
+				resources: ["https://www.mailerlite.com/features"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("MailerLite"));
+});
