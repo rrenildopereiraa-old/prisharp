@@ -1,6 +1,6 @@
 {
 	"wappalyzer": "6.12.9",
-	"date": "2026-11-30",
+	"date": "2026-12-01",
 	"sites": {
 		"https://vercel.com/": {
 			"prisharp": [
@@ -190,7 +190,25 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Algolia"
+				},
+				{
+					"name": "Cloudflare"
+				},
+				{
 					"name": "Framer Motion"
+				},
+				{
+					"name": "Google Cloud"
+				},
+				{
+					"name": "Google Cloud CDN"
+				},
+				{
+					"name": "HTTP/3"
+				},
+				{
+					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "MobX"
@@ -213,6 +231,9 @@
 				},
 				{
 					"name": "React"
+				},
+				{
+					"name": "Sanity"
 				},
 				{
 					"name": "Sentry"
@@ -372,12 +393,6 @@
 				}
 			],
 			"wappalyzer": [
-				{
-					"name": "Amazon Web Services"
-				},
-				{
-					"name": "Base UI"
-				},
 				{
 					"name": "core-js",
 					"version": "3.32.2"
@@ -1245,6 +1260,9 @@
 					"name": "Algolia DocSearch"
 				},
 				{
+					"name": "Base UI"
+				},
+				{
 					"name": "Cloudflare"
 				},
 				{
@@ -1579,9 +1597,6 @@
 					"name": "GSAP"
 				},
 				{
-					"name": "Material UI"
-				},
-				{
 					"name": "Microsoft Clarity"
 				},
 				{
@@ -1595,9 +1610,6 @@
 				},
 				{
 					"name": "Priority Hints"
-				},
-				{
-					"name": "React"
 				},
 				{
 					"name": "Shop Pay"
@@ -2095,6 +2107,9 @@
 					"name": "Microsoft Advertising"
 				},
 				{
+					"name": "Google Ads"
+				},
+				{
 					"name": "Pinterest Tag"
 				},
 				{
@@ -2128,6 +2143,9 @@
 				},
 				{
 					"name": "Amazon Advertising"
+				},
+				{
+					"name": "Amazon Web Services"
 				},
 				{
 					"name": "Amazon Webstore"
@@ -2638,6 +2656,9 @@
 					"name": "DoubleVerify"
 				},
 				{
+					"name": "Google AdSense"
+				},
+				{
 					"name": "Piano"
 				},
 				{
@@ -2853,7 +2874,7 @@
 				},
 				{
 					"name": "Microsoft Clarity",
-					"version": "0.8.80-beta"
+					"version": "0.8.77"
 				},
 				{
 					"name": "HubSpot Analytics"
@@ -2938,9 +2959,6 @@
 					"name": "Funding Choices"
 				},
 				{
-					"name": "Google AdSense"
-				},
-				{
 					"name": "Google Analytics",
 					"version": "GA4"
 				},
@@ -2974,7 +2992,8 @@
 					"name": "LiveIntent"
 				},
 				{
-					"name": "Microsoft Clarity"
+					"name": "Microsoft Clarity",
+					"version": "0.8.77"
 				},
 				{
 					"name": "MySQL"
@@ -3008,6 +3027,9 @@
 				},
 				{
 					"name": "Sailthru"
+				},
+				{
+					"name": "Shopify"
 				},
 				{
 					"name": "Twitter Emoji (Twemoji)"
@@ -3243,6 +3265,9 @@
 				},
 				{
 					"name": "Open Graph"
+				},
+				{
+					"name": "OpenX"
 				},
 				{
 					"name": "parcel"
@@ -3720,6 +3745,9 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Cloudflare"
+				},
+				{
 					"name": "core-js",
 					"version": "3.32.2"
 				},
@@ -3771,9 +3799,6 @@
 					"name": "Open Graph"
 				},
 				{
-					"name": "PostgreSQL"
-				},
-				{
 					"name": "Priority Hints"
 				},
 				{
@@ -3797,9 +3822,6 @@
 				},
 				{
 					"name": "Sentry"
-				},
-				{
-					"name": "Supabase"
 				},
 				{
 					"name": "TikTok Pixel"

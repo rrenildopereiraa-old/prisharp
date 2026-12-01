@@ -104,11 +104,14 @@
 		"Yotpo Loyalty & Referrals": "right"
 	},
 	"https://linear.app/": {
+		"Algolia": "wrong",
 		"Base UI": "right",
 		"Cloudflare": "right",
 		"Google Cloud": "right",
+		"Linkedin Insight Tag": "wrong",
 		"Motion": "right",
-		"PostHog": "right"
+		"PostHog": "right",
+		"Sanity": "wrong"
 	},
 	"https://lovable.dev/": {
 		"AngularJS": "wrong"
@@ -265,6 +268,7 @@
 		"Font Awesome": "wrong",
 		"Fourthwall": "wrong",
 		"Google Ads": "right",
+		"Google AdSense": "right",
 		"Integral Ad Science": "wrong",
 		"Kaltura": "wrong",
 		"reCAPTCHA": "wrong",
