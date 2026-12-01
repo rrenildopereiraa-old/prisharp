@@ -49,7 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Copy the list" copies the npm packages Prisharp found, on one line, such as `react, next, tailwindcss`, ready to paste into an install command or a prompt. Services, hosts and CDNs have no package, so they're left out, and the button shows only when something found has one. This replaces plain text, and Markdown is still there under "Copy as" in Settings.
 - The docs' Technologies page lists each category's technologies one per row, with the logo, the full name and how many traces Prisharp looks for, so no name is cut short. The side menu shows how many technologies Prisharp detects beside the Technologies link.
 - The docs draw their icons with Tabler Icons instead of text symbols, so they look the same on every computer: each page and category in the side menu has one, as do the arrow after "Next:", the arrow keys in the search's hint, and the arrow after a site's link in the evidence card.
-- The docs' Browsers page names each browser in a tooltip on every card, shows bullets before the Firefox steps, and has a card for Ladybird, which doesn't take extensions yet. The four cards sit two by two. The docs' category and technology tabs stay white on hover instead of turning gray.
+- The docs' Browsers page names each browser in a tooltip on every card, shows bullets before the Firefox steps, and has a card for Ladybird, which doesn't take extensions yet. The four cards sit side by side on wide screens, each tall and narrow, and two by two on smaller ones. The Chrome and Chromium card shows the marks of Chrome, Edge and Arc, and still names all six browsers. The docs' category and technology tabs stay white on hover instead of turning gray.
 
 ## [1.4.0] - 2026-11-30
 
