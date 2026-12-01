@@ -101,10 +101,10 @@ export function Browsers() {
 	return (
 		<ul className="m:0 p:0 sst:none d:g g:3 @md:gtc:2">
 			<li className={CARD}>
-				<BrowserMarks only={["Chrome", "Edge", "Arc"]} />
+				<BrowserMarks only={["Chrome", "Edge", "Helium"]} />
 				<Heading>Chrome and Chromium</Heading>
 				<Text>
-					Chrome, Edge, Brave, Opera, Vivaldi and Arc. Updates come by
+					Chrome, Edge, Brave, Opera, Vivaldi and Helium. Updates come by
 					themselves.
 				</Text>
 				<Button

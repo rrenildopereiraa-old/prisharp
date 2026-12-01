@@ -25,7 +25,7 @@ const STEPS = [
 				}
 			: {
 					title: "Add it to Chrome",
-					text: "One click from the Chrome Web Store. Edge, Brave, Opera, Vivaldi and Arc take it too.",
+					text: "One click from the Chrome Web Store. Edge, Brave, Opera, Vivaldi and Helium take it too.",
 				},
 	{
 		title: "Open any site",
