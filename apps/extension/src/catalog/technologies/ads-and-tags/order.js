@@ -49,4 +49,5 @@ export default [
 	"partnerstack",
 	"stackadapt",
 	"cloudflare-zaraz",
+	"google-adsense",
 ];

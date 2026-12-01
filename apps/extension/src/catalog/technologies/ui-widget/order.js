@@ -10,4 +10,7 @@ export default [
 	"select2",
 	"photoswipe",
 	"flickity",
+	"tom-select",
+	"slim-select",
+	"nouislider",
 ];

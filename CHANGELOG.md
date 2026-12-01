@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Hosting: Google Cloud and WordPress VIP.
   - Libraries: Instant.page, RequireJS, Twemoji, Goober and Pusher.
   - Also Global-e, Boomerang, Firework, Transcend and Sailthru.
+- 14 more technologies from the list of wanted ones, each checked on a site that uses it:
+  - JS libraries: Day.js, D3.js, Chart.js, Anime.js, RxJS, Tippy.js, Flatpickr, Choices.js, SortableJS and Dropzone.
+  - UI widgets: Tom Select, SlimSelect and noUiSlider.
+  - Monitoring: Airbrake.
+- Google AdSense, from the script its ad units load, found by the head-to-head on techcrunch.com.
 - 7 more technologies, found among the head-to-head's unchecked findings and each checked on the site it was found on:
   - Libraries: Motion (formerly Framer Motion) and web-vitals.
   - Payments: Shop Pay.
@@ -30,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Starlight shows its own star instead of Astro's mark.
 - A `<link rel="preconnect">` or `dns-prefetch` hint no longer counts as a file the page loaded, so a technology isn't shown just because a page offers to connect to its server early.
 - Slick shows only when its jQuery plugin is on the page. Sites using react-slick, which writes the same class on its carousels, no longer show Slick and jQuery.
 - Some technologies show on more sites, where they leave a trace Prisharp didn't read before: Starlight when Astro's own generator tag comes first; Fastly and Varnish from more forms of their headers; Google Analytics from its newer addresses and through a site's own domain; Vercel Analytics when it's bundled into a site's code; Bootstrap from its stylesheet's name; Shopify from a headless store; Google Fonts from a site's own @font-face pointing at its files; and PostHog from its recorder served through a site's own domain.

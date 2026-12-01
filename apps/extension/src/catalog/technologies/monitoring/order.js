@@ -15,4 +15,5 @@ export default [
 	"akamai-mpulse",
 	"appdynamics",
 	"boomerang",
+	"airbrake",
 ];

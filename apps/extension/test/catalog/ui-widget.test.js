@@ -101,3 +101,22 @@ test("SelectWoo, WooCommerce's fork of Select2, is not Select2", () => {
 	);
 	assert.ok(!found.includes("Select2"));
 });
+
+test("Tom Select, SlimSelect and noUiSlider, from what they put on the elements they replace", () => {
+	const on = (overrides) => names(detect(page(overrides), technologies));
+	assert.ok(on({ domKey: ["tomselect"] }).includes("Tom Select"));
+	assert.ok(
+		on({ dom: { ".ts-wrapper > .ts-control|": true } }).includes("Tom Select"),
+	);
+	assert.ok(
+		on({ dom: { ".ss-main[data-id^='ss-']|": true } }).includes("SlimSelect"),
+	);
+	assert.ok(on({ domKey: ["noUiSlider"] }).includes("noUiSlider"));
+	assert.ok(
+		on({ dom: { ".noUi-target > .noUi-base|": true } }).includes("noUiSlider"),
+	);
+	// a site's own classes of these names, with none of their structure
+	const plain = on({ classes: ["ts-control", "ss-main", "noUi-target"] });
+	for (const name of ["Tom Select", "SlimSelect", "noUiSlider"])
+		assert.ok(!plain.includes(name), name);
+});

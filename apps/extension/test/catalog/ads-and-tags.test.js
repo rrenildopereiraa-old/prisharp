@@ -370,3 +370,29 @@ test("an ad exchange seen only bidding, or a site's own Via, shows none of these
 		assert.ok(!found.includes(name), name);
 	}
 });
+
+test("Google AdSense, from the script its ad units load", () => {
+	finds([
+		{
+			name: "Google AdSense",
+			page: {
+				resources: [
+					"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1&fcd=true",
+				],
+			},
+		},
+		{ name: "Google AdSense", page: { js: { "adsbygoogle.loaded": true } } },
+	]);
+	// Google's ad tags load other files from the same host
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://pagead2.googlesyndication.com/pagead/managed/js/gpt/m202511200101/pubads_impl.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Google AdSense"));
+});

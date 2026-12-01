@@ -199,3 +199,73 @@ test("Motion, GSAP and web-vitals, from what they keep on window once bundled", 
 	for (const name of ["Motion", "GSAP", "web-vitals"])
 		assert.ok(!plain.some((found) => found.startsWith(name)), name);
 });
+
+test("charts, dates, animation and streams, from their globals and the keys they write", () => {
+	const on = (overrides) => names(detect(page(overrides), technologies));
+	const cases = [
+		[{ js: { "dayjs.extend": true } }, "Day.js"],
+		[
+			{
+				resources: ["https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"],
+			},
+			"Day.js 1.11.13",
+		],
+		[{ script: scripts('const k="$isDayjsObject",p=function(e){') }, "Day.js"],
+		[{ js: { "d3.version": "7.9.0", "d3.select": true } }, "D3.js 7.9.0"],
+		[{ js: { "d3.select": true } }, "D3.js"],
+		[{ js: { "Chart.version": "4.4.1" } }, "Chart.js 4.4.1"],
+		[{ domKey: ["$chartjs"] }, "Chart.js"],
+		[{ js: { "AnimeJS.0.version": "4.5.0" } }, "Anime.js 4.5.0"],
+		[{ js: { "anime.version": "3.2.2" } }, "Anime.js 3.2.2"],
+		[
+			{
+				script: scripts(
+					"(this),this.name=`ObjectUnsubscribedError`,this.message=`object unsubscribed`})",
+				),
+			},
+			"RxJS",
+		],
+		[{ js: { "tippy.version": "6.3.7" } }, "Tippy.js 6.3.7"],
+		[{ domKey: ["_tippy"] }, "Tippy.js"],
+		[{ domKey: ["_flatpickr"] }, "Flatpickr"],
+		[{ dom: { ".flatpickr-calendar|": true } }, "Flatpickr"],
+		[{ js: { "Choices.version": "11.2.4" } }, "Choices.js 11.2.4"],
+		[{ dom: { ".choices[data-type] > .choices__inner|": true } }, "Choices.js"],
+		[{ js: { "Sortable.version": "1.15.6" } }, "SortableJS 1.15.6"],
+		[{ domKey: ["Sortable1"] }, "SortableJS"],
+		[{ js: { "Dropzone.version": "6.0.0-beta.2" } }, "Dropzone 6.0.0-beta.2"],
+		[{ domKey: ["dropzone"] }, "Dropzone"],
+	];
+	for (const [overrides, name] of /** @type {[object, string][]} */ (cases))
+		assert.ok(
+			on(overrides).includes(name),
+			`${name} from ${JSON.stringify(overrides)}`,
+		);
+});
+
+test("look-alikes of these libraries are not them", () => {
+	const found = names(
+		detect(
+			page({
+				js: { d3: true, dayjsLocale: true, Chart: true },
+				// a site's own error with the same words, and docs that name them
+				script: scripts(
+					'throw new Error("object unsubscribed")',
+					'const link="https://day.js.org/docs/en/plugin/plugin"',
+				),
+				classes: ["dropzone", "choices"],
+			}),
+			technologies,
+		),
+	);
+	for (const name of [
+		"Day.js",
+		"D3.js",
+		"Chart.js",
+		"RxJS",
+		"Dropzone",
+		"Choices.js",
+		"SortableJS",
+	])
+		assert.ok(!found.some((one) => one.startsWith(name)), name);
+});

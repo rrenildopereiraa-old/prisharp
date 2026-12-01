@@ -319,7 +319,6 @@ export const technologies = [
 		website: "https://starlight.astro.build",
 		npm: "@astrojs/starlight",
 		category: "Site generator",
-		icon: "astro",
 		implies: ["astro"],
 		signals: [{ meta: ["generator", /^Starlight v?([\d.]+)/i] }],
 	},
@@ -1627,6 +1626,128 @@ export const technologies = [
 			{ resource: /\/twemoji(?:\.min)?\.js(?:\?|$)/ },
 		],
 	},
+	{
+		id: "dayjs",
+		name: "Day.js",
+		website: "https://day.js.org",
+		npm: "dayjs",
+		category: "JS library",
+		signals: [
+			{ js: "dayjs.extend" },
+			{ resource: /\/dayjs(?:@(\d+\.\d+\.\d+))?\/dayjs\.min\.js/ },
+			// the flag it marks its own objects with, which minifiers keep
+			{ script: /["'`]\$isDayjsObject["'`]/, label: "Day.js's object flag" },
+		],
+	},
+	{
+		id: "d3",
+		name: "D3.js",
+		website: "https://d3js.org",
+		npm: "d3",
+		category: "JS library",
+		signals: [{ js: "d3.version", version: true }, { js: "d3.select" }],
+	},
+	{
+		id: "chartjs",
+		name: "Chart.js",
+		website: "https://www.chartjs.org",
+		npm: "chart.js",
+		category: "JS library",
+		signals: [
+			{ js: "Chart.version", version: true },
+			// the key it keeps its chart under on each canvas it draws in
+			{ domKey: "$chartjs", exact: true },
+		],
+	},
+	{
+		id: "animejs",
+		name: "Anime.js",
+		website: "https://animejs.com",
+		npm: "animejs",
+		category: "JS library",
+		signals: [
+			// version 4 lists each copy that loads, version 3 sets anime
+			{ js: "AnimeJS.0.version", version: true },
+			{ js: "anime.version", version: true },
+		],
+	},
+	{
+		id: "rxjs",
+		name: "RxJS",
+		website: "https://rxjs.dev",
+		npm: "rxjs",
+		category: "JS library",
+		signals: [
+			// the message of an error class it defines, which minifiers keep
+			{
+				script: /\.message\s*=\s*["'`]object unsubscribed["'`]/,
+				label: "RxJS's ObjectUnsubscribedError",
+			},
+			{ js: "rxjs.Observable" },
+		],
+	},
+	{
+		id: "tippy",
+		name: "Tippy.js",
+		website: "https://atomiks.github.io/tippyjs/",
+		npm: "tippy.js",
+		category: "JS library",
+		signals: [
+			{ js: "tippy.version", version: true },
+			// the instance it keeps on each element it gives a tooltip
+			{ domKey: "_tippy", exact: true },
+		],
+	},
+	{
+		id: "flatpickr",
+		name: "Flatpickr",
+		website: "https://flatpickr.js.org",
+		npm: "flatpickr",
+		category: "JS library",
+		signals: [
+			// the instance it keeps on each input it turns into a date picker
+			{ domKey: "_flatpickr", exact: true },
+			{ dom: ".flatpickr-calendar" },
+			{ js: "flatpickr.l10ns" },
+		],
+	},
+	{
+		id: "choices",
+		name: "Choices.js",
+		website: "https://choices-js.github.io/Choices/",
+		npm: "choices.js",
+		category: "JS library",
+		signals: [
+			{ js: "Choices.version", version: true },
+			// the wrapper it puts around each select it replaces
+			{ dom: ".choices[data-type] > .choices__inner" },
+		],
+	},
+	{
+		id: "sortablejs",
+		name: "SortableJS",
+		website: "https://sortablejs.github.io/Sortable/",
+		npm: "sortablejs",
+		category: "JS library",
+		signals: [
+			{ js: "Sortable.version", version: true },
+			// the key it keeps each list's instance under: "Sortable" and the
+			// time it loaded
+			{ domKey: "Sortable1" },
+		],
+	},
+	{
+		id: "dropzone",
+		name: "Dropzone",
+		website: "https://www.dropzone.dev",
+		npm: "dropzone",
+		category: "JS library",
+		signals: [
+			{ js: "Dropzone.version", version: true },
+			// the instance it keeps on each element it turns into a drop area
+			{ domKey: "dropzone", exact: true },
+		],
+	},
 	// UI widget
 	{
 		id: "jquery-ui",
@@ -1794,6 +1915,42 @@ export const technologies = [
 			{ js: "Flickity.Cell" },
 			// the class it adds to each carousel it starts
 			{ dom: ".flickity-enabled" },
+		],
+	},
+	{
+		id: "tom-select",
+		name: "Tom Select",
+		website: "https://tom-select.js.org",
+		npm: "tom-select",
+		category: "UI widget",
+		signals: [
+			// the instance it keeps on each select it replaces
+			{ domKey: "tomselect", exact: true },
+			{ dom: ".ts-wrapper > .ts-control" },
+			{ js: "TomSelect.define" },
+		],
+	},
+	{
+		id: "slim-select",
+		name: "SlimSelect",
+		website: "https://slimselectjs.com",
+		npm: "slim-select",
+		category: "UI widget",
+		signals: [
+			// the box it draws for each select, tied to its list by an ss- id
+			{ dom: ".ss-main[data-id^='ss-']" },
+		],
+	},
+	{
+		id: "nouislider",
+		name: "noUiSlider",
+		website: "https://refreshless.com/nouislider/",
+		npm: "nouislider",
+		category: "UI widget",
+		signals: [
+			// the API it keeps on each element it turns into a slider
+			{ domKey: "noUiSlider", exact: true },
+			{ dom: ".noUi-target > .noUi-base" },
 		],
 	},
 	// Code editor
@@ -4256,6 +4413,17 @@ export const technologies = [
 		icon: "akamai",
 		signals: [{ js: "BOOMR.version", version: true }],
 	},
+	{
+		id: "airbrake",
+		name: "Airbrake",
+		website: "https://www.airbrake.io",
+		category: "Monitoring",
+		signals: [
+			{ js: "Airbrake.Notifier" },
+			{ resource: /\/\/api\.airbrake\.io\/api\/v3\/projects\// },
+			{ resource: /\/@airbrake\/browser(?:@(\d+\.\d+\.\d+))?(?:\/|$)/ },
+		],
+	},
 	// Ads & tags
 	{
 		id: "google-tag-manager",
@@ -4752,6 +4920,21 @@ export const technologies = [
 		category: "Ads & tags",
 		icon: "cloudflare",
 		signals: [{ resource: /\/cdn-cgi\/zaraz\// }, { js: "zarazData" }],
+	},
+	{
+		id: "google-adsense",
+		name: "Google AdSense",
+		website: "https://adsense.google.com",
+		category: "Ads & tags",
+		icon: "googleadsense",
+		// the script every AdSense ad unit loads, and the queue its units push to
+		signals: [
+			{
+				resource:
+					/\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/,
+			},
+			{ js: "adsbygoogle.loaded" },
+		],
 	},
 	// Paywall
 	{
