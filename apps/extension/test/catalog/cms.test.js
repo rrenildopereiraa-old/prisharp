@@ -296,3 +296,131 @@ test("EmDash from the variable its image captions are styled from", () => {
 	);
 	assert.ok(!found.includes("EmDash"));
 });
+
+test("Craft CMS, Statamic, Umbraco, Silverstripe and Payload, from what each sends or serves", () => {
+	finds([
+		// arabicacoffee.hk, kappaalphatheta.org and barefootcontessa.com
+		{
+			name: "Craft CMS",
+			page: { headers: { "x-powered-by": "Craft Commerce,Craft CMS" } },
+		},
+		// craftcms.com, from a plugin's folder
+		{
+			name: "Craft CMS",
+			page: {
+				resources: [
+					"https://craftcms.com/cpresources/plugins-onecookieconsent-src-assetbundles-dist-scripts/cookieconsent.js?v=1796159823",
+				],
+			},
+		},
+		// mckinnonharris.com and kappaalphatheta.org
+		{
+			name: "Craft CMS",
+			page: {
+				resources: [
+					"https://www.mckinnonharris.com/cpresources/90af9c3a/js/blitzInjectScript.js?v=1794861577",
+				],
+			},
+		},
+		// statamic.com and sidora.ch
+		{
+			name: "Statamic",
+			page: { headers: { "x-powered-by": "PHP/8.3.37, Statamic, PleskLin" } },
+		},
+		// avs.org
+		{
+			name: "Umbraco",
+			page: {
+				resources: [
+					"https://www.avs.org/App_Plugins/UmbracoForms/assets/aspnet-client-validation/dist/aspnet-validation.min.js?v=17.7.1",
+				],
+			},
+		},
+		// railpen.com, bewiraw.com and beva.org.uk
+		{
+			name: "Umbraco",
+			page: {
+				resources: [
+					"https://www.railpen.com/media/0f8dt26h/people-walking-platform-1.jpg?width=604&height=377&v=1dc701bea34d0b0&upscale=false&format=webp",
+				],
+			},
+		},
+		// umbraco.com
+		{
+			name: "Umbraco",
+			page: {
+				resources: ["https://umbraco.com/umbraco/engage/pagedata/ping/"],
+			},
+		},
+		// op.ac.nz
+		{
+			name: "Silverstripe",
+			version: "6.2",
+			page: { meta: { generator: "Silverstripe CMS 6.2" } },
+		},
+		// silverstripe.org, silverstripe.com and op.ac.nz
+		{
+			name: "Silverstripe",
+			page: {
+				resources: [
+					"https://www.silverstripe.org/_resources/themes/ssv3/js/build.min.js?m=1795471723",
+				],
+			},
+		},
+		// payloadcms.com and surveillancewatch.io
+		{
+			name: "Payload",
+			page: { headers: { "x-powered-by": "Next.js, Payload" } },
+		},
+		// hopenetwork.org
+		{
+			name: "Payload",
+			page: {
+				resources: [
+					"https://cms.hopenetwork.org/api/media/file/HIS_Circle_Diagram_Animation.mp4",
+				],
+			},
+		},
+	]);
+});
+
+test("look-alikes of Craft CMS, Umbraco, Silverstripe and Payload claim none of them", () => {
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	const none = ["Craft CMS", "Statamic", "Umbraco", "Silverstripe", "Payload"];
+	const claims = (overrides) =>
+		found(overrides).filter((name) => none.includes(name));
+	// a page that only writes about them
+	assert.deepEqual(
+		claims({
+			html: "<p>We build with Craft CMS, Statamic, Umbraco, Silverstripe and Payload.</p>",
+		}),
+		[],
+	);
+	// a media folder with no cache key, or a short one, as many sites have
+	assert.deepEqual(
+		claims({
+			resources: [
+				"https://example.com/media/a1b2c3d4/photo.jpg",
+				"https://example.com/media/a1b2c3d4/photo.jpg?v=3",
+				"https://example.com/media/photos/team.jpg?v=1dc701bea34d0b0",
+			],
+		}),
+		[],
+	);
+	// a _resources folder of another app, with no Silverstripe timestamp
+	assert.deepEqual(
+		claims({ resources: ["https://example.com/_resources/dist/app.css"] }),
+		[],
+	);
+	// a cpresources path with no hashed folder, and an API for other media
+	assert.deepEqual(
+		claims({
+			resources: [
+				"https://example.com/blog/cpresources/intro",
+				"https://example.com/api/media/123",
+			],
+		}),
+		[],
+	);
+	assert.deepEqual(claims({ headers: { "x-powered-by": "Next.js" } }), []);
+});

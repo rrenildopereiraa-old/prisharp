@@ -348,6 +348,30 @@ export const technologies = [
 			{ dom: "[data-frsh-key], script#__FRSH_STATE" },
 		],
 	},
+	{
+		id: "leptos",
+		name: "Leptos",
+		website: "https://leptos.dev",
+		category: "App framework",
+		signals: [
+			// set by the script Leptos streams in to hand server data to the page
+			{ js: "__RESOURCE_RESOLVERS" },
+			// what it wraps each island in, in its islands mode
+			{ dom: "leptos-island" },
+		],
+	},
+	{
+		id: "dioxus",
+		name: "Dioxus",
+		website: "https://dioxuslabs.com",
+		category: "App framework",
+		signals: [
+			// what its WebAssembly loader puts on the page
+			{ js: "__dx_mainWasm" },
+			// how its bundler names each asset: -dxh and a hash
+			{ resource: /-dxh[0-9a-f]{12,16}\.(?:js|wasm)(?:$|\?)/ },
+		],
+	},
 	// Site generator
 	{
 		id: "starlight",
@@ -738,6 +762,57 @@ export const technologies = [
 		],
 	},
 	{
+		id: "craft-cms",
+		name: "Craft CMS",
+		website: "https://craftcms.com",
+		category: "CMS",
+		icon: "craftcms",
+		signals: [
+			{ header: ["x-powered-by", /\bCraft CMS\b/] },
+			// where Craft publishes its asset bundles, a folder each, with the time
+			// they were published
+			{ resource: /\/cpresources\/[\w-]+\/[^?#]+\?v=\d{10}/ },
+		],
+	},
+	{
+		id: "umbraco",
+		name: "Umbraco",
+		website: "https://umbraco.com",
+		category: "CMS",
+		signals: [
+			// the folder Umbraco's packages, such as Umbraco Forms, serve from
+			{ resource: /\/App_Plugins\// },
+			// its media library: a random 8-character folder per file, and a cache
+			// key of 15 hex digits
+			{
+				resource:
+					/\/media\/[a-z0-9]{8}\/[^/?#]+\?(?:[^#]*&)?v=[0-9a-f]{15}(?:&|$)/,
+				label: "Umbraco's media library",
+			},
+			// Umbraco Engage, its analytics, calling home to the site
+			{ resource: /\/umbraco\/engage\// },
+		],
+	},
+	{
+		id: "silverstripe",
+		name: "Silverstripe",
+		website: "https://www.silverstripe.org",
+		category: "CMS",
+		signals: [
+			{ meta: ["generator", /^Silverstripe CMS ([\d.]+)/i] },
+			// the folder Silverstripe exposes theme and module files from, each
+			// with the time it last changed
+			{ resource: /\/_resources\/(?:themes|vendor|app)\/[^?#]*\?m=\d{10}/ },
+		],
+	},
+	{
+		id: "statamic",
+		name: "Statamic",
+		website: "https://statamic.com",
+		category: "CMS",
+		signals: [{ header: ["x-powered-by", /\bStatamic\b/] }],
+	},
+	{
 		id: "mediawiki",
 		name: "MediaWiki",
 		website: "https://www.mediawiki.org",
@@ -825,6 +900,20 @@ export const technologies = [
 				script: /["'`]https:\/\/[\w-]+\.strapiapp\.com\/api\//,
 				label: "a Strapi Cloud API address in its code",
 			},
+		],
+	},
+	{
+		id: "payload",
+		name: "Payload",
+		website: "https://payloadcms.com",
+		npm: "payload",
+		category: "CMS",
+		icon: "payloadcms",
+		signals: [
+			// Payload adds its name to the header Next.js sends
+			{ header: ["x-powered-by", /\bPayload\b/] },
+			// the address Payload serves uploaded files from, by default
+			{ resource: /\/api\/media\/file\// },
 		],
 	},
 	{
@@ -3371,6 +3460,17 @@ export const technologies = [
 		website: "https://httpd.apache.org",
 		category: "Web server",
 		signals: [{ header: ["server", /^Apache(?:\/([\d.]+))?/] }],
+	},
+	{
+		id: "caddy",
+		name: "Caddy",
+		website: "https://caddyserver.com",
+		category: "Web server",
+		signals: [
+			{ header: ["server", /^Caddy\b/] },
+			// Caddy as a proxy in front of another server
+			{ header: ["via", /\bCaddy\b/] },
+		],
 	},
 	{
 		id: "envoy",

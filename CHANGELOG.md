@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 8 more technologies from the list of wanted ones, each checked on sites that use them:
+  - CMS: Craft CMS, Statamic, Umbraco, Silverstripe and Payload.
+  - App frameworks: Leptos and Dioxus.
+  - Web server: Caddy.
 - 8 more technologies that Wappalyzer found and Prisharp missed in the head-to-head, each checked on the site it was found on:
   - Payments: Apple Pay and Venmo.
   - Reviews: Foursixty and Klaviyo Reviews.

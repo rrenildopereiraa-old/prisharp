@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { categories, technologies } from "../../src/catalog/catalog.js";
-import { names, page, scripts } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("Next.js reads its version and implies React", () => {
 	const found = detect(
@@ -77,4 +77,38 @@ test("Elm, from the hint link its optimized code builds errors from", () => {
 test("a global named Elm alone is not Elm", () => {
 	const found = names(detect(page({ js: { Elm: true } }), technologies));
 	assert.ok(!found.includes("Elm"));
+});
+
+test("Leptos and Dioxus, from what each puts on the page", () => {
+	finds([
+		// leptos.dev, benw.is and thkitchensappliances.com
+		{ name: "Leptos", page: { js: { __RESOURCE_RESOLVERS: true } } },
+		// leptos.dev, in its islands mode
+		{ name: "Leptos", page: { dom: { "leptos-island|": true } } },
+		// dioxuslabs.com
+		{ name: "Dioxus", page: { js: { __dx_mainWasm: true } } },
+		{
+			name: "Dioxus",
+			page: {
+				resources: [
+					"https://dioxuslabs.com/assets/dioxus_docs_site_bg-dxh4e56b9a3a234532.wasm",
+				],
+			},
+		},
+	]);
+});
+
+test("a hashed file that only has dxh in its name is not Dioxus", () => {
+	// as doc.govt.nz, a Vite build whose hash happens to start with DxH
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://www.doc.govt.nz/static/doc-front-end/chunks/js/DocMultiCategory.async-DxHdJh73.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Dioxus"));
 });

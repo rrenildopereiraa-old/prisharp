@@ -18,4 +18,6 @@ export default [
 	"elm",
 	"flutter",
 	"fresh",
+	"leptos",
+	"dioxus",
 ];

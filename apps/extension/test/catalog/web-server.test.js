@@ -47,3 +47,13 @@ test("look-alike headers claim none of the ten", () => {
 	assert.deepEqual(found({ server: "hcdn-proxy" }), []);
 	assert.deepEqual(found({ "x-varnish": "cached" }), []);
 });
+
+test("Caddy, from the server and proxy headers it sends", () => {
+	const found = (headers) => names(detect(page({ headers }), technologies));
+	// caddyserver.com, and zeabur.com behind it
+	assert.deepEqual(found({ server: "Caddy" }), ["Caddy"]);
+	assert.deepEqual(found({ via: "1.1 Caddy" }), ["Caddy"]);
+	// a server or proxy that only has the word in another name
+	assert.deepEqual(found({ server: "caddyshack" }), []);
+	assert.deepEqual(found({ via: "1.1 Caddyshack-proxy" }), []);
+});
