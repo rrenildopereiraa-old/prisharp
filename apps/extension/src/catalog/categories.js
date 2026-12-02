@@ -113,4 +113,8 @@ export const brands = [
 	{ id: "tailwind", name: "Tailwind", icon: "tailwindcss" },
 	{ id: "angular", name: "Angular", icon: "angular" },
 	{ id: "algolia", name: "Algolia", icon: "algolia" },
+	{ id: "apple", name: "Apple", icon: "apple" },
+	{ id: "paypal", name: "PayPal", icon: "paypal" },
+	{ id: "klaviyo", name: "Klaviyo", icon: "klaviyo" },
+	{ id: "yotpo", name: "Yotpo", icon: "yotpo" },
 ];

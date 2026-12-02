@@ -165,3 +165,26 @@ test("Shopify from a headless store's Storefront API", () => {
 	);
 	assert.ok(found.includes("Shopify"), found.join(", "));
 });
+
+test("Yotpo Loyalty from its loader, apart from Yotpo's reviews", () => {
+	finds([
+		{
+			name: "Yotpo Loyalty",
+			page: {
+				resources: [
+					"https://cdn-loyalty.yotpo.com/loader/k9U3ir6NipYghgdtZL7sTQ.js?shop=kylie-jenner.myshopify.com",
+				],
+			},
+		},
+	]);
+	const found = names(
+		detect(
+			page({
+				resources: ["https://cdn-widgetsrepository.yotpo.com/v1/loader/abc"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("Yotpo"));
+	assert.ok(!found.includes("Yotpo Loyalty"));
+});

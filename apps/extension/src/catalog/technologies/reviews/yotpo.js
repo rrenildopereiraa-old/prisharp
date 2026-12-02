@@ -3,6 +3,7 @@ export default {
 	name: "Yotpo",
 	website: "https://www.yotpo.com",
 	category: "Reviews",
+	brand: "yotpo",
 	signals: [
 		{ js: "yotpoWidgetsContainer" },
 		{

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { names, page, scripts } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("small libraries read their version from their global", () => {
 	const found = names(
@@ -288,4 +288,34 @@ test("KaTeX from its own stylesheet, not a site's styles for its output", () => 
 			".prose-chat .katex-display{overscroll-behavior-x:contain}",
 		).includes("KaTeX"),
 	);
+});
+
+test("Polyfill.io from its path, on a site's own copy too, and its banner", () => {
+	finds([
+		{
+			name: "Polyfill.io",
+			page: {
+				resources: [
+					"https://assets.guim.co.uk/polyfill.io/v3/polyfill.min.js?rum=0&features=es6",
+				],
+			},
+		},
+		{
+			name: "Polyfill.io",
+			version: "3.111.0",
+			page: {
+				script: scripts(
+					"/*\n * Polyfill service v3.111.0\n * Disable minification (remove `.min` from URL path) for more info */",
+				),
+			},
+		},
+	]);
+	// a file of a site's own polyfills is not the service
+	const found = names(
+		detect(
+			page({ resources: ["https://example.com/js/polyfill.min.js"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.some((name) => name.startsWith("Polyfill.io")));
 });

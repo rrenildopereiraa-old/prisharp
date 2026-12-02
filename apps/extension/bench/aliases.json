@@ -23,6 +23,7 @@
 	"PerimeterX": "HUMAN",
 	"Pinterest Ads": "Pinterest Tag",
 	"Pinterest Conversion Tag": "Pinterest Tag",
+	"Polyfill": "Polyfill.io",
 	"Prebid": "Prebid.js",
 	"Rakuten": "Rakuten Advertising",
 	"Reddit Ads": "Reddit Pixel",
@@ -32,5 +33,6 @@
 	"Twitter Ads": "X Pixel",
 	"Twitter Emoji (Twemoji)": "Twemoji",
 	"Vue.js": "Vue",
+	"Yotpo Loyalty & Referrals": "Yotpo Loyalty",
 	"Yotpo Reviews": "Yotpo"
 }

@@ -422,3 +422,29 @@ test("Pusher from pusher-js bundled into a site's code, with its version", () =>
 	);
 	assert.ok(!found.some((name) => name.startsWith("Pusher")));
 });
+
+// techcrunch.com and theverge.com load Admiral's tag from domains of its own
+// that change from site to site
+test("Admiral from the settings its tag carries", () => {
+	finds([
+		{ name: "Admiral", page: { js: { "admiral.loaded": true } } },
+		{
+			name: "Admiral",
+			page: {
+				script: scripts(
+					'var l={h:"admiral",k:"A-658C707C6C03DDDF8531B67E-1",P:"QS02NThDNzA3"}',
+				),
+			},
+		},
+	]);
+	// a word in a list of brands is not the tag
+	const found = names(
+		detect(
+			page({
+				script: scripts('e.os(e.s,1,["admiral","asko",5246,"electrolux"])'),
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Admiral"));
+});

@@ -50,4 +50,5 @@ export default [
 	"stackadapt",
 	"cloudflare-zaraz",
 	"google-adsense",
+	"admiral",
 ];

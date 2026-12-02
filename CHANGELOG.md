@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A Group by menu in the popup lists what was found by category (the default), by brand, or with no groups, two to a row. By brand, Google Analytics, Google Tag Manager and reCAPTCHA sit together under Google. 20 brands cover 66 technologies, and "Copy the list" as Markdown follows the brand grouping.
+- 8 more technologies that Wappalyzer found and Prisharp missed in the head-to-head, each checked on the site it was found on:
+  - Payments: Apple Pay and Venmo.
+  - Reviews: Foursixty and Klaviyo Reviews.
+  - Also Admiral, Polyfill.io, Yotpo Loyalty and Jetboost.
+- A Group by menu in the popup lists what was found by category (the default), by brand, or with no groups, two to a row. By brand, Google Analytics, Google Tag Manager and reCAPTCHA sit together under Google. 24 brands cover 74 technologies, and "Copy the list" as Markdown follows the brand grouping.
 - 3 more technologies, found by the crawl of the top 10,000 sites and each checked on the sites it was found on:
   - Email & push: Brevo.
   - Customer support: Drift.

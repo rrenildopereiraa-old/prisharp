@@ -116,6 +116,10 @@ export const brands = [
 	{ id: "tailwind", name: "Tailwind", icon: "tailwindcss" },
 	{ id: "angular", name: "Angular", icon: "angular" },
 	{ id: "algolia", name: "Algolia", icon: "algolia" },
+	{ id: "apple", name: "Apple", icon: "apple" },
+	{ id: "paypal", name: "PayPal", icon: "paypal" },
+	{ id: "klaviyo", name: "Klaviyo", icon: "klaviyo" },
+	{ id: "yotpo", name: "Yotpo", icon: "yotpo" },
 ];
 
 export const technologies = [
@@ -1005,6 +1009,21 @@ export const technologies = [
 		category: "E-commerce",
 		signals: [{ resource: /\/\/crossborder-integration\.global-e\.com\// }],
 	},
+	{
+		id: "yotpo-loyalty",
+		name: "Yotpo Loyalty",
+		website: "https://www.yotpo.com/platform/loyalty/",
+		category: "E-commerce",
+		brand: "yotpo",
+		icon: "yotpo",
+		// its loader, and the app it loads, once called Swell
+		signals: [
+			{
+				resource:
+					/\/\/cdn-loyalty\.yotpo\.com\/|\/\/cdn-swell-assets\.yotpo\.com\//,
+			},
+		],
+	},
 	// WordPress plugin
 	{
 		id: "elementor",
@@ -1815,6 +1834,22 @@ export const technologies = [
 			{ domKey: "dropzone", exact: true },
 		],
 	},
+	{
+		id: "polyfill-io",
+		name: "Polyfill.io",
+		website: "https://github.com/Financial-Times/polyfill-service",
+		category: "JS library",
+		signals: [
+			// the service's own path, on polyfill.io, a mirror or a site's own
+			// copy, such as theguardian.com's
+			{
+				resource:
+					/\/polyfill\.io\/v[23]\/polyfill(?:\.min)?\.js|\/\/cdnjs\.cloudflare\.com\/polyfill\/v3\/polyfill(?:\.min)?\.js|\/\/polyfill-fastly\.io\/v3\//,
+			},
+			// the comment at the top of every bundle it builds
+			{ script: /\* Polyfill service v(\d+\.\d+\.\d+)/ },
+		],
+	},
 	// UI widget
 	{
 		id: "jquery-ui",
@@ -2020,6 +2055,14 @@ export const technologies = [
 			{ domKey: "noUiSlider", exact: true },
 			{ dom: ".noUi-target > .noUi-base" },
 		],
+	},
+	{
+		id: "jetboost",
+		name: "Jetboost",
+		website: "https://www.jetboost.io",
+		category: "UI widget",
+		// the filters, search and favorites it adds to Webflow sites
+		signals: [{ resource: /\/\/cdn\.jetboost\.io\/jetboost\.js/ }],
 	},
 	// Code editor
 	{
@@ -3504,6 +3547,7 @@ export const technologies = [
 		name: "Sign in with Apple",
 		website: "https://developer.apple.com/sign-in-with-apple",
 		category: "Authentication",
+		brand: "apple",
 		icon: "apple",
 		signals: [{ resource: /appleid\.cdn-apple\.com\/appleauth\// }],
 	},
@@ -3550,6 +3594,7 @@ export const technologies = [
 		name: "PayPal",
 		website: "https://developer.paypal.com",
 		category: "Payments",
+		brand: "paypal",
 		signals: [
 			// the JavaScript SDK and the older checkout.js
 			{ resource: /paypal\.com\/sdk\/js|paypalobjects\.com\/api\/checkout/ },
@@ -3557,6 +3602,19 @@ export const technologies = [
 			{ dom: "[data-paypal-button], .paypal-buttons" },
 			// what a Shopify shop with PayPal checkout writes for its buttons
 			{ dom: "#in-context-paypal-metadata" },
+		],
+	},
+	{
+		id: "venmo",
+		name: "Venmo",
+		website: "https://venmo.com/business/",
+		category: "Payments",
+		brand: "paypal",
+		signals: [
+			// a Shopify shop's PayPal settings, when it takes Venmo too
+			{ dom: "[data-venmo-supported='true']" },
+			// PayPal's checkout script, asked to offer Venmo
+			{ resource: /paypal\.com\/sdk\/js\?[^#]*enable-funding=[^&#]*venmo/ },
 		],
 	},
 	{
@@ -3694,6 +3752,21 @@ export const technologies = [
 		icon: "shopify",
 		// the session it checks for a returning buyer, and its sign-in frame
 		signals: [{ resource: /\/\/shop\.app\/pay\/(?:session|hop)\b/ }],
+	},
+	{
+		id: "apple-pay",
+		name: "Apple Pay",
+		website: "https://www.apple.com/apple-pay/",
+		category: "Payments",
+		brand: "apple",
+		icon: "applepay",
+		signals: [
+			// the settings a Shopify shop writes for its Apple Pay button
+			{ dom: "script#apple-pay-shop-capabilities" },
+			// Apple's own button, and the script that draws it
+			{ dom: "apple-pay-button" },
+			{ resource: /\/\/applepay\.cdn-apple\.com\/jsapi\// },
+		],
 	},
 	// Analytics
 	{
@@ -5186,6 +5259,25 @@ export const technologies = [
 			{ js: "adsbygoogle.loaded" },
 		],
 	},
+	{
+		id: "admiral",
+		name: "Admiral",
+		website: "https://www.getadmiral.com",
+		category: "Ads & tags",
+		// Its tag loads from a domain that changes from site to site, such as
+		// castlereach.com or worldrealize.com, and those domains don't let a page
+		// read the tag as text.
+		signals: [
+			// the function its loader puts on window, once its tag has run
+			{ js: "admiral.loaded" },
+			// the settings its tag carries, where the tag can be read: its own
+			// name, then the site's property key
+			{
+				script: /["'`]admiral["'`]\s*,\s*\w+\s*:\s*["'`]A-[0-9A-F]{16,}-\d+["'`]/,
+				label: "its tag's settings",
+			},
+		],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -6459,11 +6551,24 @@ export const technologies = [
 		name: "Yotpo",
 		website: "https://www.yotpo.com",
 		category: "Reviews",
+		brand: "yotpo",
 		signals: [
 			{ js: "yotpoWidgetsContainer" },
 			{
 				resource: /cdn-widgetsrepository\.yotpo\.com\/|staticw2\.yotpo\.com\//,
 			},
+		],
+	},
+	{
+		id: "klaviyo-reviews",
+		name: "Klaviyo Reviews",
+		website: "https://www.klaviyo.com/products/reviews",
+		category: "Reviews",
+		brand: "klaviyo",
+		icon: "klaviyo",
+		signals: [
+			// the flag its Shopify app block sets on every page of a shop
+			{ html: /klaviyoReviewsProductDesignMode\s*=/ },
 		],
 	},
 	{
@@ -6526,12 +6631,21 @@ export const technologies = [
 			{ js: "POWERREVIEWS.display" },
 		],
 	},
+	{
+		id: "foursixty",
+		name: "Foursixty",
+		website: "https://foursixty.com",
+		category: "Reviews",
+		// its galleries of shoppers' photos, from the script that draws them
+		signals: [{ resource: /\/\/foursixty\.com\/media\/scripts\/fs\.embed\./ }],
+	},
 	// Email & push
 	{
 		id: "klaviyo",
 		name: "Klaviyo",
 		website: "https://www.klaviyo.com",
 		category: "Email & push",
+		brand: "klaviyo",
 		signals: [
 			{ js: "klaviyoModulesObject" },
 			{ resource: /static\.klaviyo\.com\/onsite\/js\// },
