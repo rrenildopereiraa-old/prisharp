@@ -3,6 +3,7 @@ export default {
 	name: "Phoenix LiveView",
 	website: "https://github.com/phoenixframework/phoenix_live_view",
 	category: "Server framework",
+	brand: "phoenix",
 	icon: "phoenixframework",
 	implies: ["phoenix"],
 	signals: [

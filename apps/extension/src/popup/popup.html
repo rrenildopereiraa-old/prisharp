@@ -38,7 +38,26 @@
 				>
 					Reading the page…
 				</h1>
-				<ul id="list" hidden class="m:0 mt:6 mx:5 p:0 btw:1 btc:line"></ul>
+				<!-- How the list is grouped, kept like the settings. -->
+				<div
+					id="grouping"
+					hidden
+					class="d:f ai:c jc:fe g:2 mt:5 mx:5 fs:xs c:hint"
+				>
+					<label for="group">Group by</label>
+					<span class="p:r d:f ai:c">
+						<select id="group" data-select>
+							<option value="category">Category</option>
+							<option value="brand">Brand</option>
+							<option value="none">None</option>
+						</select>
+						<span
+							data-symbol="selector"
+							class="p:a r:1 d:f w:4 h:4 c:hint pe:none"
+						></span>
+					</span>
+				</div>
+				<ul id="list" hidden class="m:0 mt:3 mx:5 p:0 btw:1 btc:line"></ul>
 				<div id="copies" hidden class="px:5 pt:4">
 					<button id="copy" type="button" data-text>
 						<span data-caption>Copy the list</span>

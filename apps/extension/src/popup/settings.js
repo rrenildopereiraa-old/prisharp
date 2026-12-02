@@ -13,6 +13,8 @@ const DEFAULTS = {
 	showOffers: true,
 	// "Show on page" on evidence found on elements
 	showInspect: true,
+	// how the list is grouped: "category", "brand" or "none" (groups.js)
+	group: "category",
 	// "auto" follows the browser, "light" and "dark" hold one
 	theme: "auto",
 };

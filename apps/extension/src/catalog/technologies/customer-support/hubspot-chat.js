@@ -3,6 +3,7 @@ export default {
 	name: "HubSpot Chat",
 	website: "https://www.hubspot.com/products/crm/live-chat",
 	category: "Customer support",
+	brand: "hubspot",
 	icon: "hubspot",
 	signals: [
 		{ js: "HubSpotConversations" },

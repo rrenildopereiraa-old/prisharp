@@ -4,6 +4,7 @@ export default {
 	website: "https://tailwindcss.com",
 	npm: "tailwindcss",
 	category: "CSS framework",
+	brand: "tailwind",
 	signals: [
 		{ css: /tailwindcss v([\d.]+)/ },
 		// Minifiers often drop the banner. What stays: Tailwind's reset of

@@ -4,6 +4,7 @@ export default {
 	website: "https://www.radix-ui.com/icons",
 	npm: "@radix-ui/react-icons",
 	category: "Icon set",
+	brand: "radix",
 	icon: "radix",
 	// drawn on a 15 grid, which is Radix Icons' own, but any 15px icon is
 	// too, so it counts only beside Radix UI

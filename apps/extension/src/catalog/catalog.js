@@ -31,6 +31,10 @@
 // A pattern too dense to read as evidence can carry a `label`, which the
 // popup shows in its place.
 //
+// A technology that comes from a company or a product family with others
+// in the catalog names it in `brand`, one of the brands below, so the popup
+// can group Google Analytics with Google Tag Manager.
+//
 // A technology that is an npm package names it in `npm`, for "Copy the
 // list" to copy. Services, hosts and CDNs have none.
 //
@@ -89,6 +93,31 @@ export const categories = [
 	"Accessibility",
 ];
 
+// The brands that technologies name in `brand`: an id, the name the popup
+// groups them under, and the logo it shows for the group.
+export const brands = [
+	{ id: "google", name: "Google", icon: "google" },
+	{ id: "adobe", name: "Adobe", icon: "adobe" },
+	{ id: "amazon", name: "Amazon", icon: "aws" },
+	{ id: "microsoft", name: "Microsoft", icon: "microsoft" },
+	{ id: "cloudflare", name: "Cloudflare", icon: "cloudflare" },
+	{ id: "vercel", name: "Vercel", icon: "vercel" },
+	{ id: "nextjs", name: "Next.js", icon: "nextjs" },
+	{ id: "salesforce", name: "Salesforce", icon: "salesforce" },
+	{ id: "hubspot", name: "HubSpot", icon: "hubspot" },
+	{ id: "akamai", name: "Akamai", icon: "akamai" },
+	{ id: "bunny", name: "Bunny", icon: "bunny-fonts" },
+	{ id: "wordpress", name: "WordPress", icon: "wordpress" },
+	{ id: "jquery", name: "jQuery", icon: "jquery" },
+	{ id: "tanstack", name: "TanStack", icon: "tanstack" },
+	{ id: "phoenix", name: "Phoenix", icon: "phoenixframework" },
+	{ id: "bootstrap", name: "Bootstrap", icon: "bootstrap" },
+	{ id: "radix", name: "Radix", icon: "radix" },
+	{ id: "tailwind", name: "Tailwind", icon: "tailwindcss" },
+	{ id: "angular", name: "Angular", icon: "angular" },
+	{ id: "algolia", name: "Algolia", icon: "algolia" },
+];
+
 export const technologies = [
 	// App framework
 	{
@@ -97,6 +126,7 @@ export const technologies = [
 		website: "https://nextjs.org",
 		npm: "next",
 		category: "App framework",
+		brand: "nextjs",
 		implies: ["react"],
 		signals: [
 			{ js: "next.version", version: true },
@@ -111,6 +141,7 @@ export const technologies = [
 		name: "Next.js App Router",
 		website: "https://nextjs.org/docs/app",
 		category: "App framework",
+		brand: "nextjs",
 		icon: "nextjs",
 		implies: ["nextjs"],
 		// the queue its server components stream into, which only the App
@@ -123,6 +154,7 @@ export const technologies = [
 		website: "https://tanstack.com/start",
 		npm: "@tanstack/react-start",
 		category: "App framework",
+		brand: "tanstack",
 		icon: "tanstack",
 		implies: ["tanstack-router"],
 		signals: [{ js: "__TSR_ROUTER__" }, { js: "$_TSR" }],
@@ -523,6 +555,7 @@ export const technologies = [
 		name: "Phoenix",
 		website: "https://www.phoenixframework.org",
 		category: "Server framework",
+		brand: "phoenix",
 		icon: "phoenixframework",
 		signals: [],
 	},
@@ -531,6 +564,7 @@ export const technologies = [
 		name: "Phoenix LiveView",
 		website: "https://github.com/phoenixframework/phoenix_live_view",
 		category: "Server framework",
+		brand: "phoenix",
 		icon: "phoenixframework",
 		implies: ["phoenix"],
 		signals: [
@@ -638,6 +672,7 @@ export const technologies = [
 		name: "WordPress",
 		website: "https://wordpress.org",
 		category: "CMS",
+		brand: "wordpress",
 		signals: [
 			{ meta: ["generator", /^WordPress ([\d.]+)/i] },
 			{ resource: /\/wp-(content|includes)\// },
@@ -691,6 +726,7 @@ export const technologies = [
 		website:
 			"https://business.adobe.com/products/experience-manager/adobe-experience-manager.html",
 		category: "CMS",
+		brand: "adobe",
 		icon: "adobe",
 		signals: [
 			{ resource: /\/etc\.clientlibs\// },
@@ -938,6 +974,7 @@ export const technologies = [
 		name: "Salesforce Commerce Cloud",
 		website: "https://www.salesforce.com/commerce/",
 		category: "E-commerce",
+		brand: "salesforce",
 		icon: "salesforce",
 		// the paths it serves a store from, kept from its days as Demandware
 		signals: [{ resource: /\/on\/demandware\.(?:static|store)\// }],
@@ -1260,6 +1297,7 @@ export const technologies = [
 		website: "https://angular.dev",
 		npm: "@angular/core",
 		category: "UI framework",
+		brand: "angular",
 		signals: [
 			{ dom: "[ng-version]", attr: "ng-version" },
 			{ js: "getAllAngularRootElements" },
@@ -1418,6 +1456,7 @@ export const technologies = [
 		website: "https://tanstack.com/router",
 		npm: "@tanstack/react-router",
 		category: "JS library",
+		brand: "tanstack",
 		icon: "tanstack",
 		signals: [{ js: "__TSR_ROUTER__" }],
 	},
@@ -1427,6 +1466,7 @@ export const technologies = [
 		website: "https://jquery.com",
 		npm: "jquery",
 		category: "JS library",
+		brand: "jquery",
 		signals: [{ js: "jQuery.fn.jquery", version: true }],
 	},
 	{
@@ -1435,6 +1475,7 @@ export const technologies = [
 		website: "https://github.com/jquery/jquery-migrate",
 		npm: "jquery-migrate",
 		category: "JS library",
+		brand: "jquery",
 		icon: "jquery",
 		implies: ["jquery"],
 		signals: [{ js: "jQuery.migrateVersion", version: true }],
@@ -1771,6 +1812,7 @@ export const technologies = [
 		website: "https://jqueryui.com",
 		npm: "jquery-ui",
 		category: "UI widget",
+		brand: "jquery",
 		icon: "jquery",
 		implies: ["jquery"],
 		signals: [{ js: "jQuery.ui.version", version: true }],
@@ -2029,6 +2071,7 @@ export const technologies = [
 		name: "Tailwind Plus",
 		website: "https://tailwindcss.com/plus",
 		category: "Component library",
+		brand: "tailwind",
 		icon: "tailwindcss",
 		implies: ["tailwindcss"],
 		signals: [
@@ -2062,6 +2105,7 @@ export const technologies = [
 		website: "https://www.radix-ui.com",
 		npm: "radix-ui",
 		category: "Component library",
+		brand: "radix",
 		signals: [
 			{
 				dom: "[data-radix-collection-item], [data-radix-popper-content-wrapper], [data-radix-scroll-area-viewport], [id^='radix-']",
@@ -2204,6 +2248,7 @@ export const technologies = [
 		website: "https://material.angular.dev",
 		npm: "@angular/material",
 		category: "Component library",
+		brand: "angular",
 		implies: ["angular"],
 		signals: [
 			{ css: /--mat-sys-[a-z-]+:/ },
@@ -2501,6 +2546,7 @@ export const technologies = [
 		website: "https://tailwindcss.com",
 		npm: "tailwindcss",
 		category: "CSS framework",
+		brand: "tailwind",
 		signals: [
 			{ css: /tailwindcss v([\d.]+)/ },
 			// Minifiers often drop the banner. What stays: Tailwind's reset of
@@ -2519,6 +2565,7 @@ export const technologies = [
 		website: "https://getbootstrap.com",
 		npm: "bootstrap",
 		category: "CSS framework",
+		brand: "bootstrap",
 		signals: [
 			{ css: /Bootstrap\s+v([\d.]+)/ },
 			// its stylesheet by its own name, when the stylesheet isn't read
@@ -2710,6 +2757,7 @@ export const technologies = [
 		website: "https://www.radix-ui.com/icons",
 		npm: "@radix-ui/react-icons",
 		category: "Icon set",
+		brand: "radix",
 		icon: "radix",
 		// drawn on a 15 grid, which is Radix Icons' own, but any 15px icon is
 		// too, so it counts only beside Radix UI
@@ -2751,6 +2799,7 @@ export const technologies = [
 		website: "https://icons.getbootstrap.com",
 		npm: "bootstrap-icons",
 		category: "Icon set",
+		brand: "bootstrap",
 		icon: "bootstrap",
 		signals: [
 			{ css: /Bootstrap Icons v(\d+\.\d+\.\d+)/ },
@@ -2794,6 +2843,7 @@ export const technologies = [
 		website: "https://fonts.google.com",
 		icon: "google",
 		category: "Font service",
+		brand: "google",
 		signals: [
 			{ resource: /fonts\.(?:googleapis|gstatic)\.com\/./ },
 			// an @font-face of the site's own pointing at Google's font files
@@ -2805,6 +2855,7 @@ export const technologies = [
 		name: "Adobe Fonts",
 		website: "https://fonts.adobe.com",
 		category: "Font service",
+		brand: "adobe",
 		icon: "adobefonts",
 		signals: [{ resource: /use\.typekit\.net\/|p\.typekit\.net\// }],
 	},
@@ -2813,6 +2864,7 @@ export const technologies = [
 		name: "Bunny Fonts",
 		website: "https://fonts.bunny.net",
 		category: "Font service",
+		brand: "bunny",
 		// its stylesheet, asked for by family as Google Fonts' is
 		signals: [{ resource: /\/\/fonts\.bunny\.net\/css2?\?family=/ }],
 	},
@@ -2907,6 +2959,7 @@ export const technologies = [
 		name: "Vercel",
 		website: "https://vercel.com",
 		category: "Hosting platform",
+		brand: "vercel",
 		signals: [
 			{ header: ["x-vercel-id", /./] },
 			{ header: ["server", /^vercel$/i] },
@@ -2927,6 +2980,7 @@ export const technologies = [
 		name: "Cloudflare",
 		website: "https://www.cloudflare.com",
 		category: "Hosting platform",
+		brand: "cloudflare",
 		signals: [
 			{ header: ["cf-ray", /./] },
 			{ header: ["server", /^cloudflare$/i] },
@@ -3008,6 +3062,7 @@ export const technologies = [
 		name: "Amazon Web Services",
 		website: "https://aws.amazon.com",
 		category: "Hosting platform",
+		brand: "amazon",
 		signals: [
 			// Elastic Load Balancing names itself: awselb/2.0 for an
 			// Application Load Balancer, awselb for a Classic one
@@ -3021,6 +3076,7 @@ export const technologies = [
 		name: "Amazon S3",
 		website: "https://aws.amazon.com/s3",
 		category: "Hosting platform",
+		brand: "amazon",
 		icon: "aws",
 		implies: ["aws"],
 		signals: [
@@ -3066,6 +3122,7 @@ export const technologies = [
 		name: "Google Cloud",
 		website: "https://cloud.google.com",
 		category: "Hosting platform",
+		brand: "google",
 		signals: [
 			// "1.1 google", the Via its load balancers add
 			{ header: ["via", /(?:^|,\s*)1\.1 google(?:,|$)/i] },
@@ -3078,6 +3135,7 @@ export const technologies = [
 		name: "WordPress VIP",
 		website: "https://wpvip.com",
 		category: "Hosting platform",
+		brand: "wordpress",
 		implies: ["wordpress"],
 		signals: [{ header: ["x-powered-by", /WordPress VIP/] }],
 	},
@@ -3087,6 +3145,7 @@ export const technologies = [
 		name: "Amazon CloudFront",
 		website: "https://aws.amazon.com/cloudfront",
 		category: "CDN",
+		brand: "amazon",
 		icon: "aws",
 		implies: ["aws"],
 		signals: [
@@ -3137,6 +3196,7 @@ export const technologies = [
 		name: "Google Hosted Libraries",
 		website: "https://developers.google.com/speed/libraries",
 		category: "CDN",
+		brand: "google",
 		icon: "googlelogo",
 		signals: [{ resource: /^https:\/\/ajax\.googleapis\.com\/ajax\/libs\// }],
 	},
@@ -3172,6 +3232,7 @@ export const technologies = [
 		name: "Akamai",
 		website: "https://www.akamai.com",
 		category: "CDN",
+		brand: "akamai",
 		signals: [
 			{ header: ["server", /^Akamai(?:GHost|NetStorage)/] },
 			{ header: ["x-akamai-transformed", /./] },
@@ -3193,6 +3254,7 @@ export const technologies = [
 		name: "Bunny CDN",
 		website: "https://bunny.net/cdn/",
 		category: "CDN",
+		brand: "bunny",
 		icon: "bunny-fonts",
 		signals: [
 			{ header: ["server", /^BunnyCDN/] },
@@ -3204,6 +3266,7 @@ export const technologies = [
 		name: "Azure Front Door",
 		website: "https://azure.microsoft.com/products/frontdoor",
 		category: "CDN",
+		brand: "microsoft",
 		icon: "azure",
 		signals: [{ header: ["x-azure-ref", /./] }],
 	},
@@ -3311,6 +3374,7 @@ export const technologies = [
 		website: "https://firebase.google.com",
 		npm: "firebase",
 		category: "Backend",
+		brand: "google",
 		signals: [{ resource: /gstatic\.com\/firebasejs|\.firebaseapp\.com\// }],
 	},
 	{
@@ -3363,6 +3427,7 @@ export const technologies = [
 		website: "https://aws.amazon.com/cognito",
 		icon: "aws",
 		category: "Authentication",
+		brand: "amazon",
 		signals: [
 			{
 				resource:
@@ -3377,6 +3442,7 @@ export const technologies = [
 			"https://www.microsoft.com/security/business/identity-access/microsoft-entra-id",
 		icon: "microsoft",
 		category: "Authentication",
+		brand: "microsoft",
 		signals: [
 			{
 				resource:
@@ -3399,6 +3465,7 @@ export const technologies = [
 		name: "Sign in with Google",
 		website: "https://developers.google.com/identity/gsi/web",
 		category: "Authentication",
+		brand: "google",
 		icon: "googlesignin",
 		signals: [{ resource: /accounts\.google\.com\/gsi\/client/ }],
 	},
@@ -3604,6 +3671,7 @@ export const technologies = [
 		name: "Google Analytics",
 		website: "https://marketingplatform.google.com/about/analytics",
 		category: "Analytics",
+		brand: "google",
 		signals: [
 			{
 				resource:
@@ -3656,6 +3724,7 @@ export const technologies = [
 		name: "Vercel Analytics",
 		website: "https://vercel.com/analytics",
 		category: "Analytics",
+		brand: "vercel",
 		icon: "vercel",
 		signals: [
 			{
@@ -3679,6 +3748,7 @@ export const technologies = [
 		name: "Cloudflare Web Analytics",
 		website: "https://www.cloudflare.com/web-analytics",
 		category: "Analytics",
+		brand: "cloudflare",
 		icon: "cloudflare",
 		signals: [{ resource: /static\.cloudflareinsights\.com\/beacon/ }],
 	},
@@ -3687,6 +3757,7 @@ export const technologies = [
 		name: "Microsoft Clarity",
 		website: "https://clarity.microsoft.com",
 		category: "Analytics",
+		brand: "microsoft",
 		signals: [
 			// the tag, then the script it loads, under a folder named for its version
 			{ resource: /www\.clarity\.ms\/tag\// },
@@ -3756,6 +3827,7 @@ export const technologies = [
 		name: "HubSpot Analytics",
 		website: "https://www.hubspot.com/products/marketing/analytics",
 		category: "Analytics",
+		brand: "hubspot",
 		icon: "hubspot",
 		signals: [
 			// the queue its tracking code reads
@@ -3981,6 +4053,7 @@ export const technologies = [
 		website: "https://business.adobe.com/products/marketo.html",
 		icon: "adobe",
 		category: "Analytics",
+		brand: "adobe",
 		signals: [
 			// Munchkin, its visit tracker, and the visits it reports
 			{ resource: /\/\/munchkin\.marketo\.net\/|\.mktoresp\.com\/webevents\// },
@@ -4094,6 +4167,7 @@ export const technologies = [
 		name: "Adobe Analytics",
 		website: "https://business.adobe.com/products/adobe-analytics.html",
 		category: "Analytics",
+		brand: "adobe",
 		icon: "adobe",
 		signals: [
 			// AppMeasurement, and the hits it sends to the site's report suite
@@ -4242,6 +4316,7 @@ export const technologies = [
 		name: "Adobe Target",
 		website: "https://business.adobe.com/products/target/adobe-target.html",
 		category: "A/B testing",
+		brand: "adobe",
 		icon: "adobe",
 		signals: [
 			// at.js, and the offers it asks the site's Target account for
@@ -4267,6 +4342,7 @@ export const technologies = [
 		name: "Salesforce Personalization",
 		website: "https://www.salesforce.com/marketing/personalization/",
 		category: "A/B testing",
+		brand: "salesforce",
 		icon: "salesforce",
 		// Marketing Cloud Personalization, once Evergage, and its beacon
 		signals: [
@@ -4336,6 +4412,7 @@ export const technologies = [
 		name: "Vercel Speed Insights",
 		website: "https://vercel.com/docs/speed-insights",
 		category: "Monitoring",
+		brand: "vercel",
 		icon: "vercel",
 		signals: [
 			{
@@ -4467,6 +4544,7 @@ export const technologies = [
 		name: "Akamai mPulse",
 		website: "https://www.akamai.com/products/mpulse-real-user-monitoring",
 		category: "Monitoring",
+		brand: "akamai",
 		icon: "akamai",
 		// Boomerang, the timing script it loads with the site's key
 		implies: ["boomerang"],
@@ -4558,6 +4636,7 @@ export const technologies = [
 		name: "Google Tag Manager",
 		website: "https://tagmanager.google.com",
 		category: "Ads & tags",
+		brand: "google",
 		icon: "googletagmanager",
 		signals: [
 			{ resource: /googletagmanager\.com\/gtm\.js/ },
@@ -4570,6 +4649,7 @@ export const technologies = [
 		website:
 			"https://experienceleague.adobe.com/en/docs/experience-platform/tags/home",
 		category: "Ads & tags",
+		brand: "adobe",
 		icon: "adobe",
 		signals: [
 			{ js: "_satellite.buildInfo.turbineVersion" },
@@ -4588,6 +4668,7 @@ export const technologies = [
 		name: "Google Publisher Tag",
 		website: "https://developers.google.com/publisher-tag",
 		category: "Ads & tags",
+		brand: "google",
 		icon: "googlelogo",
 		signals: [
 			{
@@ -4609,6 +4690,7 @@ export const technologies = [
 		name: "Amazon Ads",
 		website: "https://advertising.amazon.com",
 		category: "Ads & tags",
+		brand: "amazon",
 		signals: [{ resource: /c\.amazon-adsystem\.com\// }],
 	},
 	{
@@ -4684,6 +4766,7 @@ export const technologies = [
 		name: "Microsoft Advertising",
 		website: "https://ads.microsoft.com",
 		category: "Ads & tags",
+		brand: "microsoft",
 		icon: "bing",
 		// its UET tag, and the queue the tag reads
 		signals: [
@@ -4696,6 +4779,7 @@ export const technologies = [
 		name: "Google Ads",
 		website: "https://ads.google.com",
 		category: "Ads & tags",
+		brand: "google",
 		// the conversion it records, by the account's id
 		signals: [
 			{
@@ -5046,6 +5130,7 @@ export const technologies = [
 		name: "Cloudflare Zaraz",
 		website: "https://www.cloudflare.com/application-services/products/zaraz/",
 		category: "Ads & tags",
+		brand: "cloudflare",
 		icon: "cloudflare",
 		signals: [{ resource: /\/cdn-cgi\/zaraz\// }, { js: "zarazData" }],
 	},
@@ -5054,6 +5139,7 @@ export const technologies = [
 		name: "Google AdSense",
 		website: "https://adsense.google.com",
 		category: "Ads & tags",
+		brand: "google",
 		icon: "googleadsense",
 		// the script every AdSense ad unit loads, and the queue its units push to
 		signals: [
@@ -5103,6 +5189,7 @@ export const technologies = [
 		name: "Algolia",
 		website: "https://www.algolia.com",
 		category: "Search engine",
+		brand: "algolia",
 		signals: [{ resource: /\.algolia(?:net)?\.(?:com|net)\// }],
 	},
 	{
@@ -5111,6 +5198,7 @@ export const technologies = [
 		website: "https://docsearch.algolia.com",
 		npm: "@docsearch/js",
 		category: "Search engine",
+		brand: "algolia",
 		icon: "algolia",
 		implies: ["algolia"],
 		// Typesense's copy of DocSearch keeps its class names and variables
@@ -5247,6 +5335,7 @@ export const technologies = [
 		name: "YouTube",
 		website: "https://www.youtube.com",
 		category: "Video player",
+		brand: "google",
 		signals: [
 			// the player YouTube's embed code puts in an iframe, from either
 			// of its domains; a link to a video only points at youtube.com/watch
@@ -5377,6 +5466,7 @@ export const technologies = [
 		name: "Google Maps",
 		website: "https://mapsplatform.google.com",
 		category: "Maps",
+		brand: "google",
 		icon: "googlemaps",
 		signals: [
 			// the release of the Maps JavaScript API the page loaded
@@ -5468,6 +5558,7 @@ export const technologies = [
 			"https://www.cloudflare.com/application-services/products/turnstile/",
 		icon: "cloudflare",
 		category: "Bot protection",
+		brand: "cloudflare",
 		signals: [
 			{ resource: /challenges\.cloudflare\.com\/turnstile\// },
 			{ js: "turnstile.render" },
@@ -5479,6 +5570,7 @@ export const technologies = [
 		website: "https://developers.google.com/recaptcha",
 		icon: "googlesignin",
 		category: "Bot protection",
+		brand: "google",
 		// only its script: hCaptcha defines window.grecaptcha too. Google's ad
 		// tags open its api2/aframe on their own, on sites with no reCAPTCHA.
 		signals: [
@@ -5860,6 +5952,7 @@ export const technologies = [
 		name: "HubSpot Chat",
 		website: "https://www.hubspot.com/products/crm/live-chat",
 		category: "Customer support",
+		brand: "hubspot",
 		icon: "hubspot",
 		signals: [
 			{ js: "HubSpotConversations" },
@@ -6086,6 +6179,7 @@ export const technologies = [
 		name: "HubSpot Forms",
 		website: "https://www.hubspot.com/products/marketing/forms",
 		category: "Forms & scheduling",
+		brand: "hubspot",
 		icon: "hubspot",
 		signals: [
 			{ js: "hbspt.forms" },
@@ -6111,6 +6205,7 @@ export const technologies = [
 		website: "https://business.adobe.com/products/marketo.html",
 		icon: "adobe",
 		category: "Forms & scheduling",
+		brand: "adobe",
 		signals: [
 			// Forms 2.0, served from the site's Marketo landing page domain
 			{ js: "MktoForms2.loadForm" },

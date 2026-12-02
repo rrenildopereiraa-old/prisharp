@@ -28,6 +28,10 @@
 // A pattern too dense to read as evidence can carry a `label`, which the
 // popup shows in its place.
 //
+// A technology that comes from a company or a product family with others
+// in the catalog names it in `brand`, one of the brands below, so the popup
+// can group Google Analytics with Google Tag Manager.
+//
 // A technology that is an npm package names it in `npm`, for "Copy the
 // list" to copy. Services, hosts and CDNs have none.
 //
@@ -84,4 +88,29 @@ export const categories = [
 	"Email & push",
 	"Translation",
 	"Accessibility",
+];
+
+// The brands that technologies name in `brand`: an id, the name the popup
+// groups them under, and the logo it shows for the group.
+export const brands = [
+	{ id: "google", name: "Google", icon: "google" },
+	{ id: "adobe", name: "Adobe", icon: "adobe" },
+	{ id: "amazon", name: "Amazon", icon: "aws" },
+	{ id: "microsoft", name: "Microsoft", icon: "microsoft" },
+	{ id: "cloudflare", name: "Cloudflare", icon: "cloudflare" },
+	{ id: "vercel", name: "Vercel", icon: "vercel" },
+	{ id: "nextjs", name: "Next.js", icon: "nextjs" },
+	{ id: "salesforce", name: "Salesforce", icon: "salesforce" },
+	{ id: "hubspot", name: "HubSpot", icon: "hubspot" },
+	{ id: "akamai", name: "Akamai", icon: "akamai" },
+	{ id: "bunny", name: "Bunny", icon: "bunny-fonts" },
+	{ id: "wordpress", name: "WordPress", icon: "wordpress" },
+	{ id: "jquery", name: "jQuery", icon: "jquery" },
+	{ id: "tanstack", name: "TanStack", icon: "tanstack" },
+	{ id: "phoenix", name: "Phoenix", icon: "phoenixframework" },
+	{ id: "bootstrap", name: "Bootstrap", icon: "bootstrap" },
+	{ id: "radix", name: "Radix", icon: "radix" },
+	{ id: "tailwind", name: "Tailwind", icon: "tailwindcss" },
+	{ id: "angular", name: "Angular", icon: "angular" },
+	{ id: "algolia", name: "Algolia", icon: "algolia" },
 ];

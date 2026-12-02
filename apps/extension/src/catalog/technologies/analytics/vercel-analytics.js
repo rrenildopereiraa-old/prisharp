@@ -3,6 +3,7 @@ export default {
 	name: "Vercel Analytics",
 	website: "https://vercel.com/analytics",
 	category: "Analytics",
+	brand: "vercel",
 	icon: "vercel",
 	signals: [
 		{

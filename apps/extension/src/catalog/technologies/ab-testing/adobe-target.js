@@ -3,6 +3,7 @@ export default {
 	name: "Adobe Target",
 	website: "https://business.adobe.com/products/target/adobe-target.html",
 	category: "A/B testing",
+	brand: "adobe",
 	icon: "adobe",
 	signals: [
 		// at.js, and the offers it asks the site's Target account for

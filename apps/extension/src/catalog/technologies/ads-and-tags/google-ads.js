@@ -3,6 +3,7 @@ export default {
 	name: "Google Ads",
 	website: "https://ads.google.com",
 	category: "Ads & tags",
+	brand: "google",
 	// the conversion it records, by the account's id
 	signals: [
 		{

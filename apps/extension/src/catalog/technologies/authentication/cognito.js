@@ -4,6 +4,7 @@ export default {
 	website: "https://aws.amazon.com/cognito",
 	icon: "aws",
 	category: "Authentication",
+	brand: "amazon",
 	signals: [
 		{
 			resource:

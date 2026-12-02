@@ -3,6 +3,7 @@ export default {
 	name: "Vercel Speed Insights",
 	website: "https://vercel.com/docs/speed-insights",
 	category: "Monitoring",
+	brand: "vercel",
 	icon: "vercel",
 	signals: [
 		{

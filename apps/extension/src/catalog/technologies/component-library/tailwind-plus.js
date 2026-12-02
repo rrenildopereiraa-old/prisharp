@@ -3,6 +3,7 @@ export default {
 	name: "Tailwind Plus",
 	website: "https://tailwindcss.com/plus",
 	category: "Component library",
+	brand: "tailwind",
 	icon: "tailwindcss",
 	implies: ["tailwindcss"],
 	signals: [

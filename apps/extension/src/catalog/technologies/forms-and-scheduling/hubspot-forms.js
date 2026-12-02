@@ -3,6 +3,7 @@ export default {
 	name: "HubSpot Forms",
 	website: "https://www.hubspot.com/products/marketing/forms",
 	category: "Forms & scheduling",
+	brand: "hubspot",
 	icon: "hubspot",
 	signals: [
 		{ js: "hbspt.forms" },

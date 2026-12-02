@@ -4,6 +4,7 @@ export default {
 	website: "https://nextjs.org",
 	npm: "next",
 	category: "App framework",
+	brand: "nextjs",
 	implies: ["react"],
 	signals: [
 		{ js: "next.version", version: true },

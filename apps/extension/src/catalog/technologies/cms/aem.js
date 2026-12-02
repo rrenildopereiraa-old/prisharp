@@ -4,6 +4,7 @@ export default {
 	website:
 		"https://business.adobe.com/products/experience-manager/adobe-experience-manager.html",
 	category: "CMS",
+	brand: "adobe",
 	icon: "adobe",
 	signals: [
 		{ resource: /\/etc\.clientlibs\// },

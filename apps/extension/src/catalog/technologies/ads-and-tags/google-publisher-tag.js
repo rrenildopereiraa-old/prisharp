@@ -3,6 +3,7 @@ export default {
 	name: "Google Publisher Tag",
 	website: "https://developers.google.com/publisher-tag",
 	category: "Ads & tags",
+	brand: "google",
 	icon: "googlelogo",
 	signals: [
 		{

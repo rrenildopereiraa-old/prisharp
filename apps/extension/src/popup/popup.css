@@ -80,6 +80,10 @@ hr {
   color-scheme: light dark;
 }
 
+.a\:none {
+  appearance: none;
+}
+
 .a\:s\:98:active {
   scale: .98;
 }
@@ -240,6 +244,10 @@ hr {
   font-size: 3.75rem;
 }
 
+.fs\:lg {
+  font-size: 1.125rem;
+}
+
 .fs\:md {
   font-size: 1rem;
 }
@@ -320,6 +328,10 @@ hr {
   gap: 1rem;
 }
 
+.g\:px {
+  gap: 1px;
+}
+
 .h\:10 {
   height: 2.5rem;
 }
@@ -360,6 +372,10 @@ hr {
   justify-content: center;
 }
 
+.jc\:fe {
+  justify-content: flex-end;
+}
+
 .jc\:sb {
   justify-content: space-between;
 }
@@ -388,6 +404,10 @@ hr {
   margin-bottom: .25rem;
 }
 
+.min-h\:10 {
+  min-height: 2.5rem;
+}
+
 .min-h\:12 {
   min-height: 3rem;
 }
@@ -402,6 +422,10 @@ hr {
 
 .min-w\:4 {
   min-width: 1rem;
+}
+
+.mt\:3 {
+  margin-top: .75rem;
 }
 
 .mt\:4 {
@@ -452,12 +476,36 @@ hr {
   position: relative;
 }
 
+.pb\:2 {
+  padding-bottom: .5rem;
+}
+
+.pe\:none {
+  pointer-events: none;
+}
+
+.pl\:1 {
+  padding-left: .25rem;
+}
+
+.pl\:2 {
+  padding-left: .5rem;
+}
+
 .pl\:5 {
   padding-left: 1.25rem;
 }
 
+.pr\:2 {
+  padding-right: .5rem;
+}
+
 .pr\:3 {
   padding-right: .75rem;
+}
+
+.pr\:6 {
+  padding-right: 1.5rem;
 }
 
 .pt\:3 {
@@ -480,6 +528,10 @@ hr {
   padding-inline: 1.25rem;
 }
 
+.py\:2 {
+  padding-block: .5rem;
+}
+
 .py\:3 {
   padding-block: .75rem;
 }
@@ -490,6 +542,10 @@ hr {
 
 .r\:-2 {
   right: -.5rem;
+}
+
+.r\:1 {
+  right: .25rem;
 }
 
 .ta\:c {
@@ -518,6 +574,10 @@ hr {
 
 .w\:100\% {
   width: 100%;
+}
+
+.w\:23 {
+  width: 5.75rem;
 }
 
 .w\:3 {

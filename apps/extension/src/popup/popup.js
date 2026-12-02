@@ -2,13 +2,14 @@ import { ACCESS, counting, show as badge } from "../background/badge.js";
 import { collect, offers } from "../page/collect.js";
 import { detect, probes } from "../engine/detect.js";
 import { icons } from "../catalog/icons.js";
+import { GROUPINGS, grouped, short } from "./groups.js";
 import { markdown } from "./markdown.js";
 import { offered } from "../engine/offers.js";
 import { outline } from "../page/outline.js";
 import { packages } from "./packages.js";
 import { set, setting } from "./settings.js";
 import { symbol } from "./symbols.js";
-import { categories, technologies } from "../catalog/catalog.js";
+import { brands, categories, technologies } from "../catalog/catalog.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -18,6 +19,8 @@ const settings = $("settings");
 const pages = [home, detail, settings];
 const status = $("status");
 const list = $("list");
+const grouping = $("grouping");
+const group = $("group");
 const copies = $("copies");
 const copy = $("copy");
 const copyEvidence = $("copy-evidence");
@@ -48,6 +51,18 @@ const BACK_SIZE = " h:8";
 // A technology's row in the list.
 const ROW =
 	"d:f ai:c g:4 w:100% h:12 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+
+// A technology's row inside a group: lower, beside the group's name.
+const SUBROW =
+	"d:f ai:c g:3 w:100% min-h:10 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+
+// One of a brand's technologies, named under the brand on its shared row.
+const MEMBER =
+	"bw:0 p:0 bg:transparent c:hint ff:mono fs:xs ta:l c:p h:c:label h:td:u fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+
+// The menu that picks how the list is grouped.
+const SELECT =
+	"a:none h:7 pl:2 pr:6 bw:1 bc:rim bg:raised c:label ff:mono fs:xs c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
 // A row of what the site offers, found: lower than a technology's.
 const OFFER =
@@ -96,6 +111,9 @@ for (const element of document.querySelectorAll("[data-section]")) {
 }
 for (const element of document.querySelectorAll("[data-setting]")) {
 	element.className = SETTING;
+}
+for (const element of document.querySelectorAll("[data-select]")) {
+	element.className = SELECT;
 }
 for (const element of document.querySelectorAll("[data-footer]")) {
 	element.className = FOOTER;
@@ -360,6 +378,11 @@ function open(tech, all, row) {
 	const tags = [
 		tech.version && tag(`v${tech.version}`, "bg:accent/10 c:accent"),
 		tag(tech.category, "bw:1 bc:line c:hint"),
+		tech.brand &&
+			tag(
+				brands.find((brand) => brand.id === tech.brand).name,
+				"bw:1 bc:line c:hint",
+			),
 		...implied.map((name) => tag(`+ ${name}`, "bw:1 bc:line c:hint")),
 	].filter(Boolean);
 	if (tech.version)
@@ -503,6 +526,106 @@ function row(tech, all) {
 	return item;
 }
 
+// A technology's row inside a group: its logo and name, short under its
+// brand, with its category under it when the group is a brand's.
+function subrow(tech, all, brand) {
+	const button = document.createElement("button");
+	button.type = "button";
+	button.className = SUBROW;
+	button.setAttribute(
+		"aria-label",
+		`${label(tech)}, ${tech.category}. Show the evidence`,
+	);
+	const name = document.createElement("span");
+	name.className = "min-w:0 ff:sans fs:lg lh:1 c:label o:h to:e ws:nw";
+	name.textContent = brand ? short(tech, brand) : tech.name;
+	if (group.value !== "brand") {
+		button.append(icon(tech, "w:5 h:5"), name);
+	} else {
+		const text = document.createElement("span");
+		text.className = "d:f fd:c g:1 min-w:0 py:2";
+		const category = document.createElement("span");
+		category.className = "c:hint o:h to:e ws:nw";
+		category.textContent = tech.category;
+		text.append(name, category);
+		button.append(icon(tech, "w:5 h:5"), text);
+	}
+	button.addEventListener("click", () => open(tech, all, button));
+	return button;
+}
+
+// A brand's technologies in one category, on one row: the brand's logo and
+// name, and each technology's short name, which opens its evidence.
+function brandRow(brand, techs, all) {
+	const row = document.createElement("div");
+	row.className = "d:f ai:c g:3 min-h:10 py:2 px:1";
+	const names = document.createElement("span");
+	names.className = "d:f fw:w ai:c g:1";
+	for (const [index, tech] of techs.entries()) {
+		if (index > 0) {
+			const dot = document.createElement("span");
+			dot.className = "c:hint";
+			dot.setAttribute("aria-hidden", "true");
+			dot.textContent = "·";
+			names.append(dot);
+		}
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = MEMBER;
+		button.textContent = short(tech, brand);
+		button.setAttribute("aria-label", `${label(tech)}. Show the evidence`);
+		button.addEventListener("click", () => open(tech, all, button));
+		names.append(button);
+	}
+	const text = document.createElement("span");
+	text.className = "d:f fd:c g:1 min-w:0";
+	const name = document.createElement("span");
+	name.className = "ff:sans fs:lg lh:1 c:label";
+	name.textContent = brand.name;
+	text.append(name, names);
+	row.append(icon(brand, "w:5 h:5"), text);
+	return row;
+}
+
+// A group: its name and count on the left, its rows on the right.
+function groupItem({ label: name, count, brand, rows }, all) {
+	const item = document.createElement("li");
+	item.className = "d:f bbw:1 bbc:line";
+	const head = document.createElement("span");
+	head.className = "d:f fd:c g:px w:23 fs:0 pt:3 pb:2 pr:2 pl:1 fs:xs c:hint";
+	const title = document.createElement("span");
+	title.className = "c:label";
+	title.textContent = name;
+	head.append(title, String(count));
+	const body = document.createElement("ul");
+	body.className = "fg:1 min-w:0 m:0 p:0";
+	body.setAttribute("aria-label", name);
+	for (const [index, entry] of rows.entries()) {
+		const li = document.createElement("li");
+		if (index > 0) li.className = "btw:1 btc:line";
+		li.append(
+			entry.tech
+				? subrow(entry.tech, all, brand)
+				: brandRow(entry.brand, entry.techs, all),
+		);
+		body.append(li);
+	}
+	item.append(head, body);
+	return item;
+}
+
+// The list, grouped the way the menu says.
+function paintList() {
+	if (!found) return;
+	const { all } = found;
+	const groups = grouped(all, brands, group.value);
+	list.replaceChildren(
+		...(group.value === "none"
+			? all.map((tech) => row(tech, all))
+			: groups.map((entry) => groupItem(entry, all))),
+	);
+}
+
 // The copy buttons show only when turned on in Settings. As a list, "Copy
 // the list" shows only when something found is an npm package.
 function paintCopies() {
@@ -528,8 +651,9 @@ function show(all, hostname) {
 			" ",
 			all.length === 1 ? "technology" : "technologies",
 		);
-		list.replaceChildren(...all.map((tech) => row(tech, all)));
+		paintList();
 		list.hidden = false;
+		grouping.hidden = false;
 		paintCopies();
 	});
 }
@@ -539,7 +663,9 @@ copy.addEventListener("click", () => {
 	const { all, hostname } = found;
 	copied(
 		copy,
-		setting("format") === "markdown" ? markdown(hostname, all) : packages(all),
+		setting("format") === "markdown"
+			? markdown(hostname, all, brands, group.value)
+			: packages(all),
 	);
 });
 
@@ -573,6 +699,15 @@ for (const input of document.querySelectorAll("[data-radio]")) {
 		if (input.name === "format") paintCopies();
 	});
 }
+// a value from an older version falls back to the first grouping
+group.value = GROUPINGS.includes(setting("group"))
+	? setting("group")
+	: GROUPINGS[0];
+group.addEventListener("change", () => {
+	set("group", group.value);
+	resize(paintList);
+});
+
 paintChoice("format");
 paintChoice("theme");
 
