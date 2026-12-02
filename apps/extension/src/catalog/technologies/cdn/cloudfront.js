@@ -3,6 +3,7 @@ export default {
 	name: "Amazon CloudFront",
 	website: "https://aws.amazon.com/cloudfront",
 	category: "CDN",
+	brand: "amazon",
 	icon: "aws",
 	implies: ["aws"],
 	signals: [

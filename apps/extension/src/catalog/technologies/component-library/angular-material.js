@@ -4,6 +4,7 @@ export default {
 	website: "https://material.angular.dev",
 	npm: "@angular/material",
 	category: "Component library",
+	brand: "angular",
 	implies: ["angular"],
 	signals: [
 		{ css: /--mat-sys-[a-z-]+:/ },

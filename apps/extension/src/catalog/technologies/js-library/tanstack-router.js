@@ -4,6 +4,7 @@ export default {
 	website: "https://tanstack.com/router",
 	npm: "@tanstack/react-router",
 	category: "JS library",
+	brand: "tanstack",
 	icon: "tanstack",
 	signals: [{ js: "__TSR_ROUTER__" }],
 };

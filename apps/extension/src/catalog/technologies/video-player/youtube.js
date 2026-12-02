@@ -3,6 +3,7 @@ export default {
 	name: "YouTube",
 	website: "https://www.youtube.com",
 	category: "Video player",
+	brand: "google",
 	signals: [
 		// the player YouTube's embed code puts in an iframe, from either
 		// of its domains; a link to a video only points at youtube.com/watch

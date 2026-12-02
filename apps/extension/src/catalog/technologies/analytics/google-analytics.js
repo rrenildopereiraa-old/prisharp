@@ -3,6 +3,7 @@ export default {
 	name: "Google Analytics",
 	website: "https://marketingplatform.google.com/about/analytics",
 	category: "Analytics",
+	brand: "google",
 	signals: [
 		{
 			resource:

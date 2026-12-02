@@ -20,11 +20,11 @@ The **Count on the toolbar icon** switch in the popup's settings puts the number
 
 The popup is drawn in prisharp.com's own style, the same in Chrome and Firefox: Instrument Serif for the site and each technology's name, Geist Mono for the rest, the site's cool greys and its one cobalt accent, light and dark, with thin lines between parts and square corners. Its colors live in [`yummacss.config.mjs`](yummacss.config.mjs), copied from [`apps/web/yummacss.config.mjs`](../web/yummacss.config.mjs) under the same names. The two fonts ship in [`fonts`](fonts) (SIL Open Font License, Latin only), and its icons are [Tabler Icons](https://tabler.io/icons) (MIT), the set prisharp.com uses, in [`src/popup/symbols.js`](src/popup/symbols.js). The home page draws the popup's evidence page with the same classes and icons ([`apps/web/src/components/panel.tsx`](../web/src/components/panel.tsx)).
 
-The popup opens on the site's address and how many technologies it is built with, the number large in the accent, then lists them one per row: logo, name and category. Opening one shows its version, category and what it brings in as tags, then every match Prisharp found in the page, the matched text in the accent, and a link to its site. Back or Escape returns to the list.
+The popup opens on the site's address, then how many technologies it is built with, in small text beside the **Group by** menu, and the list, two to a row with each one's logo and name. By category, the default, each category is a small heading with its count over its technologies. By brand, each brand with more than one technology found is a group, its technologies under their short names, and the rest are under Other. None lists them with no groups. The choice is kept with the settings. Opening one shows its version, category, brand and what it brings in as tags, then every match Prisharp found in the page, the matched text in the accent, and a link to its site. Back or Escape returns to the list. Site checks open on a page of their own, from a row at the foot of the list with how many of the ten were found.
 
-Under the list, "What the site offers" shows what a site has that isn't a technology, each with a tick or a cross: Open Graph tags, an X card, an RSS or Atom feed, a web app manifest, a service worker, a sitemap, `robots.txt`, structured data, a favicon and an Apple touch icon. Opening one shows the tag, link or line it was found from, and a link to learn more. Most come from the page itself; `robots.txt` and `sitemap.xml` take one request each, to the site's own address, with the same short timeout as the rest. `offers` in [`src/page/collect.js`](src/page/collect.js) reads them and [`src/engine/offers.js`](src/engine/offers.js) works out what they mean. The count on the toolbar icon never reads them.
+"Site checks" show what a site has that isn't a technology, each with a tick or a cross: Open Graph tags, an X card, an RSS or Atom feed, a web app manifest, a service worker, a sitemap, `robots.txt`, structured data, a favicon and an Apple touch icon. Opening one shows the tag, link or line it was found from, and a link to learn more; Back returns to its page. Most come from the page itself; `robots.txt` and `sitemap.xml` take one request each, to the site's own address, with the same short timeout as the rest. `offers` in [`src/page/collect.js`](src/page/collect.js) reads them and [`src/engine/offers.js`](src/engine/offers.js) works out what they mean. The count on the toolbar icon never reads them.
 
-The settings page, from the gear, holds the count on the toolbar icon (above), whether to show what the site offers (on by default), whether to show the copy buttons (off by default), whether "Copy the list" writes the npm packages found on one line or Markdown, and the theme: Auto follows the browser, Light and Dark hold one. These are kept in the popup's own `localStorage` ([`src/popup/settings.js`](src/popup/settings.js)), so they need no permission.
+The settings page, from the gear, holds the count on the toolbar icon (above), whether to show site checks (on by default), whether to show the copy buttons (off by default), whether "Copy the list" writes the npm packages found on one line or Markdown, and the theme: Auto follows the browser, Light and Dark hold one. These are kept in the popup's own `localStorage` ([`src/popup/settings.js`](src/popup/settings.js)), so they need no permission.
 
 The toolbar icon and the extension's icon on `chrome://extensions` are the Prisharp mark from prisharp.com ([`apps/web/public/icon.svg`](../web/public/icon.svg)): on light toolbars in the site's accent over the mark's sky, which holds up at 16px better than the sky alone, and on dark ones in the lighter tint the site uses in dark mode.
 
@@ -73,6 +73,7 @@ A browser sees only what a site ships. Build tools and server code leave no trac
 
 1. Add a file named after its id to its category's folder, as `src/catalog/technologies/<category>/<id>.js`, exporting its entry: `export default { id, name, website, category, signals }`. The signal kinds are listed at the top of [`src/catalog/categories.js`](src/catalog/categories.js). Check the evidence against the package itself: install it, build a small app, and look for what reaches the browser.
 2. Add its id to that folder's `order.js`, where it should list in the popup among the others in its category.
+   When it comes from a company or product family already in `brands` at the end of `categories.js`, add `brand: "<brand id>"` after its category. A brand is added there once two technologies share it.
 3. Add a test of what it is found from, and of a look-alike that is not it, to `test/catalog/<category>.test.js`.
 
 Then:
@@ -113,7 +114,7 @@ src/
   popup/        the popup: popup.html, popup.js, its settings, copying, symbols and styles
   background/   the toolbar icon: its count, and the offscreen page that tints it
   catalog/
-    categories.js                         the categories, in the popup's order
+    categories.js                         the categories, in the popup's order, and the brands
     technologies/<category>/<id>.js       one technology per file
     technologies/<category>/order.js      the order a category lists in
     catalog.js                            generated by pnpm catalog

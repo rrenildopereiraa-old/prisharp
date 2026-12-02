@@ -5,6 +5,7 @@ export default {
 		"https://www.microsoft.com/security/business/identity-access/microsoft-entra-id",
 	icon: "microsoft",
 	category: "Authentication",
+	brand: "microsoft",
 	signals: [
 		{
 			resource:

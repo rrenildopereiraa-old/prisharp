@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
-import { categories, technologies } from "../../src/catalog/catalog.js";
+import { brands, categories, technologies } from "../../src/catalog/catalog.js";
 import {
 	CATALOG,
 	folder,
@@ -22,6 +22,23 @@ test("every technology is well formed", () => {
 		for (const id of [...(tech.implies ?? []), ...(tech.requires ?? [])]) {
 			assert.ok(ids.has(id), `${tech.id} points at ${id}, which exists`);
 		}
+	}
+});
+
+test("every brand is named by more than one technology and has a logo", async () => {
+	const { icons } = await import("../../src/catalog/icons.js");
+	const ids = new Set(brands.map((brand) => brand.id));
+	assert.equal(ids.size, brands.length, "brand ids are unique");
+	for (const tech of technologies) {
+		if (tech.brand) assert.ok(ids.has(tech.brand), `${tech.id}'s brand exists`);
+	}
+	for (const brand of brands) {
+		const techs = technologies.filter((tech) => tech.brand === brand.id);
+		assert.ok(techs.length > 1, `${brand.id} has more than one technology`);
+		assert.ok(
+			brand.icon in icons,
+			`${brand.id}'s logo ${brand.icon} is a file`,
+		);
 	}
 });
 

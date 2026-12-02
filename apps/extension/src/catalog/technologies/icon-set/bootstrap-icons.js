@@ -4,6 +4,7 @@ export default {
 	website: "https://icons.getbootstrap.com",
 	npm: "bootstrap-icons",
 	category: "Icon set",
+	brand: "bootstrap",
 	icon: "bootstrap",
 	signals: [
 		{ css: /Bootstrap Icons v(\d+\.\d+\.\d+)/ },

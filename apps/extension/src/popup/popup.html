@@ -8,13 +8,13 @@
 		<script type="module" src="popup.js"></script>
 	</head>
 	<!-- Drawn in prisharp.com's style: its serif for names and headings, its
-	     mono for the rest, thin lines between rows and square corners. Three
+	     mono for the rest, thin lines between groups and square corners. Three
 	     pages: the list, one technology, and the settings. Classes for the
 	     repeated parts (icon buttons, text buttons, switches) are set in
 	     popup.js. -->
 	<body class="m:0 w:88 bg:raised c:label ff:mono fs:sm">
 		<main>
-			<section id="home" aria-labelledby="status">
+			<section id="home" aria-label="Technologies">
 				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
 					<span id="host" class="min-w:0 fs:xs c:hint o:h to:e ws:nw"></span>
 					<span class="d:f fs:0">
@@ -31,31 +31,43 @@
 						</button>
 					</span>
 				</header>
-				<h1
-					id="status"
-					role="status"
-					class="d:f ai:b g:3 m:0 mt:6 px:5 ff:sans fs:3xl fw:400 lh:1"
-				>
-					Reading the page…
-				</h1>
-				<ul id="list" hidden class="m:0 mt:6 mx:5 p:0 btw:1 btc:line"></ul>
+				<!-- How many were found, or why nothing is listed, beside the menu
+				     that groups the list, which is kept like the settings. -->
+				<div class="d:f ai:c jc:sb g:2 mt:4 mx:5 min-h:7">
+					<p id="status" role="status" class="m:0 min-w:0 fs:sm c:label">
+						Reading the page…
+					</p>
+					<span id="grouping" hidden class="d:f ai:c g:2 fs:0 fs:xs c:hint">
+						<label for="group">Group by</label>
+						<span class="p:r d:f ai:c">
+							<select id="group" data-select>
+								<option value="category">Category</option>
+								<option value="brand">Brand</option>
+								<option value="none">None</option>
+							</select>
+							<span
+								data-symbol="selector"
+								class="p:a r:1 d:f w:4 h:4 c:hint pe:none"
+							></span>
+						</span>
+					</span>
+				</div>
+				<ul id="list" hidden class="m:0 mt:3 mx:5 p:0 btw:1 btc:line"></ul>
 				<div id="copies" hidden class="px:5 pt:4">
 					<button id="copy" type="button" data-text>
 						<span data-caption>Copy the list</span>
 					</button>
 				</div>
-				<!-- What the site offers beside its technologies, each with a tick
-				     or a cross. Hidden by its setting. -->
-				<section id="offers" hidden aria-labelledby="offers-title">
-					<h2
-						id="offers-title"
-						class="d:f jc:sb m:0 mt:6 mb:1 px:5 fs:xs fw:400 c:hint"
-					>
-						<span>What the site offers</span>
-						<span id="offers-count"></span>
-					</h2>
-					<ul id="offers-list" class="m:0 mx:5 p:0 btw:1 btc:line"></ul>
-				</section>
+				<!-- Site checks open on a page of their own. Hidden by its
+				     setting. -->
+				<div id="offers-link" hidden class="mt:4 mx:5">
+					<button id="offers-open" type="button" data-next>
+						<span>Site checks</span>
+						<span class="fg:1"></span>
+						<span id="offers-count" class="c:hint"></span>
+						<span data-symbol="forward" class="d:f w:4 h:4 c:hint"></span>
+					</button>
+				</div>
 				<div class="h:5"></div>
 			</section>
 
@@ -191,7 +203,7 @@
 							     are not asked for either. -->
 							<div data-setting>
 								<span id="show-offers-title" class="fg:1"
-									>Show what the site offers</span
+									>Show site checks</span
 								>
 								<button
 									id="show-offers"
@@ -331,6 +343,30 @@
 						>
 					</span>
 				</footer>
+			</section>
+
+			<!-- Site checks: the site's Open Graph and share card, feed,
+			     manifest, service worker, sitemap, robots.txt, structured data
+			     and icons, each with a tick or a cross. -->
+			<section id="offers" hidden aria-labelledby="offers-title">
+				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
+					<button id="offers-back" type="button" data-back>
+						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
+						<span>Back</span>
+					</button>
+					<button type="button" data-close data-icon aria-label="Close">
+						<span data-symbol="close" class="d:f w:4 h:4"></span>
+					</button>
+				</header>
+				<h2
+					id="offers-title"
+					class="m:0 mt:4 px:5 ff:sans fs:3xl fw:400 lh:1 ls:-1"
+				>
+					Site checks
+				</h2>
+				<p id="offers-summary" class="m:0 mt:2 px:5 fs:xs c:hint"></p>
+				<ul id="offers-list" class="m:0 mt:5 mx:5 p:0 btw:1 btc:line"></ul>
+				<div class="h:5"></div>
 			</section>
 		</main>
 	</body>

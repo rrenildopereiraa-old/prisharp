@@ -4,6 +4,7 @@ export default {
 	website: "https://business.adobe.com/products/marketo.html",
 	icon: "adobe",
 	category: "Analytics",
+	brand: "adobe",
 	signals: [
 		// Munchkin, its visit tracker, and the visits it reports
 		{ resource: /\/\/munchkin\.marketo\.net\/|\.mktoresp\.com\/webevents\// },

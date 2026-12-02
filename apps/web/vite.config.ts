@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite-plus";
-import { categories, technologies } from "extension/technologies";
+import { brands, categories, technologies } from "extension/technologies";
 import { icons as logoFiles } from "extension/icons";
 import { CHROME_ONLY, firefox, SHIPPED, shipped } from "extension/firefox";
 import { icons as simpleMarks } from "./src/marks";
@@ -155,11 +155,13 @@ function evidence(signal: Signal): { kind: string; text: string }[] {
 /** Every technology, without its fingerprints, in the shape the site reads. */
 function entries(all = false) {
 	const names = new Map(technologies.map((tech) => [tech.id, tech.name]));
+	const brandNames = new Map(brands.map((brand) => [brand.id, brand.name]));
 	const list = technologies.map((tech) => ({
 		id: tech.id,
 		name: tech.name,
 		icon: tech.icon,
 		category: tech.category,
+		brand: tech.brand && brandNames.get(tech.brand),
 		website: tech.website,
 		implies: (tech.implies ?? []).map((id) => names.get(id) ?? id),
 		evidence: (tech.signals as Signal[])

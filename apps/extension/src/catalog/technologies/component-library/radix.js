@@ -4,6 +4,7 @@ export default {
 	website: "https://www.radix-ui.com",
 	npm: "radix-ui",
 	category: "Component library",
+	brand: "radix",
 	signals: [
 		{
 			dom: "[data-radix-collection-item], [data-radix-popper-content-wrapper], [data-radix-scroll-area-viewport], [id^='radix-']",

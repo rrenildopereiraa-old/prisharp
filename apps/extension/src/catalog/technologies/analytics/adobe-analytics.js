@@ -3,6 +3,7 @@ export default {
 	name: "Adobe Analytics",
 	website: "https://business.adobe.com/products/adobe-analytics.html",
 	category: "Analytics",
+	brand: "adobe",
 	icon: "adobe",
 	signals: [
 		// AppMeasurement, and the hits it sends to the site's report suite

@@ -2,22 +2,26 @@ import { ACCESS, counting, show as badge } from "../background/badge.js";
 import { collect, offers } from "../page/collect.js";
 import { detect, probes } from "../engine/detect.js";
 import { icons } from "../catalog/icons.js";
+import { GROUPINGS, grouped, short } from "./groups.js";
 import { markdown } from "./markdown.js";
 import { offered } from "../engine/offers.js";
 import { outline } from "../page/outline.js";
 import { packages } from "./packages.js";
 import { set, setting } from "./settings.js";
 import { symbol } from "./symbols.js";
-import { categories, technologies } from "../catalog/catalog.js";
+import { brands, categories, technologies } from "../catalog/catalog.js";
 
 const $ = (id) => document.getElementById(id);
 
 const home = $("home");
 const detail = $("detail");
 const settings = $("settings");
-const pages = [home, detail, settings];
+const offersPage = $("offers");
+const pages = [home, detail, settings, offersPage];
 const status = $("status");
 const list = $("list");
+const grouping = $("grouping");
+const group = $("group");
 const copies = $("copies");
 const copy = $("copy");
 const copyEvidence = $("copy-evidence");
@@ -25,7 +29,7 @@ const count = $("count");
 const showCopy = $("show-copy");
 const showInspect = $("show-inspect");
 const showOffers = $("show-offers");
-const offersSection = $("offers");
+const offersLink = $("offers-link");
 
 // The tab the popup read, for "Show on page".
 let tabId;
@@ -45,11 +49,19 @@ const BACK = TEXT.replace("c:accent", "c:hint h:c:label").replace(
 );
 const BACK_SIZE = " h:8";
 
-// A technology's row in the list.
-const ROW =
-	"d:f ai:c g:4 w:100% h:12 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+// A technology in the list: two to a row, its logo and name.
+const CELL =
+	"d:f ai:c g:2 w:100% h:8 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
-// A row of what the site offers, found: lower than a technology's.
+// The row at the foot of the list that opens the site checks.
+const NEXT =
+	"d:f ai:c g:2 w:100% h:9 px:1 bw:0 btw:1 bbw:1 btc:line bbc:line bg:transparent c:label ff:mono fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
+
+// The menu that picks how the list is grouped.
+const SELECT =
+	"a:none h:7 pl:2 pr:6 bw:1 bc:rim bg:raised c:label ff:mono fs:xs c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
+
+// A site check's row, found: lower than a technology's.
 const OFFER =
 	"d:f ai:c g:3 w:100% h:10 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
@@ -96,6 +108,12 @@ for (const element of document.querySelectorAll("[data-section]")) {
 }
 for (const element of document.querySelectorAll("[data-setting]")) {
 	element.className = SETTING;
+}
+for (const element of document.querySelectorAll("[data-next]")) {
+	element.className = NEXT;
+}
+for (const element of document.querySelectorAll("[data-select]")) {
+	element.className = SELECT;
 }
 for (const element of document.querySelectorAll("[data-footer]")) {
 	element.className = FOOTER;
@@ -187,22 +205,33 @@ function go(page, from = "translateY(4px)", change = () => {}) {
 	);
 }
 
-// Back to the list from a technology or the settings, by its button or
-// Escape, with focus on what opened the page.
+// Back, by its button or Escape, with focus on what opened the page: to the
+// list from a technology, the settings or the site checks, and to the site
+// checks from one of them.
 let returnTo = null;
+let offerReturn = null;
+let detailFrom = home;
 
 function goHome() {
 	go(home, "translateX(-16px)");
 	returnTo?.focus();
 }
 
+function goBack() {
+	if (!detail.hidden && detailFrom === offersPage) {
+		go(offersPage, "translateX(-16px)");
+		offerReturn?.focus();
+	} else goHome();
+}
+
 document.addEventListener("keydown", (event) => {
 	if (event.key !== "Escape" || !home.hidden) return;
 	event.preventDefault();
-	goHome();
+	goBack();
 });
-$("back").addEventListener("click", goHome);
+$("back").addEventListener("click", goBack);
 $("settings-back").addEventListener("click", goHome);
+$("offers-back").addEventListener("click", goHome);
 
 const copied = (button, text) => {
 	const caption = button.querySelector("[data-caption]");
@@ -316,9 +345,9 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 	return item;
 }
 
-// The page for one technology, or one thing the site offers: its name and
+// The page for one technology, or one site check: its name and
 // badge, its tags, every match, and a link to learn more.
-function view(tech, { back, badge, tags, heading }, row) {
+function view(tech, { back, badge, tags, heading }, row, from = home) {
 	$("back-label").textContent = back;
 	$("name").textContent = tech.name;
 	$("badge").replaceChildren(badge);
@@ -350,7 +379,9 @@ function view(tech, { back, badge, tags, heading }, row) {
 			].join("\n"),
 		);
 
-	returnTo = row;
+	if (from === home) returnTo = row;
+	else offerReturn = row;
+	detailFrom = from;
 	go(detail, "translateX(16px)");
 	$("back").focus();
 }
@@ -360,6 +391,11 @@ function open(tech, all, row) {
 	const tags = [
 		tech.version && tag(`v${tech.version}`, "bg:accent/10 c:accent"),
 		tag(tech.category, "bw:1 bc:line c:hint"),
+		tech.brand &&
+			tag(
+				brands.find((brand) => brand.id === tech.brand).name,
+				"bw:1 bc:line c:hint",
+			),
 		...implied.map((name) => tag(`+ ${name}`, "bw:1 bc:line c:hint")),
 	].filter(Boolean);
 	if (tech.version)
@@ -376,7 +412,7 @@ function open(tech, all, row) {
 	);
 }
 
-// A tick in the accent for what the site offers, a cross in the hint for
+// A tick in the accent for a site check found, a cross in the hint for
 // what it doesn't, each named for screen readers.
 function mark(found, size) {
 	const svg = symbol(
@@ -397,11 +433,12 @@ function openOffer(item, row) {
 			badge: mark(true, "w:8 h:8"),
 			tags: [
 				tag(item.summary, "bg:accent/10 c:accent"),
-				tag("What the site offers", "bw:1 bc:line c:hint"),
+				tag("Site checks", "bw:1 bc:line c:hint"),
 			],
 			heading: "What was found",
 		},
 		row,
+		offersPage,
 	);
 }
 
@@ -440,7 +477,7 @@ function offerRow(item) {
 	return li;
 }
 
-// What the site offers, read once when its section is on: the page's own
+// The site checks, read once when they are on: the page's own
 // tags, then robots.txt and sitemap.xml.
 let offerTab = null;
 let offerItems = null;
@@ -463,44 +500,78 @@ async function readOffers() {
 	offerItems = offered(page, tab.favIconUrl);
 	const found = offerItems.filter((item) => item.found).length;
 	$("offers-count").textContent = `${found} of ${offerItems.length}`;
+	$("offers-summary").textContent =
+		`${found} of ${offerItems.length} found on ${hostOf(tab.url)}`;
 	$("offers-list").replaceChildren(...offerItems.map(offerRow));
 	paintOffers();
 }
 
+// The site checks, on their page.
+const offersOpen = $("offers-open");
+offersOpen.addEventListener("click", () => {
+	returnTo = offersOpen;
+	go(offersPage, "translateX(16px)");
+	$("offers-back").focus();
+});
+
 function paintOffers() {
 	const hide = !setting("showOffers") || !offerItems;
-	if (offersSection.hidden === hide) return;
-	if (home.hidden) offersSection.hidden = hide;
-	else resize(() => (offersSection.hidden = hide));
+	if (offersLink.hidden === hide) return;
+	if (home.hidden) offersLink.hidden = hide;
+	else resize(() => (offersLink.hidden = hide));
 }
 
-// A technology's row opens its evidence: its logo, its name in the serif,
-// and its category. The version is on its own page.
-function row(tech, all) {
-	const item = document.createElement("li");
-	item.className = "bbw:1 bbc:line";
-
+// A technology in the list: its logo and name, short under its brand,
+// which opens its evidence.
+function cell(tech, all, brand) {
 	const button = document.createElement("button");
 	button.type = "button";
-	button.className = ROW;
+	button.className = CELL;
 	button.setAttribute(
 		"aria-label",
 		`${label(tech)}, ${tech.category}. Show the evidence`,
 	);
-
 	const name = document.createElement("span");
-	name.className = "min-w:0 ff:sans fs:xl lh:1 c:label o:h to:e ws:nw";
-	name.textContent = tech.name;
-	const spacer = document.createElement("span");
-	spacer.className = "fg:1";
-	const category = document.createElement("span");
-	category.className = "fs:0 c:hint ws:nw";
-	category.textContent = tech.category;
-
-	button.append(icon(tech, "w:5 h:5"), name, spacer, category);
+	name.className = "min-w:0 ff:sans fs:md lh:1 c:label o:h to:e ws:nw";
+	name.textContent = brand ? short(tech, brand) : tech.name;
+	button.append(icon(tech, "w:4 h:4"), name);
 	button.addEventListener("click", () => open(tech, all, button));
+	const item = document.createElement("li");
+	item.className = "min-w:0";
 	item.append(button);
 	return item;
+}
+
+// A group: a small line with its name and count, then its technologies two
+// to a row. With no groups, the technologies alone.
+function groupItem({ label: name, brand, techs }, all) {
+	const item = document.createElement("li");
+	item.className = "pb:2 bbw:1 bbc:line";
+	const body = document.createElement("ul");
+	body.className = "d:g gtc:2 cg:3 m:0 p:0 lst:none";
+	body.append(...techs.map((tech) => cell(tech, all, brand)));
+	if (name) {
+		const head = document.createElement("span");
+		head.className = "d:f jc:sb pt:3 pb:1 px:1 fs:xs c:hint";
+		const title = document.createElement("span");
+		title.textContent = name;
+		head.append(title, String(techs.length));
+		body.setAttribute("aria-label", name);
+		item.append(head);
+	} else {
+		item.className = "pt:2 pb:2 bbw:1 bbc:line";
+	}
+	item.append(body);
+	return item;
+}
+
+// The list, grouped the way the menu says.
+function paintList() {
+	if (!found) return;
+	const { all } = found;
+	list.replaceChildren(
+		...grouped(all, brands, group.value).map((entry) => groupItem(entry, all)),
+	);
 }
 
 // The copy buttons show only when turned on in Settings. As a list, "Copy
@@ -517,19 +588,15 @@ let pageUrl = "";
 
 function show(all, hostname) {
 	found = { all, hostname };
-	// "7 technologies", the number large in the accent
-	const amount = document.createElement("span");
-	amount.className = "ff:sans fs:6xl lh:1 c:accent";
-	amount.textContent = String(all.length);
 	go(home, undefined, () => {
-		// the space is for screen readers; flex layout drops it on screen
-		status.replaceChildren(
-			amount,
-			" ",
-			all.length === 1 ? "technology" : "technologies",
-		);
-		list.replaceChildren(...all.map((tech) => row(tech, all)));
+		// "7 technologies", small beside the menu: the toolbar icon can show
+		// the count before the popup opens
+		status.textContent = `${all.length} ${
+			all.length === 1 ? "technology" : "technologies"
+		}`;
+		paintList();
 		list.hidden = false;
+		grouping.hidden = false;
 		paintCopies();
 	});
 }
@@ -539,7 +606,9 @@ copy.addEventListener("click", () => {
 	const { all, hostname } = found;
 	copied(
 		copy,
-		setting("format") === "markdown" ? markdown(hostname, all) : packages(all),
+		setting("format") === "markdown"
+			? markdown(hostname, all, brands, group.value)
+			: packages(all),
 	);
 });
 
@@ -573,6 +642,15 @@ for (const input of document.querySelectorAll("[data-radio]")) {
 		if (input.name === "format") paintCopies();
 	});
 }
+// a value from an older version falls back to the first grouping
+group.value = GROUPINGS.includes(setting("group"))
+	? setting("group")
+	: GROUPINGS[0];
+group.addEventListener("change", () => {
+	set("group", group.value);
+	resize(paintList);
+});
+
 paintChoice("format");
 paintChoice("theme");
 

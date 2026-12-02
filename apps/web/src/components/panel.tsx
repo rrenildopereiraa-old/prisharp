@@ -70,6 +70,9 @@ function Detail({ tech }: { tech: Found }) {
 					</span>
 				)}
 				<span className={`${TAG} bw:1 bc:line c:hint`}>{tech.category}</span>
+				{tech.brand && (
+					<span className={`${TAG} bw:1 bc:line c:hint`}>{tech.brand}</span>
+				)}
 				{tech.implies.map((id) => (
 					<span key={id} className={`${TAG} bw:1 bc:line c:hint`}>
 						+ {id}

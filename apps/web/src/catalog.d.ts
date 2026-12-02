@@ -5,6 +5,8 @@ type CatalogEntry = {
 	icon?: string;
 	category: string;
 	website: string;
+	/** The name of the brand it is grouped under in the popup, when it has one. */
+	brand?: string;
 	/** The names of what it brings in. */
 	implies: string[];
 	/** Up to three traces Prisharp looks for, without values; all of them in the docs. */

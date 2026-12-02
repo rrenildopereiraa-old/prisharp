@@ -3,6 +3,7 @@ export default {
 	name: "Amazon S3",
 	website: "https://aws.amazon.com/s3",
 	category: "Hosting platform",
+	brand: "amazon",
 	icon: "aws",
 	implies: ["aws"],
 	signals: [

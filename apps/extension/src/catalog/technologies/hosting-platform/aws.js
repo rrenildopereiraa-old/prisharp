@@ -3,6 +3,7 @@ export default {
 	name: "Amazon Web Services",
 	website: "https://aws.amazon.com",
 	category: "Hosting platform",
+	brand: "amazon",
 	signals: [
 		// Elastic Load Balancing names itself: awselb/2.0 for an
 		// Application Load Balancer, awselb for a Classic one
