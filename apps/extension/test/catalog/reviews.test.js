@@ -61,3 +61,33 @@ test("the review counts a Shopify theme keeps are not the review apps", () => {
 		assert.ok(!found.includes(name), `${name} in ${found.join(", ")}`);
 	}
 });
+
+test("Foursixty from its gallery script, Klaviyo Reviews from its app's flag", () => {
+	finds([
+		{
+			name: "Foursixty",
+			page: {
+				resources: ["https://foursixty.com/media/scripts/fs.embed.v2.5.js"],
+			},
+		},
+		{
+			name: "Klaviyo Reviews",
+			page: {
+				html: "<script> window.klaviyoReviewsProductDesignMode = false </script>",
+			},
+		},
+	]);
+	// Klaviyo's sign-up forms alone are not its reviews
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://static.klaviyo.com/onsite/js/XqQ9Vp/klaviyo.js?company_id=XqQ9Vp",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("Klaviyo"));
+	assert.ok(!found.includes("Klaviyo Reviews"));
+});

@@ -2,6 +2,7 @@
 export default [
 	"trustpilot",
 	"yotpo",
+	"klaviyo-reviews",
 	"loox",
 	"okendo",
 	"stamped",
@@ -9,4 +10,5 @@ export default [
 	"judgeme",
 	"bazaarvoice",
 	"powerreviews",
+	"foursixty",
 ];

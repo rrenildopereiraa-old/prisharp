@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { names, page, scripts } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("Swiper, from the class it adds to a carousel it starts", () => {
 	const found = names(
@@ -119,4 +119,21 @@ test("Tom Select, SlimSelect and noUiSlider, from what they put on the elements 
 	const plain = on({ classes: ["ts-control", "ss-main", "noUi-target"] });
 	for (const name of ["Tom Select", "SlimSelect", "noUiSlider"])
 		assert.ok(!plain.includes(name), name);
+});
+
+test("Jetboost from its script on a Webflow site", () => {
+	finds([
+		{
+			name: "Jetboost",
+			page: { resources: ["https://cdn.jetboost.io/jetboost.js"] },
+		},
+	]);
+	// a link to its site is not the script
+	const found = names(
+		detect(
+			page({ resources: ["https://www.jetboost.io/pricing"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Jetboost"));
 });

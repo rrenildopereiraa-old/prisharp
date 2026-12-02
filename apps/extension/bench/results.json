@@ -41,6 +41,9 @@
 			],
 			"wappalyzer": [
 				{
+					"name": "Base UI"
+				},
+				{
 					"name": "Next.js"
 				},
 				{
@@ -123,6 +126,9 @@
 					"version": "3.6.5"
 				},
 				{
+					"name": "Google Analytics"
+				},
+				{
 					"name": "Next.js",
 					"version": "14.2.32"
 				},
@@ -184,25 +190,7 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Algolia"
-				},
-				{
-					"name": "Cloudflare"
-				},
-				{
 					"name": "Framer Motion"
-				},
-				{
-					"name": "Google Cloud"
-				},
-				{
-					"name": "Google Cloud CDN"
-				},
-				{
-					"name": "HTTP/3"
-				},
-				{
-					"name": "Linkedin Insight Tag"
 				},
 				{
 					"name": "MobX"
@@ -225,9 +213,6 @@
 				},
 				{
 					"name": "React"
-				},
-				{
-					"name": "Sanity"
 				},
 				{
 					"name": "Sentry"
@@ -391,16 +376,10 @@
 			],
 			"wappalyzer": [
 				{
-					"name": "Algolia"
-				},
-				{
 					"name": "Amazon Web Services"
 				},
 				{
 					"name": "Base UI"
-				},
-				{
-					"name": "Cloudflare"
 				},
 				{
 					"name": "core-js",
@@ -419,12 +398,6 @@
 				},
 				{
 					"name": "Google Tag Manager"
-				},
-				{
-					"name": "hCaptcha"
-				},
-				{
-					"name": "Linkedin Ads"
 				},
 				{
 					"name": "Linkedin Insight Tag"
@@ -482,9 +455,6 @@
 				},
 				{
 					"name": "Twitter Ads"
-				},
-				{
-					"name": "Vercel"
 				}
 			]
 		},
@@ -661,9 +631,6 @@
 					"name": "Google Tag Manager"
 				},
 				{
-					"name": "hCaptcha"
-				},
-				{
 					"name": "Lucide"
 				},
 				{
@@ -705,9 +672,6 @@
 				},
 				{
 					"name": "Tailwind CSS"
-				},
-				{
-					"name": "Vercel"
 				}
 			]
 		},
@@ -1585,6 +1549,9 @@
 					"name": "Shop Pay"
 				},
 				{
+					"name": "Apple Pay"
+				},
+				{
 					"name": "Google Analytics"
 				},
 				{
@@ -1810,6 +1777,9 @@
 					"name": "Global-e"
 				},
 				{
+					"name": "Yotpo Loyalty"
+				},
+				{
 					"name": "Vue",
 					"version": "3.5.38"
 				},
@@ -1844,6 +1814,9 @@
 					"name": "PayPal"
 				},
 				{
+					"name": "Venmo"
+				},
+				{
 					"name": "Klarna"
 				},
 				{
@@ -1851,6 +1824,9 @@
 				},
 				{
 					"name": "Shop Pay"
+				},
+				{
+					"name": "Apple Pay"
 				},
 				{
 					"name": "Google Analytics"
@@ -1914,7 +1890,13 @@
 					"name": "Yotpo"
 				},
 				{
+					"name": "Klaviyo Reviews"
+				},
+				{
 					"name": "Bazaarvoice"
+				},
+				{
+					"name": "Foursixty"
 				},
 				{
 					"name": "Klaviyo"
@@ -2379,7 +2361,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
 				},
 				{
 					"name": "PhotoSwipe"
@@ -2460,6 +2442,9 @@
 					"name": "Concert"
 				},
 				{
+					"name": "Admiral"
+				},
+				{
 					"name": "Zephr",
 					"version": "1.9.1"
 				},
@@ -2509,7 +2494,7 @@
 				},
 				{
 					"name": "core-js",
-					"version": "3.36.1"
+					"version": "2.5.7"
 				},
 				{
 					"name": "Criteo"
@@ -2525,9 +2510,6 @@
 					"version": "2.9.441"
 				},
 				{
-					"name": "Fastly"
-				},
-				{
 					"name": "Google Analytics",
 					"version": "GA4"
 				},
@@ -2539,9 +2521,6 @@
 				},
 				{
 					"name": "Headless UI"
-				},
-				{
-					"name": "HTTP/3"
 				},
 				{
 					"name": "Index Exchange"
@@ -2606,9 +2585,6 @@
 					"name": "SHE Media"
 				},
 				{
-					"name": "Shopify"
-				},
-				{
 					"name": "Tailwind CSS"
 				},
 				{
@@ -2622,10 +2598,6 @@
 				},
 				{
 					"name": "Twitter Ads"
-				},
-				{
-					"name": "Varnish",
-					"version": "1.1"
 				},
 				{
 					"name": "Vox Media"
@@ -2747,16 +2719,10 @@
 					"version": "3.10.2"
 				},
 				{
-					"name": "CUE"
-				},
-				{
 					"name": "Cxense"
 				},
 				{
 					"name": "DoubleClick Floodlight"
-				},
-				{
-					"name": "Fastly"
 				},
 				{
 					"name": "Font Awesome"
@@ -2774,10 +2740,10 @@
 					"name": "Google Tag Manager"
 				},
 				{
-					"name": "HTTP/3"
+					"name": "Integral Ad Science"
 				},
 				{
-					"name": "Integral Ad Science"
+					"name": "Kaltura"
 				},
 				{
 					"name": "mParticle"
@@ -2830,15 +2796,15 @@
 				},
 				{
 					"name": "Turbopack"
-				},
-				{
-					"name": "Varnish",
-					"version": "1.1"
 				}
 			]
 		},
 		"https://www.theguardian.com/": {
 			"prisharp": [
+				{
+					"name": "Svelte",
+					"version": "5"
+				},
 				{
 					"name": "Preact"
 				},
@@ -2848,6 +2814,10 @@
 				},
 				{
 					"name": "Day.js"
+				},
+				{
+					"name": "Polyfill.io",
+					"version": "3.111.0"
 				},
 				{
 					"name": "Emotion"
@@ -2884,10 +2854,16 @@
 					"name": "Preact"
 				},
 				{
+					"name": "Priority Hints"
+				},
+				{
 					"name": "PWA"
 				},
 				{
 					"name": "RSS"
+				},
+				{
+					"name": "Svelte"
 				}
 			]
 		},
@@ -2966,6 +2942,9 @@
 				},
 				{
 					"name": "Google Ads"
+				},
+				{
+					"name": "Admiral"
 				},
 				{
 					"name": "Cloudflare Turnstile"
@@ -3092,9 +3071,6 @@
 				},
 				{
 					"name": "Sailthru"
-				},
-				{
-					"name": "Shopify"
 				},
 				{
 					"name": "Twitter Emoji (Twemoji)"
@@ -3264,9 +3240,6 @@
 					"name": "Boomerang"
 				},
 				{
-					"name": "cdnjs"
-				},
-				{
 					"name": "Cloudflare"
 				},
 				{
@@ -3293,8 +3266,7 @@
 					"name": "Gladly"
 				},
 				{
-					"name": "Google Analytics",
-					"version": "GA4"
+					"name": "Google Analytics"
 				},
 				{
 					"name": "Google Publisher Tag"
@@ -3307,6 +3279,9 @@
 				},
 				{
 					"name": "HTTP/3"
+				},
+				{
+					"name": "Index Exchange"
 				},
 				{
 					"name": "Integral Ad Science"
@@ -3348,7 +3323,7 @@
 					"name": "Priority Hints"
 				},
 				{
-					"name": "reCAPTCHA"
+					"name": "PubMatic"
 				},
 				{
 					"name": "Reddit Ads"
@@ -3358,6 +3333,9 @@
 				},
 				{
 					"name": "RSS"
+				},
+				{
+					"name": "Rubicon Project"
 				},
 				{
 					"name": "Sailthru"
@@ -3384,6 +3362,9 @@
 				{
 					"name": "Treasure Data",
 					"version": "2.2.0"
+				},
+				{
+					"name": "TripleLift"
 				},
 				{
 					"name": "Twitter Ads"
@@ -3725,7 +3706,7 @@
 			"prisharp": [
 				{
 					"name": "React Router",
-					"version": "7.18.2"
+					"version": "7.18.7"
 				},
 				{
 					"name": "React"
@@ -3871,7 +3852,7 @@
 				},
 				{
 					"name": "React Router",
-					"version": "7.18.2"
+					"version": "7.18.7"
 				},
 				{
 					"name": "Reddit Ads"
@@ -4056,10 +4037,10 @@
 					"name": "Google Tag Manager"
 				},
 				{
-					"name": "HubSpot"
+					"name": "HTTP/3"
 				},
 				{
-					"name": "Linkedin Insight Tag"
+					"name": "HubSpot"
 				},
 				{
 					"name": "Open Graph"
@@ -4102,6 +4083,9 @@
 				{
 					"name": "Swiper",
 					"version": "11.2.10"
+				},
+				{
+					"name": "Jetboost"
 				},
 				{
 					"name": "Google Fonts"

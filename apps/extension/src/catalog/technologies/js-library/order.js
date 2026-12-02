@@ -32,4 +32,5 @@ export default [
 	"choices",
 	"sortablejs",
 	"dropzone",
+	"polyfill-io",
 ];

@@ -2,6 +2,7 @@
 export default [
 	"stripe",
 	"paypal",
+	"venmo",
 	"lemon-squeezy",
 	"paddle",
 	"polar",
@@ -17,4 +18,5 @@ export default [
 	"recharge",
 	"chargebee",
 	"shop-pay",
+	"apple-pay",
 ];

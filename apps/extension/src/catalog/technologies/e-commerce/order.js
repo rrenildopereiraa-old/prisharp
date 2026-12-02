@@ -11,4 +11,5 @@ export default [
 	"rebuy",
 	"nosto",
 	"global-e",
+	"yotpo-loyalty",
 ];

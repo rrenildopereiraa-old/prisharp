@@ -24,6 +24,7 @@ const marks = {
 	antdesign: "siAntdesign",
 	apache: "siApache",
 	apple: "siApple",
+	applepay: "siApplepay",
 	astro: "siAstro",
 	auth0: "siAuth0",
 	backbonedotjs: "siBackbonedotjs",
@@ -216,6 +217,7 @@ const marks = {
 	unpkg: "siUnpkg",
 	v0: "siV0",
 	vaadin: "siVaadin",
+	venmo: "siVenmo",
 	vercel: "siVercel",
 	vimeo: "siVimeo",
 	vite: "siVite",
@@ -431,6 +433,12 @@ const icons = {
 // - Drift, found by the crawl of the top 10,000 sites: drift.com redirects to
 //   Salesloft, which owns it, so it shows the icon salesloft.com serves, the
 //   same in both themes.
+// - Missed in the head-to-head with Wappalyzer: Admiral, the drawing
+//   getadmiral.com serves; Foursixty and Jetboost, the largest PNG each
+//   site serves, cut down to 128px. Polyfill.io's domain was sold and its
+//   project has no logo, so it is its initial, in the panel's ink. Apple Pay
+//   and Venmo come from Simple Icons, and Klaviyo Reviews and Yotpo Loyalty
+//   show their makers' marks.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -438,6 +446,7 @@ const local = {
 	accessibe: false,
 	ace: false,
 	"ad-lightning": false,
+	admiral: false,
 	affirm: false,
 	aioseo: false,
 	"amazon-ads": false,
@@ -514,6 +523,7 @@ const local = {
 	fontsource: false,
 	forter: false,
 	foundation: false,
+	foursixty: false,
 	freestar: false,
 	fullstory: false,
 	fumadocs: true,
@@ -543,6 +553,7 @@ const local = {
 	intellimize: false,
 	isotope: false,
 	iubenda: false,
+	jetboost: false,
 	jetpack: false,
 	jivochat: false,
 	jotform: false,
@@ -608,6 +619,7 @@ const local = {
 	photoswipe: false,
 	piano: false,
 	"pico-css": false,
+	"polyfill-io": true,
 	poool: false,
 	popper: false,
 	postscript: false,

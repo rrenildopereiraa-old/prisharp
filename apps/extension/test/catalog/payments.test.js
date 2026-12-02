@@ -129,3 +129,35 @@ test("Razorpay, from its checkout", () => {
 	);
 	assert.ok(!found.includes("Razorpay"));
 });
+
+test("Apple Pay and Venmo from a Shopify shop's checkout settings", () => {
+	finds([
+		{
+			name: "Apple Pay",
+			page: { dom: { "script#apple-pay-shop-capabilities|": true } },
+		},
+		{ name: "Apple Pay", page: { dom: { "apple-pay-button|": true } } },
+		{
+			name: "Venmo",
+			page: { dom: { "[data-venmo-supported='true']|": true } },
+		},
+		{
+			name: "Venmo",
+			page: {
+				resources: [
+					"https://www.paypal.com/sdk/js?client-id=abc&enable-funding=venmo,paylater",
+				],
+			},
+		},
+	]);
+	// a shop whose PayPal settings say no Venmo, as allbirds.com's do
+	const found = names(
+		detect(
+			page({
+				html: '<div id="shopify-paypal-metadata" data-venmo-supported="false"></div>',
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Venmo"));
+});
