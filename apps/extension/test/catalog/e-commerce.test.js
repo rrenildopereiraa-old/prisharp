@@ -188,3 +188,62 @@ test("Yotpo Loyalty from its loader, apart from Yotpo's reviews", () => {
 	assert.ok(found.includes("Yotpo"));
 	assert.ok(!found.includes("Yotpo Loyalty"));
 });
+
+test("Sylius, Spree and Commerce Layer, from what each shop puts on the page", () => {
+	finds([
+		// bongenie.ch, on Sylius 2
+		{
+			name: "Sylius",
+			page: { dom: { '[data-live-name-value^="sylius_shop:"]|': true } },
+		},
+		// fcnantes.com, on Sylius 1
+		{ name: "Sylius", page: { dom: { "#sylius-cart-button|": true } } },
+		// masoncycles.cc and huckberry.com
+		{
+			name: "Spree",
+			page: {
+				resources: [
+					"https://masoncycles.cc/system/spree/taxons/menu_images/000/000/034/large/DropdownImages_Aspect_Robin.jpg?1731944494",
+				],
+			},
+		},
+		{
+			name: "Spree",
+			page: {
+				resources: [
+					"https://huckberry.imgix.net/spree/products/826202/original/1000259.jpg",
+				],
+			},
+		},
+		// rapha.cc
+		{
+			name: "Commerce Layer",
+			page: { resources: ["https://auth.commercelayer.io/oauth/token"] },
+		},
+	]);
+});
+
+test("pages that only name Sylius, Spree or Commerce Layer show none of them", () => {
+	const shops = ["Sylius", "Spree", "Commerce Layer"];
+	const claims = (overrides) =>
+		names(detect(page(overrides), technologies)).filter((name) =>
+			shops.includes(name),
+		);
+	assert.deepEqual(
+		claims({
+			html: '<p>Built on Sylius, Spree or Commerce Layer.</p><a href="https://commercelayer.io/">Commerce Layer</a>',
+		}),
+		[],
+	);
+	// a blog post about Spree, and Commerce Layer's own site and docs
+	assert.deepEqual(
+		claims({
+			resources: [
+				"https://example.com/blog/spree-commerce-review",
+				"https://commercelayer.io/docs/api/",
+				"https://docs.commercelayer.io/core/api-reference",
+			],
+		}),
+		[],
+	);
+});

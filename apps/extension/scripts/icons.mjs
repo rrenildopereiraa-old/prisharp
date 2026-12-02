@@ -447,6 +447,9 @@ const icons = {
 //   show their makers' marks.
 // - From the owner's list: Dioxus, the icon dioxuslabs.com serves, and
 //   Silverstripe, the one silverstripe.com serves, each cut down to 128px.
+// - Shops from the owner's list, each its own site's icon: Sylius, Spree and
+//   Commerce Layer. Spree's and Commerce Layer's black marks get a second
+//   file in the panel's ink.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -487,6 +490,7 @@ const local = {
 	choices: false,
 	clearbit: false,
 	clicky: true,
+	"commerce-layer": true,
 	complianz: false,
 	comscore: false,
 	concert: true,
@@ -670,6 +674,7 @@ const local = {
 	sortablejs: false,
 	sourcepoint: false,
 	speedcurve: false,
+	spree: true,
 	stackadapt: false,
 	stamped: true,
 	starlight: false,
@@ -681,6 +686,7 @@ const local = {
 	sucuri: false,
 	supertokens: false,
 	survicate: true,
+	sylius: false,
 	"tabler-icons": true,
 	taboola: false,
 	tally: true,
