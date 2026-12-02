@@ -58,29 +58,16 @@
 						<span data-caption>Copy the list</span>
 					</button>
 				</div>
-				<!-- What the site offers beside its technologies, each with a tick
-				     or a cross. Hidden by its setting. -->
-				<section id="offers" hidden aria-labelledby="offers-title">
-					<h2 class="m:0 mt:4 mx:5 fs:xs fw:400">
-						<button
-							id="offers-title"
-							type="button"
-							aria-expanded="false"
-							aria-controls="offers-list"
-							data-fold
-						>
-							<span>What the site offers</span>
-							<span class="fg:1"></span>
-							<span id="offers-count" class="c:hint"></span>
-							<span
-								id="offers-chevron"
-								data-symbol="chevron"
-								class="d:f w:4 h:4 c:hint"
-							></span>
-						</button>
-					</h2>
-					<ul id="offers-list" hidden class="m:0 mx:5 p:0"></ul>
-				</section>
+				<!-- What the site offers opens on a page of its own. Hidden by its
+				     setting. -->
+				<div id="offers-link" hidden class="mt:4 mx:5">
+					<button id="offers-open" type="button" data-next>
+						<span>What the site offers</span>
+						<span class="fg:1"></span>
+						<span id="offers-count" class="c:hint"></span>
+						<span data-symbol="forward" class="d:f w:4 h:4 c:hint"></span>
+					</button>
+				</div>
 				<div class="h:5"></div>
 			</section>
 
@@ -356,6 +343,30 @@
 						>
 					</span>
 				</footer>
+			</section>
+
+			<!-- What the site offers: its Open Graph and share card, feed,
+			     manifest, service worker, sitemap, robots.txt, structured data
+			     and icons, each with a tick or a cross. -->
+			<section id="offers" hidden aria-labelledby="offers-title">
+				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
+					<button id="offers-back" type="button" data-back>
+						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
+						<span>Back</span>
+					</button>
+					<button type="button" data-close data-icon aria-label="Close">
+						<span data-symbol="close" class="d:f w:4 h:4"></span>
+					</button>
+				</header>
+				<h2
+					id="offers-title"
+					class="m:0 mt:4 px:5 ff:sans fs:3xl fw:400 lh:1 ls:-1"
+				>
+					What the site offers
+				</h2>
+				<p id="offers-summary" class="m:0 mt:2 px:5 fs:xs c:hint"></p>
+				<ul id="offers-list" class="m:0 mt:5 mx:5 p:0 btw:1 btc:line"></ul>
+				<div class="h:5"></div>
 			</section>
 		</main>
 	</body>

@@ -16,7 +16,8 @@ const $ = (id) => document.getElementById(id);
 const home = $("home");
 const detail = $("detail");
 const settings = $("settings");
-const pages = [home, detail, settings];
+const offersPage = $("offers");
+const pages = [home, detail, settings, offersPage];
 const status = $("status");
 const list = $("list");
 const grouping = $("grouping");
@@ -28,7 +29,7 @@ const count = $("count");
 const showCopy = $("show-copy");
 const showInspect = $("show-inspect");
 const showOffers = $("show-offers");
-const offersSection = $("offers");
+const offersLink = $("offers-link");
 
 // The tab the popup read, for "Show on page".
 let tabId;
@@ -52,8 +53,8 @@ const BACK_SIZE = " h:8";
 const CELL =
 	"d:f ai:c g:2 w:100% h:8 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
-// The row that folds what the site offers open and shut.
-const FOLD =
+// The row at the foot of the list that opens what the site offers.
+const NEXT =
 	"d:f ai:c g:2 w:100% h:9 px:1 bw:0 btw:1 bbw:1 btc:line bbc:line bg:transparent c:label ff:mono fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
 // The menu that picks how the list is grouped.
@@ -108,8 +109,8 @@ for (const element of document.querySelectorAll("[data-section]")) {
 for (const element of document.querySelectorAll("[data-setting]")) {
 	element.className = SETTING;
 }
-for (const element of document.querySelectorAll("[data-fold]")) {
-	element.className = FOLD;
+for (const element of document.querySelectorAll("[data-next]")) {
+	element.className = NEXT;
 }
 for (const element of document.querySelectorAll("[data-select]")) {
 	element.className = SELECT;
@@ -204,22 +205,33 @@ function go(page, from = "translateY(4px)", change = () => {}) {
 	);
 }
 
-// Back to the list from a technology or the settings, by its button or
-// Escape, with focus on what opened the page.
+// Back, by its button or Escape, with focus on what opened the page: to the
+// list from a technology, the settings or what the site offers, and to what
+// the site offers from one of its items.
 let returnTo = null;
+let offerReturn = null;
+let detailFrom = home;
 
 function goHome() {
 	go(home, "translateX(-16px)");
 	returnTo?.focus();
 }
 
+function goBack() {
+	if (!detail.hidden && detailFrom === offersPage) {
+		go(offersPage, "translateX(-16px)");
+		offerReturn?.focus();
+	} else goHome();
+}
+
 document.addEventListener("keydown", (event) => {
 	if (event.key !== "Escape" || !home.hidden) return;
 	event.preventDefault();
-	goHome();
+	goBack();
 });
-$("back").addEventListener("click", goHome);
+$("back").addEventListener("click", goBack);
 $("settings-back").addEventListener("click", goHome);
+$("offers-back").addEventListener("click", goHome);
 
 const copied = (button, text) => {
 	const caption = button.querySelector("[data-caption]");
@@ -335,7 +347,7 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 
 // The page for one technology, or one thing the site offers: its name and
 // badge, its tags, every match, and a link to learn more.
-function view(tech, { back, badge, tags, heading }, row) {
+function view(tech, { back, badge, tags, heading }, row, from = home) {
 	$("back-label").textContent = back;
 	$("name").textContent = tech.name;
 	$("badge").replaceChildren(badge);
@@ -367,7 +379,9 @@ function view(tech, { back, badge, tags, heading }, row) {
 			].join("\n"),
 		);
 
-	returnTo = row;
+	if (from === home) returnTo = row;
+	else offerReturn = row;
+	detailFrom = from;
 	go(detail, "translateX(16px)");
 	$("back").focus();
 }
@@ -424,6 +438,7 @@ function openOffer(item, row) {
 			heading: "What was found",
 		},
 		row,
+		offersPage,
 	);
 }
 
@@ -485,26 +500,25 @@ async function readOffers() {
 	offerItems = offered(page, tab.favIconUrl);
 	const found = offerItems.filter((item) => item.found).length;
 	$("offers-count").textContent = `${found} of ${offerItems.length}`;
+	$("offers-summary").textContent =
+		`${found} of ${offerItems.length} found on ${hostOf(tab.url)}`;
 	$("offers-list").replaceChildren(...offerItems.map(offerRow));
 	paintOffers();
 }
 
-// What the site offers, folded to one row until it is opened.
-const offersTitle = $("offers-title");
-offersTitle.addEventListener("click", () => {
-	const open = offersTitle.getAttribute("aria-expanded") !== "true";
-	offersTitle.setAttribute("aria-expanded", String(open));
-	$("offers-chevron").replaceChildren(
-		symbol(open ? "chevron-up" : "chevron", "d:b w:100% h:100%"),
-	);
-	resize(() => ($("offers-list").hidden = !open));
+// What the site offers, on its page.
+const offersOpen = $("offers-open");
+offersOpen.addEventListener("click", () => {
+	returnTo = offersOpen;
+	go(offersPage, "translateX(16px)");
+	$("offers-back").focus();
 });
 
 function paintOffers() {
 	const hide = !setting("showOffers") || !offerItems;
-	if (offersSection.hidden === hide) return;
-	if (home.hidden) offersSection.hidden = hide;
-	else resize(() => (offersSection.hidden = hide));
+	if (offersLink.hidden === hide) return;
+	if (home.hidden) offersLink.hidden = hide;
+	else resize(() => (offersLink.hidden = hide));
 }
 
 // A technology in the list: its logo and name, short under its brand,

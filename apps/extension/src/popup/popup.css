@@ -232,6 +232,10 @@ hr {
   flex-shrink: 0;
 }
 
+.fs\:3xl {
+  font-size: 1.875rem;
+}
+
 .fs\:4xl {
   font-size: 2.25rem;
 }
@@ -410,6 +414,10 @@ hr {
 
 .min-w\:4 {
   min-width: 1rem;
+}
+
+.mt\:2 {
+  margin-top: .5rem;
 }
 
 .mt\:3 {
