@@ -1057,6 +1057,38 @@ export const technologies = [
 		],
 	},
 	{
+		id: "sylius",
+		name: "Sylius",
+		website: "https://sylius.com",
+		category: "E-commerce",
+		signals: [
+			// the live components of its shop, in Sylius 2
+			{ dom: '[data-live-name-value^="sylius_shop:"]' },
+			// the cart button of its default shop theme, in Sylius 1
+			{ dom: "#sylius-cart-button" },
+		],
+	},
+	{
+		id: "spree",
+		name: "Spree",
+		website: "https://spreecommerce.org",
+		category: "E-commerce",
+		signals: [
+			// where Spree stores product and category images
+			{ resource: /\/spree\/(?:products|taxons)\// },
+		],
+	},
+	{
+		id: "commerce-layer",
+		name: "Commerce Layer",
+		website: "https://commercelayer.io",
+		category: "E-commerce",
+		signals: [
+			// the sign-in and API a storefront calls from the browser
+			{ resource: /^https:\/\/[\w-]+\.commercelayer\.io\/(?:oauth|api)\// },
+		],
+	},
+	{
 		id: "ecwid",
 		name: "Ecwid",
 		website: "https://www.ecwid.com",
