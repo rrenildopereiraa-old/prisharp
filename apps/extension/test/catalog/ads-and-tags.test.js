@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { finds, names, page } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("Google Tag Manager and CloudFront, from what they load and send", () => {
 	const found = names(
@@ -395,4 +395,30 @@ test("Google AdSense, from the script its ad units load", () => {
 		),
 	);
 	assert.ok(!found.includes("Google AdSense"));
+});
+
+test("Pusher from pusher-js bundled into a site's code, with its version", () => {
+	finds([
+		{
+			name: "Pusher",
+			version: "7.0.3",
+			page: {
+				script: scripts(
+					't=new s("_pusher_script_","Pusher.ScriptReceivers"),u="7.0.3",v=function(){}',
+				),
+			},
+		},
+	]);
+	// a page that allows Pusher's servers in its security policy is not using it
+	const found = names(
+		detect(
+			page({
+				headers: {
+					"content-security-policy": "connect-src wss://*.pusher.com/",
+				},
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.some((name) => name.startsWith("Pusher")));
 });

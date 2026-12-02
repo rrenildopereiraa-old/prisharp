@@ -280,3 +280,19 @@ test("EmDash from its media route, and Strapi from its cloud API in a site's cod
 	assert.ok(!found.includes("EmDash"));
 	assert.ok(!found.includes("Strapi"));
 });
+
+test("EmDash from the variable its image captions are styled from", () => {
+	finds([
+		{
+			name: "EmDash",
+			page: {
+				css: ".emdash-image[data-astro-cid-lw3pooj5] figcaption[data-astro-cid-lw3pooj5]{color:var(--emdash-caption-color,var(--color-muted,#666))}",
+			},
+		},
+	]);
+	// a site's own class for an em dash is not the CMS
+	const found = names(
+		detect(page({ css: ".emdash{margin:0 .1em}.emdash-code{}" }), technologies),
+	);
+	assert.ok(!found.includes("EmDash"));
+});

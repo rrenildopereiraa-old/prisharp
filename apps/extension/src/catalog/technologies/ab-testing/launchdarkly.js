@@ -9,5 +9,11 @@ export default {
 			resource:
 				/\/\/(?:app|clientsdk|clientstream|events)\.launchdarkly\.com\//,
 		},
+		// its SDK bundled into a site's code: the name of one of its errors,
+		// which minifiers keep. A busy page can stop listing its requests.
+		{
+			script: /["'`]LaunchDarklyInvalidEnvironmentIdError["'`]/,
+			label: "its SDK's error names",
+		},
 	],
 };
