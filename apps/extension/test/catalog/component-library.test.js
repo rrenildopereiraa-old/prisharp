@@ -215,3 +215,49 @@ test("Radix UI from the attributes its code writes, before any part opens", () =
 	// a link to its docs is not its code
 	assert.ok(!on('const docs="radix-ui.com/primitives"').includes("Radix UI"));
 });
+
+test("Radix UI from the variables its menus set, read by a site's styles", () => {
+	finds([
+		{
+			name: "Radix UI",
+			page: {
+				css: ".menu{transform-origin:var(--radix-dropdown-menu-content-transform-origin);max-height:var(--radix-dropdown-menu-content-available-height)}",
+			},
+		},
+	]);
+	// tw-animate-css names the accordion's height on sites with no Radix
+	const found = names(
+		detect(
+			page({
+				css: "@keyframes accordion-down{from{height:0}to{height:var(--radix-accordion-content-height,var(--bits-accordion-content-height,auto))}}",
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Radix UI"), found.join(", "));
+});
+
+test("shadcn/ui from its slot names in a site's code", () => {
+	finds([
+		{
+			name: "shadcn/ui",
+			page: {
+				css: "/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */",
+				script: scripts(
+					'(0,n.jsx)("div",{ref:s,"data-slot":"alert-description",className:(0,l.cn)("text-sm")})',
+				),
+			},
+		},
+	]);
+	// HeroUI's slots have names of their own
+	const found = names(
+		detect(
+			page({
+				css: "/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */",
+				script: scripts('{"data-slot":"description",className:t}'),
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("shadcn/ui"), found.join(", "));
+});

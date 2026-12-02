@@ -11,6 +11,9 @@
 export async function collect(probes) {
 	const timeout = 2500;
 	const textLimit = 400_000;
+	// all the stylesheets' text together: a site split into dozens of small
+	// chunks still fits, and one with a few huge ones stops here
+	const cssLimit = 3_000_000;
 
 	// The page's scripts share this world, and some put a property of their
 	// own on an element under a DOM name, as GoodRx does with
@@ -302,10 +305,12 @@ export async function collect(probes) {
 		.catch(() => {});
 
 	// Comments such as `/*! tailwindcss v4 */` never reach the CSSOM, so read
-	// the stylesheets as text.
+	// the stylesheets as text. Sites that split their CSS into many chunks,
+	// such as Notion with 46, can keep a library's in any of them.
 	const stylesheets = [...document.querySelectorAll('link[rel~="stylesheet"]')]
 		.map((link) => link.href)
-		.slice(0, 8);
+		.filter((href, index, all) => href && all.indexOf(href) === index)
+		.slice(0, 80);
 	const inlineStyles = [...document.querySelectorAll("style")]
 		.map((style) => style.textContent)
 		.join("\n");
@@ -331,13 +336,22 @@ export async function collect(probes) {
 			.map((entry) => entry.name),
 	]
 		.filter((src, index, all) => src && all.indexOf(src) === index)
-		.slice(0, 40);
+		// v0.app loads 106; a library bundled late can sit in any of them
+		.slice(0, 120);
 
-	const [css, sources] = await Promise.all([
+	const [texts, sources] = await Promise.all([
 		Promise.all(stylesheets.map((href) => fetchText(href))),
 		Promise.all(scripts.map((src) => fetchText(src, 2_000_000))),
 		headersRequest,
 	]);
+
+	// in the page's order, until the stylesheets' share is used up
+	let room = cssLimit;
+	const css = texts.map((text) => {
+		const kept = text.slice(0, room);
+		room -= kept.length;
+		return kept;
+	});
 
 	// Scripts are matched here, so megabytes of code never leave the page.
 	const script = {};

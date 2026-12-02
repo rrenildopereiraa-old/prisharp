@@ -20,6 +20,7 @@
 		"Vite": "right"
 	},
 	"https://bolt.new/": {
+		"Base UI": "right",
 		"Campaign Manager 360": "wrong",
 		"Cloudflare": "right",
 		"Goober": "right",
@@ -159,6 +160,7 @@
 	"https://supabase.com/": {
 		"Base UI": "right",
 		"Google Analytics": "right",
+		"hCaptcha": "wrong",
 		"Microsoft Advertising": "right",
 		"Monaco Editor": "wrong",
 		"Motion": "right",
@@ -255,6 +257,7 @@
 		"PayPal": "right",
 		"React": "right",
 		"Shop Pay": "right",
+		"Vite": "right",
 		"Webpack": "right"
 	},
 	"https://www.bbc.com/": {
@@ -276,7 +279,8 @@
 		"RxJS": "wrong",
 		"Shopify": "wrong",
 		"Sourcepoint": "right",
-		"Taboola": "wrong"
+		"Taboola": "wrong",
+		"Varnish": "right"
 	},
 	"https://www.etsy.com/": {
 		"Varnish": "right"
@@ -340,12 +344,14 @@
 		"Zipkin": "right"
 	},
 	"https://www.notion.com/": {
+		"Algolia": "wrong",
 		"Amazon Web Services": "right",
-		"Base UI": "wrong",
+		"Base UI": "right",
 		"Campaign Manager 360": "wrong",
 		"Cloudflare": "right",
 		"Contentful": "right",
 		"Google Ads": "right",
+		"hCaptcha": "wrong",
 		"Naver Analytics": "right",
 		"OpenAI Ads Measurement Pixel": "right",
 		"PyScript": "wrong",

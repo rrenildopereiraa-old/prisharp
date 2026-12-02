@@ -6,5 +6,9 @@ export default {
 	category: "CMS",
 	icon: "cloudflare",
 	// the route it serves a site's media and content from
-	signals: [{ resource: /\/_emdash\/api\// }],
+	signals: [
+		{ resource: /\/_emdash\/api\// },
+		// the variable its image component's caption is styled from
+		{ css: /var\(--emdash-caption-color\b/ },
+	],
 };

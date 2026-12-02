@@ -269,3 +269,23 @@ test("look-alikes of these libraries are not them", () => {
 	])
 		assert.ok(!found.some((one) => one.startsWith(name)), name);
 });
+
+test("KaTeX from its own stylesheet, not a site's styles for its output", () => {
+	const found = (css) => names(detect(page({ css }), technologies));
+	assert.ok(
+		found(
+			"@font-face{font-display:block;font-family:KaTeX_AMS;font-style:normal}",
+		).includes("KaTeX"),
+	);
+	assert.ok(
+		found(
+			'.katex{font:normal 1.21em KaTeX_Main,"Times New Roman",serif}',
+		).includes("KaTeX"),
+	);
+	// lovable.dev styles KaTeX's output in its chat, with no KaTeX on the page
+	assert.ok(
+		!found(
+			".prose-chat .katex-display{overscroll-behavior-x:contain}",
+		).includes("KaTeX"),
+	);
+});

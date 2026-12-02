@@ -13,5 +13,11 @@ export default {
 		{ dom: "[data-slot='button'], [data-slot='card']", weight: 50 },
 		// its theme, set or read: a large stylesheet can end past what is read
 		{ css: /--popover-foreground[:)]/, weight: 50 },
+		// slot names only shadcn/ui writes, in its components' code
+		{
+			script:
+				/["'`]data-slot["'`]\s*:\s*["'`](?:alert-description|scroll-area-content|dropdown-menu-trigger|dialog-content|navigation-menu)["'`]/,
+			label: "its slot names in its code",
+		},
 	],
 };

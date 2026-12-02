@@ -880,7 +880,11 @@ export const technologies = [
 		category: "CMS",
 		icon: "cloudflare",
 		// the route it serves a site's media and content from
-		signals: [{ resource: /\/_emdash\/api\// }],
+		signals: [
+			{ resource: /\/_emdash\/api\// },
+			// the variable its image component's caption is styled from
+			{ css: /var\(--emdash-caption-color\b/ },
+		],
 	},
 	// E-commerce
 	{
@@ -1640,7 +1644,13 @@ export const technologies = [
 		website: "https://katex.org",
 		npm: "katex",
 		category: "JS library",
-		signals: [{ dom: ".katex" }, { css: /\.katex(?:-display)?\s*\{/ }],
+		signals: [
+			{ dom: ".katex" },
+			// its own stylesheet: the fonts it ships and the rule that sets them.
+			// A site's styles for its output, such as ".chat .katex-display", are
+			// not KaTeX on the page.
+			{ css: /font-family:\s*["']?KaTeX_|(?:^|[}\s])\.katex\s*\{\s*font:/ },
+		],
 	},
 	{
 		id: "instant-page",
@@ -2117,6 +2127,13 @@ export const technologies = [
 					/["'`]data-radix-(?:collection-item|popper-content-wrapper|focus-guard)["'`]/,
 				label: "a data-radix- attribute in its code",
 			},
+			// the size and origin its menus and popovers set on what they open,
+			// read by the site's own styles. Not the accordion's height: the
+			// tw-animate-css keyframes name it on sites with no Radix at all.
+			{
+				css: /var\(--radix-(?:dropdown-menu|popover|select|tooltip|hover-card|context-menu|menubar)-content-(?:transform-origin|available-(?:height|width))\b/,
+				label: "a --radix- variable in its styles",
+			},
 		],
 	},
 	{
@@ -2142,6 +2159,12 @@ export const technologies = [
 			{ dom: "[data-slot='button'], [data-slot='card']", weight: 50 },
 			// its theme, set or read: a large stylesheet can end past what is read
 			{ css: /--popover-foreground[:)]/, weight: 50 },
+			// slot names only shadcn/ui writes, in its components' code
+			{
+				script:
+					/["'`]data-slot["'`]\s*:\s*["'`](?:alert-description|scroll-area-content|dropdown-menu-trigger|dialog-content|navigation-menu)["'`]/,
+				label: "its slot names in its code",
+			},
 		],
 	},
 	{
@@ -3386,6 +3409,13 @@ export const technologies = [
 		signals: [
 			{ js: "Pusher.VERSION", version: true },
 			{ resource: /\/\/js\.pusher\.com\/(\d+\.\d+(?:\.\d+)?)\// },
+			// pusher-js bundled into a site's code: the name it gives the scripts
+			// it loads, then its version
+			{
+				script:
+					/["'`]Pusher\.ScriptReceivers["'`]\)(?:,\s*\w+\s*=\s*["'`](\d+\.\d+\.\d+)["'`])?/,
+				label: "pusher-js in its code",
+			},
 		],
 	},
 	// Authentication
@@ -4383,6 +4413,12 @@ export const technologies = [
 				resource:
 					/\/\/(?:app|clientsdk|clientstream|events)\.launchdarkly\.com\//,
 			},
+			// its SDK bundled into a site's code: the name of one of its errors,
+			// which minifiers keep. A busy page can stop listing its requests.
+			{
+				script: /["'`]LaunchDarklyInvalidEnvironmentIdError["'`]/,
+				label: "its SDK's error names",
+			},
 		],
 	},
 	{
@@ -5206,7 +5242,16 @@ export const technologies = [
 			{ script: /["'`]X-TYPESENSE-API-KEY["'`]/ },
 			{ resource: /\.typesense\.net\// },
 		],
-		signals: [{ dom: ".DocSearch-Button, .DocSearch" }, { css: /--docsearch-/ }],
+		signals: [
+			{ dom: ".DocSearch-Button, .DocSearch" },
+			{ css: /--docsearch-/ },
+			// the keys on its search button, as its React code writes them, for a
+			// site that draws a button of its own and opens DocSearch's modal
+			{
+				script: /["'`]DocSearch-Button-Key DocSearch-Button-Key--pressed["'`]/,
+				label: "its search button's code",
+			},
+		],
 	},
 	{
 		id: "orama",

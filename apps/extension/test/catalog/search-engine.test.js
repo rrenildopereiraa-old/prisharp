@@ -291,3 +291,21 @@ test("shop search, reviews and chat, from the scripts they load", () => {
 		},
 	]);
 });
+
+// tailwindcss.com draws a search button of its own and opens DocSearch's
+// modal from its code, so the page at rest has no DocSearch element
+test("Algolia DocSearch from its search button's code", () => {
+	const found = (text) =>
+		names(detect(page({ script: scripts(text) }), technologies));
+	assert.ok(
+		found(
+			'r.default.createElement("kbd",{className:a?"DocSearch-Button-Key DocSearch-Button-Key--pressed":"DocSearch-Button-Key"},n)',
+		).includes("Algolia DocSearch"),
+	);
+	// a site's own button that borrows the class name is not DocSearch
+	assert.ok(
+		!found('h("kbd",{className:"DocSearch-Button-Key"})').includes(
+			"Algolia DocSearch",
+		),
+	);
+});

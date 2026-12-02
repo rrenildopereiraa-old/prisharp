@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { finds, names, page } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("A/B testing tools, from their snippets", () => {
 	finds([
@@ -87,4 +87,26 @@ test("Kameleoon, from its engine and the API it sets", () => {
 		),
 	);
 	assert.ok(!found.includes("Kameleoon"));
+});
+
+// bolt.new bundles the SDK, and its page lists too many requests for the
+// browser to keep the one to LaunchDarkly
+test("LaunchDarkly from its SDK's error names in a site's code", () => {
+	finds([
+		{
+			name: "LaunchDarkly",
+			page: {
+				script: scripts(
+					"Mt=e(`LaunchDarklyUnexpectedResponseError`),Nt=e(`LaunchDarklyInvalidEnvironmentIdError`),Lt=e(`LaunchDarklyInvalidUserError`)",
+				),
+			},
+		},
+	]);
+	const found = names(
+		detect(
+			page({ script: scripts('const blog="LaunchDarkly feature flags"') }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("LaunchDarkly"));
 });
