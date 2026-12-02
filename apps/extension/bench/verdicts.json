@@ -148,6 +148,8 @@
 		"PostHog": "right",
 		"Radix UI": "right",
 		"React Aria": "right",
+		"RxJS": "wrong",
+		"Snowplow": "wrong",
 		"Vercel": "right"
 	},
 	"https://stripe.com/": {
@@ -183,6 +185,7 @@
 		"Vercel": "right"
 	},
 	"https://techcrunch.com/": {
+		"Adform": "ignore",
 		"Admiral": "right",
 		"Amazon Ads": "ignore",
 		"Bidmatic": "wrong",
@@ -190,13 +193,18 @@
 		"DoubleClick for Publishers (DFP)": "right",
 		"Google Ads": "right",
 		"Google AdSense": "right",
+		"GumGum": "ignore",
 		"HubSpot Forms": "right",
 		"HUMAN": "right",
 		"Index Exchange": "ignore",
 		"LiveIntent": "ignore",
+		"Magnite": "ignore",
 		"PubMatic": "ignore",
+		"RxJS": "right",
 		"Sailthru": "right",
 		"Shopify": "wrong",
+		"StackAdapt": "ignore",
+		"The Trade Desk": "ignore",
 		"Twitter Emoji (Twemoji)": "right",
 		"web-vitals": "right",
 		"Webpack": "right",
@@ -216,7 +224,7 @@
 	"https://vercel.com/": {
 		"Base UI": "right",
 		"Next.js App Router": "right",
-		"Payload CMS": "right",
+		"Payload": "right",
 		"Radix UI": "right",
 		"Sift": "right",
 		"Vercel": "right",

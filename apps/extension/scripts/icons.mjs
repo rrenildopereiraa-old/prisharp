@@ -37,6 +37,7 @@ const marks = {
 	bulma: "siBulma",
 	"bunny-fonts": "siBunnydotnet",
 	buysellads: "siBuysellads",
+	caddy: "siCaddy",
 	calendly: "siCalendly",
 	"campaign-manager-360": "siGooglecampaignmanager360",
 	chakraui: "siChakraui",
@@ -49,6 +50,7 @@ const marks = {
 	codesandbox: "siCodesandbox",
 	contentful: "siContentful",
 	contentstack: "siContentstack",
+	craftcms: "siCraftcms",
 	d3: "siD3",
 	daisyui: "siDaisyui",
 	datadog: "siDatadog",
@@ -121,6 +123,7 @@ const marks = {
 	laravel: "siLaravel",
 	leaflet: "siLeaflet",
 	lemonsqueezy: "siLemonsqueezy",
+	leptos: "siLeptos",
 	lit: "siLit",
 	livechat: "siLivechat",
 	livewire: "siLivewire",
@@ -150,6 +153,7 @@ const marks = {
 	openlayers: "siOpenlayers",
 	osano: "siOsano",
 	paddle: "siPaddle",
+	payloadcms: "siPayloadcms",
 	paypal: "siPaypal",
 	phoenixframework: "siPhoenixframework",
 	phosphor: "siPhosphoricons",
@@ -196,6 +200,7 @@ const marks = {
 	splunk: "siSplunk",
 	square: "siSquare",
 	squarespace: "siSquarespace",
+	statamic: "siStatamic",
 	stimulus: "siStimulus",
 	storyblok: "siStoryblok",
 	strapi: "siStrapi",
@@ -212,6 +217,7 @@ const marks = {
 	typeform: "siTypeform",
 	uikit: "siUikit",
 	umami: "siUmami",
+	umbraco: "siUmbraco",
 	underscoredotjs: "siUnderscoredotjs",
 	unocss: "siUnocss",
 	unpkg: "siUnpkg",
@@ -439,6 +445,8 @@ const icons = {
 //   project has no logo, so it is its initial, in the panel's ink. Apple Pay
 //   and Venmo come from Simple Icons, and Klaviyo Reviews and Yotpo Loyalty
 //   show their makers' marks.
+// - From the owner's list: Dioxus, the icon dioxuslabs.com serves, and
+//   Silverstripe, the one silverstripe.com serves, each cut down to 128px.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -499,6 +507,7 @@ const local = {
 	dayjs: false,
 	demandbase: false,
 	didomi: false,
+	dioxus: false,
 	divi: false,
 	doofinder: false,
 	doubleverify: false,
@@ -651,6 +660,7 @@ const local = {
 	sezzle: false,
 	shopmy: false,
 	sift: false,
+	silverstripe: false,
 	skimlinks: false,
 	slick: true,
 	"slim-select": false,

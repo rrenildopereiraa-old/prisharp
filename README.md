@@ -8,15 +8,15 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 569 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 577 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
-| [App framework](https://prisharp.com/docs/technologies/#app-framework)         | 18           |
+| [App framework](https://prisharp.com/docs/technologies/#app-framework)         | 20           |
 | [Site generator](https://prisharp.com/docs/technologies/#site-generator)       | 15           |
 | [Server framework](https://prisharp.com/docs/technologies/#server-framework)   | 7            |
 | [Website builder](https://prisharp.com/docs/technologies/#website-builder)     | 8            |
-| [CMS](https://prisharp.com/docs/technologies/#cms)                             | 17           |
+| [CMS](https://prisharp.com/docs/technologies/#cms)                             | 22           |
 | [E-commerce](https://prisharp.com/docs/technologies/#e-commerce)               | 12           |
 | [WordPress plugin](https://prisharp.com/docs/technologies/#wordpress-plugin)   | 10           |
 | [AI builder](https://prisharp.com/docs/technologies/#ai-builder)               | 5            |
@@ -32,7 +32,7 @@ Prisharp detects 569 technologies in 43 categories. Open one to see them all on 
 | [Build tool](https://prisharp.com/docs/technologies/#build-tool)               | 5            |
 | [Hosting platform](https://prisharp.com/docs/technologies/#hosting-platform)   | 18           |
 | [CDN](https://prisharp.com/docs/technologies/#cdn)                             | 14           |
-| [Web server](https://prisharp.com/docs/technologies/#web-server)               | 6            |
+| [Web server](https://prisharp.com/docs/technologies/#web-server)               | 7            |
 | [Backend](https://prisharp.com/docs/technologies/#backend)                     | 3            |
 | [Authentication](https://prisharp.com/docs/technologies/#authentication)       | 11           |
 | [Payments](https://prisharp.com/docs/technologies/#payments)                   | 19           |
