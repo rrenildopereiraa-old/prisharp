@@ -87,8 +87,7 @@ const site = () =>
 
 const byText = (a, b) => String(a).localeCompare(String(b));
 
-const ids = (rows) =>
-	rows.map((row) => (row.tech ? row.tech.id : row.techs.map((t) => t.id)));
+const ids = (techs) => techs.map((tech) => tech.id);
 
 test("grouped by category, a category is a group in the list's order", () => {
 	const found = site();
@@ -98,44 +97,41 @@ test("grouped by category, a category is a group in the list's order", () => {
 		order,
 		[...order].sort((a, b) => a - b),
 	);
-	assert.equal(
-		groups.reduce((sum, group) => sum + group.count, 0),
-		found.length,
+	// every technology once, under its own category
+	assert.deepEqual(
+		groups.flatMap((group) => ids(group.techs)),
+		ids(found),
 	);
-	// two of Google's in Ads & tags share a row; Google Analytics is alone in
-	// Analytics
-	const ads = groups.find((group) => group.label === "Ads & tags");
-	const google = ads.rows.find((row) => row.brand?.id === "google");
-	assert.ok(google.techs.length > 1);
-	const analytics = groups.find((group) => group.label === "Analytics");
-	assert.ok(analytics.rows.some((row) => row.tech?.id === "google-analytics"));
+	for (const group of groups) {
+		assert.ok(group.techs.every((tech) => tech.category === group.label));
+	}
 });
 
 test("grouped by brand, a brand found more than once is a group, the rest Other", () => {
 	const found = site();
 	const groups = grouped(found, brands, "brand");
 	const google = groups.find((group) => group.label === "Google");
-	assert.ok(google.rows.some((row) => row.tech.id === "google-analytics"));
-	assert.ok(google.rows.some((row) => row.tech.id === "google-tag-manager"));
+	assert.equal(google.brand.id, "google");
+	assert.ok(ids(google.techs).includes("google-analytics"));
+	assert.ok(ids(google.techs).includes("google-tag-manager"));
 	assert.equal(groups.at(-1).label, "Other");
 	// every technology once
 	assert.deepEqual(
-		groups.flatMap((group) => ids(group.rows)).sort(byText),
-		found.map((tech) => tech.id).sort(byText),
+		groups.flatMap((group) => ids(group.techs)).sort(byText),
+		ids(found).sort(byText),
 	);
 	// a brand found once is not a group
 	assert.ok(
-		!groups.some((group) => group.count < 2 && group.label !== "Other"),
+		!groups.some((group) => group.techs.length < 2 && group.label !== "Other"),
 	);
 });
 
-test("grouped by none, the list is as found", () => {
+test("grouped by none, the list is as found, with no heading", () => {
 	const found = site();
-	const [only] = grouped(found, brands, "none");
-	assert.deepEqual(
-		ids(only.rows),
-		found.map((tech) => tech.id),
-	);
+	const groups = grouped(found, brands, "none");
+	assert.equal(groups.length, 1);
+	assert.equal(groups[0].label, undefined);
+	assert.deepEqual(ids(groups[0].techs), ids(found));
 });
 
 test("a technology's short name drops its brand's", () => {

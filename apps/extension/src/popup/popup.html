@@ -8,13 +8,13 @@
 		<script type="module" src="popup.js"></script>
 	</head>
 	<!-- Drawn in prisharp.com's style: its serif for names and headings, its
-	     mono for the rest, thin lines between rows and square corners. Three
+	     mono for the rest, thin lines between groups and square corners. Three
 	     pages: the list, one technology, and the settings. Classes for the
 	     repeated parts (icon buttons, text buttons, switches) are set in
 	     popup.js. -->
 	<body class="m:0 w:88 bg:raised c:label ff:mono fs:sm">
 		<main>
-			<section id="home" aria-labelledby="status">
+			<section id="home" aria-label="Technologies">
 				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
 					<span id="host" class="min-w:0 fs:xs c:hint o:h to:e ws:nw"></span>
 					<span class="d:f fs:0">
@@ -31,30 +31,25 @@
 						</button>
 					</span>
 				</header>
-				<h1
-					id="status"
-					role="status"
-					class="d:f ai:b g:3 m:0 mt:6 px:5 ff:sans fs:3xl fw:400 lh:1"
-				>
-					Reading the page…
-				</h1>
-				<!-- How the list is grouped, kept like the settings. -->
-				<div
-					id="grouping"
-					hidden
-					class="d:f ai:c jc:fe g:2 mt:5 mx:5 fs:xs c:hint"
-				>
-					<label for="group">Group by</label>
-					<span class="p:r d:f ai:c">
-						<select id="group" data-select>
-							<option value="category">Category</option>
-							<option value="brand">Brand</option>
-							<option value="none">None</option>
-						</select>
-						<span
-							data-symbol="selector"
-							class="p:a r:1 d:f w:4 h:4 c:hint pe:none"
-						></span>
+				<!-- How many were found, or why nothing is listed, beside the menu
+				     that groups the list, which is kept like the settings. -->
+				<div class="d:f ai:c jc:sb g:2 mt:4 mx:5 min-h:7">
+					<p id="status" role="status" class="m:0 min-w:0 fs:sm c:label">
+						Reading the page…
+					</p>
+					<span id="grouping" hidden class="d:f ai:c g:2 fs:0 fs:xs c:hint">
+						<label for="group">Group by</label>
+						<span class="p:r d:f ai:c">
+							<select id="group" data-select>
+								<option value="category">Category</option>
+								<option value="brand">Brand</option>
+								<option value="none">None</option>
+							</select>
+							<span
+								data-symbol="selector"
+								class="p:a r:1 d:f w:4 h:4 c:hint pe:none"
+							></span>
+						</span>
 					</span>
 				</div>
 				<ul id="list" hidden class="m:0 mt:3 mx:5 p:0 btw:1 btc:line"></ul>
@@ -66,14 +61,25 @@
 				<!-- What the site offers beside its technologies, each with a tick
 				     or a cross. Hidden by its setting. -->
 				<section id="offers" hidden aria-labelledby="offers-title">
-					<h2
-						id="offers-title"
-						class="d:f jc:sb m:0 mt:6 mb:1 px:5 fs:xs fw:400 c:hint"
-					>
-						<span>What the site offers</span>
-						<span id="offers-count"></span>
+					<h2 class="m:0 mt:4 mx:5 fs:xs fw:400">
+						<button
+							id="offers-title"
+							type="button"
+							aria-expanded="false"
+							aria-controls="offers-list"
+							data-fold
+						>
+							<span>What the site offers</span>
+							<span class="fg:1"></span>
+							<span id="offers-count" class="c:hint"></span>
+							<span
+								id="offers-chevron"
+								data-symbol="chevron"
+								class="d:f w:4 h:4 c:hint"
+							></span>
+						</button>
 					</h2>
-					<ul id="offers-list" class="m:0 mx:5 p:0 btw:1 btc:line"></ul>
+					<ul id="offers-list" hidden class="m:0 mx:5 p:0"></ul>
 				</section>
 				<div class="h:5"></div>
 			</section>

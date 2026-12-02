@@ -34,9 +34,9 @@ export function How() {
 					<div className="d:f fd:c g:2">
 						<Heading>How the list is grouped</Heading>
 						<Text>
-							Group by, under the count, lists what was found by category, by
-							brand, or one row each. By brand, Google Analytics and Google Tag
-							Manager sit together under Google.
+							Group by, beside the count, lists what was found by category, by
+							brand, or with no groups. By brand, Google Analytics and Google
+							Tag Manager sit together under Google.
 						</Text>
 					</div>
 					<div className="d:f fd:c g:2">

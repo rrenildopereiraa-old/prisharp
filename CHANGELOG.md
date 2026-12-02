@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A Group by menu under the count in the popup lists what was found by category (the default), by brand, or one row each. By category, the category sits in a left column beside its technologies; by brand, Google Analytics, Google Tag Manager and reCAPTCHA sit together under Google. 20 brands cover 66 technologies, and "Copy the list" as Markdown follows the brand grouping.
+- A Group by menu in the popup lists what was found by category (the default), by brand, or with no groups, two to a row. By brand, Google Analytics, Google Tag Manager and reCAPTCHA sit together under Google. 20 brands cover 66 technologies, and "Copy the list" as Markdown follows the brand grouping.
 - 3 more technologies, found by the crawl of the top 10,000 sites and each checked on the sites it was found on:
   - Email & push: Brevo.
   - Customer support: Drift.
@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The popup no longer shows the count as a large heading: it is a line of small text beside Group by, as the toolbar icon can show it before the popup opens. Rows are lower, with smaller logos, and What the site offers is one row that opens, instead of ten.
 - Starlight shows its own star instead of Astro's mark.
 - A `<link rel="preconnect">` or `dns-prefetch` hint no longer counts as a file the page loaded, so a technology isn't shown just because a page offers to connect to its server early.
 - Slick shows only when its jQuery plugin is on the page. Sites using react-slick, which writes the same class on its carousels, no longer show Slick and jQuery.

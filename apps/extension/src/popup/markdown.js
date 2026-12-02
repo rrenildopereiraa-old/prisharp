@@ -25,10 +25,8 @@ export function markdown(hostname, found, brands = [], by = "none") {
 		by === "brand"
 			? grouped(found, brands, "brand").flatMap((group) =>
 					group.brand
-						? [
-								`- ${text(group.label)}: ${group.rows.map(({ tech }) => link(tech)).join(", ")}`,
-							]
-						: group.rows.map(({ tech }) => `- ${tech.category}: ${link(tech)}`),
+						? [`- ${text(group.label)}: ${group.techs.map(link).join(", ")}`]
+						: group.techs.map((tech) => `- ${tech.category}: ${link(tech)}`),
 				)
 			: found.map((tech) => `- ${tech.category}: ${link(tech)}`);
 	return [`**${hostname}** is built with:`, "", ...lines].join("\n");

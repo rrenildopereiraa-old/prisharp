@@ -1,10 +1,9 @@
-// How the popup's list is grouped, picked under the count:
+// How the popup's list is grouped, picked beside the count:
 //
-//   category  a group per category, in the order they list in; inside one, a
-//             brand's technologies share a row when more than one is found
+//   category  a group per category, in the order they list in
 //   brand     a group per brand with more than one technology found, then
 //             the rest under Other
-//   none      one row per technology, as found
+//   none      every technology, with no groups
 //
 // `found` is what `detect` returns, already in category order.
 
@@ -27,32 +26,10 @@ function shared(techs) {
 	return new Set([...counts].filter(([, n]) => n > 1).map(([id]) => id));
 }
 
-// The rows of one group: a technology alone, or a brand's together at the
-// place of its first.
-function rows(techs, brands) {
-	const together = shared(techs);
-	const out = [];
-	const at = new Map();
-	for (const tech of techs) {
-		if (!together.has(tech.brand)) {
-			out.push({ tech });
-		} else if (at.has(tech.brand)) {
-			at.get(tech.brand).techs.push(tech);
-		} else {
-			const row = {
-				brand: brands.find((b) => b.id === tech.brand),
-				techs: [tech],
-			};
-			at.set(tech.brand, row);
-			out.push(row);
-		}
-	}
-	return out;
-}
-
 /**
- * The list as groups of rows. A group has a `label` and a `count` (neither
- * for "none") and `rows`; a row is `{ tech }`, or `{ brand, techs }` for a brand's together.
+ * The list as groups. A group has its `techs`, and a `label` for its heading
+ * (none for "none"). A brand's group carries its `brand`, so its technologies
+ * can show their short names.
  */
 export function grouped(found, brands, by) {
 	if (by === "brand") {
@@ -62,23 +39,12 @@ export function grouped(found, brands, by) {
 			.map((brand) => ({
 				label: brand.name,
 				brand,
-				count: found.filter((tech) => tech.brand === brand.id).length,
-				rows: found
-					.filter((tech) => tech.brand === brand.id)
-					.map((tech) => ({ tech })),
+				techs: found.filter((tech) => tech.brand === brand.id),
 			}))
 			// the brand that comes first in the list, first
-			.sort(
-				(a, b) => found.indexOf(a.rows[0].tech) - found.indexOf(b.rows[0].tech),
-			);
+			.sort((a, b) => found.indexOf(a.techs[0]) - found.indexOf(b.techs[0]));
 		const rest = found.filter((tech) => !together.has(tech.brand));
-		if (rest.length) {
-			groups.push({
-				label: "Other",
-				count: rest.length,
-				rows: rest.map((tech) => ({ tech })),
-			});
-		}
+		if (rest.length) groups.push({ label: "Other", techs: rest });
 		return groups;
 	}
 	if (by === "category") {
@@ -88,11 +54,7 @@ export function grouped(found, brands, by) {
 			if (last?.label === tech.category) last.techs.push(tech);
 			else groups.push({ label: tech.category, techs: [tech] });
 		}
-		return groups.map(({ label, techs }) => ({
-			label,
-			count: techs.length,
-			rows: rows(techs, brands),
-		}));
+		return groups;
 	}
-	return [{ rows: found.map((tech) => ({ tech })) }];
+	return [{ techs: found }];
 }
