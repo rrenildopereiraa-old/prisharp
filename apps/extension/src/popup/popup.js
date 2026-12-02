@@ -53,7 +53,7 @@ const BACK_SIZE = " h:8";
 const CELL =
 	"d:f ai:c g:2 w:100% h:8 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l td:none c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
-// The row at the foot of the list that opens what the site offers.
+// The row at the foot of the list that opens the site checks.
 const NEXT =
 	"d:f ai:c g:2 w:100% h:9 px:1 bw:0 btw:1 bbw:1 btc:line bbc:line bg:transparent c:label ff:mono fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
@@ -61,7 +61,7 @@ const NEXT =
 const SELECT =
 	"a:none h:7 pl:2 pr:6 bw:1 bc:rim bg:raised c:label ff:mono fs:xs c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:2 fv:oc:focus";
 
-// A row of what the site offers, found: lower than a technology's.
+// A site check's row, found: lower than a technology's.
 const OFFER =
 	"d:f ai:c g:3 w:100% h:10 px:1 bw:0 bg:transparent c:label ff:mono fs:xs ta:l c:p h:bg:paper fv:os:s fv:ow:2 fv:oo:-2 fv:oc:focus";
 
@@ -206,8 +206,8 @@ function go(page, from = "translateY(4px)", change = () => {}) {
 }
 
 // Back, by its button or Escape, with focus on what opened the page: to the
-// list from a technology, the settings or what the site offers, and to what
-// the site offers from one of its items.
+// list from a technology, the settings or the site checks, and to the site
+// checks from one of them.
 let returnTo = null;
 let offerReturn = null;
 let detailFrom = home;
@@ -345,7 +345,7 @@ function evidenceItem(tech, { kind, text, value, where }, pageUrl) {
 	return item;
 }
 
-// The page for one technology, or one thing the site offers: its name and
+// The page for one technology, or one site check: its name and
 // badge, its tags, every match, and a link to learn more.
 function view(tech, { back, badge, tags, heading }, row, from = home) {
 	$("back-label").textContent = back;
@@ -412,7 +412,7 @@ function open(tech, all, row) {
 	);
 }
 
-// A tick in the accent for what the site offers, a cross in the hint for
+// A tick in the accent for a site check found, a cross in the hint for
 // what it doesn't, each named for screen readers.
 function mark(found, size) {
 	const svg = symbol(
@@ -433,7 +433,7 @@ function openOffer(item, row) {
 			badge: mark(true, "w:8 h:8"),
 			tags: [
 				tag(item.summary, "bg:accent/10 c:accent"),
-				tag("What the site offers", "bw:1 bc:line c:hint"),
+				tag("Site checks", "bw:1 bc:line c:hint"),
 			],
 			heading: "What was found",
 		},
@@ -477,7 +477,7 @@ function offerRow(item) {
 	return li;
 }
 
-// What the site offers, read once when its section is on: the page's own
+// The site checks, read once when they are on: the page's own
 // tags, then robots.txt and sitemap.xml.
 let offerTab = null;
 let offerItems = null;
@@ -506,7 +506,7 @@ async function readOffers() {
 	paintOffers();
 }
 
-// What the site offers, on its page.
+// The site checks, on their page.
 const offersOpen = $("offers-open");
 offersOpen.addEventListener("click", () => {
 	returnTo = offersOpen;

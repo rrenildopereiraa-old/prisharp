@@ -76,12 +76,12 @@ function Privacy() {
 								loads them from, usually straight from your browser's cache.
 							</Text>
 							<Text>
-								When you click, it also looks for what the site offers beside
-								its technologies, such as link previews, a feed or a web app
-								manifest. For that it asks the site for its robots.txt and
-								sitemap.xml, one request each, to the site's own address. The
-								count on the icon never does this, and turning off "Show what
-								the site offers" in Settings stops it.
+								When you click, it also runs its site checks, for what a site
+								has that isn't a technology, such as link previews, a feed or a
+								web app manifest. For that it asks the site for its robots.txt
+								and sitemap.xml, one request each, to the site's own address.
+								The count on the icon never does this, and turning off "Show
+								site checks" in Settings stops it.
 							</Text>
 						</Section>
 
