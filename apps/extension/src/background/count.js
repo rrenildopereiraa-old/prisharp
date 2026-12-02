@@ -52,6 +52,13 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 	void counting().then((on) => on && count(tab));
 });
 
+// Installed or updated with the count on: the tabs already open loaded
+// before Prisharp was there to see it, so count them now rather than at
+// their next page load.
+chrome.runtime.onInstalled.addListener(async () => {
+	if (await counting()) void countAll();
+});
+
 // Turned on in the popup: count the tabs already open, not only the next
 // page loads. Turned off, here or in the browser's settings: take it away.
 chrome.permissions.onAdded.addListener(async () => {
