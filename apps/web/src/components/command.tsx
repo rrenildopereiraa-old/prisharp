@@ -48,7 +48,7 @@ export function Command() {
 					{MAC ? "⌘K" : "Ctrl K"}
 				</kbd>
 			</Button>
-			<Dialog title="Search" open={open} onOpenChange={setOpen} animated>
+			<Dialog title="Search" open={open} onOpenChange={setOpen} shape="none">
 				{open && (
 					<Suspense
 						fallback={<p className="m:0 fs:sm c:hint">Loading technologies…</p>}
