@@ -1,9 +1,10 @@
-// Everything made for sharing Prisharp, newest first. The files live in
-// public/media/, so each keeps its address at prisharp.com/media/<file>. Adding
-// one means adding its file there and one entry here.
+// Everything made for sharing Prisharp, newest first. The files live in the
+// prisharp/ folder of github.com/rrenildopereiraa/media, and vercel.json passes
+// prisharp.com/media/<file> on to it, so each keeps its address. Adding one
+// means adding its file there and one entry here.
 
 export interface Media {
-	/** The file's name in public/media/. */
+	/** The file's name in the media repo's prisharp/ folder. */
 	file: string;
 	kind: "image" | "video";
 	title: string;
