@@ -549,6 +549,7 @@ export const icons = {
 	"pandacss": false,
 	"parcel": false,
 	"polar": true,
+	"workos": true,
 	"salesforce": false,
 	"turbopack": true,
 	"typesense": false,

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { finds, names, page } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("auth services, from what they call", () => {
 	const found = names(
@@ -108,4 +108,37 @@ test("Keycloak, from the sign-in paths of a realm", () => {
 		),
 	);
 	assert.ok(!found.includes("Keycloak"));
+});
+
+// shinigami.asia bundles its AuthKit client into its own code
+test("WorkOS from its AuthKit client", () => {
+	finds([
+		{
+			name: "WorkOS",
+			page: {
+				resources: [
+					"https://api.workos.com/user_management/authorize?client_id=client_01",
+				],
+			},
+		},
+		{
+			name: "WorkOS",
+			page: {
+				script: scripts(
+					'var es={codeVerifier:"workos:code-verifier",user:"workos:user",refreshToken:"workos:refresh-token"}',
+				),
+			},
+		},
+	]);
+	// a consent tool's list of hosts, and a link to WorkOS's site
+	const found = names(
+		detect(
+			page({
+				resources: ["https://workos.com/blog"],
+				script: scripts('{"api.workos.com":["Essential"]}'),
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("WorkOS"));
 });

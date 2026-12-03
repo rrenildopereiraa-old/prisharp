@@ -273,6 +273,7 @@ const icons = {
 	pandacss: "PandaCSS",
 	parcel: "Parcel",
 	polar: ["PolarLight", "PolarDark"],
+	workos: ["WorkOSLight", "WorkOSDark"],
 	salesforce: "Salesforce",
 	turbopack: ["TurbopackLight", "TurbopackDark"],
 	typesense: "Typesense",

@@ -12,4 +12,5 @@ export default [
 	"privy",
 	"supertokens",
 	"keycloak",
+	"workos",
 ];
