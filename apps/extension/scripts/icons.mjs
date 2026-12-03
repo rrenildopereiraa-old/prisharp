@@ -466,7 +466,8 @@ const icons = {
 //   and HERE Maps come from Simple Icons, and Cloudflare Stream shows
 //   Cloudflare's mark.
 // - Found by a later search of the same crawl: Flagsmith, the largest PNG
-//   its site serves, cut down to 128px. Crowdin comes from Simple Icons.
+//   its site serves, cut down to 128px. Crowdin comes from Simple Icons, and
+//   Petite-Vue, which has no logo of its own, shows Vue's.
 const local = {
 	flagsmith: false,
 	plyr: false,

@@ -18,4 +18,5 @@ export default [
 	"turbo",
 	"stimulus",
 	"mithril",
+	"petite-vue",
 ];
