@@ -154,3 +154,71 @@ test("Firework, from its newer script host", () => {
 	);
 	assert.ok(!found.includes("Firework"));
 });
+
+test("Plyr, from its files on its own CDN or a package CDN, with the version", () => {
+	finds([
+		{
+			name: "Plyr",
+			version: "3.8.4",
+			page: { resources: ["https://cdn.plyr.io/3.8.4/plyr.js"] },
+		},
+		{
+			name: "Plyr",
+			version: "3.7.8",
+			page: {
+				resources: ["https://cdn.plyr.io/3.7.8/plyr.polyfilled.js?ver=1.0"],
+			},
+		},
+		{
+			name: "Plyr",
+			version: "3.7.2",
+			page: {
+				resources: ["https://cdn.jsdelivr.net/npm/plyr@3.7.2/dist/plyr.css"],
+			},
+		},
+	]);
+	// another player's stylesheet with plyr in its name, and a site's own copy
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://player.gliacloud.com/p/embed/gc-instream-plyr.css?v=0.4.214",
+					"https://www.mova.tech/cdn/shop/t/13/assets/plyr.css",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.some((name) => name.startsWith("Plyr")));
+});
+
+test("Cloudflare Stream, from its embed player and a site's videos", () => {
+	finds([
+		{
+			name: "Cloudflare Stream",
+			page: {
+				resources: ["https://embed.cloudflarestream.com/embed/sdk.latest.js"],
+			},
+		},
+		{
+			name: "Cloudflare Stream",
+			page: {
+				resources: [
+					"https://customer-ltx6ylk10sje63q6.cloudflarestream.com/84921ef26d48015ab5328c0fcb8c49b7/iframe",
+				],
+			},
+		},
+	]);
+	// Cloudflare's own pages about Stream
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://www.cloudflare.com/developer-platform/products/cloudflare-stream/",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Cloudflare Stream"));
+});

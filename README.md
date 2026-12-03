@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 585 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 594 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
@@ -28,22 +28,22 @@ Prisharp detects 585 technologies in 43 categories. Open one to see them all on 
 | [CSS framework](https://prisharp.com/docs/technologies/#css-framework)         | 9            |
 | [CSS-in-JS](https://prisharp.com/docs/technologies/#css-in-js)                 | 5            |
 | [Icon set](https://prisharp.com/docs/technologies/#icon-set)                   | 10           |
-| [Font service](https://prisharp.com/docs/technologies/#font-service)           | 4            |
+| [Font service](https://prisharp.com/docs/technologies/#font-service)           | 5            |
 | [Build tool](https://prisharp.com/docs/technologies/#build-tool)               | 5            |
 | [Hosting platform](https://prisharp.com/docs/technologies/#hosting-platform)   | 18           |
 | [CDN](https://prisharp.com/docs/technologies/#cdn)                             | 14           |
 | [Web server](https://prisharp.com/docs/technologies/#web-server)               | 7            |
 | [Backend](https://prisharp.com/docs/technologies/#backend)                     | 3            |
-| [Authentication](https://prisharp.com/docs/technologies/#authentication)       | 11           |
+| [Authentication](https://prisharp.com/docs/technologies/#authentication)       | 12           |
 | [Payments](https://prisharp.com/docs/technologies/#payments)                   | 19           |
-| [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 52           |
-| [A/B testing](https://prisharp.com/docs/technologies/#a-b-testing)             | 13           |
+| [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 53           |
+| [A/B testing](https://prisharp.com/docs/technologies/#a-b-testing)             | 14           |
 | [Monitoring](https://prisharp.com/docs/technologies/#monitoring)               | 19           |
 | [Ads & tags](https://prisharp.com/docs/technologies/#ads-tags)                 | 51           |
 | [Paywall](https://prisharp.com/docs/technologies/#paywall)                     | 3            |
 | [Search engine](https://prisharp.com/docs/technologies/#search-engine)         | 11           |
-| [Video player](https://prisharp.com/docs/technologies/#video-player)           | 10           |
-| [Maps](https://prisharp.com/docs/technologies/#maps)                           | 5            |
+| [Video player](https://prisharp.com/docs/technologies/#video-player)           | 12           |
+| [Maps](https://prisharp.com/docs/technologies/#maps)                           | 6            |
 | [Bot protection](https://prisharp.com/docs/technologies/#bot-protection)       | 9            |
 | [Cookie consent](https://prisharp.com/docs/technologies/#cookie-consent)       | 17           |
 | [Customer support](https://prisharp.com/docs/technologies/#customer-support)   | 20           |
@@ -52,8 +52,8 @@ Prisharp detects 585 technologies in 43 categories. Open one to see them all on 
 | [Forms & scheduling](https://prisharp.com/docs/technologies/#forms-scheduling) | 15           |
 | [Hiring](https://prisharp.com/docs/technologies/#hiring)                       | 6            |
 | [Reviews](https://prisharp.com/docs/technologies/#reviews)                     | 11           |
-| [Email & push](https://prisharp.com/docs/technologies/#email-push)             | 11           |
-| [Translation](https://prisharp.com/docs/technologies/#translation)             | 3            |
+| [Email & push](https://prisharp.com/docs/technologies/#email-push)             | 12           |
+| [Translation](https://prisharp.com/docs/technologies/#translation)             | 4            |
 | [Accessibility](https://prisharp.com/docs/technologies/#accessibility)         | 5            |
 
 <!-- technologies:end -->

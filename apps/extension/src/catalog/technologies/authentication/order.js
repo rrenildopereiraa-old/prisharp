@@ -11,4 +11,5 @@ export default [
 	"stytch",
 	"privy",
 	"supertokens",
+	"keycloak",
 ];

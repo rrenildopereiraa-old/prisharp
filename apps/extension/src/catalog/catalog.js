@@ -3135,6 +3135,14 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "fontshare",
+		name: "Fontshare",
+		website: "https://www.fontshare.com",
+		category: "Font service",
+		// the stylesheet a site asks for its fonts, and the font files
+		signals: [{ resource: /\/\/(?:api|cdn)\.fontshare\.com\/v2\// }],
+	},
 	// Build tool
 	{
 		id: "vite",
@@ -3770,6 +3778,20 @@ export const technologies = [
 		category: "Authentication",
 		// the session its frontend SDK keeps on the page
 		signals: [{ js: "__supertokensSessionRecipe.getAccessTokenPayloadSecurely" }],
+	},
+	{
+		id: "keycloak",
+		name: "Keycloak",
+		website: "https://www.keycloak.org",
+		category: "Authentication",
+		// the OpenID Connect paths of a Keycloak realm, which a page's sign-in
+		// checks open in a hidden frame
+		signals: [
+			{
+				resource:
+					/\/realms\/[\w.-]+\/protocol\/openid-connect\/(?:auth|login-status-iframe\.html|3p-cookies\/)/,
+			},
+		],
 	},
 	// Payments
 	{
@@ -4554,6 +4576,19 @@ export const technologies = [
 		category: "Analytics",
 		signals: [{ resource: /\/\/analytics\.ahrefs\.com\/analytics\.js/ }],
 	},
+	{
+		id: "pirsch",
+		name: "Pirsch",
+		website: "https://pirsch.io",
+		category: "Analytics",
+		// its tracking script
+		signals: [
+			{
+				resource:
+					/\/\/api\.pirsch\.io\/pirsch(?:-extended|-events|-sessions)?\.js/,
+			},
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -4693,6 +4728,20 @@ export const technologies = [
 			// its engine, from a host named after the site's own code
 			{ resource: /\/\/\w+\.kameleoon\.io\/engine\.js/ },
 			{ js: "Kameleoon.API.Core" },
+		],
+	},
+	{
+		id: "unleash",
+		name: "Unleash",
+		website: "https://www.getunleash.io",
+		category: "A/B testing",
+		// where its frontend SDK reads a visitor's flags: Unleash's hosted plan, or
+		// a site's own Unleash Edge or proxy, which keeps the name in its address
+		signals: [
+			{
+				resource:
+					/\/\/[^?#]*unleash[^?#/]*\/(?:[\w-]+\/)*api\/(?:frontend|proxy)(?:[/?#]|$)/,
+			},
 		],
 	},
 	// Monitoring
@@ -5787,6 +5836,36 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "plyr",
+		name: "Plyr",
+		website: "https://plyr.io",
+		category: "Video player",
+		npm: "plyr",
+		// its script, stylesheet and icon sprite, from its own CDN or a package
+		// one, with the version in the path
+		signals: [
+			{ resource: /\/\/cdn\.plyr\.io\/(\d+\.\d+\.\d+)\/plyr\b/ },
+			{ resource: /\/plyr@(\d+\.\d+\.\d+)\/dist\/plyr\b/ },
+		],
+	},
+	{
+		id: "cloudflare-stream",
+		name: "Cloudflare Stream",
+		website:
+			"https://www.cloudflare.com/developer-platform/products/cloudflare-stream/",
+		category: "Video player",
+		brand: "cloudflare",
+		icon: "cloudflare",
+		// its embed player, and the videos a site's account serves
+		signals: [
+			{ resource: /\/\/embed\.cloudflarestream\.com\/embed\// },
+			{
+				resource: /\/\/customer-[a-z0-9]+\.cloudflarestream\.com\/[0-9a-f]{32}\//,
+			},
+			{ resource: /\/\/(?:iframe\.)?videodelivery\.net\/[0-9a-f]{32}\b/ },
+		],
+	},
 	// Maps
 	{
 		id: "google-maps",
@@ -5865,6 +5944,16 @@ export const technologies = [
 				script: /maplibre-gl-js\/blob\/v(\d+\.\d+\.\d+)\/LICENSE\.txt/,
 				label: "MapLibre GL's license banner",
 			},
+		],
+	},
+	{
+		id: "here-maps",
+		name: "HERE Maps",
+		website: "https://www.here.com/developer/maps-api-for-javascript",
+		category: "Maps",
+		// its Maps API for JavaScript, with the version in the path
+		signals: [
+			{ resource: /\/\/js\.api\.here\.com\/v3\/(\d+\.\d+(?:\.\d+)*)\/mapsjs/ },
 		],
 	},
 	// Bot protection
@@ -6941,6 +7030,14 @@ export const technologies = [
 			{ js: "Brevo.identify" },
 		],
 	},
+	{
+		id: "mailchimp",
+		name: "Mailchimp",
+		website: "https://mailchimp.com",
+		category: "Email & push",
+		// the script a site's account loads for its pop-up forms and tracking
+		signals: [{ resource: /\/\/chimpstatic\.com\/mcjs-connected\/js\/users\// }],
+	},
 	// Translation
 	{
 		id: "weglot",
@@ -6974,6 +7071,14 @@ export const technologies = [
 			{ resource: /\/\/cdn\.gtranslate\.net\/widgets\// },
 			{ js: "gtranslateSettings" },
 		],
+	},
+	{
+		id: "transifex",
+		name: "Transifex",
+		website: "https://www.transifex.com",
+		category: "Translation",
+		// Transifex Live, the script that translates a page in the browser
+		signals: [{ resource: /\/\/cdn\.transifex\.com\/live\.js/ }],
 	},
 	// Accessibility
 	{

@@ -10,4 +10,6 @@ export default [
 	"brightcove",
 	"jw-player",
 	"firework",
+	"plyr",
+	"cloudflare-stream",
 ];

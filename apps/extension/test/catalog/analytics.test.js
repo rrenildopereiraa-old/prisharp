@@ -454,3 +454,26 @@ test("PostHog, Plausible and Ahrefs, from what each leaves when served from the 
 	for (const name of ["PostHog", "Plausible", "Ahrefs Web Analytics"])
 		assert.ok(!found.includes(name), name);
 });
+
+test("Pirsch, from its tracking script", () => {
+	finds([
+		{
+			name: "Pirsch",
+			page: { resources: ["https://api.pirsch.io/pirsch-extended.js"] },
+		},
+		{
+			name: "Pirsch",
+			page: { resources: ["https://api.pirsch.io/pirsch.js"] },
+		},
+	]);
+	// Pirsch's own site
+	const found = names(
+		detect(
+			page({
+				resources: ["https://pirsch.io/static/img/favicon/favicon-32x32.png"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Pirsch"));
+});
