@@ -467,8 +467,10 @@ const icons = {
 //   Cloudflare's mark.
 // - Found by a later search of the same crawl: Flagsmith, the largest PNG
 //   its site serves, cut down to 128px. Crowdin comes from Simple Icons, and
-//   Petite-Vue, which has no logo of its own, shows Vue's.
+//   Petite-Vue, which has no logo of its own, shows Vue's. Open Props is
+//   the drawing its site serves as its favicon.
 const local = {
+	"open-props": false,
 	flagsmith: false,
 	plyr: false,
 	unleash: false,
