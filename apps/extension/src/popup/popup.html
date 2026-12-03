@@ -15,8 +15,27 @@
 	<body class="m:0 w:88 bg:raised c:label ff:mono fs:sm">
 		<main>
 			<section id="home" aria-label="Technologies">
+				<!-- The logotype, as on prisharp.com, so a screenshot of the popup
+				     says which extension it is. The site's address is on the line
+				     under it. -->
 				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
-					<span id="host" class="min-w:0 fs:xs c:hint o:h to:e ws:nw"></span>
+					<span class="d:f ai:c g:2 c:label">
+						<svg
+							viewBox="0 0 40 48"
+							aria-hidden="true"
+							class="d:b fs:0 w:4 h:5 c:logo"
+						>
+							<g fill="currentColor">
+								<path d="m0 14.5264v18.9473l17.8947-12.2437v-18.94741z" />
+								<path d="m40 14.5263v18.9474l-17.8947-12.2438v-18.94737z" />
+							</g>
+							<g fill="currentColor" class="o:60">
+								<path d="m0 33.4737v-18.9474l17.8947 12.2438v18.9474z" />
+								<path d="m40 33.4737v-18.9474l-17.8947 12.2438v18.9474z" />
+							</g>
+						</svg>
+						<span class="ff:sans fw:400 ls:2 fs:xl lh:1">Prisharp</span>
+					</span>
 					<span class="d:f fs:0">
 						<button
 							id="open-settings"
@@ -31,9 +50,10 @@
 						</button>
 					</span>
 				</header>
+				<p id="host" class="m:0 mt:3 mx:5 fs:xs c:hint o:h to:e ws:nw"></p>
 				<!-- How many were found, or why nothing is listed, beside the menu
 				     that groups the list, which is kept like the settings. -->
-				<div class="d:f ai:c jc:sb g:2 mt:4 mx:5 min-h:7">
+				<div class="d:f ai:c jc:sb g:2 mt:1 mx:5 min-h:7">
 					<p id="status" role="status" class="m:0 min-w:0 fs:sm c:label">
 						Reading the page…
 					</p>

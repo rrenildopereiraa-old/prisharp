@@ -59,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The popup shows the Prisharp mark and name in its top row, as on prisharp.com, so a screenshot of it says which extension it is. The site's address moved to the line under it.
 - The popup no longer shows the count as a large heading: it is a line of small text beside Group by, as the toolbar icon can show it before the popup opens. Rows are lower, with smaller logos, and "What the site offers" is renamed Site checks and moves to a page of its own, opened from one row at the foot of the list, instead of ten rows under it.
 - Starlight shows its own star instead of Astro's mark.
 - A `<link rel="preconnect">` or `dns-prefetch` hint no longer counts as a file the page loaded, so a technology isn't shown just because a page offers to connect to its server early.
