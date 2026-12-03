@@ -15,4 +15,5 @@ export default [
 	"survicate",
 	"eventbrite",
 	"typeform",
+	"basin",
 ];

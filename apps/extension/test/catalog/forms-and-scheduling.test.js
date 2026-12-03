@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { finds, names, page } from "../helpers.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("Marketo's tracker and its forms, each from its own script", () => {
 	finds([
@@ -123,4 +123,33 @@ test("Typeform, from its embed script", () => {
 		),
 	);
 	assert.ok(!found.includes("Typeform"));
+});
+
+// rudderstack.com's code sends its form to Basin's endpoint
+test("Basin from a form sent to its endpoint", () => {
+	finds([
+		{
+			name: "Basin",
+			page: { dom: { 'form[action^="https://usebasin.com/f/"]|': true } },
+		},
+		{
+			name: "Basin",
+			page: {
+				script: scripts(
+					'await fetch(`https://usebasin.com/f/${e}`,{method:"post",body:JSON.stringify(t)})',
+				),
+			},
+		},
+	]);
+	// a link to Basin's own site
+	const found = names(
+		detect(
+			page({
+				resources: ["https://usebasin.com/pricing"],
+				script: scripts('const help="https://usebasin.com/docs"'),
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Basin"));
 });
