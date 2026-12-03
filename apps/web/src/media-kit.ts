@@ -14,6 +14,12 @@ export interface Media {
 
 export const MEDIA: Media[] = [
 	{
+		file: "ai-builders.mp4",
+		kind: "video",
+		title: "AI builders: v0, Lovable and Bolt",
+		added: "2026-12-03",
+	},
+	{
 		file: "teardown-tldraw-dev.jpg",
 		kind: "image",
 		title: "Teardown: tldraw.dev",
