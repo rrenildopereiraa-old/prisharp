@@ -14,6 +14,12 @@
 			]
 		}
 	],
+	"rewrites": [
+		{
+			"source": "/media/:file+",
+			"destination": "https://media-eight-gold.vercel.app/prisharp/:file+"
+		}
+	],
 	"redirects": [
 		{
 			"source": "/chrome",
