@@ -20,4 +20,6 @@ export default [
 	"fresh",
 	"leptos",
 	"dioxus",
+	"wasp",
+	"enhance",
 ];

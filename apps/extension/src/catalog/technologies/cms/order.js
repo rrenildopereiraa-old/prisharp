@@ -17,6 +17,8 @@ export default [
 	"builder",
 	"strapi",
 	"payload",
+	"buttercms",
+	"flotiq",
 	"directus",
 	"datocms",
 	"contentstack",

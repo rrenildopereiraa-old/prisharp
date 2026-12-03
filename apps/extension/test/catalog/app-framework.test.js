@@ -112,3 +112,32 @@ test("a hashed file that only has dxh in its name is not Dioxus", () => {
 	);
 	assert.ok(!found.includes("Dioxus"));
 });
+
+test("Wasp and Enhance, from what each server hands the page", () => {
+	finds([
+		// opensaas.sh
+		{ name: "Wasp", page: { js: { __WASP_SSR_DATA__: true } } },
+		// enhance.dev and jlipps.com
+		{
+			name: "Enhance",
+			page: {
+				headers: {
+					"server-timing":
+						'api;desc="enhance-api";dur=276,elements;desc="enhance-elements";dur=0.839,html;desc="enhance-html";dur=145',
+				},
+			},
+		},
+	]);
+});
+
+test("a timing named for another app's enhance step is not Enhance", () => {
+	const found = names(
+		detect(
+			page({
+				headers: { "server-timing": 'image;desc="enhance";dur=12, db;dur=3' },
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Enhance"));
+});

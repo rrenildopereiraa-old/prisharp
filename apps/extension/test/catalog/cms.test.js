@@ -424,3 +424,39 @@ test("look-alikes of Craft CMS, Umbraco, Silverstripe and Payload claim none of 
 	);
 	assert.deepEqual(claims({ headers: { "x-powered-by": "Next.js" } }), []);
 });
+
+test("ButterCMS and Flotiq, from the addresses they serve a site's media from", () => {
+	finds([
+		// buttercms.com and key.me
+		{
+			name: "ButterCMS",
+			page: { resources: ["https://cdn.buttercms.com/gegshMvTuWIkaHesISJm"] },
+		},
+		// flotiq.com, griersontrust.org and codewave.eu
+		{
+			name: "Flotiq",
+			page: {
+				resources: [
+					"https://api.flotiq.com/image/0x0/_media-86dd1dec-ae01-4a05-87d3-da1707853477.png",
+				],
+			},
+		},
+	]);
+});
+
+test("ButterCMS's and Flotiq's own scripts and API are not a site's media", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://cdn.buttercms.com/buttercms.min.js",
+					"https://api.flotiq.com/api/v1/content/blogpost",
+				],
+				html: "<p>We moved from ButterCMS to Flotiq.</p>",
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("ButterCMS"));
+	assert.ok(!found.includes("Flotiq"));
+});

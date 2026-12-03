@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 4 more technologies from the list of wanted ones, each checked on a site that uses it:
+  - CMS: ButterCMS and Flotiq.
+  - App frameworks: Wasp and Enhance.
 - 3 more shop platforms from the list of wanted ones, each checked on a shop that uses it: Sylius, Spree and Commerce Layer.
 - 8 more technologies from the list of wanted ones, each checked on sites that use them:
   - CMS: Craft CMS, Statamic, Umbraco, Silverstripe and Payload.
