@@ -39,3 +39,28 @@ test("MapLibre GL, from the box it draws in, its file or its banner", () => {
 	assert.ok(found.includes("Mapbox"));
 	assert.ok(!found.some((one) => one.startsWith("MapLibre")));
 });
+
+test("HERE Maps, from its Maps API for JavaScript, with the version", () => {
+	finds([
+		{
+			name: "HERE Maps",
+			version: "3.1",
+			page: { resources: ["https://js.api.here.com/v3/3.1/mapsjs-ui.css"] },
+		},
+		{
+			name: "HERE Maps",
+			version: "3.1",
+			page: { resources: ["https://js.api.here.com/v3/3.1/mapsjs-core.js"] },
+		},
+	]);
+	// HERE's own site
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.here.com/sites/default/files/logo.svg"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.some((name) => name.startsWith("HERE Maps")));
+});

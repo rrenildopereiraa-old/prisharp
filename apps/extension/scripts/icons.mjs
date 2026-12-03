@@ -12,6 +12,10 @@ const simple = await import("simple-icons");
 // Icon name, then its Simple Icons mark, drawn in the brand's own color. The
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
+	"here-maps": "siHere",
+	transifex: "siTransifex",
+	keycloak: "siKeycloak",
+	mailchimp: "siMailchimp",
 	adyen: "siAdyen",
 	afterpay: "siAfterpay",
 	airbrake: "siAirbrake",
@@ -455,7 +459,16 @@ const icons = {
 //   ink.
 // - cmdk has never published a logo, and its site serves no icon, so it is
 //   its initial, in the panel's ink.
+// - Found by the crawl of the top 10,000 sites: Plyr, the drawing plyr.io
+//   serves as its favicon, and Unleash, Pirsch and Fontshare, the largest
+//   PNG each site serves, cut down to 128px. Mailchimp, Keycloak, Transifex
+//   and HERE Maps come from Simple Icons, and Cloudflare Stream shows
+//   Cloudflare's mark.
 const local = {
+	plyr: false,
+	unleash: false,
+	pirsch: false,
+	fontshare: false,
 	"33across": false,
 	"6sense": false,
 	"ab-tasty": false,

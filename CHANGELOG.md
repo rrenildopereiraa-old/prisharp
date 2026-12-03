@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 9 more technologies from the list of wanted ones, found by the crawl of the top 10,000 sites and each checked live on the sites it was found on:
+  - Video players: Plyr and Cloudflare Stream.
+  - Also Mailchimp, Unleash, Keycloak, Transifex, Pirsch, Fontshare and HERE Maps.
 - A search on prisharp.com and in the docs, opened from the header or with ⌘K (Ctrl+K on Windows and Linux). It finds the docs' pages, the categories and every technology, and opens a technology's evidence. It is built with cmdk.
 - cmdk, the command menu, detected from its code before a menu is opened, and from a menu it has drawn.
 - 4 more technologies from the list of wanted ones, each checked on a site that uses it:

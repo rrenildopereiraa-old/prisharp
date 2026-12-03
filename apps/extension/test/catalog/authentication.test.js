@@ -67,3 +67,45 @@ test("sign-in services, from the APIs their SDKs call", () => {
 		},
 	]);
 });
+
+test("Keycloak, from the sign-in paths of a realm", () => {
+	finds([
+		{
+			name: "Keycloak",
+			page: {
+				resources: [
+					"https://sso.malwarebytes.com/realms/idms/protocol/openid-connect/login-status-iframe.html",
+				],
+			},
+		},
+		{
+			name: "Keycloak",
+			page: {
+				resources: [
+					"https://auth.actu.fr/auth/realms/actu-fr/protocol/openid-connect/3p-cookies/step1.html",
+				],
+			},
+		},
+		{
+			name: "Keycloak",
+			page: {
+				resources: [
+					"https://accounts.bahn.de/auth/realms/db/protocol/openid-connect/auth?client_id=x",
+				],
+			},
+		},
+	]);
+	// another provider's OpenID Connect path, and Keycloak's own site
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://login.example.com/oauth2/default/v1/authorize",
+					"https://www.keycloak.org/resources/images/logo.svg",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Keycloak"));
+});

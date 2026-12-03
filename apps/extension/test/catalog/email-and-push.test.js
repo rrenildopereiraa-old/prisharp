@@ -152,3 +152,24 @@ test("Brevo, from its tracker and its forms", () => {
 	);
 	assert.ok(!found.includes("Brevo"));
 });
+
+test("Mailchimp, from the script a site's account loads", () => {
+	finds([
+		{
+			name: "Mailchimp",
+			page: {
+				resources: [
+					"https://chimpstatic.com/mcjs-connected/js/users/255057cc391ca0f/abc.js",
+				],
+			},
+		},
+	]);
+	// Mailchimp's own pages and a link to its site
+	const found = names(
+		detect(
+			page({ resources: ["https://mailchimp.com/features/signup-forms/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Mailchimp"));
+});

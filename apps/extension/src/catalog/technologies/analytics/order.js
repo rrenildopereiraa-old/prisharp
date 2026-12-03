@@ -52,4 +52,5 @@ export default [
 	"treasure-data",
 	"naver-analytics",
 	"ahrefs",
+	"pirsch",
 ];

@@ -1,5 +1,8 @@
+import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { finds } from "../helpers.js";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page } from "../helpers.js";
 
 test("translation and accessibility widgets, from the scripts they load", () => {
 	finds([
@@ -50,4 +53,23 @@ test("translation and accessibility widgets, from the scripts they load", () => 
 			page: { js: { "interdeal.version": "4.5.12" } },
 		},
 	]);
+});
+
+test("Transifex, from Transifex Live", () => {
+	finds([
+		{
+			name: "Transifex",
+			page: { resources: ["https://cdn.transifex.com/live.js"] },
+		},
+	]);
+	// Transifex's own site
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.transifex.com/product/transifex-live/"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Transifex"));
 });

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { names, page } from "../helpers.js";
+import { finds, names, page } from "../helpers.js";
 
 test("a preconnect address alone shows nothing, and Google Fonts and PostHog show from what they load", () => {
 	const bare = names(
@@ -60,4 +60,25 @@ test("Fontsource, from the names its packages give font files, and not from othe
 			url,
 		);
 	}
+});
+
+test("Fontshare, from the stylesheet a site asks it for", () => {
+	finds([
+		{
+			name: "Fontshare",
+			page: {
+				resources: [
+					"https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap",
+				],
+			},
+		},
+	]);
+	// Fontshare's own site
+	const found = names(
+		detect(
+			page({ resources: ["https://www.fontshare.com/static/favicon.png"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Fontshare"));
 });

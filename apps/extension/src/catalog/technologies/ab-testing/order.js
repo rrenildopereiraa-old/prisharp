@@ -13,4 +13,5 @@ export default [
 	"intellimize",
 	"launchdarkly",
 	"kameleoon",
+	"unleash",
 ];

@@ -110,3 +110,44 @@ test("LaunchDarkly from its SDK's error names in a site's code", () => {
 	);
 	assert.ok(!found.includes("LaunchDarkly"));
 });
+
+test("Unleash, from where its frontend SDK reads a visitor's flags", () => {
+	finds([
+		{
+			name: "Unleash",
+			page: {
+				resources: [
+					"https://eu.app.unleash-hosted.com/eukk0056/api/frontend/?sessionId=1",
+				],
+			},
+		},
+		{
+			name: "Unleash",
+			page: {
+				resources: ["https://unleash.artsy.net/api/frontend?sessionId=8e8d6d"],
+			},
+		},
+		{
+			name: "Unleash",
+			page: {
+				resources: [
+					"https://www.telia.se/.api/sitewide-unleash-edge/api/proxy?sessionId=1",
+				],
+			},
+		},
+	]);
+	// a picture and a page with the word in their names, and Unleash's own site
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://media.example.com/i/Arcana-Unleashed-Banner-Desktop.jpg",
+					"https://www.hellowork.com/fr-fr/unleash/hw_web_classic_serp_migration/b80e8e88",
+					"https://www.getunleash.io/apple-touch-icon.png",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Unleash"));
+});

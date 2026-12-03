@@ -11,4 +11,5 @@ export default [
 	"sailthru",
 	"mailerlite",
 	"brevo",
+	"mailchimp",
 ];
