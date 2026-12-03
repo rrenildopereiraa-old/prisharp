@@ -450,6 +450,9 @@ const icons = {
 // - Shops from the owner's list, each its own site's icon: Sylius, Spree and
 //   Commerce Layer. Spree's and Commerce Layer's black marks get a second
 //   file in the panel's ink.
+// - More from the owner's list, each its own site's icon: ButterCMS, Flotiq,
+//   Enhance and Wasp. Wasp's black mark gets a second file in the panel's
+//   ink.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -480,6 +483,7 @@ const local = {
 	braze: false,
 	brightcove: false,
 	bugsnag: false,
+	buttercms: false,
 	capterra: false,
 	carbon: false,
 	cdnjs: false,
@@ -522,6 +526,7 @@ const local = {
 	"element-plus": false,
 	elevar: false,
 	emotion: false,
+	enhance: false,
 	ensighten: false,
 	equalweb: false,
 	eventbrite: false,
@@ -533,6 +538,7 @@ const local = {
 	firstpromoter: false,
 	flatpickr: false,
 	flickity: false,
+	flotiq: false,
 	fontsource: false,
 	forter: false,
 	foundation: false,
@@ -720,6 +726,7 @@ const local = {
 	vwo: false,
 	walkme: false,
 	warmly: false,
+	wasp: true,
 	weglot: false,
 	wisepops: false,
 	"wordpress-vip": false,

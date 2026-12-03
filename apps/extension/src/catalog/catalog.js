@@ -372,6 +372,30 @@ export const technologies = [
 			{ resource: /-dxh[0-9a-f]{12,16}\.(?:js|wasm)(?:$|\?)/ },
 		],
 	},
+	{
+		id: "wasp",
+		name: "Wasp",
+		website: "https://wasp.sh",
+		category: "App framework",
+		signals: [
+			// the data a Wasp app's server rendering hands to the page
+			{ js: "__WASP_SSR_DATA__" },
+		],
+	},
+	{
+		id: "enhance",
+		name: "Enhance",
+		website: "https://enhance.dev",
+		npm: "@enhance/ssr",
+		category: "App framework",
+		signals: [
+			// the steps Enhance times for each page it renders
+			{
+				header: ["server-timing", /desc="enhance-(?:html|elements|api)"/],
+				label: "Enhance's render timings",
+			},
+		],
+	},
 	// Site generator
 	{
 		id: "starlight",
@@ -914,6 +938,26 @@ export const technologies = [
 			{ header: ["x-powered-by", /\bPayload\b/] },
 			// the address Payload serves uploaded files from, by default
 			{ resource: /\/api\/media\/file\// },
+		],
+	},
+	{
+		id: "buttercms",
+		name: "ButterCMS",
+		website: "https://buttercms.com",
+		category: "CMS",
+		signals: [
+			// the CDN ButterCMS serves a site's uploaded media from
+			{ resource: /^https:\/\/cdn\.buttercms\.com\/[A-Za-z0-9]{20}(?:$|\?)/ },
+		],
+	},
+	{
+		id: "flotiq",
+		name: "Flotiq",
+		website: "https://flotiq.com",
+		category: "CMS",
+		signals: [
+			// the address Flotiq serves a site's media from, sized on request
+			{ resource: /^https:\/\/api\.flotiq\.com\/image\/\d+x\d+\/_media-/ },
 		],
 	},
 	{
