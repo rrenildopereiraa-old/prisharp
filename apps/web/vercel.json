@@ -17,7 +17,7 @@
 	"rewrites": [
 		{
 			"source": "/media/:file+",
-			"destination": "https://media-eight-gold.vercel.app/prisharp/:file+"
+			"destination": "https://media.renildo.dev/prisharp/:file+"
 		}
 	],
 	"redirects": [
