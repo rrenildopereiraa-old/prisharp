@@ -180,6 +180,10 @@ hr {
   color: light-dark(oklch(0.183 0.013 271), oklch(0.955 0.007 269));
 }
 
+.c\:logo {
+  color: light-dark(oklch(0.701 0.157 275), oklch(0.827 0.087 276));
+}
+
 .c\:on-fill {
   color: light-dark(oklch(1 0 180), oklch(0.169 0.011 268));
 }
@@ -246,6 +250,10 @@ hr {
 
 .fs\:sm {
   font-size: 0.875rem;
+}
+
+.fs\:xl {
+  font-size: 1.25rem;
 }
 
 .fs\:xs {
@@ -380,6 +388,10 @@ hr {
   letter-spacing: .05em;
 }
 
+.ls\:2 {
+  letter-spacing: -.025em;
+}
+
 .lst\:none {
   list-style-type: none;
 }
@@ -414,6 +426,10 @@ hr {
 
 .min-w\:4 {
   min-width: 1rem;
+}
+
+.mt\:1 {
+  margin-top: .25rem;
 }
 
 .mt\:2 {
