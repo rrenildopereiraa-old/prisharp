@@ -335,6 +335,7 @@ export const icons = {
 	"cloudinary": false,
 	"codemirror": true,
 	"codesandbox": true,
+	"stackblitz": false,
 	"contentful": false,
 	"contentstack": false,
 	"craftcms": false,

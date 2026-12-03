@@ -53,6 +53,7 @@ const marks = {
 	cloudinary: "siCloudinary",
 	codemirror: "siCodemirror",
 	codesandbox: "siCodesandbox",
+	stackblitz: "siStackblitz",
 	contentful: "siContentful",
 	contentstack: "siContentstack",
 	craftcms: "siCraftcms",
@@ -467,7 +468,7 @@ const icons = {
 //   and HERE Maps come from Simple Icons, and Cloudflare Stream shows
 //   Cloudflare's mark.
 // - Found by a later search of the same crawl: Flagsmith, the largest PNG
-//   its site serves, cut down to 128px. Crowdin comes from Simple Icons, and
+//   its site serves, cut down to 128px. Crowdin and StackBlitz come from Simple Icons, and
 //   Petite-Vue, which has no logo of its own, shows Vue's. Open Props is
 //   the drawing its site serves as its favicon, and Basin the mark of the
 //   logo its site shows, without the word.

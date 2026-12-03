@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- 6 more technologies from the list of wanted ones, found by searching the pages, scripts and stylesheets saved from the top 10,000 sites, and each checked live on the sites it was found on: Flagsmith, Crowdin, Petite-Vue, Open Props, WorkOS and Basin.
+- 7 more technologies from the list of wanted ones, found by searching the pages, scripts and stylesheets saved from the top 10,000 sites, and each checked live on the sites it was found on: Flagsmith, Crowdin, Petite-Vue, Open Props, WorkOS, Basin and StackBlitz.
 - 9 more technologies from the list of wanted ones, found by the crawl of the top 10,000 sites and each checked live on the sites it was found on:
   - Video players: Plyr and Cloudflare Stream.
   - Also Mailchimp, Unleash, Keycloak, Transifex, Pirsch, Fontshare and HERE Maps.
