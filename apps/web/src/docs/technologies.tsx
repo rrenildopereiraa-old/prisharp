@@ -119,6 +119,12 @@ function Since({ tech }: { tech: Tech }) {
 	);
 }
 
+/** The technology the address names, `?t=cmdk`, if it names one. */
+const asked = () => {
+	const id = new URLSearchParams(location.search).get("t");
+	return catalog.find((tech) => tech.id === id);
+};
+
 const COUNTS = new Map(
 	categories.map((category) => [
 		category,
@@ -130,7 +136,9 @@ export function Technologies() {
 	const { logos, ready, load } = useLogos();
 	const category = useCategory();
 	const [picked, setPicked] = useState<Tech>(
-		() => catalog.filter((tech) => tech.category === category).sort(byName)[0],
+		() =>
+			asked() ??
+			catalog.filter((tech) => tech.category === category).sort(byName)[0],
 	);
 	// the phone's index, in a drawer of its own
 	const [index, setIndex] = useState(false);
@@ -155,6 +163,21 @@ export function Technologies() {
 		setPicked(tech);
 		if (!matchMedia("(min-width: 64rem)").matches) setSheet(true);
 	};
+
+	// the ⌘K search names a technology in the address, `?t=cmdk`; it opens
+	// that one's evidence whenever the address names a different one
+	const named = useRef(new URLSearchParams(location.search).get("t"));
+	useEffect(() => {
+		const follow = () => {
+			const id = new URLSearchParams(location.search).get("t");
+			if (id === named.current) return;
+			named.current = id;
+			const tech = asked();
+			if (tech) pick(tech);
+		};
+		addEventListener("popstate", follow);
+		return () => removeEventListener("popstate", follow);
+	});
 
 	// a prediction moves to its technology's category and opens its evidence
 	const open = (tech: Tech) => {

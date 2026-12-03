@@ -137,3 +137,35 @@ test("Jetboost from its script on a Webflow site", () => {
 	);
 	assert.ok(!found.includes("Jetboost"));
 });
+
+test("cmdk, from its code before a menu opens, and from a menu it draws", () => {
+	// as linear.app and zed.dev ship it, minified
+	const code = scripts(
+		'var Ln=`[cmdk-group=""]`,Rn=`[cmdk-group-items=""]`,Vn=`cmdk-item-select`,Hn=`data-value`',
+	);
+	assert.ok(
+		names(detect(page({ script: code }), technologies)).includes("cmdk"),
+	);
+	assert.ok(
+		names(
+			detect(page({ dom: { "[cmdk-root]|": true } }), technologies),
+		).includes("cmdk"),
+	);
+});
+
+test("Tailwind classes for cmdk's markup, and a page about it, are not cmdk", () => {
+	// as ui.shadcn.com styles its menus: the classes name cmdk's attributes
+	const styled = scripts(
+		'className:"px-0! **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-input]]:h-12"',
+	);
+	const found = names(
+		detect(
+			page({
+				script: styled,
+				html: "<p>A command menu built with cmdk fires cmdk-item-select.</p>",
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("cmdk"));
+});

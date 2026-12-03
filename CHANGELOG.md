@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A search on prisharp.com and in the docs, opened from the header or with ⌘K (Ctrl+K on Windows and Linux). It finds the docs' pages, the categories and every technology, and opens a technology's evidence. It is built with cmdk.
+- cmdk, the command menu, detected from its code before a menu is opened, and from a menu it has drawn.
 - 4 more technologies from the list of wanted ones, each checked on a site that uses it:
   - CMS: ButterCMS and Flotiq.
   - App frameworks: Wasp and Enhance.

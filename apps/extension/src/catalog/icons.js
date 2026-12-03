@@ -41,6 +41,7 @@ export const icons = {
 	"choices": false,
 	"clearbit": false,
 	"clicky": true,
+	"cmdk": true,
 	"commerce-layer": true,
 	"complianz": false,
 	"comscore": false,
