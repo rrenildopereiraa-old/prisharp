@@ -6800,9 +6800,10 @@ export const technologies = [
 		signals: [
 			// a form that posts to its endpoint
 			{ dom: 'form[action^="https://usebasin.com/f/"]' },
-			// a site's own code that sends a form there
+			// a site's own code that sends a form there, to a form's id or a
+			// placeholder for one
 			{
-				script: /\/\/usebasin\.com\/f\//,
+				script: /\/\/usebasin\.com\/f\/(?:\$\{|\w)/,
 				label: "a form sent to its endpoint",
 			},
 		],
