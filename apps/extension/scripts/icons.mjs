@@ -12,6 +12,7 @@ const simple = await import("simple-icons");
 // Icon name, then its Simple Icons mark, drawn in the brand's own color. The
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
+	crowdin: "siCrowdin",
 	"here-maps": "siHere",
 	transifex: "siTransifex",
 	keycloak: "siKeycloak",
@@ -464,7 +465,10 @@ const icons = {
 //   PNG each site serves, cut down to 128px. Mailchimp, Keycloak, Transifex
 //   and HERE Maps come from Simple Icons, and Cloudflare Stream shows
 //   Cloudflare's mark.
+// - Found by a later search of the same crawl: Flagsmith, the largest PNG
+//   its site serves, cut down to 128px. Crowdin comes from Simple Icons.
 const local = {
+	flagsmith: false,
 	plyr: false,
 	unleash: false,
 	pirsch: false,
