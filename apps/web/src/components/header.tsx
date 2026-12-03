@@ -1,3 +1,4 @@
+import { Command } from "@/components/command";
 import Button from "@/components/ui/button";
 import { Mark } from "@/components/mark";
 import { FIREFOX, UNSUPPORTED } from "@/browser";
@@ -12,7 +13,8 @@ export function Header() {
 				<Mark className="h:6 w:5" />
 				<span className="ff:sans fw:400 ls:2 fs:xl @md:fs:xxl">Prisharp</span>
 			</a>
-			<nav className="d:f ai:c g:5">
+			<nav className="d:f ai:c g:3">
+				<Command />
 				{!UNSUPPORTED && (
 					// the hero's button, which opens where to get it from; on a page
 					// without one, the browsers page says the same

@@ -13,5 +13,6 @@ export default [
 	"tom-select",
 	"slim-select",
 	"nouislider",
+	"cmdk",
 	"jetboost",
 ];

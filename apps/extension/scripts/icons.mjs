@@ -453,6 +453,8 @@ const icons = {
 // - More from the owner's list, each its own site's icon: ButterCMS, Flotiq,
 //   Enhance and Wasp. Wasp's black mark gets a second file in the panel's
 //   ink.
+// - cmdk has never published a logo, and its site serves no icon, so it is
+//   its initial, in the panel's ink.
 const local = {
 	"33across": false,
 	"6sense": false,
@@ -494,6 +496,7 @@ const local = {
 	choices: false,
 	clearbit: false,
 	clicky: true,
+	cmdk: true,
 	"commerce-layer": true,
 	complianz: false,
 	comscore: false,
