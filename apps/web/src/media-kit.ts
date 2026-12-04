@@ -14,6 +14,12 @@ export interface Media {
 
 export const MEDIA: Media[] = [
 	{
+		file: "spotted-ui-sdk-ui-shadcn-com.jpg",
+		kind: "image",
+		title: "Spotted: UI SDK on ui.shadcn.com",
+		added: "2026-12-04",
+	},
+	{
 		file: "ai-builders.mp4",
 		kind: "video",
 		title: "AI builders: v0, Lovable and Bolt",
