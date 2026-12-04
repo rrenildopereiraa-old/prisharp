@@ -8,7 +8,7 @@ import { Tooltip } from "@/components/tooltip";
 import { STORE } from "@/links";
 import { CARD, Code, Heading, Text } from "./layout";
 
-/** A browser's mark in the page's ink, its name in a tooltip. */
+/** A browser's mark, drawn large in the page's ink, its name in a tooltip. */
 function Mark({ name, path }: { name: string; path: string }) {
 	return (
 		<Tooltip label={name}>
@@ -17,7 +17,7 @@ function Mark({ name, path }: { name: string; path: string }) {
 				aria-label={name}
 				viewBox="0 0 24 24"
 				fill="currentColor"
-				className="w:5 h:5"
+				className="w:16 h:16"
 			>
 				<path d={path} />
 			</svg>
@@ -40,15 +40,13 @@ function LadybirdMark() {
 				stroke="currentColor"
 				strokeWidth={64}
 				strokeLinejoin="round"
-				className="w:5 h:5"
+				className="w:16 h:16"
 			>
 				<path d={LADYBIRD} />
 			</svg>
 		</Tooltip>
 	);
 }
-
-const ACTION = "as:fs mt:auto us:none";
 
 /** Saves the Firefox .zip, as its link would. */
 function download() {
@@ -71,7 +69,7 @@ function FirefoxSteps() {
 		<Dialog
 			container={page ?? undefined}
 			render={
-				<Button variant="ghost" size="sm" shape="none">
+				<Button variant="ghost" size="sm" shape="none" className="w:100%">
 					How to install
 				</Button>
 			}
@@ -97,56 +95,68 @@ function FirefoxSteps() {
 	);
 }
 
+// three across, each as tall as 9:16, from the lg breakpoint; one per row below
+const TALL = `${CARD} @lg:ar:9/16`;
+// the room between a card's name and its text, where its marks sit
+const ART = "fg:1 d:f ai:c jc:c g:6 py:6";
+// a card's buttons, one under the other and as wide as the card
+const ACTIONS = "d:f fd:c g:2 us:none";
+
 export function Browsers() {
 	return (
-		<ul className="m:0 p:0 sst:none d:g g:3 @md:gtc:2">
-			<li className={CARD}>
-				<BrowserMarks />
+		<ul className="m:0 p:0 sst:none d:g g:3 @lg:gtc:3">
+			<li className={TALL}>
 				<Heading>Chrome and Chromium</Heading>
+				<div className={ART}>
+					<BrowserMarks big />
+				</div>
 				<Text>
 					Chrome, Edge, Opera, Brave, Arc and Helium. Updates come by
 					themselves.
 				</Text>
-				<Button
-					render={<a href={STORE} />}
-					nativeButton={false}
-					size="sm"
-					shape="none"
-					className={ACTION}
-				>
-					Chrome Web Store
-				</Button>
+				<div className={ACTIONS}>
+					<Button
+						render={<a href={STORE} />}
+						nativeButton={false}
+						size="sm"
+						shape="none"
+						className="w:100%"
+					>
+						Chrome Web Store
+					</Button>
+				</div>
 			</li>
-			<li className={CARD}>
-				<Mark name="Firefox" path={siFirefoxbrowser.path} />
+			<li className={TALL}>
 				<Heading>Firefox 140 and later</Heading>
+				<div className={ART}>
+					<Mark name="Firefox" path={siFirefoxbrowser.path} />
+				</div>
 				<Text>From a .zip for now. Firefox Add-ons is coming.</Text>
-				<div className={`d:f fw:w g:2 ${ACTION}`}>
+				<div className={ACTIONS}>
 					<Button
 						render={<a href={firefoxZip} download />}
 						nativeButton={false}
 						variant="secondary"
 						size="sm"
 						shape="none"
-						className="us:none"
+						className="w:100%"
 					>
 						Download .zip
 					</Button>
 					<FirefoxSteps />
 				</div>
 			</li>
-			<li className={`${CARD} bg:well`}>
-				<Mark name="Safari" path={siSafari.path} />
-				<Heading>Phones, tablets, Safari</Heading>
+			<li className={`${TALL} bg:well`}>
+				<Heading>Not supported</Heading>
+				<div className={`${ART} c:hint`}>
+					<Mark name="Safari" path={siSafari.path} />
+					<LadybirdMark />
+				</div>
 				<Text>
-					Not supported. Prisharp needs a computer, and Safari only takes App
-					Store extensions.
+					Phones and tablets, as Prisharp needs a computer. Safari, which only
+					takes App Store extensions. Ladybird, which doesn't take extensions
+					yet.
 				</Text>
-			</li>
-			<li className={`${CARD} bg:well`}>
-				<LadybirdMark />
-				<Heading>Ladybird</Heading>
-				<Text>Not supported. Ladybird doesn't take extensions yet.</Text>
 			</li>
 		</ul>
 	);
