@@ -25,17 +25,24 @@ const BROWSERS: Browser[] = [
 // most used first
 const NAMES = "Chrome, Edge, Opera, Brave, Arc and Helium";
 
-/** The Chromium browsers the extension loads in, drawn in the page's ink. */
-export function BrowserMarks() {
+/**
+ * The Chromium browsers the extension loads in, drawn in the page's ink: in a
+ * row, or `big`, in two rows of three for the browsers page's tall card.
+ */
+export function BrowserMarks({ big = false }: { big?: boolean }) {
 	return (
-		<span role="img" aria-label={NAMES} className="d:f ai:c g:calc(0.625rem)">
+		<span
+			role="img"
+			aria-label={NAMES}
+			className={big ? "d:g gtc:3 g:5 jc:c" : "d:f ai:c g:calc(0.625rem)"}
+		>
 			{BROWSERS.map((browser) => (
 				<Tooltip key={browser.name} label={browser.name}>
 					<svg
 						viewBox="0 0 24 24"
 						fill="currentColor"
 						aria-hidden="true"
-						className="w:5 h:5"
+						className={big ? "w:10 h:10" : "w:5 h:5"}
 					>
 						{browser.bold ? (
 							<path

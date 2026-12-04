@@ -65,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The browsers page on prisharp.com shows three tall cards side by side on wider screens: Chrome and Chromium, Firefox, and one card for what isn't supported (phones and tablets, Safari, Ladybird). Each card draws its browsers' marks large in the middle. Below 1024 pixels wide they stack, one per row.
 - The popup shows the Prisharp mark and name in its top row, as on prisharp.com, so a screenshot of it says which extension it is. The site's address moved to the line under it.
 - The popup no longer shows the count as a large heading: it is a line of small text beside Group by, as the toolbar icon can show it before the popup opens. Rows are lower, with smaller logos, and "What the site offers" is renamed Site checks and moves to a page of its own, opened from one row at the foot of the list, instead of ten rows under it.
 - Starlight shows its own star instead of Astro's mark.
