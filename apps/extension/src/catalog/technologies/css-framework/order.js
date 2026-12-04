@@ -9,4 +9,5 @@ export default [
 	"foundation",
 	"pico-css",
 	"unocss",
+	"open-props",
 ];

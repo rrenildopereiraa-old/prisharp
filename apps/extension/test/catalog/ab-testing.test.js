@@ -151,3 +151,16 @@ test("Unleash, from where its frontend SDK reads a visitor's flags", () => {
 	);
 	assert.ok(!found.includes("Unleash"));
 });
+
+// getepic.com and nfl.com load its SDK, which sets `window.flagsmith`
+test("Flagsmith from the global its SDK registers", () => {
+	finds([{ name: "Flagsmith", page: { js: { "flagsmith.getFlags": true } } }]);
+	// a site's own setting that only names it
+	const found = names(
+		detect(
+			page({ js: { flagsmithHost: "https://flagsmith.example.com" } }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Flagsmith"));
+});

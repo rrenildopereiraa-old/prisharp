@@ -4,7 +4,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 
 7654 of 10000 sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; `pnpm crawl --report <id>` lists the sites that show one technology.
 
-86 of 594 technologies show on none of them.
+86 of 601 technologies show on none of them.
 
 | Technology                 | Category           | Sites |
 | -------------------------- | ------------------ | ----- |
@@ -438,6 +438,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Intelligems                | A/B testing        | 3     |
 | Magento                    | E-commerce         | 3     |
 | MailerLite                 | Email & push       | 3     |
+| Petite-Vue                 | UI framework       | 3     |
 | Poool                      | Paywall            | 3     |
 | Read the Docs              | Hosting platform   | 3     |
 | Silverstripe               | CMS                | 3     |
@@ -448,6 +449,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Ashby                      | Hiring             | 2     |
 | Chargebee                  | Payments           | 2     |
 | Docusaurus                 | Site generator     | 2     |
+| Flagsmith                  | A/B testing        | 2     |
 | Fly.io                     | Hosting platform   | 2     |
 | Ghost                      | CMS                | 2     |
 | HeroUI                     | Component library  | 2     |
@@ -477,9 +479,11 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Afterpay                   | Payments           | 1     |
 | Airbrake                   | Monitoring         | 1     |
 | Arco Design                | Component library  | 1     |
+| Basin                      | Forms & scheduling | 1     |
 | Braintree                  | Payments           | 1     |
 | Coral                      | Comments           | 1     |
 | Craft CMS                  | CMS                | 1     |
+| Crowdin                    | Translation        | 1     |
 | Eleventy                   | Site generator     | 1     |
 | Elm                        | App framework      | 1     |
 | Eventbrite                 | Forms & scheduling | 1     |
@@ -499,6 +503,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Mintlify                   | Website builder    | 1     |
 | Mithril                    | UI framework       | 1     |
 | Olark                      | Customer support   | 1     |
+| Open Props                 | CSS framework      | 1     |
 | OpenReplay                 | Monitoring         | 1     |
 | Orama                      | Search engine      | 1     |
 | Pico CSS                   | CSS framework      | 1     |
@@ -509,10 +514,12 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Qwik                       | App framework      | 1     |
 | Razorpay                   | Payments           | 1     |
 | Sphinx                     | Site generator     | 1     |
+| StackBlitz                 | Code editor        | 1     |
 | Strapi                     | CMS                | 1     |
 | Stytch                     | Authentication     | 1     |
 | Tidio                      | Customer support   | 1     |
 | Umbraco                    | CMS                | 1     |
 | WalkMe                     | Product tours      | 1     |
 | Web Awesome                | Component library  | 1     |
+| WorkOS                     | Authentication     | 1     |
 | Yotpo Loyalty              | E-commerce         | 1     |

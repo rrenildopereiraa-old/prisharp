@@ -56,3 +56,15 @@ test("Mithril, from its redraw, its file or its messages", () => {
 	);
 	assert.ok(!found.includes("Mithril"));
 });
+
+// lookmovie2.to bundles its browser build, which sets `window.PetiteVue`
+test("Petite-Vue from the global its browser build registers", () => {
+	finds([
+		{ name: "Petite-Vue", page: { js: { "PetiteVue.createApp": true } } },
+	]);
+	// Vue itself is not Petite-Vue
+	const found = names(
+		detect(page({ js: { "Vue.createApp": true } }), technologies),
+	);
+	assert.ok(!found.includes("Petite-Vue"));
+});

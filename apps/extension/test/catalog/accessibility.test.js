@@ -73,3 +73,29 @@ test("Transifex, from Transifex Live", () => {
 	);
 	assert.ok(!found.includes("Transifex"));
 });
+
+// wayground.com serves Crowdin's Website Translator from its own address
+test("Crowdin, from its Website Translator", () => {
+	finds([
+		{
+			name: "Crowdin",
+			page: {
+				resources: [
+					"https://website-translator.app.crowdin.net/assets/proxy-translator.js",
+				],
+			},
+		},
+		{ name: "Crowdin", page: { js: { CROWDIN_CRAWLED_STRINGS: true } } },
+	]);
+	// a link to a project on Crowdin, and a site's own setting that names it
+	const found = names(
+		detect(
+			page({
+				resources: ["https://crowdin.com/project/namemc"],
+				js: { IS_I18N_SEO_IGNORE_CROWDIN: true },
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Crowdin"));
+});

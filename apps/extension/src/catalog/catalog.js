@@ -1637,6 +1637,17 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "petite-vue",
+		name: "Petite-Vue",
+		website: "https://github.com/vuejs/petite-vue",
+		npm: "petite-vue",
+		category: "UI framework",
+		// it has no logo of its own, so it shows Vue's
+		icon: "vue",
+		// the global its browser build registers, by the function that starts it
+		signals: [{ js: "PetiteVue.createApp" }],
+	},
 	// JS library
 	{
 		id: "tanstack-router",
@@ -2297,6 +2308,24 @@ export const technologies = [
 			{ dom: ".sp-wrapper .sp-layout" },
 		],
 	},
+	{
+		id: "stackblitz",
+		name: "StackBlitz",
+		website: "https://stackblitz.com",
+		npm: "@stackblitz/sdk",
+		category: "Code editor",
+		signals: [
+			// a project it shows in a frame
+			{ dom: 'iframe[src^="https://stackblitz.com/"]' },
+			// its SDK, which opens a page's examples in it, bundled into a site's
+			// code: the list of project templates it accepts, which minifiers keep
+			{
+				script:
+					/["'`]angular-cli["'`],\s*["'`]create-react-app["'`],\s*["'`]html["'`],\s*["'`]javascript["'`],\s*["'`]node["'`],\s*["'`]polymer["'`]/,
+				label: "its SDK's project templates",
+			},
+		],
+	},
 	// Component library
 	{
 		id: "tailwind-plus",
@@ -2883,6 +2912,21 @@ export const technologies = [
 			{
 				css: /--un-(?:content|rotate|ring-width|shadow|bg-opacity|border-opacity|text-opacity):/,
 			},
+		],
+	},
+	{
+		id: "open-props",
+		name: "Open Props",
+		website: "https://open-props.style",
+		npm: "open-props",
+		category: "CSS framework",
+		// two of its variables with the values it gives them, as a site that
+		// imports only some of its files still has one of them
+		signals: [
+			{
+				css: /--ease-squish-1:\s*cubic-bezier\(\s*0?\.5\s*,\s*-0?\.1\s*,\s*0?\.1\s*,\s*1\.5\s*\)/,
+			},
+			{ css: /--size-fluid-1:\s*clamp\(\s*0?\.5rem\s*,\s*1vw\s*,\s*1rem\s*\)/ },
 		],
 	},
 	// CSS-in-JS
@@ -3790,6 +3834,22 @@ export const technologies = [
 			{
 				resource:
 					/\/realms\/[\w.-]+\/protocol\/openid-connect\/(?:auth|login-status-iframe\.html|3p-cookies\/)/,
+			},
+		],
+	},
+	{
+		id: "workos",
+		name: "WorkOS",
+		website: "https://workos.com",
+		category: "Authentication",
+		signals: [
+			// where its AuthKit client signs a visitor in
+			{ resource: /\/\/api\.workos\.com\/user_management\// },
+			// that client bundled into a site's code: the names it keeps a
+			// visitor's session under, which minifiers keep
+			{
+				script: /["'`]workos:(?:code-verifier|refresh-token)["'`]/,
+				label: "its AuthKit client's storage keys",
 			},
 		],
 	},
@@ -4743,6 +4803,14 @@ export const technologies = [
 					/\/\/[^?#]*unleash[^?#/]*\/(?:[\w-]+\/)*api\/(?:frontend|proxy)(?:[/?#]|$)/,
 			},
 		],
+	},
+	{
+		id: "flagsmith",
+		name: "Flagsmith",
+		website: "https://www.flagsmith.com",
+		category: "A/B testing",
+		// the global its JavaScript SDK registers itself on, by one of its methods
+		signals: [{ js: "flagsmith.getFlags" }],
 	},
 	// Monitoring
 	{
@@ -6742,6 +6810,22 @@ export const technologies = [
 			{ resource: /\/\/embed\.typeform\.com\/next\/embed\.js/ },
 		],
 	},
+	{
+		id: "basin",
+		name: "Basin",
+		website: "https://usebasin.com",
+		category: "Forms & scheduling",
+		signals: [
+			// a form that posts to its endpoint
+			{ dom: 'form[action^="https://usebasin.com/f/"]' },
+			// a site's own code that sends a form there, to a form's id or a
+			// placeholder for one
+			{
+				script: /\/\/usebasin\.com\/f\/(?:\$\{|\w)/,
+				label: "a form sent to its endpoint",
+			},
+		],
+	},
 	// Hiring
 	{
 		id: "greenhouse",
@@ -7079,6 +7163,22 @@ export const technologies = [
 		category: "Translation",
 		// Transifex Live, the script that translates a page in the browser
 		signals: [{ resource: /\/\/cdn\.transifex\.com\/live\.js/ }],
+	},
+	{
+		id: "crowdin",
+		name: "Crowdin",
+		website: "https://crowdin.com",
+		category: "Translation",
+		signals: [
+			// its Website Translator, the script that translates a page in the browser
+			{
+				resource:
+					/\/\/(?:website|proxy)-translator\.app\.crowdin\.net\/assets\/proxy-translator\.js/,
+			},
+			// the list that script keeps of a page's strings, also when a site
+			// serves the script from its own address
+			{ js: "CROWDIN_CRAWLED_STRINGS" },
+		],
 	},
 	// Accessibility
 	{

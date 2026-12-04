@@ -12,6 +12,7 @@ const simple = await import("simple-icons");
 // Icon name, then its Simple Icons mark, drawn in the brand's own color. The
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
+	crowdin: "siCrowdin",
 	"here-maps": "siHere",
 	transifex: "siTransifex",
 	keycloak: "siKeycloak",
@@ -52,6 +53,7 @@ const marks = {
 	cloudinary: "siCloudinary",
 	codemirror: "siCodemirror",
 	codesandbox: "siCodesandbox",
+	stackblitz: "siStackblitz",
 	contentful: "siContentful",
 	contentstack: "siContentstack",
 	craftcms: "siCraftcms",
@@ -272,6 +274,7 @@ const icons = {
 	pandacss: "PandaCSS",
 	parcel: "Parcel",
 	polar: ["PolarLight", "PolarDark"],
+	workos: ["WorkOSLight", "WorkOSDark"],
 	salesforce: "Salesforce",
 	turbopack: ["TurbopackLight", "TurbopackDark"],
 	typesense: "Typesense",
@@ -464,7 +467,15 @@ const icons = {
 //   PNG each site serves, cut down to 128px. Mailchimp, Keycloak, Transifex
 //   and HERE Maps come from Simple Icons, and Cloudflare Stream shows
 //   Cloudflare's mark.
+// - Found by a later search of the same crawl: Flagsmith, the largest PNG
+//   its site serves, cut down to 128px. Crowdin and StackBlitz come from
+//   Simple Icons, WorkOS from svgl, and Petite-Vue, which has no logo of its
+//   own, shows Vue's. Open Props is the drawing its site serves as its
+//   favicon, and Basin the mark of the logo its site shows, without the word.
 const local = {
+	basin: false,
+	"open-props": false,
+	flagsmith: false,
 	plyr: false,
 	unleash: false,
 	pirsch: false,

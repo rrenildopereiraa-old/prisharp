@@ -1,5 +1,8 @@
+import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
-import { finds } from "../helpers.js";
+import { detect } from "../../src/engine/detect.js";
+import { technologies } from "../../src/catalog/catalog.js";
+import { finds, names, page, scripts } from "../helpers.js";
 
 test("code editors, from the editor they draw and their globals", () => {
 	finds([
@@ -37,4 +40,34 @@ test("code editors, from the editor they draw and their globals", () => {
 		},
 		{ name: "Sandpack", page: { dom: { ".sp-wrapper .sp-layout|": true } } },
 	]);
+});
+
+// getbootstrap.com bundles its SDK, to open the docs' examples in it
+test("StackBlitz from a project in a frame, or its SDK in a site's code", () => {
+	finds([
+		{
+			name: "StackBlitz",
+			page: { dom: { 'iframe[src^="https://stackblitz.com/"]|': true } },
+		},
+		{
+			name: "StackBlitz",
+			page: {
+				script: scripts(
+					"i=`https://stackblitz.com`,a=[`angular-cli`,`create-react-app`,`html`,`javascript`,`node`,`polymer`,`typescript`,`vue`]",
+				),
+			},
+		},
+	]);
+	// a consent tool's list of embeds, and a link in a comment
+	const found = names(
+		detect(
+			page({
+				script: scripts(
+					'{"stackblitz.com":`StackBlitz editor embed`} // playground: stackblitz.com/edit/countup-typescript',
+				),
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("StackBlitz"));
 });

@@ -121,3 +121,29 @@ test("Tailwind CSS v3 from its reset, with its banner gone", () => {
 	// a site's own variable of that name, set to something else
 	assert.ok(!on(".x{--tw-content:none}").includes("Tailwind CSS"));
 });
+
+// uwaterloo.ca's stylesheet carries its variables
+test("Open Props from its variables and their values", () => {
+	finds([
+		{
+			name: "Open Props",
+			page: {
+				css: ":where(html){--ease-squish-1:cubic-bezier(0.5,-0.1,0.1,1.5);--ease-squish-2:cubic-bezier(0.5,-0.3,0.1,1.5)}",
+			},
+		},
+		{
+			name: "Open Props",
+			page: { css: ":where(html){--size-fluid-1:clamp(.5rem,1vw,1rem)}" },
+		},
+	]);
+	// a site's own variables with the same names and other values
+	const found = names(
+		detect(
+			page({
+				css: ":root{--gradient-1:#f6f3f1;--size-fluid-1:clamp(1rem,2vw,2rem);--ease-squish-1:ease-in}",
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Open Props"));
+});
