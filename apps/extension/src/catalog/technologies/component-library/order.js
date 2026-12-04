@@ -16,6 +16,7 @@ export default [
 	"kobalte",
 	"daisyui",
 	"flowbite",
+	"preline",
 	"react-aria",
 	"web-awesome",
 	"primevue",

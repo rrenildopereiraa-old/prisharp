@@ -261,3 +261,29 @@ test("shadcn/ui from its slot names in a site's code", () => {
 	);
 	assert.ok(!found.includes("shadcn/ui"), found.join(", "));
 });
+
+test("Preline shows from its global, two older plugins or its bundle", () => {
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	assert.deepEqual(found({ js: { HSStaticMethods: true } }), ["Preline"]);
+	assert.deepEqual(found({ js: { HSDropdown: true, HSCollapse: true } }), [
+		"Preline",
+	]);
+	assert.deepEqual(
+		found({
+			script: scripts(
+				"/*! For license information please see preline.js.LICENSE.txt */(function(){})();",
+			),
+		}),
+		["Preline"],
+	);
+});
+
+test("one HS* global, or HubSpot's hs- classes, are not Preline", () => {
+	const found = (overrides) => names(detect(page(overrides), technologies));
+	assert.ok(!found({ js: { HSDropdown: true } }).includes("Preline"));
+	assert.ok(
+		!found({ classes: ["hs-form", "hs-button", "hs-input"] }).includes(
+			"Preline",
+		),
+	);
+});

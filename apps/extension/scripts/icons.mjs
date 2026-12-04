@@ -472,7 +472,10 @@ const icons = {
 //   Simple Icons, WorkOS from svgl, and Petite-Vue, which has no logo of its
 //   own, shows Vue's. Open Props is the drawing its site serves as its
 //   favicon, and Basin the mark of the logo its site shows, without the word.
+// - Preline: the mark of the logo preline.co shows, without the word, in
+//   its blue.
 const local = {
+	preline: false,
 	basin: false,
 	"open-props": false,
 	flagsmith: false,
