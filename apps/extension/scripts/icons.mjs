@@ -15,6 +15,8 @@ const marks = {
 	"spotify-pixel": "siSpotify",
 	"baidu-tongji": "siBaidu",
 	"quora-pixel": "siQuora",
+	"line-tag": "siLine",
+	adroll: "siAdroll",
 	crowdin: "siCrowdin",
 	"here-maps": "siHere",
 	transifex: "siTransifex",
@@ -484,9 +486,34 @@ const icons = {
 //   serves, with a second file in the panel's ink. Spotify Pixel, Baidu Tongji
 //   and Quora Pixel come from Simple Icons, and the Adobe Experience Platform
 //   Web SDK and Bizible show Adobe's mark.
+// - A second batch from the same count: each one's own site icon, the largest
+//   it serves, cut to 128px, for ExoClick, TechTarget, Clay, Podscribe, Slate,
+//   Pushly, Adnami, AgeVerif, Dreamdata, DataGrail, Influ2 and Fundraise Up.
+//   Pubstack's is the 32px mark its site serves as its favicon. Salesloft and
+//   Apollo.io are the drawings their sites serve. Branch is the pair of drawings
+//   its site serves for light and dark, and Common Room and Vector have a second
+//   file in the panel's ink. LINE Tag and AdRoll come from Simple Icons.
 // - Preline: the mark of the logo preline.co shows, without the word, in
 //   its blue.
 const local = {
+	exoclick: false,
+	pubstack: false,
+	techtarget: false,
+	clay: false,
+	podscribe: false,
+	salesloft: false,
+	vector: true,
+	pushly: false,
+	slate: false,
+	branch: true,
+	"common-room": true,
+	apollo: false,
+	adnami: false,
+	ageverif: false,
+	dreamdata: false,
+	datagrail: false,
+	influ2: false,
+	"fundraise-up": false,
 	lotame: false,
 	marfeel: false,
 	"siteimprove-analytics": false,

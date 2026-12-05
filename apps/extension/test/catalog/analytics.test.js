@@ -686,3 +686,130 @@ test("Gemius is not found from its own site, or another file on its hosts", () =
 	);
 	assert.ok(!found.includes("Gemius"), found.join(", "));
 });
+
+// a second batch from the same count of outside hosts
+test("Clay, Salesloft, Vector, Slate, Branch, Common Room, Apollo.io, Dreamdata, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Clay",
+			page: {
+				resources: ["https://cdn.claydar.com/releases/latest/radar.min.js"],
+			},
+		},
+		{
+			name: "Salesloft",
+			page: { resources: ["https://scout-cdn.salesloft.com/sl.js"] },
+		},
+		{ name: "Vector", page: { resources: ["https://cdn.vector.co/pixel.js"] } },
+		{
+			name: "Slate",
+			page: { resources: ["https://mx.technolutions.net/ping?id=a1b2c3"] },
+		},
+		{
+			name: "Branch",
+			page: { resources: ["https://cdn.branch.io/branch-latest.min.js"] },
+		},
+		{
+			name: "Common Room",
+			page: {
+				resources: [
+					"https://cdn.cr-relay.com/v1/site/b4b021de-a595-4d20-a2ad-5f1ba1678b06/signals.js",
+				],
+			},
+		},
+		{
+			name: "Apollo.io",
+			page: {
+				resources: [
+					"https://assets.apollo.io/micro/website-tracker/tracker.iife.js",
+				],
+			},
+		},
+		{
+			name: "Dreamdata",
+			page: {
+				resources: [
+					"https://cdn.dreamdata.cloud/scripts/analytics/next/dreamdata.min.js",
+				],
+			},
+		},
+	]);
+});
+
+test("Clay is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://www.clay.com/blog"] }), technologies),
+	);
+	assert.ok(!found.includes("Clay"), found.join(", "));
+});
+
+test("Salesloft is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.salesloft.com/scripts/vidyard-tracking.js"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Salesloft"), found.join(", "));
+});
+
+test("Vector is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.vector.co/favicon.svg"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Vector"), found.join(", "));
+});
+
+test("Slate is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://technolutions.com/"] }), technologies),
+	);
+	assert.ok(!found.includes("Slate"), found.join(", "));
+});
+
+test("Branch is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://cdn.branch.io/static/styles.css"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Branch"), found.join(", "));
+});
+
+test("Common Room is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.commonroom.io/blog"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Common Room"), found.join(", "));
+});
+
+test("Apollo.io is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.apollo.io/_next/static/chunks/main.js"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Apollo.io"), found.join(", "));
+});
+
+test("Dreamdata is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://cdn.dreamdata.cloud/images/icon_192.png"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Dreamdata"), found.join(", "));
+});

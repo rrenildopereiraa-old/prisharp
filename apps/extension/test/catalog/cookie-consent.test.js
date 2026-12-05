@@ -226,3 +226,35 @@ test("Consentmanager is not found from its own site, or another file on its host
 	);
 	assert.ok(!found.includes("Consentmanager"), found.join(", "));
 });
+
+// a second batch from the same count of outside hosts
+test("DataGrail, from their scripts and calls", () => {
+	finds([
+		{
+			name: "DataGrail",
+			page: {
+				resources: [
+					"https://api.consentjs.datagrail.io/d83f2fa0-ce1e-4fcc-8af8-c3be802350b1/bacae6ac-61dc-458e-a1b5-6f1a2b3c4d5e/consent-loader.js",
+				],
+			},
+		},
+		{
+			name: "DataGrail",
+			page: {
+				resources: [
+					"https://api.consentjs.datagrail.io/consent/d83f2fa0-ce1e-4fcc-8af8-c3be802350b1/bacae6ac-61dc-458e-a1b5-6f1a2b3c4d5e/consent.js",
+				],
+			},
+		},
+	]);
+});
+
+test("DataGrail is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.datagrail.io/favicon-32x32.png"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("DataGrail"), found.join(", "));
+});

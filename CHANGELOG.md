@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 20 more technologies from the same count of what the top 10,000 sites load, each checked live on two of the sites it was found on:
+  - Analytics: Clay, Salesloft, Vector, Slate, Branch, Common Room, Apollo.io and Dreamdata.
+  - Ads & tags: ExoClick, Pubstack, TechTarget, Podscribe, AdRoll, LINE Tag, Adnami and Influ2.
+  - Also Pushly, AgeVerif, DataGrail and Fundraise Up.
 - 20 more technologies that the top 10,000 sites load most often and Prisharp didn't recognize, each checked live on two of the sites it was found on:
   - Analytics: Marfeel, Siteimprove Analytics, LiveInternet, Echobox, the Digital Analytics Program, Bizible, Baidu Tongji, the Adobe Experience Platform Web SDK, Piano Analytics and Gemius.
   - Ads & tags: Lotame, Spotify Pixel, Yahoo Ads, Yahoo! JAPAN Ads, Brandmetrics, Quora Pixel and MNTN.

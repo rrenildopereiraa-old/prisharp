@@ -12,4 +12,5 @@ export default [
 	"mailerlite",
 	"brevo",
 	"mailchimp",
+	"pushly",
 ];

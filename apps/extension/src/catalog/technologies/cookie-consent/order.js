@@ -19,4 +19,5 @@ export default [
 	"complianz",
 	"inmobi-choice",
 	"consentmanager",
+	"datagrail",
 ];

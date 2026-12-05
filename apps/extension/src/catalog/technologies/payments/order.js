@@ -19,4 +19,5 @@ export default [
 	"chargebee",
 	"shop-pay",
 	"apple-pay",
+	"fundraise-up",
 ];

@@ -63,4 +63,12 @@ export default [
 	"adobe-web-sdk",
 	"piano-analytics",
 	"gemius",
+	"clay",
+	"salesloft",
+	"vector",
+	"slate",
+	"branch",
+	"common-room",
+	"apollo",
+	"dreamdata",
 ];
