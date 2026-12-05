@@ -1,5 +1,5 @@
 # Publishes the version in apps/extension/manifest.json as a GitHub release:
-# tags the commit v<version>, attaches prisharp-<version>.zip, and uses that
+# tags the commit v<version>, attaches the Chrome and Firefox zips, and uses that
 # version's CHANGELOG section as the notes. Run it from the Actions tab once
 # the store has approved the version.
 name: Release
@@ -33,7 +33,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >
           gh release create "v$VERSION"
-          "apps/extension/prisharp-$VERSION.zip"
+          "apps/extension/prisharp-chrome-$VERSION.zip"
+          "apps/extension/prisharp-firefox-$VERSION.zip"
           --title "v$VERSION"
           --notes-file notes.md
           --target "$GITHUB_SHA"
