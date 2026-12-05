@@ -14,6 +14,42 @@ export interface Media {
 
 export const MEDIA: Media[] = [
 	{
+		file: "spotted-speed-insights-clerk-com.jpg",
+		kind: "image",
+		title: "Spotted: Vercel Speed Insights on clerk.com",
+		added: "2026-12-05",
+	},
+	{
+		file: "spotted-rolldown-docs-astro-build.jpg",
+		kind: "image",
+		title: "Spotted: Rolldown on docs.astro.build",
+		added: "2026-12-05",
+	},
+	{
+		file: "spotted-zag-js-chakra-ui-com.jpg",
+		kind: "image",
+		title: "Spotted: Zag.js on chakra-ui.com",
+		added: "2026-12-05",
+	},
+	{
+		file: "spotted-base-ui-linear-app.jpg",
+		kind: "image",
+		title: "Spotted: Base UI on linear.app",
+		added: "2026-12-05",
+	},
+	{
+		file: "spotted-cmdk-resend-com.jpg",
+		kind: "image",
+		title: "Spotted: cmdk on resend.com",
+		added: "2026-12-05",
+	},
+	{
+		file: "spotted-preline-screwfast-uk.jpg",
+		kind: "image",
+		title: "Spotted: Preline on screwfast.uk",
+		added: "2026-12-05",
+	},
+	{
 		file: "spotted-ui-sdk-ui-shadcn-com.jpg",
 		kind: "image",
 		title: "Spotted: UI SDK on ui.shadcn.com",
