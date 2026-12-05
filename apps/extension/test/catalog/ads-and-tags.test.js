@@ -448,3 +448,147 @@ test("Admiral from the settings its tag carries", () => {
 	);
 	assert.ok(!found.includes("Admiral"));
 });
+
+// found by counting the outside hosts the 10,000 crawled sites load files from
+test("Lotame, Spotify Pixel, Yahoo Ads, Yahoo! JAPAN Ads, Brandmetrics, Quora Pixel, MNTN, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Lotame",
+			page: {
+				resources: ["https://tags.crwdcntrl.net/lt/c/16576/sync.min.js"],
+			},
+		},
+		{
+			name: "Spotify Pixel",
+			page: { resources: ["https://pixel.byspotify.com/ping.min.js"] },
+		},
+		{
+			name: "Spotify Pixel",
+			page: {
+				resources: [
+					"https://pixels.spotify.com/v1/config/74aa860be1ac479f9c2bd8452c61217d",
+				],
+			},
+		},
+		{
+			name: "Yahoo Ads",
+			page: { resources: ["https://s.yimg.com/wi/ytc.js"] },
+		},
+		{
+			name: "Yahoo! JAPAN Ads",
+			page: { resources: ["https://s.yimg.jp/images/listing/tool/cv/ytag.js"] },
+		},
+		{
+			name: "Yahoo! JAPAN Ads",
+			page: { resources: ["https://yads.c.yimg.jp/js/yads-async.js"] },
+		},
+		{
+			name: "Brandmetrics",
+			page: {
+				resources: [
+					"https://cdn.brandmetrics.com/tag/7448fa50-d658-48ce-a6d6-549fa49981d7/20_minuten.js",
+				],
+			},
+		},
+		{
+			name: "Quora Pixel",
+			page: { resources: ["https://a.quora.com/qevents.js"] },
+		},
+		{
+			name: "Quora Pixel",
+			page: {
+				resources: [
+					"https://q.quora.com/_/ad/8589b2fa8c6a41b3a7b07aaf5c6c8ea1/pixel?j=1",
+				],
+			},
+		},
+		{
+			name: "MNTN",
+			page: {
+				resources: ["https://dx.mountain.com/spx?dxver=4.0.0&shaid=42327"],
+			},
+		},
+	]);
+});
+
+test("Lotame is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://bcp.crwdcntrl.net/6/map?xcid=16576",
+					"https://www.lotame.com/panorama-id/",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Lotame"), found.join(", "));
+});
+
+test("Spotify Pixel is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Spotify Pixel"), found.join(", "));
+});
+
+test("Yahoo Ads is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://s.yimg.com/cv/apiv2/default/icons/favicon_y19_32x32.ico",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Yahoo Ads"), found.join(", "));
+});
+
+test("Yahoo! JAPAN Ads is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://s.yimg.jp/images/top/sp2/cmn/logo-ns-131205.png"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Yahoo! JAPAN Ads"), found.join(", "));
+});
+
+test("Brandmetrics is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.brandmetrics.com/insights"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Brandmetrics"), found.join(", "));
+});
+
+test("Quora Pixel is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.quora.com/What-is-a-pixel"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Quora Pixel"), found.join(", "));
+});
+
+test("MNTN is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://mountain.com/blog/"] }), technologies),
+	);
+	assert.ok(!found.includes("MNTN"), found.join(", "));
+});

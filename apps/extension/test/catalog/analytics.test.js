@@ -477,3 +477,212 @@ test("Pirsch, from its tracking script", () => {
 	);
 	assert.ok(!found.includes("Pirsch"));
 });
+
+// found by counting the outside hosts the 10,000 crawled sites load files from
+test("Marfeel, Siteimprove Analytics, LiveInternet, Echobox, Digital Analytics Program, Bizible, Baidu Tongji, Adobe Experience Platform Web SDK, Piano Analytics, Gemius, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Marfeel",
+			page: {
+				resources: ["https://sdk.mrf.io/statics/marfeel-sdk.es5.js?id=4604"],
+			},
+		},
+		{
+			name: "Siteimprove Analytics",
+			page: {
+				resources: [
+					"https://siteimproveanalytics.com/js/siteanalyze_6114620.js",
+				],
+			},
+		},
+		{
+			name: "LiveInternet",
+			page: {
+				resources: ["https://counter.yadro.ru/hit?t44.6;r;s1280*800*24"],
+			},
+		},
+		{
+			name: "Echobox",
+			page: { resources: ["https://applets.ebxcdn.com/ebx.js"] },
+		},
+		{
+			name: "Digital Analytics Program",
+			page: {
+				resources: [
+					"https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=GSA",
+				],
+			},
+		},
+		{
+			name: "Bizible",
+			page: { resources: ["https://cdn.bizible.com/scripts/bizible.js"] },
+		},
+		{
+			name: "Bizible",
+			page: {
+				resources: [
+					"https://cdn.bizibly.com/u?_biz_u=5e2811179eb048b58a59cdaf299e09a3",
+				],
+			},
+		},
+		{
+			name: "Baidu Tongji",
+			page: {
+				resources: [
+					"https://hm.baidu.com/hm.js?c37800fabdf21cf4f786cb0d5f794f12",
+				],
+			},
+		},
+		{
+			name: "Adobe Experience Platform Web SDK",
+			page: {
+				resources: [
+					"https://edge.adobedc.net/ee/va6/v1/interact?configId=9d778c5d",
+				],
+			},
+		},
+		{
+			name: "Adobe Experience Platform Web SDK",
+			page: {
+				resources: [
+					"https://paloaltonetworks.data.adobedc.net/ee/va6/v1/interact?configId=f80836f8",
+				],
+			},
+		},
+		{
+			name: "Piano Analytics",
+			page: { resources: ["https://tag.aticdn.net/piano-analytics.js"] },
+		},
+		{
+			name: "Piano Analytics",
+			page: { resources: ["https://tag.aticdn.net/604513/smarttag.js"] },
+		},
+		{
+			name: "Gemius",
+			page: { resources: ["https://gahu.hit.gemius.pl/xgemius.js"] },
+		},
+		{
+			name: "Gemius",
+			page: { resources: ["https://spir.hit.gemius.pl/gemiuslib.js"] },
+		},
+	]);
+});
+
+test("Marfeel is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.marfeel.com/docs/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Marfeel"), found.join(", "));
+});
+
+test("Siteimprove Analytics is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.siteimprove.com/platform/analytics/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Siteimprove Analytics"), found.join(", "));
+});
+
+test("LiveInternet is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.liveinternet.ru/rating/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("LiveInternet"), found.join(", "));
+});
+
+test("Echobox is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.echobox.com/social"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Echobox"), found.join(", "));
+});
+
+test("Digital Analytics Program is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://digital.gov/guides/dap/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Digital Analytics Program"), found.join(", "));
+});
+
+test("Bizible is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://business.adobe.com/products/marketo/bizible.html"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Bizible"), found.join(", "));
+});
+
+test("Baidu Tongji is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://www.baidu.com/img/flexible/logo/pc/result.png",
+					"https://hmcdn.baidu.com/static/tongji/plugins/UrlChangeTracker.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Baidu Tongji"), found.join(", "));
+});
+
+test("Adobe Experience Platform Web SDK is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/home",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(
+		!found.includes("Adobe Experience Platform Web SDK"),
+		found.join(", "),
+	);
+});
+
+test("Piano Analytics is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://piano.io/product/analytics/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Piano Analytics"), found.join(", "));
+});
+
+test("Gemius is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://ls.hit.gemius.pl/lsget.html#dbg=1",
+					"https://www.gemius.com/",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Gemius"), found.join(", "));
+});
