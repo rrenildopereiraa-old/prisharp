@@ -173,3 +173,24 @@ test("Mailchimp, from the script a site's account loads", () => {
 	);
 	assert.ok(!found.includes("Mailchimp"));
 });
+
+// a second batch from the same count of outside hosts
+test("Pushly, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Pushly",
+			page: {
+				resources: [
+					"https://cdn.p-n.io/pushly-sdk.min.js?domain_key=NIFsWPNzsZNSNlLShDZWAncrNdNETgtvAlfG",
+				],
+			},
+		},
+	]);
+});
+
+test("Pushly is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://pushly.com/"] }), technologies),
+	);
+	assert.ok(!found.includes("Pushly"), found.join(", "));
+});

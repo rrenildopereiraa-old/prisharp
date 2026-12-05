@@ -4,7 +4,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 
 7654 of 10000 sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; `pnpm crawl --report <id>` lists the sites that show one technology.
 
-86 of 622 technologies show on none of them.
+86 of 642 technologies show on none of them.
 
 | Technology                        | Category           | Sites |
 | --------------------------------- | ------------------ | ----- |
@@ -140,6 +140,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Qualtrics                         | Forms & scheduling | 90    |
 | Parse.ly                          | Analytics          | 89    |
 | Contentful                        | CMS                | 83    |
+| ExoClick                          | Ads & tags         | 83    |
 | TrustArc                          | Cookie consent     | 83    |
 | Yahoo! JAPAN Ads                  | Ads & tags         | 83    |
 | Akamai mPulse                     | Monitoring         | 82    |
@@ -226,6 +227,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | DoubleVerify                      | Ads & tags         | 41    |
 | Headless UI                       | Component library  | 41    |
 | MNTN                              | Ads & tags         | 41    |
+| Pubstack                          | Ads & tags         | 41    |
 | Quora Pixel                       | Ads & tags         | 41    |
 | Transcend                         | Cookie consent     | 41    |
 | Braze                             | Email & push       | 40    |
@@ -247,14 +249,17 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Hugo                              | Site generator     | 34    |
 | IIS                               | Web server         | 33    |
 | iubenda                           | Cookie consent     | 33    |
+| TechTarget                        | Ads & tags         | 33    |
 | WordPress VIP                     | Hosting platform   | 33    |
 | Heap                              | Analytics          | 32    |
 | Piano Analytics                   | Analytics          | 32    |
 | Shopify                           | E-commerce         | 32    |
 | UserWay                           | Accessibility      | 32    |
 | accessiBe                         | Accessibility      | 31    |
+| Clay                              | Analytics          | 31    |
 | Gatsby                            | App framework      | 31    |
 | mParticle                         | Analytics          | 31    |
+| Podscribe                         | Ads & tags         | 31    |
 | Quantum Metric                    | Analytics          | 31    |
 | Google Maps                       | Maps               | 30    |
 | Intellimize                       | A/B testing        | 30    |
@@ -262,17 +267,24 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | RudderStack                       | Analytics          | 30    |
 | Vidyard                           | Video player       | 30    |
 | Zendesk                           | Customer support   | 30    |
+| AdRoll                            | Ads & tags         | 29    |
 | Grafana Faro                      | Monitoring         | 29    |
 | Mixpanel                          | Analytics          | 29    |
 | Auth.js                           | Authentication     | 28    |
 | LaunchDarkly                      | A/B testing        | 28    |
+| Salesloft                         | Analytics          | 28    |
+| LINE Tag                          | Ads & tags         | 27    |
 | Medallia                          | Forms & scheduling | 27    |
 | Solid                             | UI framework       | 27    |
 | Turbo                             | UI framework       | 27    |
 | Wunderkind                        | Email & push       | 27    |
 | Bunny CDN                         | CDN                | 26    |
+| Pushly                            | Email & push       | 26    |
+| Slate                             | Analytics          | 26    |
 | SvelteKit                         | App framework      | 26    |
+| Vector                            | Analytics          | 26    |
 | AngularJS                         | UI framework       | 25    |
+| Branch                            | Analytics          | 25    |
 | Framer                            | Website builder    | 25    |
 | Polyfill.io                       | JS library         | 25    |
 | Algolia                           | Search engine      | 24    |
@@ -281,10 +293,12 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Leadfeeder                        | Analytics          | 24    |
 | PartnerStack                      | Ads & tags         | 24    |
 | Skimlinks                         | Ads & tags         | 24    |
+| Apollo.io                         | Analytics          | 23    |
 | Caddy                             | Web server         | 23    |
 | Capterra                          | Ads & tags         | 23    |
 | Cloudinary                        | CDN                | 23    |
 | Leaflet                           | Maps               | 23    |
+| Adnami                            | Ads & tags         | 22    |
 | imgix                             | CDN                | 22    |
 | cmdk                              | UI widget          | 21    |
 | htmx                              | UI framework       | 21    |
@@ -298,11 +312,14 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Angular Material                  | Component library  | 18    |
 | Bugsnag                           | Monitoring         | 18    |
 | Chili Piper                       | Forms & scheduling | 18    |
+| DataGrail                         | Cookie consent     | 18    |
 | impact.com                        | Ads & tags         | 18    |
 | Rokt                              | Ads & tags         | 18    |
 | Ad Lightning                      | Ads & tags         | 17    |
+| AgeVerif                          | Authentication     | 17    |
 | Ant Design                        | Component library  | 17    |
 | AudioEye                          | Accessibility      | 17    |
+| Dreamdata                         | Analytics          | 17    |
 | Elastic APM                       | Monitoring         | 17    |
 | Freestar                          | Ads & tags         | 17    |
 | Heroku                            | Hosting platform   | 17    |
@@ -311,8 +328,10 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Pingdom RUM                       | Monitoring         | 17    |
 | Weglot                            | Translation        | 17    |
 | Chakra UI                         | Component library  | 16    |
+| Common Room                       | Analytics          | 16    |
 | EqualWeb                          | Accessibility      | 16    |
 | hCaptcha                          | Bot protection     | 16    |
+| Influ2                            | Ads & tags         | 16    |
 | Prismic                           | CMS                | 16    |
 | Umami                             | Analytics          | 16    |
 | All in One SEO                    | WordPress plugin   | 15    |
@@ -341,6 +360,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Dropzone                          | JS library         | 12    |
 | Fathom                            | Analytics          | 12    |
 | Forter                            | Bot protection     | 12    |
+| Fundraise Up                      | Payments           | 12    |
 | Laravel                           | Server framework   | 12    |
 | Lightbox                          | UI widget          | 12    |
 | Livewire                          | Server framework   | 12    |

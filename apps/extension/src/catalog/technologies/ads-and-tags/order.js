@@ -58,4 +58,12 @@ export default [
 	"brandmetrics",
 	"quora-pixel",
 	"mntn",
+	"exoclick",
+	"pubstack",
+	"techtarget",
+	"podscribe",
+	"adroll",
+	"line-tag",
+	"adnami",
+	"influ2",
 ];

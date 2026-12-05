@@ -592,3 +592,130 @@ test("MNTN is not found from its own site, or another file on its hosts", () => 
 	);
 	assert.ok(!found.includes("MNTN"), found.join(", "));
 });
+
+// a second batch from the same count of outside hosts
+test("ExoClick, Pubstack, TechTarget, Podscribe, AdRoll, LINE Tag, Adnami, Influ2, from their scripts and calls", () => {
+	finds([
+		{
+			name: "ExoClick",
+			page: { resources: ["https://a.magsrv.com/ad-provider.js"] },
+		},
+		{
+			name: "ExoClick",
+			page: { resources: ["https://a.pemsrv.com/popunder1000.js"] },
+		},
+		{
+			name: "Pubstack",
+			page: {
+				resources: [
+					"https://boot.pbstck.com/v1/tag/f0b7ab5f-140d-42a6-9fbb-821a457e7834",
+				],
+			},
+		},
+		{
+			name: "TechTarget",
+			page: { resources: ["https://trk.techtarget.com/tracking.js"] },
+		},
+		{
+			name: "Podscribe",
+			page: { resources: ["https://cdn.pdst.fm/ping.min.js"] },
+		},
+		{
+			name: "AdRoll",
+			page: { resources: ["https://s.adroll.com/j/roundtrip.js"] },
+		},
+		{
+			name: "LINE Tag",
+			page: {
+				resources: [
+					"https://d.line-scdn.net/n/line_tag/public/release/v1/lt.js",
+				],
+			},
+		},
+		{
+			name: "Adnami",
+			page: {
+				resources: ["https://macro.adnami.io/macro/gen/adsm.macro.rmb.js"],
+			},
+		},
+		{
+			name: "Influ2",
+			page: {
+				resources: [
+					"https://www.influ2.com/tracker?clid=5d736746-debc-4867-a81c-13c9b5eaf09e",
+				],
+			},
+		},
+	]);
+});
+
+test("ExoClick is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.exoclick.com/advertisers/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("ExoClick"), found.join(", "));
+});
+
+test("Pubstack is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://www.pubstack.io/blog"] }), technologies),
+	);
+	assert.ok(!found.includes("Pubstack"), found.join(", "));
+});
+
+test("TechTarget is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.techtarget.com/favicon.ico"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("TechTarget"), found.join(", "));
+});
+
+test("Podscribe is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://podscribe.com/blog"] }), technologies),
+	);
+	assert.ok(!found.includes("Podscribe"), found.join(", "));
+});
+
+test("AdRoll is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://d.adroll.com/cm/eyeota/out"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("AdRoll"), found.join(", "));
+});
+
+test("LINE Tag is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://static.line-scdn.net/liff/edge/2/sdk.js"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("LINE Tag"), found.join(", "));
+});
+
+test("Adnami is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.adnami.io/formats"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Adnami"), found.join(", "));
+});
+
+test("Influ2 is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://www.influ2.com/blog"] }), technologies),
+	);
+	assert.ok(!found.includes("Influ2"), found.join(", "));
+});

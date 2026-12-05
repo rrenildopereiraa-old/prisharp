@@ -3880,6 +3880,19 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "ageverif",
+		name: "AgeVerif",
+		website: "https://www.ageverif.com",
+		category: "Authentication",
+		// its age check script
+		signals: [
+			{
+				resource:
+					/\/\/(?:www|static)\.ageverif\.com\/(?:checker\.js|checker-script\/)/,
+			},
+		],
+	},
 	// Payments
 	{
 		id: "stripe",
@@ -4065,6 +4078,19 @@ export const technologies = [
 			// Apple's own button, and the script that draws it
 			{ dom: "apple-pay-button" },
 			{ resource: /\/\/applepay\.cdn-apple\.com\/jsapi\// },
+		],
+	},
+	{
+		id: "fundraise-up",
+		name: "Fundraise Up",
+		website: "https://fundraiseup.com",
+		category: "Payments",
+		// its donation form scripts
+		signals: [
+			{
+				resource:
+					/\/\/(?:static|cdn)\.fundraiseup\.com\/(?:elementsApi|checkout|w)\.|\/\/cdn\.fundraiseup\.com\/widget\//,
+			},
 		],
 	},
 	// Analytics
@@ -4768,6 +4794,86 @@ export const technologies = [
 			{
 				resource:
 					/\/\/[\w-]+\.hit\.gemius\.pl\/(?:xgemius|gemiuslib)(?:\.min)?\.js/,
+			},
+		],
+	},
+	{
+		id: "clay",
+		name: "Clay",
+		website: "https://www.clay.com",
+		category: "Analytics",
+		// its tracker, which names the company behind a visit
+		signals: [
+			{ resource: /\/\/(?:cdn|static)\.claydar\.com\/(?:releases\/|init\.)/ },
+		],
+	},
+	{
+		id: "salesloft",
+		name: "Salesloft",
+		website: "https://www.salesloft.com",
+		category: "Analytics",
+		// its visitor tracking script
+		signals: [{ resource: /\/\/scout-cdn\.salesloft\.com\/sl\.js/ }],
+	},
+	{
+		id: "vector",
+		name: "Vector",
+		website: "https://www.vector.co",
+		category: "Analytics",
+		// its pixel, which names the people behind a visit
+		signals: [{ resource: /\/\/cdn\.vector\.co\/pixel\.js/ }],
+	},
+	{
+		id: "slate",
+		name: "Slate",
+		website: "https://technolutions.com",
+		category: "Analytics",
+		// the visits its admissions system counts, and its embedded forms
+		signals: [
+			{ resource: /\/\/(?:[\w-]+\.)*technolutions\.net\/(?:ping|register\/)/ },
+		],
+	},
+	{
+		id: "branch",
+		name: "Branch",
+		website: "https://www.branch.io",
+		category: "Analytics",
+		// its web script, and the visits it sends
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.branch\.io\/branch-[\w.-]+\.js|\/\/api\d*\.branch\.io\/v\d+\/(?:open|pageview)/,
+			},
+		],
+	},
+	{
+		id: "common-room",
+		name: "Common Room",
+		website: "https://www.commonroom.io",
+		category: "Analytics",
+		// its signals script, from a path with the site's id
+		signals: [
+			{ resource: /\/\/cdn\.cr-relay\.com\/v\d+\/site\/[\w-]+\/signals\.js/ },
+		],
+	},
+	{
+		id: "apollo",
+		name: "Apollo.io",
+		website: "https://www.apollo.io",
+		category: "Analytics",
+		// its website tracker
+		signals: [{ resource: /\/\/assets\.apollo\.io\/micro\/website-tracker\// }],
+	},
+	{
+		id: "dreamdata",
+		name: "Dreamdata",
+		website: "https://dreamdata.io",
+		category: "Analytics",
+		// its analytics script, and the visits it sends
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.dreamdata\.cloud\/(?:scripts\/analytics\/|api\/v\d+\/p\b)/,
 			},
 		],
 	},
@@ -5775,6 +5881,99 @@ export const technologies = [
 		// its pixel
 		signals: [{ resource: /\/\/dx\.mountain\.com\/spx/ }],
 	},
+	{
+		id: "exoclick",
+		name: "ExoClick",
+		website: "https://www.exoclick.com",
+		category: "Ads & tags",
+		// its ad and pop-under scripts, from either of its two hosts
+		signals: [
+			{
+				resource:
+					/\/\/a\.(?:magsrv|pemsrv)\.com\/(?:ad-provider|popunder\d*)\.js/,
+			},
+		],
+	},
+	{
+		id: "pubstack",
+		name: "Pubstack",
+		website: "https://www.pubstack.io",
+		category: "Ads & tags",
+		// its tag, loaded with the site's id, and the scripts it adds
+		signals: [
+			{
+				resource:
+					/\/\/boot\.pbstck\.com\/v\d+\/(?:tag|adm|user-sessions)\/|\/\/cdn\.pbstck\.com\/(?:collector|user-sessions)-/,
+			},
+		],
+	},
+	{
+		id: "techtarget",
+		name: "TechTarget",
+		website: "https://www.techtarget.com",
+		category: "Ads & tags",
+		// its tracking script, and the visits it sends
+		signals: [
+			{
+				resource:
+					/\/\/trk\.techtarget\.com\/tracking\.js|\/\/ibc-flow\.techtarget\.com\/a\//,
+			},
+		],
+	},
+	{
+		id: "podscribe",
+		name: "Podscribe",
+		website: "https://podscribe.com",
+		category: "Ads & tags",
+		// its pixel, which counts visits from podcast ads
+		signals: [
+			{ resource: /\/\/cdn\.pdst\.fm\/ping(?:\.min)?\.js|\/\/ping\.pdst\.fm\// },
+		],
+	},
+	{
+		id: "adroll",
+		name: "AdRoll",
+		website: "https://www.adroll.com",
+		category: "Ads & tags",
+		// its pixel scripts, some from a path with the site's account
+		signals: [{ resource: /\/\/s\.adroll\.com\/j\// }],
+	},
+	{
+		id: "line-tag",
+		name: "LINE Tag",
+		website: "https://www.lycbiz.com/jp/service/line-ads/",
+		category: "Ads & tags",
+		// its tag, and the visits it sends
+		signals: [
+			{
+				resource:
+					/\/\/d\.line-scdn\.net\/n\/line_tag\/|\/\/tr\.line\.me\/tag\.gif/,
+			},
+		],
+	},
+	{
+		id: "adnami",
+		name: "Adnami",
+		website: "https://www.adnami.io",
+		category: "Ads & tags",
+		// its script for high-impact ad formats
+		signals: [
+			{ resource: /\/\/(?:macro|functions)\.adnami\.io\/(?:api\/)?macro\// },
+		],
+	},
+	{
+		id: "influ2",
+		name: "Influ2",
+		website: "https://www.influ2.com",
+		category: "Ads & tags",
+		// its tracker, and the visits it sends
+		signals: [
+			{
+				resource:
+					/\/\/www\.influ2\.com\/tracker|\/\/t\.influ2\.com\/(?:u|p\/vt)\//,
+			},
+		],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -6525,6 +6724,19 @@ export const technologies = [
 		category: "Cookie consent",
 		// its consent banner, from one of its delivery hosts
 		signals: [{ resource: /\/\/(?:[\w-]+\.)*consentmanager\.net\/delivery\// }],
+	},
+	{
+		id: "datagrail",
+		name: "DataGrail",
+		website: "https://www.datagrail.io",
+		category: "Cookie consent",
+		// its consent banner, from a path with the site's ids
+		signals: [
+			{
+				resource:
+					/\/\/api\.consentjs\.datagrail\.io\/(?:consent\/)?[\w-]+\/[\w-]+\/consent(?:-loader)?\.js|\/\/api\.consentjs\.datagrail\.io\/[\w-]+\/webflow\.js/,
+			},
+		],
 	},
 	// Customer support
 	{
@@ -7332,6 +7544,14 @@ export const technologies = [
 		category: "Email & push",
 		// the script a site's account loads for its pop-up forms and tracking
 		signals: [{ resource: /\/\/chimpstatic\.com\/mcjs-connected\/js\/users\// }],
+	},
+	{
+		id: "pushly",
+		name: "Pushly",
+		website: "https://www.pushly.com",
+		category: "Email & push",
+		// its push notification script
+		signals: [{ resource: /\/\/cdn\.p-n\.io\/pushly-sdk/ }],
 	},
 	// Translation
 	{

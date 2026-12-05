@@ -142,3 +142,27 @@ test("WorkOS from its AuthKit client", () => {
 	);
 	assert.ok(!found.includes("WorkOS"));
 });
+
+// a second batch from the same count of outside hosts
+test("AgeVerif, from their scripts and calls", () => {
+	finds([
+		{
+			name: "AgeVerif",
+			page: {
+				resources: [
+					"https://www.ageverif.com/checker.js?key=QGjZ7wzaCIu14Jb8kPjD23vnhtPWUpx2UPUvQ0iJ",
+				],
+			},
+		},
+	]);
+});
+
+test("AgeVerif is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.ageverif.com/favicon.svg"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("AgeVerif"), found.join(", "));
+});

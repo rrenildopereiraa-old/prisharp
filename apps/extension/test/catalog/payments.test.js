@@ -161,3 +161,23 @@ test("Apple Pay and Venmo from a Shopify shop's checkout settings", () => {
 	);
 	assert.ok(!found.includes("Venmo"));
 });
+
+// a second batch from the same count of outside hosts
+test("Fundraise Up, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Fundraise Up",
+			page: { resources: ["https://cdn.fundraiseup.com/widget/ADAHKUXY"] },
+		},
+	]);
+});
+
+test("Fundraise Up is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://fundraiseup.com/favicon-32x32.png"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Fundraise Up"), found.join(", "));
+});
