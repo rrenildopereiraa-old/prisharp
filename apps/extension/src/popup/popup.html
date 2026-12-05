@@ -15,9 +15,10 @@
 	<body class="m:0 w:88 bg:raised c:label ff:mono fs:sm">
 		<main>
 			<section id="home" aria-label="Technologies">
-				<!-- The logotype, as on prisharp.com, so a screenshot of the popup
-				     says which extension it is. The site's address is on the line
-				     under it. -->
+				<!-- The logotype, as on prisharp.com, heads every page, so a
+				     screenshot of the popup says which extension it is. The site's
+				     address is on the line under it; on the other pages, the way
+				     back is. -->
 				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
 					<span class="d:f ai:c g:2 c:label">
 						<svg
@@ -93,14 +94,33 @@
 
 			<section id="detail" hidden aria-labelledby="name">
 				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
-					<button id="back" type="button" data-back>
-						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
-						<span id="back-label">All</span>
-					</button>
+					<span class="d:f ai:c g:2 c:label">
+						<svg
+							viewBox="0 0 40 48"
+							aria-hidden="true"
+							class="d:b fs:0 w:4 h:5 c:logo"
+						>
+							<g fill="currentColor">
+								<path d="m0 14.5264v18.9473l17.8947-12.2437v-18.94741z" />
+								<path d="m40 14.5263v18.9474l-17.8947-12.2438v-18.94737z" />
+							</g>
+							<g fill="currentColor" class="o:60">
+								<path d="m0 33.4737v-18.9474l17.8947 12.2438v18.9474z" />
+								<path d="m40 33.4737v-18.9474l-17.8947 12.2438v18.9474z" />
+							</g>
+						</svg>
+						<span class="ff:sans fw:400 ls:2 fs:xl lh:1">Prisharp</span>
+					</span>
 					<button type="button" data-close data-icon aria-label="Close">
 						<span data-symbol="close" class="d:f w:4 h:4"></span>
 					</button>
 				</header>
+				<div class="mt:2 px:5">
+					<button id="back" type="button" data-back>
+						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
+						<span id="back-label">All</span>
+					</button>
+				</div>
 				<div class="d:f ai:c g:4 mt:4 px:5">
 					<span id="badge" class="d:f fs:0"></span>
 					<h2
@@ -139,14 +159,33 @@
 
 			<section id="settings" hidden aria-labelledby="settings-title">
 				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
-					<button id="settings-back" type="button" data-back>
-						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
-						<span>Back</span>
-					</button>
+					<span class="d:f ai:c g:2 c:label">
+						<svg
+							viewBox="0 0 40 48"
+							aria-hidden="true"
+							class="d:b fs:0 w:4 h:5 c:logo"
+						>
+							<g fill="currentColor">
+								<path d="m0 14.5264v18.9473l17.8947-12.2437v-18.94741z" />
+								<path d="m40 14.5263v18.9474l-17.8947-12.2438v-18.94737z" />
+							</g>
+							<g fill="currentColor" class="o:60">
+								<path d="m0 33.4737v-18.9474l17.8947 12.2438v18.9474z" />
+								<path d="m40 33.4737v-18.9474l-17.8947 12.2438v18.9474z" />
+							</g>
+						</svg>
+						<span class="ff:sans fw:400 ls:2 fs:xl lh:1">Prisharp</span>
+					</span>
 					<button type="button" data-close data-icon aria-label="Close">
 						<span data-symbol="close" class="d:f w:4 h:4"></span>
 					</button>
 				</header>
+				<div class="mt:2 px:5">
+					<button id="settings-back" type="button" data-back>
+						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
+						<span>Back</span>
+					</button>
+				</div>
 				<div class="d:f ai:c g:3 mt:4 px:5">
 					<svg
 						viewBox="0 0 40 48"
@@ -370,14 +409,33 @@
 			     and icons, each with a tick or a cross. -->
 			<section id="offers" hidden aria-labelledby="offers-title">
 				<header class="d:f ai:c jc:sb g:2 pt:3 pr:3 pl:5">
-					<button id="offers-back" type="button" data-back>
-						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
-						<span>Back</span>
-					</button>
+					<span class="d:f ai:c g:2 c:label">
+						<svg
+							viewBox="0 0 40 48"
+							aria-hidden="true"
+							class="d:b fs:0 w:4 h:5 c:logo"
+						>
+							<g fill="currentColor">
+								<path d="m0 14.5264v18.9473l17.8947-12.2437v-18.94741z" />
+								<path d="m40 14.5263v18.9474l-17.8947-12.2438v-18.94737z" />
+							</g>
+							<g fill="currentColor" class="o:60">
+								<path d="m0 33.4737v-18.9474l17.8947 12.2438v18.9474z" />
+								<path d="m40 33.4737v-18.9474l-17.8947 12.2438v18.9474z" />
+							</g>
+						</svg>
+						<span class="ff:sans fw:400 ls:2 fs:xl lh:1">Prisharp</span>
+					</span>
 					<button type="button" data-close data-icon aria-label="Close">
 						<span data-symbol="close" class="d:f w:4 h:4"></span>
 					</button>
 				</header>
+				<div class="mt:2 px:5">
+					<button id="offers-back" type="button" data-back>
+						<span data-symbol="back" class="d:f fs:0 w:4 h:4"></span>
+						<span>Back</span>
+					</button>
+				</div>
 				<h2
 					id="offers-title"
 					class="m:0 mt:4 px:5 ff:sans fs:3xl fw:400 lh:1 ls:-1"
