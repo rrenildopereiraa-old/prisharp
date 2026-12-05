@@ -4723,6 +4723,7 @@ export const technologies = [
 		name: "Bizible",
 		website: "https://business.adobe.com/products/marketo/bizible.html",
 		category: "Analytics",
+		icon: "adobe",
 		// its tracking script, and the visits it sends
 		signals: [{ resource: /\/\/cdn\.bizib(?:le|ly)\.com\// }],
 	},
@@ -4740,6 +4741,7 @@ export const technologies = [
 		website:
 			"https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/home",
 		category: "Analytics",
+		icon: "adobe",
 		// the calls it makes to Adobe's Edge Network, on its host or on a site's own name there
 		signals: [{ resource: /\/\/(?:edge|[\w-]+\.data)\.adobedc\.net\/ee\// }],
 	},
