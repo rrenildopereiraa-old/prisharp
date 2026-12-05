@@ -2254,6 +2254,14 @@ export const technologies = [
 		// the filters, search and favorites it adds to Webflow sites
 		signals: [{ resource: /\/\/cdn\.jetboost\.io\/jetboost\.js/ }],
 	},
+	{
+		id: "addtoany",
+		name: "AddToAny",
+		website: "https://www.addtoany.com",
+		category: "UI widget",
+		// its share buttons' scripts
+		signals: [{ resource: /\/\/static\.addtoany\.com\/menu\// }],
+	},
 	// Code editor
 	{
 		id: "monaco",
@@ -4668,6 +4676,99 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "marfeel",
+		name: "Marfeel",
+		website: "https://www.marfeel.com",
+		category: "Analytics",
+		// its SDK
+		signals: [{ resource: /\/\/sdk\.mrf\.io\/statics\/marfeel-sdk/ }],
+	},
+	{
+		id: "siteimprove-analytics",
+		name: "Siteimprove Analytics",
+		website: "https://www.siteimprove.com",
+		category: "Analytics",
+		// its tracking script, named after the site's account
+		signals: [
+			{ resource: /\/\/siteimproveanalytics\.com\/js\/siteanalyze_\d+\.js/ },
+		],
+	},
+	{
+		id: "liveinternet",
+		name: "LiveInternet",
+		website: "https://www.liveinternet.ru",
+		category: "Analytics",
+		// the hit its counter sends
+		signals: [{ resource: /\/\/counter\.yadro\.ru\/hit/ }],
+	},
+	{
+		id: "echobox",
+		name: "Echobox",
+		website: "https://www.echobox.com",
+		category: "Analytics",
+		// its script for a publisher's pages
+		signals: [{ resource: /\/\/applets\.ebxcdn\.com\/ebx\.js/ }],
+	},
+	{
+		id: "digital-analytics-program",
+		name: "Digital Analytics Program",
+		website: "https://digital.gov/guides/dap",
+		category: "Analytics",
+		// the US government's shared analytics, from its own host
+		signals: [{ resource: /\/\/dap\.digitalgov\.gov\// }],
+	},
+	{
+		id: "bizible",
+		name: "Bizible",
+		website: "https://business.adobe.com/products/marketo/bizible.html",
+		category: "Analytics",
+		// its tracking script, and the visits it sends
+		signals: [{ resource: /\/\/cdn\.bizib(?:le|ly)\.com\// }],
+	},
+	{
+		id: "baidu-tongji",
+		name: "Baidu Tongji",
+		website: "https://tongji.baidu.com",
+		category: "Analytics",
+		// its tracking script
+		signals: [{ resource: /\/\/hm\.baidu\.com\/hm\.js/ }],
+	},
+	{
+		id: "adobe-web-sdk",
+		name: "Adobe Experience Platform Web SDK",
+		website:
+			"https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/home",
+		category: "Analytics",
+		// the calls it makes to Adobe's Edge Network, on its host or on a site's own name there
+		signals: [{ resource: /\/\/(?:edge|[\w-]+\.data)\.adobedc\.net\/ee\// }],
+	},
+	{
+		id: "piano-analytics",
+		name: "Piano Analytics",
+		website: "https://piano.io/product/analytics",
+		category: "Analytics",
+		// its tag, once AT Internet's
+		signals: [
+			{
+				resource:
+					/\/\/tag\.aticdn\.net\/(?:piano-analytics\.js|[\w-]+\/smarttag\.js)/,
+			},
+		],
+	},
+	{
+		id: "gemius",
+		name: "Gemius",
+		website: "https://www.gemius.com",
+		category: "Analytics",
+		// its counting script, from a host named after the site's country or panel
+		signals: [
+			{
+				resource:
+					/\/\/[\w-]+\.hit\.gemius\.pl\/(?:xgemius|gemiuslib)(?:\.min)?\.js/,
+			},
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -5604,6 +5705,74 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "lotame",
+		name: "Lotame",
+		website: "https://www.lotame.com",
+		category: "Ads & tags",
+		// its Lightning Tag, from a path with the site's account number
+		signals: [{ resource: /\/\/tags\.crwdcntrl\.net\/lt\/c\/\d+\// }],
+	},
+	{
+		id: "spotify-pixel",
+		name: "Spotify Pixel",
+		website: "https://ads.spotify.com",
+		category: "Ads & tags",
+		// its script, and the settings it reads for the site's pixel
+		signals: [
+			{
+				resource:
+					/\/\/pixel\.byspotify\.com\/ping(?:\.min)?\.js|\/\/pixels\.spotify\.com\/v1\/config\//,
+			},
+		],
+	},
+	{
+		id: "yahoo-ads",
+		name: "Yahoo Ads",
+		website: "https://www.advertising.yahooinc.com",
+		category: "Ads & tags",
+		// its Dot tag
+		signals: [{ resource: /\/\/s\.yimg\.com\/wi\/ytc\.js/ }],
+	},
+	{
+		id: "yahoo-japan-ads",
+		name: "Yahoo! JAPAN Ads",
+		website: "https://ads-promo.yahoo.co.jp",
+		category: "Ads & tags",
+		// its site tag, and the script that shows its ads
+		signals: [
+			{
+				resource:
+					/\/\/s\.yimg\.jp\/images\/listing\/tool\/cv\/ytag\.js|\/\/yads\.c\.yimg\.jp\/js\/yads/,
+			},
+		],
+	},
+	{
+		id: "brandmetrics",
+		name: "Brandmetrics",
+		website: "https://www.brandmetrics.com",
+		category: "Ads & tags",
+		// its tag, from a path with the site's id
+		signals: [{ resource: /\/\/cdn\.brandmetrics\.com\/tag\// }],
+	},
+	{
+		id: "quora-pixel",
+		name: "Quora Pixel",
+		website: "https://quoraadsupport.zendesk.com",
+		category: "Ads & tags",
+		// its script, and the events it sends
+		signals: [
+			{ resource: /\/\/a\.quora\.com\/qevents\.js|\/\/q\.quora\.com\/_\/ad\// },
+		],
+	},
+	{
+		id: "mntn",
+		name: "MNTN",
+		website: "https://mountain.com",
+		category: "Ads & tags",
+		// its pixel
+		signals: [{ resource: /\/\/dx\.mountain\.com\/spx/ }],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -6333,6 +6502,27 @@ export const technologies = [
 			{ dom: "#cmplz-cookiebanner-container" },
 			{ resource: /\/wp-content\/plugins\/complianz-gdpr(?:-premium)?\// },
 		],
+	},
+	{
+		id: "inmobi-choice",
+		name: "InMobi Choice",
+		website: "https://www.inmobi.com/choice",
+		category: "Cookie consent",
+		// its consent banner: the TCF script, or the one named after the site's account
+		signals: [
+			{
+				resource:
+					/\/\/cmp\.inmobi\.com\/(?:tcfv2\/cmp2|choice\/[\w-]+\/[\w.-]+\/choice)\.js/,
+			},
+		],
+	},
+	{
+		id: "consentmanager",
+		name: "Consentmanager",
+		website: "https://www.consentmanager.net",
+		category: "Cookie consent",
+		// its consent banner, from one of its delivery hosts
+		signals: [{ resource: /\/\/(?:[\w-]+\.)*consentmanager\.net\/delivery\// }],
 	},
 	// Customer support
 	{

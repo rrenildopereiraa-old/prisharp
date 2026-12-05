@@ -169,3 +169,29 @@ test("Tailwind classes for cmdk's markup, and a page about it, are not cmdk", ()
 	);
 	assert.ok(!found.includes("cmdk"));
 });
+
+// found by counting the outside hosts the 10,000 crawled sites load files from
+test("AddToAny, from their scripts and calls", () => {
+	finds([
+		{
+			name: "AddToAny",
+			page: { resources: ["https://static.addtoany.com/menu/page.js"] },
+		},
+		{
+			name: "AddToAny",
+			page: {
+				resources: ["https://static.addtoany.com/menu/svg/icons.39.svg.js"],
+			},
+		},
+	]);
+});
+
+test("AddToAny is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.addtoany.com/buttons/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("AddToAny"), found.join(", "));
+});

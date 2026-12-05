@@ -12,6 +12,9 @@ const simple = await import("simple-icons");
 // Icon name, then its Simple Icons mark, drawn in the brand's own color. The
 // marks share one 24px grid, so they sit alike in the popup's boxes.
 const marks = {
+	"spotify-pixel": "siSpotify",
+	"baidu-tongji": "siBaidu",
+	"quora-pixel": "siQuora",
 	crowdin: "siCrowdin",
 	"here-maps": "siHere",
 	transifex: "siTransifex",
@@ -472,9 +475,33 @@ const icons = {
 //   Simple Icons, WorkOS from svgl, and Petite-Vue, which has no logo of its
 //   own, shows Vue's. Open Props is the drawing its site serves as its
 //   favicon, and Basin the mark of the logo its site shows, without the word.
+// - Found by counting the outside hosts the crawled sites load files from:
+//   each one's own site icon, the largest it serves, cut to 128px. Lotame,
+//   Marfeel, Siteimprove, MNTN, Piano Analytics, Consentmanager, InMobi Choice,
+//   Yahoo Ads (its white made clear), the Digital Analytics Program (digital.gov's),
+//   Brandmetrics, AddToAny and Yahoo! JAPAN Ads. LiveInternet and Gemius serve
+//   only 16px icons, scaled with hard edges. Echobox is the drawing its site
+//   serves, with a second file in the panel's ink. Spotify Pixel, Baidu Tongji
+//   and Quora Pixel come from Simple Icons, and the Adobe Experience Platform
+//   Web SDK and Bizible show Adobe's mark.
 // - Preline: the mark of the logo preline.co shows, without the word, in
 //   its blue.
 const local = {
+	lotame: false,
+	marfeel: false,
+	"siteimprove-analytics": false,
+	liveinternet: false,
+	"yahoo-ads": false,
+	"yahoo-japan-ads": false,
+	brandmetrics: false,
+	"inmobi-choice": false,
+	"digital-analytics-program": false,
+	addtoany: false,
+	consentmanager: false,
+	"piano-analytics": false,
+	gemius: false,
+	mntn: false,
+	echobox: true,
 	preline: false,
 	basin: false,
 	"open-props": false,

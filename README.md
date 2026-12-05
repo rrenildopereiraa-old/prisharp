@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 602 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 622 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
@@ -22,7 +22,7 @@ Prisharp detects 602 technologies in 43 categories. Open one to see them all on 
 | [AI builder](https://prisharp.com/docs/technologies/#ai-builder)               | 5            |
 | [UI framework](https://prisharp.com/docs/technologies/#ui-framework)           | 19           |
 | [JS library](https://prisharp.com/docs/technologies/#js-library)               | 33           |
-| [UI widget](https://prisharp.com/docs/technologies/#ui-widget)                 | 15           |
+| [UI widget](https://prisharp.com/docs/technologies/#ui-widget)                 | 16           |
 | [Code editor](https://prisharp.com/docs/technologies/#code-editor)             | 5            |
 | [Component library](https://prisharp.com/docs/technologies/#component-library) | 31           |
 | [CSS framework](https://prisharp.com/docs/technologies/#css-framework)         | 10           |
@@ -36,16 +36,16 @@ Prisharp detects 602 technologies in 43 categories. Open one to see them all on 
 | [Backend](https://prisharp.com/docs/technologies/#backend)                     | 3            |
 | [Authentication](https://prisharp.com/docs/technologies/#authentication)       | 13           |
 | [Payments](https://prisharp.com/docs/technologies/#payments)                   | 19           |
-| [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 53           |
+| [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 63           |
 | [A/B testing](https://prisharp.com/docs/technologies/#a-b-testing)             | 15           |
 | [Monitoring](https://prisharp.com/docs/technologies/#monitoring)               | 19           |
-| [Ads & tags](https://prisharp.com/docs/technologies/#ads-tags)                 | 51           |
+| [Ads & tags](https://prisharp.com/docs/technologies/#ads-tags)                 | 58           |
 | [Paywall](https://prisharp.com/docs/technologies/#paywall)                     | 3            |
 | [Search engine](https://prisharp.com/docs/technologies/#search-engine)         | 11           |
 | [Video player](https://prisharp.com/docs/technologies/#video-player)           | 12           |
 | [Maps](https://prisharp.com/docs/technologies/#maps)                           | 6            |
 | [Bot protection](https://prisharp.com/docs/technologies/#bot-protection)       | 9            |
-| [Cookie consent](https://prisharp.com/docs/technologies/#cookie-consent)       | 17           |
+| [Cookie consent](https://prisharp.com/docs/technologies/#cookie-consent)       | 19           |
 | [Customer support](https://prisharp.com/docs/technologies/#customer-support)   | 20           |
 | [Comments](https://prisharp.com/docs/technologies/#comments)                   | 6            |
 | [Product tours](https://prisharp.com/docs/technologies/#product-tours)         | 7            |

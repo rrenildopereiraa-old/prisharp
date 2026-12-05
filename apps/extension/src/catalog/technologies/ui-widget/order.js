@@ -15,4 +15,5 @@ export default [
 	"nouislider",
 	"cmdk",
 	"jetboost",
+	"addtoany",
 ];

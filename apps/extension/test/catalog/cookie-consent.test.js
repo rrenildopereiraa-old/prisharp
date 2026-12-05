@@ -172,3 +172,57 @@ test("Klaro, Termly and Complianz, from their scripts and settings", () => {
 	for (const name of ["Klaro", "Termly", "Complianz"])
 		assert.ok(!found.some((one) => one.startsWith(name)), name);
 });
+
+// found by counting the outside hosts the 10,000 crawled sites load files from
+test("InMobi Choice, Consentmanager, from their scripts and calls", () => {
+	finds([
+		{
+			name: "InMobi Choice",
+			page: {
+				resources: ["https://cmp.inmobi.com/tcfv2/cmp2.js?referer=example.com"],
+			},
+		},
+		{
+			name: "InMobi Choice",
+			page: {
+				resources: [
+					"https://cmp.inmobi.com/choice/Vy6kheBAL7RRt/www.example.com/choice.js?tag_version=V3",
+				],
+			},
+		},
+		{
+			name: "Consentmanager",
+			page: {
+				resources: ["https://cdn.consentmanager.net/delivery/js/cmp_en.min.js"],
+			},
+		},
+		{
+			name: "Consentmanager",
+			page: {
+				resources: [
+					"https://b.delivery.consentmanager.net/delivery/cmp.php?&cdid=e65b3e07d244d",
+				],
+			},
+		},
+	]);
+});
+
+test("InMobi Choice is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://api.w.inmobi.com/openrtb/bidder/prebidjs"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("InMobi Choice"), found.join(", "));
+});
+
+test("Consentmanager is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.consentmanager.net/en/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Consentmanager"), found.join(", "));
+});

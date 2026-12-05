@@ -51,4 +51,11 @@ export default [
 	"cloudflare-zaraz",
 	"google-adsense",
 	"admiral",
+	"lotame",
+	"spotify-pixel",
+	"yahoo-ads",
+	"yahoo-japan-ads",
+	"brandmetrics",
+	"quora-pixel",
+	"mntn",
 ];

@@ -17,4 +17,6 @@ export default [
 	"klaro",
 	"termly",
 	"complianz",
+	"inmobi-choice",
+	"consentmanager",
 ];
