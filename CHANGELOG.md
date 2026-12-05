@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 20 more technologies that the top 10,000 sites load most often and Prisharp didn't recognize, each checked live on two of the sites it was found on:
+  - Analytics: Marfeel, Siteimprove Analytics, LiveInternet, Echobox, the Digital Analytics Program, Bizible, Baidu Tongji, the Adobe Experience Platform Web SDK, Piano Analytics and Gemius.
+  - Ads & tags: Lotame, Spotify Pixel, Yahoo Ads, Yahoo! JAPAN Ads, Brandmetrics, Quora Pixel and MNTN.
+  - Cookie consent: InMobi Choice and Consentmanager.
+  - UI widget: AddToAny.
 - Preline, the Tailwind CSS component library, checked on five sites that use it, including one on an older version.
 - 7 more technologies from the list of wanted ones, found by searching the pages, scripts and stylesheets saved from the top 10,000 sites, and each checked live on the sites it was found on: Flagsmith, Crowdin, Petite-Vue, Open Props, WorkOS, Basin and StackBlitz.
 - 9 more technologies from the list of wanted ones, found by the crawl of the top 10,000 sites and each checked live on the sites it was found on:
