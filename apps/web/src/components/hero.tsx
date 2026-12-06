@@ -9,8 +9,8 @@ import {
 import Button from "@/components/ui/button";
 import Dialog from "@/components/ui/dialog";
 import { BrowserMarks } from "@/components/browsers";
-import { FIREFOX, UNSUPPORTED } from "@/browser";
-import { STORE } from "@/links";
+import { BROWSER, EDGE, FIREFOX, UNSUPPORTED } from "@/browser";
+import { EDGE_STORE, STORE } from "@/links";
 
 // best known first, as in the marquee, picked at build time
 const TYPED = typed.map((tech) => tech.name);
@@ -145,7 +145,7 @@ const OPTIONS: Option[] = [
 				value: "store",
 				key: "Release",
 				dot: "bg:green",
-				text: "Chrome Web Store",
+				text: EDGE ? "Edge Add-ons" : "Chrome Web Store",
 			},
 	{
 		value: "zip",
@@ -184,12 +184,12 @@ function GetDialog({
 			open={open}
 			onOpenChange={onOpenChange}
 			shape="none"
-			title={FIREFOX ? "Add Prisharp to Firefox" : "Add Prisharp to Chrome"}
+			title={`Add Prisharp to ${BROWSER}`}
 			cancelLabel="Cancel"
 			confirmLabel="Continue"
 			onConfirm={() => {
 				if (source === "zip") download();
-				else location.href = STORE;
+				else location.href = EDGE ? EDGE_STORE : STORE;
 			}}
 		>
 			{/* rows run edge to edge, between rules */}
@@ -277,7 +277,7 @@ export function Hero({ onName }: { onName?: (name: string) => void }) {
 						shape="none"
 						className={ACTION}
 					>
-						{FIREFOX ? "Add to Firefox" : "Add to Chrome"} <Key>A</Key>
+						Add to {BROWSER} <Key>A</Key>
 					</Button>
 				)}
 				<Button

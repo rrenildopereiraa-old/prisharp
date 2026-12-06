@@ -1,6 +1,6 @@
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { useState } from "react";
-import { FIREFOX, UNSUPPORTED } from "@/browser";
+import { EDGE, FIREFOX, UNSUPPORTED } from "@/browser";
 import { Band } from "@/components/band";
 import { Footer } from "@/components/footer";
 import Threads from "@/components/threads";
@@ -23,10 +23,15 @@ const STEPS = [
 					title: "Add it to Firefox",
 					text: "Prisharp isn't on Firefox Add-ons yet. Until it is, download the .zip and load it from about:debugging.",
 				}
-			: {
-					title: "Add it to Chrome",
-					text: "One click from the Chrome Web Store. Edge, Opera, Brave, Arc and Helium take it too.",
-				},
+			: EDGE
+				? {
+						title: "Add it to Edge",
+						text: "One click from Edge Add-ons.",
+					}
+				: {
+						title: "Add it to Chrome",
+						text: "One click from the Chrome Web Store. Opera, Brave, Arc and Helium take it too.",
+					},
 	{
 		title: "Open any site",
 		text: "Prisharp stays out of the way. It reads nothing until you ask.",
