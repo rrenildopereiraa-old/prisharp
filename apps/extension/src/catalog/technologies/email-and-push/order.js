@@ -13,4 +13,5 @@ export default [
 	"brevo",
 	"mailchimp",
 	"pushly",
+	"boomtrain",
 ];

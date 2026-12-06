@@ -107,3 +107,27 @@ test("a second generator tag is read too: Astro's, then Starlight's", () => {
 		found.join(", "),
 	);
 });
+
+// MDN's frontend, which took over from Yari
+test("Fred, from its own custom elements", () => {
+	finds([
+		{
+			name: "Fred",
+			page: { dom: { "mdn-color-theme, mdn-search-modal|": true } },
+		},
+	]);
+});
+
+test("Fred is not found from a page with no element of its own", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://developer.mozilla.org/static/client/runtime.6490ef63d5012099.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Fred"), found.join(", "));
+});

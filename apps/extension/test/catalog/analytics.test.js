@@ -813,3 +813,119 @@ test("Dreamdata is not found from its own site, or another file on its hosts", (
 	);
 	assert.ok(!found.includes("Dreamdata"), found.join(", "));
 });
+
+// a third batch from the same count of outside hosts
+test("Oracle Eloqua, GfK, whos.amung.us, Top.Mail.Ru, Invoca, BrightEdge, Silktide, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Oracle Eloqua",
+			page: { resources: ["https://img.en25.com/i/elqCfg.min.js"] },
+		},
+		{
+			name: "Oracle Eloqua",
+			page: { resources: ["https://s1234.t.eloqua.com/visitor/v200/svrGP"] },
+		},
+		{
+			name: "GfK",
+			page: { resources: ["https://es-config.sensic.net/s2s-web.js"] },
+		},
+		{
+			name: "whos.amung.us",
+			page: { resources: ["https://whos.amung.us/pingjs/?k=a3479d745c8c"] },
+		},
+		{
+			name: "Top.Mail.Ru",
+			page: { resources: ["https://top-fwz1.mail.ru/js/code.js"] },
+		},
+		{
+			name: "Invoca",
+			page: {
+				resources: ["https://solutions.invocacdn.com/js/invoca-latest.min.js"],
+			},
+		},
+		{
+			name: "BrightEdge",
+			page: {
+				resources: [
+					"https://cdn.bc0a.com/autopilot/f00000000319114/autopilot_sdk.js",
+				],
+			},
+		},
+		{
+			name: "Silktide",
+			page: {
+				resources: [
+					"https://analytics.silktide.com/8b1692856f73ab0806d885f48b376919.js",
+				],
+			},
+		},
+	]);
+});
+
+test("Oracle Eloqua is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://img06.en25.com/Web/OracleDyn/hero-bg.jpg"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Oracle Eloqua"), found.join(", "));
+});
+
+test("GfK is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://es-config.sensic.net/3pc.html"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("GfK"), found.join(", "));
+});
+
+test("whos.amung.us is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://whos.amung.us/stats/"] }), technologies),
+	);
+	assert.ok(!found.includes("whos.amung.us"), found.join(", "));
+});
+
+test("Top.Mail.Ru is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://privacy-cs.mail.ru/static/sync-loader.js"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Top.Mail.Ru"), found.join(", "));
+});
+
+test("Invoca is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://pnapi.invoca.net/3051/na.json"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Invoca"), found.join(", "));
+});
+
+test("BrightEdge is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://ixfd2-api.bc0a.com/api/ixf/1.0.0/get_capsule/f00000000319114/0668886200",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("BrightEdge"), found.join(", "));
+});
+
+test("Silktide is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://silktide.com/"] }), technologies),
+	);
+	assert.ok(!found.includes("Silktide"), found.join(", "));
+});

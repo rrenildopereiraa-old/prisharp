@@ -548,6 +548,15 @@ export const technologies = [
 			{ js: "$docsify" },
 		],
 	},
+	{
+		id: "fred",
+		name: "Fred",
+		website: "https://github.com/mdn/fred",
+		category: "Site generator",
+		// MDN's frontend, which took over from Yari and bundles it: its theme
+		// switch and search, drawn as its own custom elements
+		signals: [{ dom: "mdn-color-theme, mdn-search-modal" }],
+	},
 	// Server framework
 	{
 		id: "aspnet",
@@ -2261,6 +2270,35 @@ export const technologies = [
 		category: "UI widget",
 		// its share buttons' scripts
 		signals: [{ resource: /\/\/static\.addtoany\.com\/menu\// }],
+	},
+	{
+		id: "sharethis",
+		name: "ShareThis",
+		website: "https://sharethis.com",
+		category: "UI widget",
+		// its share buttons script, and the buttons' settings
+		signals: [
+			{
+				resource:
+					/\/\/platform-api\.sharethis\.com\/js\/sharethis\.js|\/\/buttons-config\.sharethis\.com\/js\//,
+			},
+		],
+	},
+	{
+		id: "vk-open-api",
+		name: "VK Open API",
+		website: "https://dev.vk.com",
+		category: "UI widget",
+		// its script for VK's sign-in, comments and like buttons
+		signals: [{ resource: /\/\/vk\.(?:com|ru)\/js\/api\/openapi\.js/ }],
+	},
+	{
+		id: "instagram-embed",
+		name: "Instagram Embed",
+		website: "https://developers.facebook.com/docs/instagram/embedding/",
+		category: "UI widget",
+		// the script that draws embedded Instagram posts
+		signals: [{ resource: /\/\/www\.instagram\.com\/embed\.js/ }],
 	},
 	// Code editor
 	{
@@ -4877,6 +4915,76 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "eloqua",
+		name: "Oracle Eloqua",
+		website: "https://www.oracle.com/marketing/marketing-automation/",
+		category: "Analytics",
+		// its tracking script, and the visits it counts
+		signals: [
+			{
+				resource:
+					/\/\/img\d*\.en25\.com\/i\/elqCfg(?:\.min)?\.js|\/\/s\d+\.t\.eloqua\.com\/visitor\//,
+			},
+		],
+	},
+	{
+		id: "gfk",
+		name: "GfK",
+		website: "https://www.gfk.com",
+		category: "Analytics",
+		// its audience measurement script
+		signals: [{ resource: /\/\/[\w-]+-config\.sensic\.net\/s2s-web\.js/ }],
+	},
+	{
+		id: "whos-amung-us",
+		name: "whos.amung.us",
+		website: "https://whos.amung.us",
+		category: "Analytics",
+		// its counter, and the badge that shows who's online
+		signals: [
+			{
+				resource: /\/\/whos\.amung\.us\/(?:pingjs\/|\w*widget\/|p\d*\/widget\/)/,
+			},
+		],
+	},
+	{
+		id: "top-mail-ru",
+		name: "Top.Mail.Ru",
+		website: "https://top.mail.ru",
+		category: "Analytics",
+		// its counter script
+		signals: [{ resource: /\/\/top-fwz\d\.mail\.ru\/js\/code\.js/ }],
+	},
+	{
+		id: "invoca",
+		name: "Invoca",
+		website: "https://www.invoca.com",
+		category: "Analytics",
+		// its call tracking scripts
+		signals: [{ resource: /\/\/solutions\.invocacdn\.com\/js\// }],
+	},
+	{
+		id: "brightedge",
+		name: "BrightEdge",
+		website: "https://www.brightedge.com",
+		category: "Analytics",
+		// its search tools, which change a page's links and structured data
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.bc0a\.com\/autopilot\/|\/\/schema-cf\.bc0a\.com\/corejs\/|\/\/marvel-b\d-cdn\.bc0a\.com\/marvel\.js/,
+			},
+		],
+	},
+	{
+		id: "silktide",
+		name: "Silktide",
+		website: "https://silktide.com",
+		category: "Analytics",
+		// its analytics script, named for the site's id
+		signals: [{ resource: /\/\/analytics\.silktide\.com\/[\da-f]+\.js/ }],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -5974,6 +6082,74 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "geoedge",
+		name: "GeoEdge",
+		website: "https://www.geoedge.com",
+		category: "Ads & tags",
+		// its script that screens the ads a site shows
+		signals: [
+			{
+				resource:
+					/\/\/rumcdn\.geoedge\.be\/(?:[\w-]+\/grumi(?:-ip)?\.js|papi\.js)/,
+			},
+		],
+	},
+	{
+		id: "awin",
+		name: "Awin",
+		website: "https://www.awin.com",
+		category: "Ads & tags",
+		// its tracking script, named for the site's advertiser number
+		signals: [{ resource: /\/\/www\.dwin1\.com\/\d+\.js/ }],
+	},
+	{
+		id: "tvscientific",
+		name: "tvScientific",
+		website: "https://www.tvscientific.com",
+		category: "Ads & tags",
+		// its pixel, which ties site visits to TV ads
+		signals: [
+			{
+				resource:
+					/\/\/tvspix\.com\/t\.png|\/\/assets\.tvscipixel\.com\/tvscientific-pix/,
+			},
+		],
+	},
+	{
+		id: "browsi",
+		name: "Browsi",
+		website: "https://getbrowsi.com",
+		category: "Ads & tags",
+		// its script, and the ad placements it asks for
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.browsiprod\.com\/bootstrap\/|\/\/yield-manager\.browsiprod\.com\/supply\//,
+			},
+		],
+	},
+	{
+		id: "playwire",
+		name: "Playwire",
+		website: "https://www.playwire.com",
+		category: "Ads & tags",
+		// the settings it loads for a site's ads
+		signals: [{ resource: /\/\/config\.playwire\.com\/\d+\/v\d+\/websites\// }],
+	},
+	{
+		id: "skai",
+		name: "Skai",
+		website: "https://skai.io",
+		category: "Ads & tags",
+		// its conversion tag, from Skai's old name, Kenshoo
+		signals: [
+			{
+				resource:
+					/\/\/resources\.xg4ken\.com\/js\/|\/\/services\.xg4ken\.com\/js\/kenshoo\.js/,
+			},
+		],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -6161,6 +6337,14 @@ export const technologies = [
 			{ resource: /\/\/tracker\.unbxdapi\.com\// },
 			{ js: "UnbxdSiteName" },
 		],
+	},
+	{
+		id: "queryly",
+		name: "Queryly",
+		website: "https://www.queryly.com",
+		category: "Search engine",
+		// its search script
+		signals: [{ resource: /\/\/www\.queryly\.com\/js\/queryly\./ }],
 	},
 	// Video player
 	{
@@ -6505,6 +6689,14 @@ export const technologies = [
 		category: "Bot protection",
 		// the page-view id and the flags its agent keeps on window
 		signals: [{ jsPrefix: "__fpjs_" }],
+	},
+	{
+		id: "clickcease",
+		name: "ClickCease",
+		website: "https://www.clickcease.com",
+		category: "Bot protection",
+		// its script that spots fake ad clicks
+		signals: [{ resource: /\/\/www\.clickcease\.com\/monitor\/stat\.js/ }],
 	},
 	// Cookie consent
 	{
@@ -7552,6 +7744,19 @@ export const technologies = [
 		category: "Email & push",
 		// its push notification script
 		signals: [{ resource: /\/\/cdn\.p-n\.io\/pushly-sdk/ }],
+	},
+	{
+		id: "boomtrain",
+		name: "Boomtrain",
+		website: "https://zetaglobal.com",
+		category: "Email & push",
+		// its personalization script, and the visits it sends
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.boomtrain\.com\/p13n\/|\/\/events\.api\.boomtrain\.com\/event\//,
+			},
+		],
 	},
 	// Translation
 	{

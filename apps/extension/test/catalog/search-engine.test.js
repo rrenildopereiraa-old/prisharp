@@ -309,3 +309,25 @@ test("Algolia DocSearch from its search button's code", () => {
 		),
 	);
 });
+
+// a third batch from the same count of outside hosts
+test("Queryly, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Queryly",
+			page: { resources: ["https://www.queryly.com/js/queryly.v4.min.js"] },
+		},
+	]);
+});
+
+test("Queryly is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.queryly.com/images/whitecloseicon.png"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Queryly"), found.join(", "));
+});

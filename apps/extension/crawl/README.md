@@ -4,7 +4,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 
 7654 of 10000 sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; `pnpm crawl --report <id>` lists the sites that show one technology.
 
-86 of 642 technologies show on none of them.
+87 of 662 technologies show on none of them.
 
 | Technology                        | Category           | Sites |
 | --------------------------------- | ------------------ | ----- |
@@ -201,6 +201,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Echobox                           | Analytics          | 50    |
 | InMobi Choice                     | Cookie consent     | 50    |
 | Ketch                             | Cookie consent     | 50    |
+| Top.Mail.Ru                       | Analytics          | 50    |
 | Backbone.js                       | UI framework       | 49    |
 | Brandmetrics                      | Ads & tags         | 49    |
 | Bootstrap Icons                   | Icon set           | 48    |
@@ -241,6 +242,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | AB Tasty                          | A/B testing        | 35    |
 | Ensighten                         | Ads & tags         | 35    |
 | FullStory                         | Analytics          | 35    |
+| Oracle Eloqua                     | Analytics          | 35    |
 | Plausible                         | Analytics          | 35    |
 | Salesforce Personalization        | A/B testing        | 35    |
 | Sign in with Apple                | Authentication     | 35    |
@@ -297,8 +299,10 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Caddy                             | Web server         | 23    |
 | Capterra                          | Ads & tags         | 23    |
 | Cloudinary                        | CDN                | 23    |
+| GeoEdge                           | Ads & tags         | 23    |
 | Leaflet                           | Maps               | 23    |
 | Adnami                            | Ads & tags         | 22    |
+| GfK                               | Analytics          | 22    |
 | imgix                             | CDN                | 22    |
 | cmdk                              | UI widget          | 21    |
 | htmx                              | UI framework       | 21    |
@@ -309,6 +313,8 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Mouseflow                         | Analytics          | 20    |
 | Algolia DocSearch                 | Search engine      | 19    |
 | Brightcove                        | Video player       | 19    |
+| BrightEdge                        | Analytics          | 19    |
+| tvScientific                      | Ads & tags         | 19    |
 | Angular Material                  | Component library  | 18    |
 | Bugsnag                           | Monitoring         | 18    |
 | Chili Piper                       | Forms & scheduling | 18    |
@@ -327,12 +333,14 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Phosphor Icons                    | Icon set           | 17    |
 | Pingdom RUM                       | Monitoring         | 17    |
 | Weglot                            | Translation        | 17    |
+| Awin                              | Ads & tags         | 16    |
 | Chakra UI                         | Component library  | 16    |
 | Common Room                       | Analytics          | 16    |
 | EqualWeb                          | Accessibility      | 16    |
 | hCaptcha                          | Bot protection     | 16    |
 | Influ2                            | Ads & tags         | 16    |
 | Prismic                           | CMS                | 16    |
+| ShareThis                         | UI widget          | 16    |
 | Umami                             | Analytics          | 16    |
 | All in One SEO                    | WordPress plugin   | 15    |
 | Builder.io                        | CMS                | 15    |
@@ -343,8 +351,10 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Kinsta                            | Hosting platform   | 15    |
 | Naver Analytics                   | Analytics          | 15    |
 | Treasure Data                     | Analytics          | 15    |
+| whos.amung.us                     | Analytics          | 15    |
 | Wix                               | Website builder    | 15    |
 | Attentive                         | Email & push       | 14    |
+| Boomtrain                         | Email & push       | 14    |
 | Plyr                              | Video player       | 14    |
 | Survicate                         | Forms & scheduling | 14    |
 | Termly                            | Cookie consent     | 14    |
@@ -355,23 +365,32 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | FingerprintJS                     | Bot protection     | 13    |
 | GrowthBook                        | A/B testing        | 13    |
 | Kasada                            | Bot protection     | 13    |
+| Queryly                           | Search engine      | 13    |
 | Anime.js                          | JS library         | 12    |
+| ClickCease                        | Bot protection     | 12    |
 | D3.js                             | JS library         | 12    |
 | Dropzone                          | JS library         | 12    |
 | Fathom                            | Analytics          | 12    |
 | Forter                            | Bot protection     | 12    |
 | Fundraise Up                      | Payments           | 12    |
+| Invoca                            | Analytics          | 12    |
 | Laravel                           | Server framework   | 12    |
 | Lightbox                          | UI widget          | 12    |
 | Livewire                          | Server framework   | 12    |
 | Outbrain                          | Ads & tags         | 12    |
+| Playwire                          | Ads & tags         | 12    |
 | Rakuten Advertising               | Ads & tags         | 12    |
 | Raptive                           | Ads & tags         | 12    |
 | Shop Pay                          | Payments           | 12    |
 | Sift                              | Bot protection     | 12    |
+| Silktide                          | Analytics          | 12    |
+| Skai                              | Ads & tags         | 12    |
 | TanStack Router                   | JS library         | 12    |
 | TanStack Start                    | App framework      | 12    |
+| VK Open API                       | UI widget          | 12    |
+| Browsi                            | Ads & tags         | 11    |
 | Firework                          | Video player       | 11    |
+| Instagram Embed                   | UI widget          | 11    |
 | Platform.sh                       | Hosting platform   | 11    |
 | Salesforce Commerce Cloud         | E-commerce         | 11    |
 | Tabler Icons                      | Icon set           | 11    |

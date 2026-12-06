@@ -194,3 +194,24 @@ test("Pushly is not found from its own site, or another file on its hosts", () =
 	);
 	assert.ok(!found.includes("Pushly"), found.join(", "));
 });
+
+// a third batch from the same count of outside hosts
+test("Boomtrain, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Boomtrain",
+			page: {
+				resources: [
+					"https://cdn.boomtrain.com/p13n/pmc-deadline-hollywood/p13n.min.js",
+				],
+			},
+		},
+	]);
+});
+
+test("Boomtrain is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://boomtrain.com/"] }), technologies),
+	);
+	assert.ok(!found.includes("Boomtrain"), found.join(", "));
+});
