@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Prisharp is on Microsoft Edge Add-ons. Edge visitors to prisharp.com are sent there, the browsers page has an Edge Add-ons button, and prisharp.com/edge opens the listing.
 - 5 more technologies that Wappalyzer found and Prisharp missed in the head-to-head, each checked on the site it was found on: Adjust, ip-api, Loop Returns, Zipkin and WordPress Multisite.
 - Afterpay is also found from the Afterpay logo a shop lists among its ways to pay, Criteo from the ids it shares through Google Ad Manager, and Boomerang from its loader before the script arrives.
 - Datadog RUM is now named Datadog, and is also found from Datadog's Logs SDK on its own.

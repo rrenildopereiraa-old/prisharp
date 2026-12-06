@@ -5,7 +5,7 @@ import { BrowserMarks } from "@/components/browsers";
 import Button from "@/components/ui/button";
 import Dialog from "@/components/ui/dialog";
 import { Tooltip } from "@/components/tooltip";
-import { STORE } from "@/links";
+import { EDGE_STORE, STORE } from "@/links";
 import { CARD, Code, Heading, Text } from "./layout";
 
 /** A browser's mark, drawn large in the page's ink, its name in a tooltip. */
@@ -123,6 +123,16 @@ export function Browsers() {
 						className="w:100%"
 					>
 						Chrome Web Store
+					</Button>
+					<Button
+						render={<a href={EDGE_STORE} />}
+						nativeButton={false}
+						variant="secondary"
+						size="sm"
+						shape="none"
+						className="w:100%"
+					>
+						Edge Add-ons
 					</Button>
 				</div>
 			</li>

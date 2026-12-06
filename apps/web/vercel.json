@@ -27,6 +27,11 @@
 			"permanent": false
 		},
 		{
+			"source": "/edge",
+			"destination": "https://microsoftedge.microsoft.com/addons/detail/prisharp-see-what-any-s/pbmfokoejgpogfeofapndfgamjbldfbf",
+			"permanent": false
+		},
+		{
 			"source": "/get",
 			"destination": "https://chromewebstore.google.com/detail/prisharp-see-what-any-sit/ahjcmijihodolfhcdeapnbmpihkoolhn",
 			"permanent": false

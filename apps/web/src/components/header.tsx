@@ -1,7 +1,7 @@
 import { Command } from "@/components/command";
 import Button from "@/components/ui/button";
 import { Mark } from "@/components/mark";
-import { FIREFOX, UNSUPPORTED } from "@/browser";
+import { BROWSER, UNSUPPORTED } from "@/browser";
 
 export function Header() {
 	return (
@@ -28,7 +28,7 @@ export function Header() {
 						shape="none"
 						className="us:none"
 					>
-						{FIREFOX ? "Add to Firefox" : "Add to Chrome"}
+						Add to {BROWSER}
 					</Button>
 				)}
 			</nav>
