@@ -43,6 +43,7 @@
 	},
 	"https://developer.mozilla.org/": {
 		"Fastly": "right",
+		"Fred": "right",
 		"Google Cloud": "right",
 		"Google Cloud Load Balancing": "right",
 		"Google Cloud Storage": "right",
@@ -197,6 +198,7 @@
 		"Admiral": "right",
 		"Amazon Ads": "ignore",
 		"Bidmatic": "wrong",
+		"Brandmetrics": "right",
 		"Campaign Manager 360": "wrong",
 		"DoubleClick for Publishers (DFP)": "right",
 		"Google Ads": "right",
@@ -253,7 +255,9 @@
 		"Amazon S3": "right",
 		"Amazon Web Services": "right",
 		"Campaign Manager 360": "wrong",
+		"Clay": "right",
 		"Clearbit": "right",
+		"Common Room": "right",
 		"Google Ads": "right",
 		"Intellimize": "right",
 		"Jetboost": "right",
@@ -358,6 +362,7 @@
 		"Radix UI": "right",
 		"Snap Pixel": "right",
 		"theTradeDesk": "right",
+		"VideoJS": "wrong",
 		"Webpack": "right",
 		"Zipkin": "right"
 	},
@@ -454,6 +459,7 @@
 		"Treasure Data": "right",
 		"TripleLift": "ignore",
 		"web-vitals": "right",
-		"Webpack": "right"
+		"Webpack": "right",
+		"Yahoo Ads": "right"
 	}
 }
