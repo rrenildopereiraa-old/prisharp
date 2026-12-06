@@ -8,7 +8,7 @@ Each one is detected only from evidence it alone leaves, and the popup shows tha
 
 <!-- technologies:start -->
 
-Prisharp detects 662 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
+Prisharp detects 682 technologies in 43 categories. Open one to see them all on [prisharp.com](https://prisharp.com/docs/technologies/).
 
 | Category                                                                       | Technologies |
 | ------------------------------------------------------------------------------ | ------------ |
@@ -36,11 +36,11 @@ Prisharp detects 662 technologies in 43 categories. Open one to see them all on 
 | [Backend](https://prisharp.com/docs/technologies/#backend)                     | 3            |
 | [Authentication](https://prisharp.com/docs/technologies/#authentication)       | 14           |
 | [Payments](https://prisharp.com/docs/technologies/#payments)                   | 20           |
-| [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 78           |
+| [Analytics](https://prisharp.com/docs/technologies/#analytics)                 | 84           |
 | [A/B testing](https://prisharp.com/docs/technologies/#a-b-testing)             | 15           |
 | [Monitoring](https://prisharp.com/docs/technologies/#monitoring)               | 19           |
-| [Ads & tags](https://prisharp.com/docs/technologies/#ads-tags)                 | 72           |
-| [Paywall](https://prisharp.com/docs/technologies/#paywall)                     | 3            |
+| [Ads & tags](https://prisharp.com/docs/technologies/#ads-tags)                 | 82           |
+| [Paywall](https://prisharp.com/docs/technologies/#paywall)                     | 4            |
 | [Search engine](https://prisharp.com/docs/technologies/#search-engine)         | 12           |
 | [Video player](https://prisharp.com/docs/technologies/#video-player)           | 12           |
 | [Maps](https://prisharp.com/docs/technologies/#maps)                           | 6            |
@@ -49,12 +49,12 @@ Prisharp detects 662 technologies in 43 categories. Open one to see them all on 
 | [Customer support](https://prisharp.com/docs/technologies/#customer-support)   | 20           |
 | [Comments](https://prisharp.com/docs/technologies/#comments)                   | 6            |
 | [Product tours](https://prisharp.com/docs/technologies/#product-tours)         | 7            |
-| [Forms & scheduling](https://prisharp.com/docs/technologies/#forms-scheduling) | 16           |
+| [Forms & scheduling](https://prisharp.com/docs/technologies/#forms-scheduling) | 18           |
 | [Hiring](https://prisharp.com/docs/technologies/#hiring)                       | 6            |
 | [Reviews](https://prisharp.com/docs/technologies/#reviews)                     | 11           |
 | [Email & push](https://prisharp.com/docs/technologies/#email-push)             | 14           |
 | [Translation](https://prisharp.com/docs/technologies/#translation)             | 5            |
-| [Accessibility](https://prisharp.com/docs/technologies/#accessibility)         | 5            |
+| [Accessibility](https://prisharp.com/docs/technologies/#accessibility)         | 6            |
 
 <!-- technologies:end -->
 

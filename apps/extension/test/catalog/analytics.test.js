@@ -929,3 +929,95 @@ test("Silktide is not found from its own site, or another file on its hosts", ()
 	);
 	assert.ok(!found.includes("Silktide"), found.join(", "));
 });
+
+// a fourth batch from the same count of outside hosts
+test("AppsFlyer, Mediascope, DotMetrics, PathFactory, Smartocto, Knotch, from their scripts and calls", () => {
+	finds([
+		{
+			name: "AppsFlyer",
+			page: { resources: ["https://websdk.appsflyer.com/?st=banners&"] },
+		},
+		{
+			name: "AppsFlyer",
+			page: {
+				resources: ["https://websdk.appsflyersdk.com/manifestLoader.v1.js"],
+			},
+		},
+		{
+			name: "Mediascope",
+			page: { resources: ["https://www.tns-counter.ru/tcounter.js"] },
+		},
+		{
+			name: "DotMetrics",
+			page: {
+				resources: ["https://uk-script.dotmetrics.net/door.js?id=11726"],
+			},
+		},
+		{
+			name: "PathFactory",
+			page: {
+				resources: [
+					"https://cdn-app.pathfactory.com/production/jukebox-lite/current/jukebox.js",
+				],
+			},
+		},
+		{
+			name: "Smartocto",
+			page: { resources: ["https://tentacles.smartocto.com/ten/tentacle.js"] },
+		},
+		{
+			name: "Knotch",
+			page: {
+				resources: ["https://www.knotch-cdn.com/ktag/latest/ktag.min.js"],
+			},
+		},
+	]);
+});
+
+test("AppsFlyer is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://wa.onelink.me/v1/onelink"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("AppsFlyer"), found.join(", "));
+});
+
+test("Mediascope is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://mediascope.net/"] }), technologies),
+	);
+	assert.ok(!found.includes("Mediascope"), found.join(", "));
+});
+
+test("DotMetrics is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.dotmetrics.net/images/favicon.ico"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("DotMetrics"), found.join(", "));
+});
+
+test("PathFactory is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://www.pathfactory.com/"] }), technologies),
+	);
+	assert.ok(!found.includes("PathFactory"), found.join(", "));
+});
+
+test("Smartocto is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://smartocto.com/"] }), technologies),
+	);
+	assert.ok(!found.includes("Smartocto"), found.join(", "));
+});
+
+test("Knotch is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://www.knotch.com/"] }), technologies),
+	);
+	assert.ok(!found.includes("Knotch"), found.join(", "));
+});

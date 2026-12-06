@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 20 more technologies from the same count of what the top 10,000 sites load, each checked live on two of the sites it was found on:
+  - Ads & tags: Assertive Yield, MicroAd, FLUX, Trackonomics, Nativo, Clickagy, iSpot.tv, AppLovin, SmartNews Ads and Simpli.fi.
+  - Analytics: AppsFlyer, Mediascope, DotMetrics, PathFactory, Smartocto and Knotch.
+  - Also Digioh, OptinMonster, Sophi and VLibras.
 - 19 more technologies from the same count of what the top 10,000 sites load, each checked live on two of the sites it was found on:
   - Analytics: Oracle Eloqua, GfK, whos.amung.us, Top.Mail.Ru, Invoca, BrightEdge and Silktide.
   - Ads & tags: GeoEdge, Awin, tvScientific, Browsi, Playwire and Skai.

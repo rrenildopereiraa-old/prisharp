@@ -153,3 +153,43 @@ test("Basin from a form sent to its endpoint", () => {
 	);
 	assert.ok(!found.includes("Basin"));
 });
+
+// a fourth batch from the same count of outside hosts
+test("Digioh, OptinMonster, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Digioh",
+			page: {
+				resources: [
+					"https://www.lightboxcdn.com/vendor/474a4045-633c-42d5-8a01-35be527d3b9a/lightbox_inline.js",
+				],
+			},
+		},
+		{
+			name: "OptinMonster",
+			page: { resources: ["https://a.omappapi.com/app/js/api.min.js"] },
+		},
+	]);
+});
+
+test("Digioh is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.lightboxcdn.com/static/fb_lightbox.1.2.3.css"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Digioh"), found.join(", "));
+});
+
+test("OptinMonster is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://a.omappapi.com/app/js/api.min.css"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("OptinMonster"), found.join(", "));
+});

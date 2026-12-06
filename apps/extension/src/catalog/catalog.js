@@ -4985,6 +4985,74 @@ export const technologies = [
 		// its analytics script, named for the site's id
 		signals: [{ resource: /\/\/analytics\.silktide\.com\/[\da-f]+\.js/ }],
 	},
+	{
+		id: "appsflyer",
+		name: "AppsFlyer",
+		website: "https://www.appsflyer.com",
+		category: "Analytics",
+		// its web SDK, and the script that sends visitors to the app
+		signals: [
+			{
+				resource:
+					/\/\/websdk\.appsflyer(?:sdk)?\.com\/|\/\/onelinksmartscript\.appsflyer\.com\//,
+			},
+		],
+	},
+	{
+		id: "mediascope",
+		name: "Mediascope",
+		website: "https://mediascope.net",
+		category: "Analytics",
+		// its audience counter
+		signals: [{ resource: /\/\/(?:www\.)?tns-counter\.ru\// }],
+	},
+	{
+		id: "dotmetrics",
+		name: "DotMetrics",
+		website: "https://www.dotmetrics.net",
+		category: "Analytics",
+		// its audience measurement script
+		signals: [
+			{
+				resource:
+					/\/\/(?:[\w-]+-)?script\.dotmetrics\.net\/(?:door\.js|Scripts\/)/,
+			},
+		],
+	},
+	{
+		id: "pathfactory",
+		name: "PathFactory",
+		website: "https://www.pathfactory.com",
+		category: "Analytics",
+		// its content tracker and recommendations
+		signals: [
+			{
+				resource:
+					/\/\/cdn-app\.pathfactory\.com\/(?:production\/jukebox|libraries\/tracker\/)/,
+			},
+		],
+	},
+	{
+		id: "smartocto",
+		name: "Smartocto",
+		website: "https://smartocto.com",
+		category: "Analytics",
+		// its newsroom analytics script
+		signals: [
+			{
+				resource:
+					/\/\/tentacles\.smartocto\.com\/ten\/|\/\/tracker\.smartocto\.com\/insights\.js/,
+			},
+		],
+	},
+	{
+		id: "knotch",
+		name: "Knotch",
+		website: "https://www.knotch.com",
+		category: "Analytics",
+		// its content analytics tag
+		signals: [{ resource: /\/\/www\.knotch-cdn\.com\/(?:ktag|unit)\/latest\// }],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -6150,6 +6218,102 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "assertive-yield",
+		name: "Assertive Yield",
+		website: "https://www.assertiveyield.com",
+		category: "Ads & tags",
+		// the page views and ad results it records
+		signals: [
+			{
+				resource:
+					/\/\/event\.ay\.delivery\/|\/\/\w+\.ay\.delivery\/(?:floorPrice|viewability)\//,
+			},
+		],
+	},
+	{
+		id: "microad",
+		name: "MicroAd",
+		website: "https://www.microad.co.jp",
+		category: "Ads & tags",
+		// its conversion and ad scripts
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.microad\.jp\/(?:js\/track\.js|compass\/)|\/\/j\.microad\.net\/js\/compass\.js/,
+			},
+		],
+	},
+	{
+		id: "flux",
+		name: "FLUX",
+		website: "https://flux.jp",
+		category: "Ads & tags",
+		// its ad script, named for the site, and what it records
+		signals: [
+			{ resource: /\/\/flux-cdn\.com\/client\/|\/\/a\.flux\.jp\/analytics\./ },
+		],
+	},
+	{
+		id: "trackonomics",
+		name: "Trackonomics",
+		website: "https://www.trackonomics.net",
+		category: "Ads & tags",
+		// its script that tracks a publisher's shopping links
+		signals: [{ resource: /\/\/cdn-magiclinks\.trackonomics\.net\/client\// }],
+	},
+	{
+		id: "nativo",
+		name: "Nativo",
+		website: "https://www.nativo.com",
+		category: "Ads & tags",
+		// its script for sponsored articles
+		signals: [{ resource: /\/\/s\.ntv\.io\/serve\/load\.js/ }],
+	},
+	{
+		id: "clickagy",
+		name: "Clickagy",
+		website: "https://www.clickagy.com",
+		category: "Ads & tags",
+		// its audience tag
+		signals: [{ resource: /\/\/tags\.clickagy\.com\/data\.js/ }],
+	},
+	{
+		id: "ispot",
+		name: "iSpot.tv",
+		website: "https://www.ispot.tv",
+		category: "Ads & tags",
+		// its pixel, which ties site visits to TV ads
+		signals: [{ resource: /\/\/pt\.ispot\.tv\/v\d+\/TC-/ }],
+	},
+	{
+		id: "applovin",
+		name: "AppLovin",
+		website: "https://www.applovin.com",
+		category: "Ads & tags",
+		// its Axon pixel and the scripts it adds
+		signals: [
+			{
+				resource: /\/\/s\.axon\.ai\/pixel\.js|\/\/b\.applovin\.com\/v\d+\/pixel/,
+			},
+		],
+	},
+	{
+		id: "smartnews-ads",
+		name: "SmartNews Ads",
+		website: "https://ads.smartnews.com",
+		category: "Ads & tags",
+		// its pixel
+		signals: [{ resource: /\/\/cdn\.smartnews-ads\.com\/i\/pixel\.js/ }],
+	},
+	{
+		id: "simplifi",
+		name: "Simpli.fi",
+		website: "https://simpli.fi",
+		category: "Ads & tags",
+		// its tag, from a path with the site's id
+		signals: [{ resource: /\/\/tag\.simpli\.fi\/sifitag\// }],
+	},
 	// Paywall
 	{
 		id: "piano",
@@ -6181,6 +6345,19 @@ export const technologies = [
 		category: "Paywall",
 		signals: [
 			{ resource: /\/\/assets\.poool\.fr\/(?:access|engage|audit)\.min\.js/ },
+		],
+	},
+	{
+		id: "sophi",
+		name: "Sophi",
+		website: "https://www.sophi.io",
+		category: "Paywall",
+		// its script that decides when to show the paywall
+		signals: [
+			{
+				resource:
+					/\/\/cdn\.sophi\.io\/(?:assets\/demeter|sdks\/paywall)\/|\/\/paywall\.sophi\.io\//,
+			},
 		],
 	},
 	// Search engine
@@ -7441,6 +7618,27 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "digioh",
+		name: "Digioh",
+		website: "https://www.digioh.com",
+		category: "Forms & scheduling",
+		// its sign-up boxes, from a path with the site's id
+		signals: [
+			{
+				resource:
+					/\/\/www\.lightboxcdn\.com\/vendor\/[\w-]+\/(?:lightbox_\w+|user|main)\.js/,
+			},
+		],
+	},
+	{
+		id: "optinmonster",
+		name: "OptinMonster",
+		website: "https://optinmonster.com",
+		category: "Forms & scheduling",
+		// its pop-up script
+		signals: [{ resource: /\/\/a\.omappapi\.com\/app\/js\/api\.min\.js/ }],
+	},
 	// Hiring
 	{
 		id: "greenhouse",
@@ -7864,5 +8062,13 @@ export const technologies = [
 			{ js: "_createReciteButton" },
 			{ resource: /\/\/api\.reciteme\.com\/asset\/js\?key=/ },
 		],
+	},
+	{
+		id: "vlibras",
+		name: "VLibras",
+		website: "https://www.gov.br/governodigital/pt-br/vlibras",
+		category: "Accessibility",
+		// its widget, which translates a page into Brazilian Sign Language
+		signals: [{ resource: /\/\/vlibras\.gov\.br\/app\/vlibras-plugin\.js/ }],
 	},
 ];
