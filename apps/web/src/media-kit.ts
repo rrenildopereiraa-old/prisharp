@@ -14,6 +14,12 @@ export interface Media {
 
 export const MEDIA: Media[] = [
 	{
+		file: "spotted-stylex-threads-com.jpg",
+		kind: "image",
+		title: "Spotted: StyleX on threads.com",
+		added: "2026-12-06",
+	},
+	{
 		file: "spotted-speed-insights-clerk-com.jpg",
 		kind: "image",
 		title: "Spotted: Vercel Speed Insights on clerk.com",
