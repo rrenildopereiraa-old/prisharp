@@ -66,4 +66,10 @@ export default [
 	"line-tag",
 	"adnami",
 	"influ2",
+	"geoedge",
+	"awin",
+	"tvscientific",
+	"browsi",
+	"playwire",
+	"skai",
 ];

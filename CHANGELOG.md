@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 19 more technologies from the same count of what the top 10,000 sites load, each checked live on two of the sites it was found on:
+  - Analytics: Oracle Eloqua, GfK, whos.amung.us, Top.Mail.Ru, Invoca, BrightEdge and Silktide.
+  - Ads & tags: GeoEdge, Awin, tvScientific, Browsi, Playwire and Skai.
+  - UI widgets: ShareThis, VK Open API and Instagram Embed.
+  - Also Queryly, Boomtrain and ClickCease.
+- Fred, the frontend MDN Web Docs runs on, which took over from Yari, checked on developer.mozilla.org.
 - 20 more technologies from the same count of what the top 10,000 sites load, each checked live on two of the sites it was found on:
   - Analytics: Clay, Salesloft, Vector, Slate, Branch, Common Room, Apollo.io and Dreamdata.
   - Ads & tags: ExoClick, Pubstack, TechTarget, Podscribe, AdRoll, LINE Tag, Adnami and Influ2.

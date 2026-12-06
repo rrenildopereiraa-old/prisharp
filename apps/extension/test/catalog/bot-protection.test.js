@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import { detect } from "../../src/engine/detect.js";
 import { technologies } from "../../src/catalog/catalog.js";
-import { names, page } from "../helpers.js";
+import { finds, names, page } from "../helpers.js";
 
 test("captchas, from the scripts they load", () => {
 	const found = names(
@@ -51,4 +51,24 @@ test("FingerprintJS from its globals, and reCAPTCHA not from the frame ad tags o
 	});
 	assert.ok(!ads.includes("reCAPTCHA"));
 	assert.ok(!ads.includes("FingerprintJS"));
+});
+
+// a third batch from the same count of outside hosts
+test("ClickCease, from their scripts and calls", () => {
+	finds([
+		{
+			name: "ClickCease",
+			page: { resources: ["https://www.clickcease.com/monitor/stat.js"] },
+		},
+	]);
+});
+
+test("ClickCease is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.clickcease.com/pricing/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("ClickCease"), found.join(", "));
 });

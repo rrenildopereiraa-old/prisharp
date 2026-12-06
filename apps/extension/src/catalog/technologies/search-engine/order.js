@@ -11,4 +11,5 @@ export default [
 	"searchanise",
 	"boost-commerce",
 	"unbxd",
+	"queryly",
 ];

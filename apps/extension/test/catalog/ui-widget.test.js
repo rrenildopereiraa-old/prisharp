@@ -195,3 +195,54 @@ test("AddToAny is not found from its own site, or another file on its hosts", ()
 	);
 	assert.ok(!found.includes("AddToAny"), found.join(", "));
 });
+
+// a third batch from the same count of outside hosts
+test("ShareThis, VK Open API, Instagram Embed, from their scripts and calls", () => {
+	finds([
+		{
+			name: "ShareThis",
+			page: {
+				resources: [
+					"https://platform-api.sharethis.com/js/sharethis.js#property=5f2c&product=inline-share-buttons",
+				],
+			},
+		},
+		{
+			name: "VK Open API",
+			page: { resources: ["https://vk.com/js/api/openapi.js?168"] },
+		},
+		{
+			name: "Instagram Embed",
+			page: { resources: ["https://www.instagram.com/embed.js"] },
+		},
+	]);
+});
+
+test("ShareThis is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://count-server.sharethis.com/v2.0/get_counts"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("ShareThis"), found.join(", "));
+});
+
+test("VK Open API is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://vk.ru/js/lang0_0.js"] }), technologies),
+	);
+	assert.ok(!found.includes("VK Open API"), found.join(", "));
+});
+
+test("Instagram Embed is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.instagram.com/p/abc123/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Instagram Embed"), found.join(", "));
+});

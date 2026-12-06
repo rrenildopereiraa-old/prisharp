@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="slash" x1="0" y1="162" x2="0" y2="437" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9584ff"/>
+      <stop offset="1" stop-color="#fdfdff"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#050505"/>
+  <path d="M328 162h63l-119 275h-64z" fill="url(#slash)"/>
+</svg>

@@ -9,4 +9,5 @@ export default [
 	"forter",
 	"sift",
 	"fingerprintjs",
+	"clickcease",
 ];

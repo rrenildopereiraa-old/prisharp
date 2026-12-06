@@ -15,4 +15,5 @@ export default [
 	"mkdocs-material",
 	"sphinx",
 	"docsify",
+	"fred",
 ];

@@ -16,4 +16,7 @@ export default [
 	"cmdk",
 	"jetboost",
 	"addtoany",
+	"sharethis",
+	"vk-open-api",
+	"instagram-embed",
 ];

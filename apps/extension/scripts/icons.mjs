@@ -17,6 +17,9 @@ const marks = {
 	"quora-pixel": "siQuora",
 	"line-tag": "siLine",
 	adroll: "siAdroll",
+	"instagram-embed": "siInstagram",
+	"vk-open-api": "siVk",
+	fred: "siMdnwebdocs",
 	crowdin: "siCrowdin",
 	"here-maps": "siHere",
 	transifex: "siTransifex",
@@ -486,6 +489,15 @@ const icons = {
 //   serves, with a second file in the panel's ink. Spotify Pixel, Baidu Tongji
 //   and Quora Pixel come from Simple Icons, and the Adobe Experience Platform
 //   Web SDK and Bizible show Adobe's mark.
+// - A third batch from the same count: each one's own site icon, the largest
+//   it serves, cut to 128px, for GeoEdge, ClickCease, Invoca, Playwire, Browsi,
+//   whos.amung.us and Skai, which has a second file in the panel's ink. Awin,
+//   ShareThis and Silktide are the drawings their sites serve. GfK shows NIQ's,
+//   the company it is now part of, Boomtrain Zeta's, which bought it, and
+//   Top.Mail.Ru MyTracker's, which top.mail.ru now sends visitors to.
+//   tvScientific, BrightEdge and Queryly serve only small icons, used as they
+//   are. Eloqua shows the icon oracle.com serves. Instagram Embed and VK Open
+//   API show their own marks, and Fred MDN's, all from Simple Icons.
 // - A second batch from the same count: each one's own site icon, the largest
 //   it serves, cut to 128px, for ExoClick, TechTarget, Clay, Podscribe, Slate,
 //   Pushly, Adnami, AgeVerif, Dreamdata, DataGrail, Influ2 and Fundraise Up.
@@ -496,6 +508,23 @@ const icons = {
 // - Preline: the mark of the logo preline.co shows, without the word, in
 //   its blue.
 const local = {
+	eloqua: false,
+	awin: false,
+	boomtrain: false,
+	brightedge: false,
+	browsi: false,
+	clickcease: false,
+	geoedge: false,
+	gfk: false,
+	invoca: false,
+	playwire: false,
+	queryly: false,
+	sharethis: false,
+	silktide: false,
+	skai: true,
+	"top-mail-ru": false,
+	tvscientific: false,
+	"whos-amung-us": false,
 	exoclick: false,
 	pubstack: false,
 	techtarget: false,

@@ -719,3 +719,113 @@ test("Influ2 is not found from its own site, or another file on its hosts", () =
 	);
 	assert.ok(!found.includes("Influ2"), found.join(", "));
 });
+
+// a third batch from the same count of outside hosts
+test("GeoEdge, Awin, tvScientific, Browsi, Playwire, Skai, from their scripts and calls", () => {
+	finds([
+		{
+			name: "GeoEdge",
+			page: {
+				resources: [
+					"https://rumcdn.geoedge.be/9a6fad8b-677d-4f6f-b7b8-019a22603403/grumi-ip.js",
+				],
+			},
+		},
+		{ name: "Awin", page: { resources: ["https://www.dwin1.com/17823.js"] } },
+		{
+			name: "tvScientific",
+			page: {
+				resources: [
+					"https://tvspix.com/t.png?&t=1796090535417&l=tvscientific-pix-o-8ff63cf6",
+				],
+			},
+		},
+		{
+			name: "Browsi",
+			page: {
+				resources: ["https://cdn.browsiprod.com/bootstrap/bootstrap.js"],
+			},
+		},
+		{
+			name: "Playwire",
+			page: {
+				resources: [
+					"https://config.playwire.com/1024309/v2/websites/72721/styles.css",
+				],
+			},
+		},
+		{
+			name: "Skai",
+			page: {
+				resources: [
+					"https://resources.xg4ken.com/js/v2/ktag.js?tid=KT-N42DA-3EC",
+				],
+			},
+		},
+	]);
+});
+
+test("GeoEdge is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://wrappers.geoedge.be/wrapper.html"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("GeoEdge"), found.join(", "));
+});
+
+test("Awin is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.awin.com/gb/how-it-works"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Awin"), found.join(", "));
+});
+
+test("tvScientific is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.tvscientific.com/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("tvScientific"), found.join(", "));
+});
+
+test("Browsi is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://cdn.browsiprod.com/web-vitals/web-vitals-4.2.4.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Browsi"), found.join(", "));
+});
+
+test("Playwire is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://config.playwire.com/audience_segments/config.json",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Playwire"), found.join(", "));
+});
+
+test("Skai is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://skai.io/"] }), technologies),
+	);
+	assert.ok(!found.includes("Skai"), found.join(", "));
+});
