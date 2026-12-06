@@ -247,3 +247,26 @@ test("pages that only name Sylius, Spree or Commerce Layer show none of them", (
 		[],
 	);
 });
+
+test("Loop Returns, from the link to a shop's returns portal", () => {
+	finds([
+		{
+			name: "Loop Returns",
+			page: { dom: { "a[href*='.loopreturns.com/']|": true } },
+		},
+	]);
+});
+
+test("Loop Returns is not found from its own site", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://www.loopreturns.com/wp-content/themes/loop/app.js",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Loop Returns"), found.join(", "));
+});

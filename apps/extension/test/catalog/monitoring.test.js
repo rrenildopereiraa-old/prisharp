@@ -203,3 +203,39 @@ test("Rollbar, from its snippet and the versioned script it loads", () => {
 	);
 	assert.ok(!found.some((name) => name.startsWith("Rollbar")));
 });
+
+test("Zipkin, Datadog Logs and Boomerang's loader", () => {
+	finds([
+		{
+			name: "Zipkin",
+			page: { headers: { "x-b3-traceid": "3570d98c5a52ef8e1a0536329305c425" } },
+		},
+		{
+			name: "Zipkin",
+			page: {
+				resources: [
+					"https://www.nike.com/static/experience/shop-components/public/npm.zipkin.chunk.2e78cb.js",
+				],
+			},
+		},
+		{
+			name: "Datadog",
+			version: "6.7.0",
+			page: { js: { "DD_LOGS.version": "6.7.0" } },
+		},
+		{ name: "Boomerang", page: { js: { BOOMR_mq: true } } },
+	]);
+});
+
+test("Zipkin is not found from another trace header or a file named after it", () => {
+	const found = names(
+		detect(
+			page({
+				headers: { "x-b3-traceid": "not-a-trace", "x-trace-id": "abc" },
+				resources: ["https://example.com/blog/zipkin-vs-jaeger.html"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Zipkin"), found.join(", "));
+});

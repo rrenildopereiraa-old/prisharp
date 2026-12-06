@@ -460,3 +460,31 @@ test("ButterCMS's and Flotiq's own scripts and API are not a site's media", () =
 	assert.ok(!found.includes("ButterCMS"));
 	assert.ok(!found.includes("Flotiq"));
 });
+
+test("WordPress Multisite, from a site's numbered uploads", () => {
+	finds([
+		{
+			name: "WordPress Multisite",
+			page: {
+				resources: [
+					"https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/image.webp?w=128",
+				],
+			},
+		},
+	]);
+});
+
+test("one WordPress site's uploads are not WordPress Multisite", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://example.com/wp-content/uploads/2026/12/image.webp",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(found.includes("WordPress"), found.join(", "));
+	assert.ok(!found.includes("WordPress Multisite"), found.join(", "));
+});

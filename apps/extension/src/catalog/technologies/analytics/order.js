@@ -84,4 +84,5 @@ export default [
 	"pathfactory",
 	"smartocto",
 	"knotch",
+	"adjust",
 ];
