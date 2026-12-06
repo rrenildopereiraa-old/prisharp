@@ -14,6 +14,12 @@ export interface Media {
 
 export const MEDIA: Media[] = [
 	{
+		file: "count-on-icon.mp4",
+		kind: "video",
+		title: "The count on the toolbar icon",
+		added: "2026-12-06",
+	},
+	{
 		file: "spotted-stylex-threads-com.jpg",
 		kind: "image",
 		title: "Spotted: StyleX on threads.com",
