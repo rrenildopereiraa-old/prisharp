@@ -15,4 +15,5 @@ export default [
 	"nosto",
 	"global-e",
 	"yotpo-loyalty",
+	"loop-returns",
 ];

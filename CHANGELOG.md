@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 5 more technologies that Wappalyzer found and Prisharp missed in the head-to-head, each checked on the site it was found on: Adjust, ip-api, Loop Returns, Zipkin and WordPress Multisite.
+- Afterpay is also found from the Afterpay logo a shop lists among its ways to pay, Criteo from the ids it shares through Google Ad Manager, and Boomerang from its loader before the script arrives.
+- Datadog RUM is now named Datadog, and is also found from Datadog's Logs SDK on its own.
 - 20 more technologies from the same count of what the top 10,000 sites load, each checked live on two of the sites it was found on:
   - Ads & tags: Assertive Yield, MicroAd, FLUX, Trackonomics, Nativo, Clickagy, iSpot.tv, AppLovin, SmartNews Ads and Simpli.fi.
   - Analytics: AppsFlyer, Mediascope, DotMetrics, PathFactory, Smartocto and Knotch.

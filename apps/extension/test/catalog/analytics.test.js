@@ -1021,3 +1021,29 @@ test("Knotch is not found from its own site, or another file on its hosts", () =
 	);
 	assert.ok(!found.includes("Knotch"), found.join(", "));
 });
+
+test("Adjust, from its tracker links and its SDK", () => {
+	finds([
+		{
+			name: "Adjust",
+			page: {
+				dom: {
+					"a[href*='app.adjust.com/'], a[href*='.adj.st/']|": true,
+				},
+			},
+		},
+		{ name: "Adjust", page: { js: { "Adjust.initSdk": true } } },
+	]);
+});
+
+test("Adjust is not found from a link to its own site", () => {
+	const found = names(
+		detect(
+			page({
+				resources: ["https://www.adjust.com/wp-content/themes/adjust/app.js"],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Adjust"), found.join(", "));
+});

@@ -1032,6 +1032,17 @@ export const technologies = [
 			{ css: /var\(--emdash-caption-color\b/ },
 		],
 	},
+	{
+		id: "wordpress-multisite",
+		name: "WordPress Multisite",
+		website: "https://wordpress.org/documentation/article/create-a-network/",
+		category: "CMS",
+		brand: "wordpress",
+		icon: "wordpress",
+		implies: ["wordpress"],
+		// each site in a network keeps its uploads under its number
+		signals: [{ resource: /\/wp-content\/uploads\/sites\/\d+\// }],
+	},
 	// E-commerce
 	{
 		id: "shopify",
@@ -1197,6 +1208,14 @@ export const technologies = [
 					/\/\/cdn-loyalty\.yotpo\.com\/|\/\/cdn-swell-assets\.yotpo\.com\//,
 			},
 		],
+	},
+	{
+		id: "loop-returns",
+		name: "Loop Returns",
+		website: "https://www.loopreturns.com",
+		category: "E-commerce",
+		// the shop's returns portal, which Loop hosts on its own domain
+		signals: [{ dom: "a[href*='.loopreturns.com/']" }],
 	},
 	// WordPress plugin
 	{
@@ -3768,6 +3787,14 @@ export const technologies = [
 			},
 		],
 	},
+	{
+		id: "ip-api",
+		name: "ip-api",
+		website: "https://ip-api.com",
+		category: "Backend",
+		// the lookup a page makes to place its visitor by IP address
+		signals: [{ resource: /\/\/(?:pro\.)?ip-api\.com\/json/ }],
+	},
 	// Authentication
 	{
 		id: "clerk",
@@ -4070,6 +4097,8 @@ export const technologies = [
 			// the script a shop loads to show its pay-in-four offers
 			{ resource: /\/\/js\.afterpay\.com\/afterpay-[\d.x]+\.js/ },
 			{ js: "Afterpay.version", version: true },
+			// the logo a shop shows among the ways to pay
+			{ dom: "[aria-label='Afterpay']" },
 		],
 	},
 	{
@@ -5053,6 +5082,17 @@ export const technologies = [
 		// its content analytics tag
 		signals: [{ resource: /\/\/www\.knotch-cdn\.com\/(?:ktag|unit)\/latest\// }],
 	},
+	{
+		id: "adjust",
+		name: "Adjust",
+		website: "https://www.adjust.com",
+		category: "Analytics",
+		// its tracker links, which a site uses to send visitors to its app
+		signals: [
+			{ dom: "a[href*='app.adjust.com/'], a[href*='.adj.st/']" },
+			{ js: "Adjust.initSdk" },
+		],
+	},
 	// A/B testing
 	{
 		id: "optimizely",
@@ -5243,12 +5283,14 @@ export const technologies = [
 	},
 	{
 		id: "datadog-rum",
-		name: "Datadog RUM",
-		website: "https://www.datadoghq.com/product/real-user-monitoring",
+		name: "Datadog",
+		website: "https://www.datadoghq.com",
 		category: "Monitoring",
 		icon: "datadog",
+		// its browser SDKs: RUM, and Logs, which some sites load alone
 		signals: [
 			{ js: "DD_RUM.version", version: true },
+			{ js: "DD_LOGS.version", version: true },
 			{ resource: /datadoghq-browser-agent\.com|browser-intake-datadoghq/ },
 		],
 	},
@@ -5388,7 +5430,11 @@ export const technologies = [
 		website: "https://akamai.github.io/boomerang/",
 		category: "Monitoring",
 		icon: "akamai",
-		signals: [{ js: "BOOMR.version", version: true }],
+		signals: [
+			{ js: "BOOMR.version", version: true },
+			// the queue its loader snippet sets up before the script arrives
+			{ js: "BOOMR_mq" },
+		],
 	},
 	{
 		id: "airbrake",
@@ -5448,6 +5494,18 @@ export const technologies = [
 				resource:
 					/\/\/rum-collector(?:-\d+)?\.pingdom\.net\/img\/beacon\.gif\?(?:[^#]*&)?v=(\d+\.\d+\.\d+)/,
 			},
+		],
+	},
+	{
+		id: "zipkin",
+		name: "Zipkin",
+		website: "https://zipkin.io",
+		category: "Monitoring",
+		signals: [
+			// the trace id of B3, Zipkin's format, sent back with the page
+			{ header: ["x-b3-traceid", /^[\da-f]{16}(?:[\da-f]{16})?$/i] },
+			// its JavaScript client, split into a chunk of its own
+			{ resource: /\/npm\.zipkin\.[^/]*\.js/ },
 		],
 	},
 	// Ads & tags
@@ -5572,11 +5630,12 @@ export const technologies = [
 		name: "Criteo",
 		website: "https://www.criteo.com",
 		category: "Ads & tags",
-		// its OneTag, and the queue it reads; its syncs come with any ad auction
+		// its OneTag, the ids it shares through Google Ad Manager when a site turns
+		// that on, and the queue it reads; its syncs come with any ad auction
 		signals: [
 			{
 				resource:
-					/\/\/(?:static\.criteo\.net|dynamic\.criteo\.com)\/js\/ld\/ld\.js/,
+					/\/\/(?:static\.criteo\.net|dynamic\.criteo\.com)\/js\/ld\/(?:ld|publishertag\.ids)\.js/,
 			},
 			{ js: "criteo_q" },
 		],

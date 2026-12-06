@@ -181,3 +181,9 @@ test("Fundraise Up is not found from its own site, or another file on its hosts"
 	);
 	assert.ok(!found.includes("Fundraise Up"), found.join(", "));
 });
+
+test("Afterpay, from the logo a shop shows among the ways to pay", () => {
+	finds([
+		{ name: "Afterpay", page: { dom: { "[aria-label='Afterpay']|": true } } },
+	]);
+});

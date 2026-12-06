@@ -514,6 +514,10 @@ const icons = {
 // - Preline: the mark of the logo preline.co shows, without the word, in
 //   its blue.
 const local = {
+	adjust: true,
+	"ip-api": true,
+	"loop-returns": false,
+	zipkin: false,
 	applovin: false,
 	appsflyer: false,
 	"assertive-yield": false,

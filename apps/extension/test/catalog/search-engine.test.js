@@ -27,7 +27,7 @@ test("ad, analytics and search services, from what they load", () => {
 		"Adobe Fonts",
 		"Algolia",
 		"Algolia DocSearch",
-		"Datadog RUM 6.21.0",
+		"Datadog 6.21.0",
 		"Lit 1.1.2",
 		"OneTrust",
 		"Prebid.js 11.22.0",

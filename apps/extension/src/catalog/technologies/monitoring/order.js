@@ -19,4 +19,5 @@ export default [
 	"bugsnag",
 	"rollbar",
 	"pingdom-rum",
+	"zipkin",
 ];

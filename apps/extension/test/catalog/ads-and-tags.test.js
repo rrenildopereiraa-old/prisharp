@@ -1001,3 +1001,14 @@ test("Sophi is not found from its own site, or another file on its hosts", () =>
 	);
 	assert.ok(!found.includes("Sophi"), found.join(", "));
 });
+
+test("Criteo, from the ids it shares through Google Ad Manager", () => {
+	finds([
+		{
+			name: "Criteo",
+			page: {
+				resources: ["https://static.criteo.net/js/ld/publishertag.ids.js"],
+			},
+		},
+	]);
+});
