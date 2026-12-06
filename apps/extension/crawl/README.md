@@ -4,7 +4,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 
 7654 of 10000 sites opened. Many of the top sites are servers with no page of their own, such as CDNs and APIs. Only counts are written here; `pnpm crawl --report <id>` lists the sites that show one technology.
 
-87 of 682 technologies show on none of them.
+88 of 687 technologies show on none of them.
 
 | Technology                        | Category           | Sites |
 | --------------------------------- | ------------------ | ----- |
@@ -54,6 +54,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | RxJS                              | JS library         | 339   |
 | Radix UI                          | Component library  | 335   |
 | Slick                             | UI widget          | 332   |
+| Criteo                            | Ads & tags         | 321   |
 | reCAPTCHA                         | Bot protection     | 318   |
 | Prebid.js                         | Ads & tags         | 313   |
 | GSAP                              | JS library         | 310   |
@@ -82,10 +83,10 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Drupal                            | CMS                | 209   |
 | Emotion                           | CSS-in-JS          | 208   |
 | Adobe Fonts                       | Font service       | 207   |
+| Datadog                           | Monitoring         | 207   |
 | Goober                            | CSS-in-JS          | 207   |
 | Twemoji                           | JS library         | 202   |
 | Hotjar                            | Analytics          | 191   |
-| Datadog RUM                       | Monitoring         | 188   |
 | Motion                            | JS library         | 188   |
 | Marketo                           | Analytics          | 186   |
 | React Router                      | App framework      | 186   |
@@ -107,11 +108,11 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Owl Carousel                      | UI widget          | 129   |
 | Contentsquare                     | Analytics          | 128   |
 | ZoomInfo                          | Analytics          | 128   |
+| Boomerang                         | Monitoring         | 127   |
 | Nuxt                              | App framework      | 127   |
 | Rolldown                          | Build tool         | 122   |
 | Varnish                           | Web server         | 119   |
 | Video.js                          | Video player       | 119   |
-| Boomerang                         | Monitoring         | 118   |
 | Didomi                            | Cookie consent     | 118   |
 | Qualified                         | Customer support   | 118   |
 | Cookiebot                         | Cookie consent     | 114   |
@@ -160,7 +161,6 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Vimeo                             | Video player       | 74    |
 | MobX                              | JS library         | 73    |
 | Piano                             | Paywall            | 73    |
-| Criteo                            | Ads & tags         | 71    |
 | RequireJS                         | JS library         | 71    |
 | Elementor                         | WordPress plugin   | 68    |
 | LiveInternet                      | Analytics          | 68    |
@@ -204,11 +204,13 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Top.Mail.Ru                       | Analytics          | 50    |
 | Backbone.js                       | UI framework       | 49    |
 | Brandmetrics                      | Ads & tags         | 49    |
+| WordPress Multisite               | CMS                | 49    |
 | Bootstrap Icons                   | Icon set           | 48    |
 | Trustpilot                        | Reviews            | 48    |
 | Fontsource                        | Font service       | 47    |
 | HUMAN                             | Bot protection     | 47    |
 | Nielsen                           | Analytics          | 47    |
+| Adjust                            | Analytics          | 46    |
 | Dynatrace                         | Monitoring         | 46    |
 | AddToAny                          | UI widget          | 45    |
 | Digital Analytics Program         | Analytics          | 45    |
@@ -325,6 +327,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | DataGrail                         | Cookie consent     | 18    |
 | impact.com                        | Ads & tags         | 18    |
 | Rokt                              | Ads & tags         | 18    |
+| Zipkin                            | Monitoring         | 18    |
 | Ad Lightning                      | Ads & tags         | 17    |
 | AgeVerif                          | Authentication     | 17    |
 | Ant Design                        | Component library  | 17    |
@@ -343,6 +346,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | EqualWeb                          | Accessibility      | 16    |
 | hCaptcha                          | Bot protection     | 16    |
 | Influ2                            | Ads & tags         | 16    |
+| ip-api                            | Backend            | 16    |
 | Prismic                           | CMS                | 16    |
 | ShareThis                         | UI widget          | 16    |
 | Umami                             | Analytics          | 16    |
@@ -525,6 +529,7 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Supabase                          | Backend            | 3     |
 | Typeform                          | Forms & scheduling | 3     |
 | Adyen                             | Payments           | 2     |
+| Afterpay                          | Payments           | 2     |
 | Ashby                             | Hiring             | 2     |
 | Chargebee                         | Payments           | 2     |
 | Docusaurus                        | Site generator     | 2     |
@@ -555,7 +560,6 @@ How many of the sites in [`sites.json`](sites.json), the top 10000 of Tranco lis
 | Userflow                          | Product tours      | 2     |
 | VitePress                         | Site generator     | 2     |
 | Wisepops                          | Forms & scheduling | 2     |
-| Afterpay                          | Payments           | 1     |
 | Airbrake                          | Monitoring         | 1     |
 | Arco Design                       | Component library  | 1     |
 | Basin                             | Forms & scheduling | 1     |
