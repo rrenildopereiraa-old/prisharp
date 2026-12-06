@@ -489,6 +489,12 @@ const icons = {
 //   serves, with a second file in the panel's ink. Spotify Pixel, Baidu Tongji
 //   and Quora Pixel come from Simple Icons, and the Adobe Experience Platform
 //   Web SDK and Bizible show Adobe's mark.
+// - A fourth batch from the same count: each one's own site icon, the largest
+//   it serves, cut to 128px. Assertive Yield and AppLovin are the drawings
+//   their sites serve, and VLibras the icon its widget shows. Sophi shows
+//   Mather Economics', which runs sophi.io. Smartocto has a second file in the
+//   panel's ink. Trackonomics, Clickagy and Knotch serve only small icons, used
+//   as they are.
 // - A third batch from the same count: each one's own site icon, the largest
 //   it serves, cut to 128px, for GeoEdge, ClickCease, Invoca, Playwire, Browsi,
 //   whos.amung.us and Skai, which has a second file in the panel's ink. Awin,
@@ -508,6 +514,26 @@ const icons = {
 // - Preline: the mark of the logo preline.co shows, without the word, in
 //   its blue.
 const local = {
+	applovin: false,
+	appsflyer: false,
+	"assertive-yield": false,
+	clickagy: false,
+	digioh: false,
+	dotmetrics: false,
+	flux: false,
+	ispot: false,
+	knotch: false,
+	mediascope: false,
+	microad: false,
+	nativo: false,
+	optinmonster: false,
+	pathfactory: false,
+	simplifi: false,
+	"smartnews-ads": false,
+	smartocto: true,
+	sophi: false,
+	trackonomics: false,
+	vlibras: false,
 	eloqua: false,
 	awin: false,
 	boomtrain: false,

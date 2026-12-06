@@ -99,3 +99,27 @@ test("Crowdin, from its Website Translator", () => {
 	);
 	assert.ok(!found.includes("Crowdin"));
 });
+
+// from the fourth batch of the same count of outside hosts
+test("VLibras, from its script", () => {
+	finds([
+		{
+			name: "VLibras",
+			page: { resources: ["https://vlibras.gov.br/app/vlibras-plugin.js"] },
+		},
+	]);
+});
+
+test("VLibras is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({
+				resources: [
+					"https://vlibras.gov.br/app/assets/images/vlibras-access.svg",
+				],
+			}),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("VLibras"), found.join(", "));
+});

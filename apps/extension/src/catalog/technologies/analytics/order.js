@@ -78,4 +78,10 @@ export default [
 	"invoca",
 	"brightedge",
 	"silktide",
+	"appsflyer",
+	"mediascope",
+	"dotmetrics",
+	"pathfactory",
+	"smartocto",
+	"knotch",
 ];

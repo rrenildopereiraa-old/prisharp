@@ -829,3 +829,175 @@ test("Skai is not found from its own site, or another file on its hosts", () => 
 	);
 	assert.ok(!found.includes("Skai"), found.join(", "));
 });
+
+// a fourth batch from the same count of outside hosts
+test("Assertive Yield, MicroAd, FLUX, Trackonomics, Nativo, Clickagy, iSpot.tv, AppLovin, SmartNews Ads, Simpli.fi, from their scripts and calls", () => {
+	finds([
+		{
+			name: "Assertive Yield",
+			page: { resources: ["https://event.ay.delivery/pageview"] },
+		},
+		{
+			name: "MicroAd",
+			page: { resources: ["https://cdn.microad.jp/js/track.js"] },
+		},
+		{
+			name: "MicroAd",
+			page: {
+				resources: ["https://cdn.microad.jp/compass/compass2.js?v=1.20.4"],
+			},
+		},
+		{
+			name: "FLUX",
+			page: {
+				resources: ["https://flux-cdn.com/client/gmo/flux_pointtown_AS.min.js"],
+			},
+		},
+		{
+			name: "Trackonomics",
+			page: {
+				resources: [
+					"https://cdn-magiclinks.trackonomics.net/client/static/v2/condenast_eujdmc753_arstechnica.js",
+				],
+			},
+		},
+		{ name: "Nativo", page: { resources: ["https://s.ntv.io/serve/load.js"] } },
+		{
+			name: "Clickagy",
+			page: {
+				resources: ["https://tags.clickagy.com/data.js?rnd=62fe5c0e6ad96"],
+			},
+		},
+		{
+			name: "iSpot.tv",
+			page: {
+				resources: ["https://pt.ispot.tv/v2/TC-3681-1.gif?app=web&type=visit"],
+			},
+		},
+		{ name: "AppLovin", page: { resources: ["https://s.axon.ai/pixel.js"] } },
+		{
+			name: "SmartNews Ads",
+			page: { resources: ["https://cdn.smartnews-ads.com/i/pixel.js"] },
+		},
+		{
+			name: "Simpli.fi",
+			page: {
+				resources: [
+					"https://tag.simpli.fi/sifitag/a2199230-2230-4af5-9652-7887d49e9efc",
+				],
+			},
+		},
+	]);
+});
+
+test("Assertive Yield is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://pbs-us-east.ay.delivery/openrtb2/auction"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Assertive Yield"), found.join(", "));
+});
+
+test("MicroAd is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://s-rtb-pb.send.microad.jp/prebid"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("MicroAd"), found.join(", "));
+});
+
+test("FLUX is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://flux.jp/"] }), technologies),
+	);
+	assert.ok(!found.includes("FLUX"), found.join(", "));
+});
+
+test("Trackonomics is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.trackonomics.net/"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Trackonomics"), found.join(", "));
+});
+
+test("Nativo is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://exchange.postrelease.com/prebid"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Nativo"), found.join(", "));
+});
+
+test("Clickagy is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://hemsync.clickagy.com/external/hasHashes"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("Clickagy"), found.join(", "));
+});
+
+test("iSpot.tv is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://www.ispot.tv/manifest.json"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("iSpot.tv"), found.join(", "));
+});
+
+test("AppLovin is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(
+			page({ resources: ["https://cms-assets.axon.ai/fonts/font.woff2"] }),
+			technologies,
+		),
+	);
+	assert.ok(!found.includes("AppLovin"), found.join(", "));
+});
+
+test("SmartNews Ads is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://ads.smartnews.com/"] }), technologies),
+	);
+	assert.ok(!found.includes("SmartNews Ads"), found.join(", "));
+});
+
+test("Simpli.fi is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://i.simpli.fi/dpx"] }), technologies),
+	);
+	assert.ok(!found.includes("Simpli.fi"), found.join(", "));
+});
+
+// from the fourth batch of the same count of outside hosts
+test("Sophi, from its script", () => {
+	finds([
+		{
+			name: "Sophi",
+			page: {
+				resources: [
+					"https://cdn.sophi.io/assets/demeter/1/stable/2912300655.js",
+				],
+			},
+		},
+	]);
+});
+
+test("Sophi is not found from its own site, or another file on its hosts", () => {
+	const found = names(
+		detect(page({ resources: ["https://www.sophi.io/"] }), technologies),
+	);
+	assert.ok(!found.includes("Sophi"), found.join(", "));
+});

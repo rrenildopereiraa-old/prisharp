@@ -16,4 +16,6 @@ export default [
 	"eventbrite",
 	"typeform",
 	"basin",
+	"digioh",
+	"optinmonster",
 ];
