@@ -10,7 +10,7 @@ import type {
   ReactNode,
 } from "react";
 import { useEffect, useRef, useState } from "react";
-import { merge } from "stylecent/merge";
+import { merge } from "stylecentcss/merge";
 import { FOCUS, RADIUS, Roll, type Shape, type Size, useMorph, useShape } from "./style";
 
 type Variant = "primary" | "secondary" | "subtle" | "ghost" | "danger" | "link";

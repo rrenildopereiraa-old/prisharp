@@ -1,4 +1,4 @@
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 // The popup is drawn in prisharp.com's own style: its two fonts, cool greys
 // and the one cobalt accent, light and dark. The names and values are the

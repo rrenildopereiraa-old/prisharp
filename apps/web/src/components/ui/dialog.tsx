@@ -5,7 +5,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { IconX } from "@tabler/icons-react";
 import type { ReactElement, ReactNode } from "react";
 import { useRef, useState } from "react";
-import { merge } from "stylecent/merge";
+import { merge } from "stylecentcss/merge";
 import ButtonBase from "./button";
 import { asTrigger, FOCUS, RADIUS, type Shape, type Size, useShape } from "./style";
 

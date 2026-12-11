@@ -4,7 +4,7 @@ import { Menu } from "@base-ui/react/menu";
 import { IconCheck, IconChevronRight } from "@tabler/icons-react";
 import type { ReactElement, ReactNode } from "react";
 import { cloneElement, isValidElement, useEffect, useState } from "react";
-import { merge } from "stylecent/merge";
+import { merge } from "stylecentcss/merge";
 import { asTrigger, FOCUS, RADIUS, type Shape, type Size, useShape, Scroll } from "./style";
 
 // a popup, a row or a card cannot be a pill; under pill it takes rounded corners

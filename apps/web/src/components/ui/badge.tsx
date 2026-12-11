@@ -3,7 +3,7 @@
 import { Button } from "@base-ui/react";
 import { IconX } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { merge } from "stylecent/merge";
+import { merge } from "stylecentcss/merge";
 import { FOCUS, RADIUS, type Shape, type Size, useShape } from "./style";
 
 type Variant = "outline" | "subtle" | "solid";

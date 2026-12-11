@@ -26,6 +26,6 @@ minimumReleaseAgeExclude:
   - "@stylecent/nitro@1.0.0"
   - "@stylecent/vite@1.0.0"
   - vite-plus@1.4.0
-  - stylecent@1.0.0
+  - stylecentcss@1.0.0
   - "@tanstack/hotkeys@0.33.1"
   - "@tanstack/react-hotkeys@0.27.2"

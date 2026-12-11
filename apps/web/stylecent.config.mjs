@@ -1,4 +1,4 @@
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 // Cool grey and cobalt. The names are the components' own tokens, so they
 // draw in the site's colors through their props alone; the values are the

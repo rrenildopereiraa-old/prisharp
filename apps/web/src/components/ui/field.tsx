@@ -4,7 +4,7 @@ import { Field } from "@base-ui/react/field";
 import { Toggle } from "@base-ui/react/toggle";
 import { IconAlertTriangle, IconCheck, IconEye, IconEyeOff } from "@tabler/icons-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
-import { merge } from "stylecent/merge";
+import { merge } from "stylecentcss/merge";
 import { FOCUS, FOCUS_WITHIN, INPUT_TEXT, MESSAGE_IN, RADIUS, type Shape, type Size, SIZE, useShape, useShake } from "./style";
 
 type IconSide = "leading" | "trailing";

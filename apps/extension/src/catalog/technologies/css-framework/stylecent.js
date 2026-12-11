@@ -2,7 +2,7 @@ export default {
 	id: "stylecent",
 	name: "Stylecent",
 	website: "https://stylecentcss.com",
-	npm: "stylecent",
+	npm: "stylecentcss",
 	category: "CSS framework",
 	signals: [
 		{ file: "/stylecent.config.mjs", content: /stylecent/ },

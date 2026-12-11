@@ -5,7 +5,7 @@ import { Drawer } from "@base-ui/react/drawer";
 import { IconX } from "@tabler/icons-react";
 import type { ReactElement, ReactNode } from "react";
 import { cloneElement, isValidElement, useState } from "react";
-import { merge } from "stylecent/merge";
+import { merge } from "stylecentcss/merge";
 import ButtonBase from "./button";
 import { asTrigger, FOCUS, RADIUS, Scroll, type Shape, type Size, useShape } from "./style";
 
