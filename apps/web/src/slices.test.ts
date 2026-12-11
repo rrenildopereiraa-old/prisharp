@@ -18,7 +18,7 @@ it("caps what the landing page ships, however big the catalog", () => {
 	const many = Array.from({ length: 5000 }, (_, index) => ({
 		id: `tech-${index}`,
 		name: `Tech ${index}`,
-		icon: "yummacss",
+		icon: "stylecent",
 		category: "App framework",
 	}));
 	expect(marquee(many, () => true).length).toBe(MARQUEE_MAX);

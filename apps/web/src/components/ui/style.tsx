@@ -13,7 +13,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { merge } from "yummacss/merge";
+import { merge } from "stylecent/merge";
 
 /** The corner style every component shares, set app-wide with `Shape` or per component with its `shape` prop. */
 export type Shape = "none" | "rounded" | "pill";

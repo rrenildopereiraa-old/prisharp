@@ -5,7 +5,7 @@ export default defineConfig({
 	fmt: {
 		useTabs: true,
 		printWidth: 80,
-		// generated: the popup's CSS, the svgl logos and the Yumma UI components
+		// generated: the popup's CSS, the svgl logos and the components
 		ignorePatterns: [
 			"apps/extension/src/popup/popup.css",
 			"apps/extension/assets/icons/**",

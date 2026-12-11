@@ -292,7 +292,7 @@ const icons = {
 // Logos neither has, kept in assets/icons/tech as files: whether each has a dark
 // variant. Each is the project's own, and a mark drawn in black gets a
 // second file in the panel's dark ink.
-// - Yumma CSS: the Yumma mark from its brand page, the same in both themes.
+// - Stylecent: the Stylecent mark from its site, the same in both themes.
 // - Tabler Icons, Iconoir, Hugeicons: each project's mark from its icon set
 //   (brand-tabler, iconoir, HugeiconsIcon; all MIT), in the panel's ink.
 // - Emotion: its drawing from the Emotion repository, scaled to 64px.
@@ -830,6 +830,7 @@ const local = {
 	statcounter: false,
 	statsig: false,
 	storylane: false,
+	stylecent: false,
 	stylex: false,
 	stytch: false,
 	sucuri: false,
@@ -878,7 +879,6 @@ const local = {
 	wunderkind: true,
 	"yandex-metrica": true,
 	yotpo: false,
-	yummacss: false,
 	zag: false,
 	zoominfo: false,
 	zuora: false,

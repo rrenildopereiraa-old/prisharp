@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
-import { merge } from "yummacss/merge";
+import { merge } from "stylecent/merge";
 import { RADIUS, useShape, type Shape } from "./style";
 
 type IconSide = "leading" | "trailing";

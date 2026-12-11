@@ -10,7 +10,7 @@ import type {
   ReactNode,
 } from "react";
 import { useEffect, useRef, useState } from "react";
-import { merge } from "yummacss/merge";
+import { merge } from "stylecent/merge";
 import { FOCUS, RADIUS, Roll, type Shape, type Size, useMorph, useShape } from "./style";
 
 type Variant = "primary" | "secondary" | "subtle" | "ghost" | "danger" | "link";
@@ -153,8 +153,8 @@ export interface ButtonProps extends ComponentProps<typeof Button> {
   transition?: boolean;
   /**
    * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
+   * danger, error and success tints that ride with it, and a string of
+   * Stylecent utilities restyles it on every focusable part of the component, which
    * is more than `className` reaches. Removing it outright and putting nothing
    * back fails WCAG 2.4.7.
    */

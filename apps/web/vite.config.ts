@@ -1,5 +1,5 @@
 import react from "@vitejs/plugin-react";
-import yummacss from "@yummacss/vite";
+import stylecent from "@stylecent/vite";
 import { strToU8, zipSync } from "fflate";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -300,7 +300,7 @@ export default defineConfig({
 	resolve: {
 		alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
 	},
-	plugins: [react(), yummacss(), catalog(), download()],
+	plugins: [react(), stylecent(), catalog(), download()],
 	build: {
 		rollupOptions: {
 			input: {

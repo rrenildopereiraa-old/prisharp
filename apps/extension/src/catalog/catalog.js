@@ -25,7 +25,7 @@
 //   classes   at least `min` of these class names are in the DOM
 //   url       the page URL matches
 //   file      on a dev server, a file at the root whose content matches:
-//             { file: "/yumma.config.mjs", content: /yummacss/ }
+//             { file: "/stylecent.config.mjs", content: /stylecent/ }
 //   found     these technologies were all found too
 //
 // A pattern too dense to read as evidence can carry a `label`, which the
@@ -2866,14 +2866,13 @@ export const technologies = [
 	},
 	// CSS framework
 	{
-		id: "yummacss",
-		name: "Yumma CSS",
-		website: "https://yummacss.com",
-		npm: "yummacss",
+		id: "stylecent",
+		name: "Stylecent",
+		website: "https://stylecentcss.com",
+		npm: "stylecent",
 		category: "CSS framework",
 		signals: [
-			{ file: "/yumma.config.mjs", content: /yummacss/ },
-			{ file: "/yummacss.config.mjs", content: /yummacss/ },
+			{ file: "/stylecent.config.mjs", content: /stylecent/ },
 			// Property initials, a colon, value initials: no other framework
 			// generates `.d\:f{display:flex}`.
 			{

@@ -1,8 +1,8 @@
-import { defineConfig } from "yummacss";
+import { defineConfig } from "stylecent";
 
 // The popup is drawn in prisharp.com's own style: its two fonts, cool greys
 // and the one cobalt accent, light and dark. The names and values are the
-// site's, from apps/web/yummacss.config.mjs, so a color reads the same in
+// site's, from apps/web/stylecent.config.mjs, so a color reads the same in
 // both places. The fonts ship inside the extension (see src/popup/base.css).
 export default defineConfig({
 	source: ["./src/**/*.{html,js}"],

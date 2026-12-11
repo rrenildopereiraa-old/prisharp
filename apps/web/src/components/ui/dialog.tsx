@@ -5,7 +5,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { IconX } from "@tabler/icons-react";
 import type { ReactElement, ReactNode } from "react";
 import { useRef, useState } from "react";
-import { merge } from "yummacss/merge";
+import { merge } from "stylecent/merge";
 import ButtonBase from "./button";
 import { asTrigger, FOCUS, RADIUS, type Shape, type Size, useShape } from "./style";
 
@@ -102,8 +102,8 @@ export interface DialogProps {
   className?: string;
   /**
    * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
+   * danger, error and success tints that ride with it, and a string of
+   * Stylecent utilities restyles it on every focusable part of the component, which
    * is more than `className` reaches. Removing it outright and putting nothing
    * back fails WCAG 2.4.7.
    */
