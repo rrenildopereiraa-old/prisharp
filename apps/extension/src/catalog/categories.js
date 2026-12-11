@@ -22,7 +22,7 @@
 //   classes   at least `min` of these class names are in the DOM
 //   url       the page URL matches
 //   file      on a dev server, a file at the root whose content matches:
-//             { file: "/yumma.config.mjs", content: /yummacss/ }
+//             { file: "/stylecent.config.mjs", content: /stylecent/ }
 //   found     these technologies were all found too
 //
 // A pattern too dense to read as evidence can carry a `label`, which the

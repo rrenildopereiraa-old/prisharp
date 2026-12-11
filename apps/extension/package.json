@@ -14,13 +14,13 @@
 		"./icons/*": "./assets/icons/tech/*"
 	},
 	"scripts": {
-		"build": "yummacss build",
-		"watch": "yummacss watch",
-		"validate": "yummacss lint",
+		"build": "stylecent build",
+		"watch": "stylecent watch",
+		"validate": "stylecent lint",
 		"icons": "node scripts/icons.mjs",
 		"catalog": "node scripts/catalog.mjs",
 		"test": "vp test run",
-		"zip": "yummacss build && node scripts/zip.mjs",
+		"zip": "stylecent build && node scripts/zip.mjs",
 		"readme": "node scripts/readme.mjs",
 		"bench": "node scripts/bench.mjs",
 		"crawl": "node scripts/crawl.mjs"
@@ -32,7 +32,7 @@
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0",
 		"simple-icons": "^16.35.0",
-		"vite-plus": "catalog:",
-		"yummacss": "^4.13.0"
+		"stylecentcss": "^1.0.0",
+		"vite-plus": "catalog:"
 	}
 }

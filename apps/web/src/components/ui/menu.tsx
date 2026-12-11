@@ -4,7 +4,7 @@ import { Menu } from "@base-ui/react/menu";
 import { IconCheck, IconChevronRight } from "@tabler/icons-react";
 import type { ReactElement, ReactNode } from "react";
 import { cloneElement, isValidElement, useEffect, useState } from "react";
-import { merge } from "yummacss/merge";
+import { merge } from "stylecentcss/merge";
 import { asTrigger, FOCUS, RADIUS, type Shape, type Size, useShape, Scroll } from "./style";
 
 // a popup, a row or a card cannot be a pill; under pill it takes rounded corners
@@ -156,8 +156,8 @@ export interface MenuProps {
   className?: string;
   /**
    * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
+   * danger, error and success tints that ride with it, and a string of
+   * Stylecent utilities restyles it on every focusable part of the component, which
    * is more than `className` reaches. Removing it outright and putting nothing
    * back fails WCAG 2.4.7.
    */

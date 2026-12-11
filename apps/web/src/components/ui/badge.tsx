@@ -3,7 +3,7 @@
 import { Button } from "@base-ui/react";
 import { IconX } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { merge } from "yummacss/merge";
+import { merge } from "stylecentcss/merge";
 import { FOCUS, RADIUS, type Shape, type Size, useShape } from "./style";
 
 type Variant = "outline" | "subtle" | "solid";
@@ -139,7 +139,7 @@ export interface BadgeProps {
   /**
    * The close button's focus outline, the only focusable part of a badge, so it
    * applies when `onClose` is set. `true` draws it, `false` removes it, and a
-   * string of Yumma CSS utilities restyles it. Removing it outright and putting
+   * string of Stylecent utilities restyles it. Removing it outright and putting
    * nothing back fails WCAG 2.4.7.
    */
   focus?: boolean | string;

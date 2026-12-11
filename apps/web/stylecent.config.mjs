@@ -1,6 +1,6 @@
-import { defineConfig } from "yummacss";
+import { defineConfig } from "stylecentcss";
 
-// Cool grey and cobalt. The names are Yumma UI's own tokens, so its components
+// Cool grey and cobalt. The names are the components' own tokens, so they
 // draw in the site's colors through their props alone; the values are the
 // site's.
 export default defineConfig({
@@ -51,7 +51,7 @@ export default defineConfig({
 			// the mark's sky: a step lighter than the accent, so its two tones stay apart
 			logo: { light: "#8394ff", dark: "#b7c2ff" },
 
-			// Yumma UI's surfaces and edges
+			// the components' surfaces and edges
 			raised: { light: "#ffffff", dark: "#161921" },
 
 			well: { light: "#eaecf1", dark: "#0a0c10" },

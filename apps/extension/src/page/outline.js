@@ -26,7 +26,7 @@ export function outline(paths, label) {
 
 	// A host of its own, with its styles inside a shadow root, so the page's
 	// CSS can't reach the outline and the outline can't reach the page. Its
-	// parts are named by attributes: these are not the popup's Yumma classes.
+	// parts are named by attributes: these are not the popup's Stylecent classes.
 	const host = document.createElement("prisharp-outline");
 	host.style.cssText =
 		"all: initial; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none;";

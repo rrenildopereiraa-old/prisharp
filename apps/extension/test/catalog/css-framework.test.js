@@ -12,21 +12,21 @@ test("Tailwind CSS reads its version from the banner", () => {
 	]);
 });
 
-test("Yumma CSS shows from its stylesheet or its classes", () => {
+test("Stylecent shows from its stylesheet or its classes", () => {
 	const css = ".ai\\:c{align-items:center}.d\\:f{display:flex}";
-	assert.deepEqual(names(detect(page({ css }), technologies)), ["Yumma CSS"]);
+	assert.deepEqual(names(detect(page({ css }), technologies)), ["Stylecent"]);
 	assert.deepEqual(
 		names(detect(page({ classes: ["d:f", "jc:sb"] }), technologies)),
-		["Yumma CSS"],
+		["Stylecent"],
 	);
 	assert.deepEqual(names(detect(page({ classes: ["d:f"] }), technologies)), []);
 });
 
-test("Yumma CSS shows from its config on a dev server", () => {
+test("Stylecent shows from its config on a dev server", () => {
 	const found = names(
-		detect(page({ file: ["/yumma.config.mjs"] }), technologies),
+		detect(page({ file: ["/stylecent.config.mjs"] }), technologies),
 	);
-	assert.deepEqual(found, ["Yumma CSS"]);
+	assert.deepEqual(found, ["Stylecent"]);
 });
 
 test("Tailwind CSS shows without its banner", () => {

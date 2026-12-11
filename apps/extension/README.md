@@ -18,7 +18,7 @@ The **Count on the toolbar icon** switch in the popup's settings puts the number
 
 ## The popup
 
-The popup is drawn in prisharp.com's own style, the same in Chrome and Firefox: Instrument Serif for the site and each technology's name, Geist Mono for the rest, the site's cool greys and its one cobalt accent, light and dark, with thin lines between parts and square corners. Its colors live in [`yummacss.config.mjs`](yummacss.config.mjs), copied from [`apps/web/yummacss.config.mjs`](../web/yummacss.config.mjs) under the same names. The two fonts ship in [`fonts`](fonts) (SIL Open Font License, Latin only), and its icons are [Tabler Icons](https://tabler.io/icons) (MIT), the set prisharp.com uses, in [`src/popup/symbols.js`](src/popup/symbols.js). The home page draws the popup's evidence page with the same classes and icons ([`apps/web/src/components/panel.tsx`](../web/src/components/panel.tsx)).
+The popup is drawn in prisharp.com's own style, the same in Chrome and Firefox: Instrument Serif for the site and each technology's name, Geist Mono for the rest, the site's cool greys and its one cobalt accent, light and dark, with thin lines between parts and square corners. Its colors live in [`stylecent.config.mjs`](stylecent.config.mjs), copied from [`apps/web/stylecent.config.mjs`](../web/stylecent.config.mjs) under the same names. The two fonts ship in [`fonts`](fonts) (SIL Open Font License, Latin only), and its icons are [Tabler Icons](https://tabler.io/icons) (MIT), the set prisharp.com uses, in [`src/popup/symbols.js`](src/popup/symbols.js). The home page draws the popup's evidence page with the same classes and icons ([`apps/web/src/components/panel.tsx`](../web/src/components/panel.tsx)).
 
 The popup opens on the site's address, then how many technologies it is built with, in small text beside the **Group by** menu, and the list, two to a row with each one's logo and name. By category, the default, each category is a small heading with its count over its technologies. By brand, each brand with more than one technology found is a group, its technologies under their short names, and the rest are under Other. None lists them with no groups. The choice is kept with the settings. Opening one shows its version, category, brand and what it brings in as tags, then every match Prisharp found in the page, the matched text in the accent, and a link to its site. Back or Escape returns to the list. Site checks open on a page of their own, from a row at the foot of the list with how many of the ten were found.
 
@@ -53,7 +53,7 @@ Some of the evidence the fingerprints use, all checked against the packages' own
 | Rolldown                    | the same polyfill written with template literals, as Vite 8 builds with Rolldown and minifies with Oxc        |
 | Tailwind CSS                | `/*! tailwindcss v4.3.3 \| MIT License */` at the top of its CSS                                              |
 | Tailwind Plus               | the `<el-dropdown>`, `<el-dialog>`, `<el-menu>`… elements from `@tailwindplus/elements`                       |
-| Yumma CSS                   | `.d\:f{display:flex}` in the stylesheet, or `d:f`, `ai:c`, `jc:sb` in the DOM                                 |
+| Stylecent                   | `.d\:f{display:flex}` in the stylesheet, or `d:f`, `ai:c`, `jc:sb` in the DOM                                 |
 | Lucide, Tabler Icons        | the `lucide` and `tabler-icon` classes their components write on each `<svg>`                                 |
 | Radix Icons                 | `<svg width="15" height="15" viewBox="0 0 15 15">`, the 15 grid only Radix draws on                           |
 | Iconoir                     | `<svg width="1.5em" height="1.5em" color="currentColor">`                                                     |
@@ -133,11 +133,11 @@ The extension loads unpacked with no build step, so it reads one generated file,
 
 ## Develop
 
-The popup is styled with [Yumma CSS](https://yummacss.com), in the colors and fonts of `apps/web/yummacss.config.mjs`. A color changed there changes here by hand.
+The popup is styled with [Stylecent](https://stylecentcss.com), in the colors and fonts of `apps/web/stylecent.config.mjs`. A color changed there changes here by hand.
 
 ```bash
 pnpm build      # src/popup/popup.css from the classes in src
-pnpm validate   # every class is one Yumma CSS generates
+pnpm validate   # every class is one Stylecent generates
 pnpm test       # the detection engine
 pnpm zip        # prisharp-chrome-<version>.zip for the Chrome Web Store, prisharp-firefox-<version>.zip for addons.mozilla.org
 ```

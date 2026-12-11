@@ -1,12 +1,11 @@
 export default {
-	id: "yummacss",
-	name: "Yumma CSS",
-	website: "https://yummacss.com",
-	npm: "yummacss",
+	id: "stylecent",
+	name: "Stylecent",
+	website: "https://stylecentcss.com",
+	npm: "stylecentcss",
 	category: "CSS framework",
 	signals: [
-		{ file: "/yumma.config.mjs", content: /yummacss/ },
-		{ file: "/yummacss.config.mjs", content: /yummacss/ },
+		{ file: "/stylecent.config.mjs", content: /stylecent/ },
 		// Property initials, a colon, value initials: no other framework
 		// generates `.d\:f{display:flex}`.
 		{

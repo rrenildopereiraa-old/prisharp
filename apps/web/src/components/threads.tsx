@@ -1,6 +1,6 @@
 // Threads, from React Bits by David Haz (https://reactbits.dev), MIT +
 // Commons Clause. Copied as published; only its stylesheet is replaced with
-// the Yumma CSS classes on the container and the canvas.
+// the Stylecent classes on the container and the canvas.
 
 import { useEffect, useRef, type HTMLAttributes } from "react";
 

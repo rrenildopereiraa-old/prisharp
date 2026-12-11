@@ -16,13 +16,13 @@
 	src: url(../../assets/fonts/instrument-serif.woff2) format("woff2");
 }
 
-/* Loaded after popup.css, so `hidden` wins over a Yumma display class. */
+/* Loaded after popup.css, so `hidden` wins over a Stylecent display class. */
 [hidden] {
 	display: none;
 }
 
 /* A logo keeps its own proportions, letterboxed in its square: Parcel is 4:3,
-   the Yumma mark is taller than wide, and cover cropped both. */
+   and cover cropped it. */
 img[data-logo] {
 	object-fit: contain;
 }

@@ -4,7 +4,7 @@ import { Field } from "@base-ui/react/field";
 import { Toggle } from "@base-ui/react/toggle";
 import { IconAlertTriangle, IconCheck, IconEye, IconEyeOff } from "@tabler/icons-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
-import { merge } from "yummacss/merge";
+import { merge } from "stylecentcss/merge";
 import { FOCUS, FOCUS_WITHIN, INPUT_TEXT, MESSAGE_IN, RADIUS, type Shape, type Size, SIZE, useShape, useShake } from "./style";
 
 type IconSide = "leading" | "trailing";
@@ -54,8 +54,8 @@ export interface FieldProps
   className?: string;
   /**
    * The focus outline. `true` draws it, `false` removes it along with the
-   * danger, error and success tints that ride with it, and a string of Yumma
-   * CSS utilities restyles it on every focusable part of the component, which
+   * danger, error and success tints that ride with it, and a string of
+   * Stylecent utilities restyles it on every focusable part of the component, which
    * is more than `className` reaches. Removing it outright and putting nothing
    * back fails WCAG 2.4.7.
    */

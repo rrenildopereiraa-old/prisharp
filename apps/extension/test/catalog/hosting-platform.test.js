@@ -28,7 +28,7 @@ test("GoDaddy, from its site builder's tag and CDN", () => {
 test("GitHub Pages shows for the sites GitHub hosts, not github.com", () => {
 	const headers = { server: "GitHub.com" };
 	const found = (url) => names(detect(page({ url, headers }), technologies));
-	assert.deepEqual(found("https://yummacss.github.io/docs/"), ["GitHub Pages"]);
+	assert.deepEqual(found("https://pages.github.io/docs/"), ["GitHub Pages"]);
 	assert.deepEqual(found("https://mantine.dev/"), ["GitHub Pages"]);
 	assert.deepEqual(found("https://github.com/"), []);
 	assert.deepEqual(found("https://gist.github.com/x"), []);

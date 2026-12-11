@@ -5,7 +5,7 @@ import { Drawer } from "@base-ui/react/drawer";
 import { IconX } from "@tabler/icons-react";
 import type { ReactElement, ReactNode } from "react";
 import { cloneElement, isValidElement, useState } from "react";
-import { merge } from "yummacss/merge";
+import { merge } from "stylecentcss/merge";
 import ButtonBase from "./button";
 import { asTrigger, FOCUS, RADIUS, Scroll, type Shape, type Size, useShape } from "./style";
 
@@ -178,7 +178,7 @@ export interface DrawerProps {
   className?: string;
   /**
    * The focus outline. `true` draws it, `false` removes it, and a string of
-   * Yumma CSS utilities restyles it on every focusable part of the component,
+   * Stylecent utilities restyles it on every focusable part of the component,
    * which is more than `className` reaches. Removing it outright and putting
    * nothing back fails WCAG 2.4.7.
    */
